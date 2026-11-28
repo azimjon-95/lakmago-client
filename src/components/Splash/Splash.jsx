@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { api } from '@/api';
 import { dishFeedQuery } from '@/hooks/queries';
+import { useSection } from '@/store/section';
 import './Splash.css';
 
 /*
@@ -43,11 +44,30 @@ const FADE_MS = 400;
  * Shu fayllar public/ ga qo'yilishi bilan splash o'zi videoga
  * o'tadi. Yo'q bo'lsa — GIF.
  */
-const VIDEO_SOURCES = [
-  { src: '/splash-courier.webm', type: 'video/webm' },
-  { src: '/splash-courier.mp4', type: 'video/mp4' },
-];
+const VIDEO_SOURCES = {
+  go: [
+    { src: '/splash-go.webm', type: 'video/webm' },
+    { src: '/splash-go.mp4', type: 'video/mp4' },
+  ],
+  market: [
+    { src: '/splash-market.webm', type: 'video/webm' },
+    { src: '/splash-market.mp4', type: 'video/mp4' },
+  ],
+};
 
+/*
+ * Qaysi bo'lim splash'i: mijoz oxirgi marta Lokma Market'da bo'lgan bo'lsa — Market, aks holda Lokma Go.
+ * main.jsx'dagi restoreLastHome() render'dan OLDIN bo'limni tiklaydi (useSection), shuning uchun bu yerda
+ * allaqachon to'g'ri qiymat bor. Chuqur havola (/market...) ham Market splash'ini beradi.
+ */
+export function splashVariant() {
+  try {
+    if (typeof window !== 'undefined' && window.location.pathname.startsWith('/market')) return 'market';
+    return useSection.getState().section === 'market' ? 'market' : 'go';
+  } catch { return 'go'; }
+}
+
+/* Zaxira GIF faqat Lokma Go uchun (u Go fonida) — Market'da video ochilmasa faqat fon qoladi */
 const GIF_SRC = '/splash-courier.gif';
 
 /*
@@ -58,6 +78,7 @@ let videoUnavailable = false;
 
 export function Splash({ onDone }) {
   const queryClient = useQueryClient();
+  const [variant] = useState(splashVariant);
 
   const [leaving, setLeaving] = useState(false);
   const [useGif, setUseGif] = useState(videoUnavailable);
@@ -144,8 +165,8 @@ export function Splash({ onDone }) {
   }, []);
 
   return (
-    <div className={`splash ${leaving ? 'splash--leaving' : ''}`} aria-hidden="true">
-      {useGif ? (
+    <div className={`splash splash--${variant} ${leaving ? 'splash--leaving' : ''}`} aria-hidden="true" data-splash={variant}>
+      {useGif ? (variant === 'go' && (
         <img
           className="splash__media"
           src={GIF_SRC}
@@ -158,7 +179,7 @@ export function Splash({ onDone }) {
           fetchPriority="high"
           decoding="async"
         />
-      ) : (
+      )) : (
         <video
           className="splash__media"
           /*
@@ -168,11 +189,14 @@ export function Splash({ onDone }) {
            */
           autoPlay
           muted
+          defaultMuted
           playsInline
+          disablePictureInPicture
+          aria-hidden="true"
           preload="auto"
           onError={handleVideoError}
         >
-          {VIDEO_SOURCES.map((s) => (
+          {VIDEO_SOURCES[variant].map((s) => (
             <source key={s.src} src={s.src} type={s.type} onError={handleVideoError} />
           ))}
         </video>
