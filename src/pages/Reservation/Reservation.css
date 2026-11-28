@@ -434,3 +434,14 @@
 .rcs-error { margin: 8px 0 0; flex: none; }
 .rcs-sheet .ocm-actions { margin-top: 12px; }
 .rcs-sheet .ocm-btn--primary { flex: 1.7; }
+
+/* Lokma admini yopgan restoran — bron bloklangan */
+.resv-closed {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 11px 14px; margin-bottom: 10px;
+  border-radius: 14px;
+  background: rgba(225, 75, 66, 0.14);
+  color: var(--danger);
+  font-size: 13px; font-weight: 600; line-height: 1.4;
+}
+.resv-closed svg { flex-shrink: 0; margin-top: 1px; }

@@ -32,7 +32,8 @@
     "test:fastloc": "node --test tests/fixCollector.test.mjs",
     "test:textscale": "node tests/textScale.test.mjs",
     "test:repaint": "node tests/repaintKick.test.mjs",
-    "test:help-privacy": "node tests/helpPrivacy.render.mjs"
+    "test:help-privacy": "node tests/helpPrivacy.render.mjs",
+    "test:closure": "node tests/restaurantClosure.test.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.5.1",

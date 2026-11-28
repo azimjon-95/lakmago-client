@@ -22,9 +22,10 @@ export const MarketStoreCard = memo(function MarketStoreCard({ restaurant: r, re
   const prefetch = usePrefetchRestaurant();
   const [loaded, setLoaded] = useState(false);
   const rid = r.id || r._id;
-  const open = r.isOpen === false ? false : isOpenNow(r);
-  const offToday = isOffToday(r);
-  const hours = workHoursLabel(r);
+  const manual = r.manualClosed === true; // Lokma admini qo'lda yopgan
+  const open = manual ? false : r.isOpen === false ? false : isOpenNow(r);
+  const offToday = manual ? false : isOffToday(r);
+  const hours = manual ? '' : workHoursLabel(r);
   const delivery = cardDeliveryLabel(r);
   const realImg = r.imageUrl || (r.images || []).find((u) => typeof u === 'string' && u.startsWith('http'));
   const img = realImg && realImg.includes('/upload/') ? realImg.replace('/upload/', '/upload/f_auto,q_auto,w_720,c_fill/') : realImg;
