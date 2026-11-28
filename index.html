@@ -203,15 +203,11 @@
       oq "chaqnash" bo'lmaydi. Splash sessiyada bir marta ko'rsatiladi (lokmago_splash_seen), boot ham shunday.
     -->
     <style>
-      html.boot-on, html.boot-on body { background: #07303e; }
-      #boot { display: none; position: fixed; inset: 0; z-index: 9999; background: #07303e; }
+      html.boot-on, html.boot-on body { background: #032a37; }
+      #boot { display: none; position: fixed; inset: 0; z-index: 9999; background: linear-gradient(180deg, #022935 0%, #04303d 50%, #073846 100%); }
       html.boot-on #boot { display: block; }
-      /* Oxirgi bo'lim Lokma Market bo'lsa — boot ham Market splash foni bilan bir xil (#1d4931) */
-      html.boot-on.boot-market, html.boot-on.boot-market body, html.boot-on.boot-market #boot { background: #1d4931; }
     </style>
-    <script>try { var C = window.Capacitor; if (C && C.isNativePlatform && C.isNativePlatform() && !sessionStorage.getItem('lokmago_splash_seen')) document.documentElement.classList.add('boot-on'); } catch (e) {}
-    try { if (document.documentElement.classList.contains('boot-on')) { var P = location.pathname; var m = P.indexOf('/market') === 0 || (P === '/' && localStorage.getItem('lokma_last_home_v1') === 'market' && !/tgWebAppStartParam|startapp/.test(location.search + location.hash)); if (m) document.documentElement.classList.add('boot-market'); } } catch (e) {}
-    </script>
+    <script>try { var C = window.Capacitor; if (C && C.isNativePlatform && C.isNativePlatform() && !sessionStorage.getItem('lokmago_splash_seen')) document.documentElement.classList.add('boot-on'); } catch (e) {}</script>
   </head>
   <body>
     <div id="boot" aria-hidden="true"></div>
