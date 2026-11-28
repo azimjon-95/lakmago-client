@@ -29,7 +29,8 @@
    * boshqa rasm (eski splash: qopqoqli laganda) — ekranning
    * tepasi va pastida begona surat ko'rinib qolgandi.
    */
-  background-color: #07303e;
+  background-color: #032a37;
+  background-image: linear-gradient(180deg, #022935 0%, #04303d 50%, #073846 100%);
 
   opacity: 1;
   transition: opacity 400ms ease;
@@ -45,16 +46,8 @@
 
   object-fit: contain;
 
-  /*
-   * Chetlari fonga eriydi: video foni bilan splash foni bir xil rang (pastda), lekin kodek bir-ikki
-   * darajaga siljitishi mumkin — chekka yumshoq so'nsa, video bilan fon orasida chiziq ko'rinmaydi.
-   */
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%),
-                      linear-gradient(to bottom, transparent 0, #000 6%, #000 94%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%),
-              linear-gradient(to bottom, transparent 0, #000 6%, #000 94%, transparent 100%);
-  mask-composite: intersect;
+  /* FAQAT GIFning ko'rinadigan chetlariga */
+  border-radius: 15px;
 
   margin: 0;
   padding: 0;
@@ -75,10 +68,6 @@
   /* Image baseline muammosi */
   vertical-align: middle;
 }
-
-.splash--go { background-color: #07303e; }
-/* Lokma Market: video foni #1d4931 — splash foni ham aynan shu */
-.splash--market { background-color: #1d4931; }
 
 .splash--leaving {
   opacity: 0;
