@@ -1,4 +1,5 @@
 import { Capacitor } from '@capacitor/core';
+import { viewerId } from './promoViewer';
 
 /*
  * ═══════════════════════════════════════════════════════════
@@ -52,7 +53,7 @@ export const clientReady = isNativeApp()
 
 /** Har so'rovga qo'shiladigan header'lar (faqat bor qiymatlar). */
 export function clientHeaders() {
-  const h = { 'X-Lokma-Client': state.channel };
+  const h = { 'X-Lokma-Client': state.channel, 'X-Lokma-Viewer': viewerId() };
   if (state.appVersion) h['X-Lokma-App-Version'] = state.appVersion;
   if (state.deviceId) h['X-Lokma-Device'] = state.deviceId;
   return h;
