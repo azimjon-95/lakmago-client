@@ -18,6 +18,7 @@ import { useOpenPartition, useClosedAlert } from '@/hooks/useOpenStatus';
 import { ClosedAlert } from '@/components/ClosedAlert';
 import { useRestaurants, useTrendingDishes, useBannersQuery, useAllDishes, useBannerAds, useDishFeed, useFeatures } from '@/hooks/queries';
 import { HomeSections } from '@/components/HomeSections/HomeSections';
+import { PromoInline } from '@/components/PromoModals/PromoInline';
 import { useSection } from '@/store/section';
 import { isDiscountedDish } from '@/lib/discount';
 import { PullToRefresh } from '@/components/PullToRefresh';
@@ -402,6 +403,7 @@ export function HomePage() {
       <BannerSlider banners={slidesWithAds} onAdClick={openAdModal} shuffleKey={recResetKey} />
 
       <HomeSections market={Boolean(features?.market)} wedding={Boolean(features?.wedding)} />
+      <PromoInline />
 
       <div className="home-categories no-scrollbar">
         {categories.map((c) => (

@@ -26,7 +26,7 @@ try {
   globalThis.window = { Telegram: { WebApp: { initData: '' } } };
   check('Telegram SDK bor, lekin Telegram emas — web', C.detectChannel() === 'web');
   delete globalThis.window;
-  check('saytda faqat kanal header’i (versiya/qurilma yo‘q)', JSON.stringify(C.clientHeaders()) === JSON.stringify({ 'X-Lokma-Client': 'web' }), JSON.stringify(C.clientHeaders()));
+  check('saytda kanal + anonim reklama belgisi (versiya/qurilma yo‘q)', Object.keys(C.clientHeaders()).sort().join() === 'X-Lokma-Client,X-Lokma-Viewer' && C.clientHeaders()['X-Lokma-Client'] === 'web' && /^[\w-]{8,64}$/.test(C.clientHeaders()['X-Lokma-Viewer']), JSON.stringify(C.clientHeaders()));
   const api = src('src/api/index.js');
   check('har so‘rovga header (doFetch) va native ma‘lumot kutiladi', /\.\.\.clientHeaders\(\)/.test(api) && /await clientReady;/.test(api));
   const cfg = { ios: { storeUrl: 'https://apps.apple.com/uz/app/lokma-go/id1234567890' }, android: { storeUrl: 'https://play.google.com/store/apps/details?id=lokma.uz' } };
