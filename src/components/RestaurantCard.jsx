@@ -14,15 +14,18 @@ import { activePin } from '@/lib/restaurantPins';
 
 export const RestaurantCard = memo(function RestaurantCard({ restaurant: r, showPin = false }) {
   // Ish vaqti — har render'da hisoblanadi (vaqt o'zgaradi)
-  const hours = workHoursLabel(r);
+  // Lokma admini qo'lda yopgan — jadvalga bog'liq emas: "Yopiq" + qisqa sabab
+  const manual = r.manualClosed === true;
+  const reason = manual ? String(r.closedReason || '').trim() : '';
+  const hours = manual ? '' : workHoursLabel(r);
   // Server /restaurants javobida ish kunlarini (workingDays) ham
   // hisobga olgan tayyor isOpen keladi — aniq "yopiq" desa unga
   // ishonamiz, aks holda mijozning o'z (Toshkent vaqtiga mos)
   // jonli hisobiga tayanamiz.
-  const open = r.isOpen === false ? false : isOpenNow(r);
+  const open = manual ? false : r.isOpen === false ? false : isOpenNow(r);
   // Ish kunlari: bugun dam olish kunimi va qaysi kunlari ishlaydi
-  const offToday = isOffToday(r);
-  const days = workDaysLabel(r);
+  const offToday = manual ? false : isOffToday(r);
+  const days = manual ? null : workDaysLabel(r);
 
   const navigate = useNavigate();
   const t = useT();
@@ -103,7 +106,7 @@ export const RestaurantCard = memo(function RestaurantCard({ restaurant: r, show
         {r.cuisine && <div className="rcard__cuisine">{r.cuisine}</div>}
 
         {/* Ish vaqti va hozirgi holat */}
-        {(hours || days) && (
+        {(hours || days || manual) && (
           <div className="rcard__hours">
             <Icon name="clock" size={12} color={open ? 'var(--success)' : 'var(--danger)'} />
             {hours && <span>{hours}</span>}
@@ -111,6 +114,7 @@ export const RestaurantCard = memo(function RestaurantCard({ restaurant: r, show
             <span className={`rcard__status ${open ? 'is-open' : 'is-closed'}`}>
               {open ? 'Ochiq' : (offToday ? 'Bugun ishlamaydi' : 'Yopiq')}
             </span>
+            {manual && reason && <span className="rcard__reason">{reason}</span>}
           </div>
         )}
         <div className="rcard__meta">

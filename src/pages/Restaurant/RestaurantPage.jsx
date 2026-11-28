@@ -84,7 +84,7 @@ export function RestaurantPage() {
 
   // Ish vaqti har daqiqada qayta hisoblanadi: restoran ochilganda
   // sahifa o'zi jonlanadi, mijoz yangilashi shart emas
-  const { isOpen, hoursLabel, offToday, daysLabel, alertInfo } = useOpenStatus(restaurant);
+  const { isOpen, hoursLabel, offToday, daysLabel, alertInfo, manualClosed, closedReason } = useOpenStatus(restaurant);
 
   // Bo'sh ma'lumotlar ko'rsatilmasin — element umuman chizilmaydi
   // Oyna ichida ko'rsatishga biror narsa bormi
@@ -385,7 +385,8 @@ export function RestaurantPage() {
           <div className="rest-closed">
             <Icon name="clock" size={16} color="var(--danger)" />
             <span>
-              {offToday ? 'Bugun ishlamaydi (dam olish kuni)' : 'Hozir yopiq'}
+              {manualClosed ? 'Hozir yopiq' : offToday ? 'Bugun ishlamaydi (dam olish kuni)' : 'Hozir yopiq'}
+              {manualClosed && closedReason && <> · {closedReason}</>}
               {hoursLabel && <> · Ish vaqti {hoursLabel}</>}
               {daysLabel && <> · Ish kunlari {daysLabel}</>}
             </span>
@@ -395,7 +396,11 @@ export function RestaurantPage() {
         <RestaurantStats items={statItems} />
 
         {/* Stol bron qilish — do'konda stol yo'q (server isStore beradi; eski serverda kind/category bo'yicha ham yashiriladi) */}
-        {canReserve && <ReserveBanner label={t('reserveTable')} onClick={() => navigate(`/restaurant/${id}/reserve`)} />}
+        {canReserve && <ReserveBanner label={t('reserveTable')} onClick={() => {
+          // Lokma admini yopgan restoranda bron qabul qilinmaydi
+          if (manualClosed) { haptic(); showClosed({ name: restaurant?.name, ...alertInfo }); return; }
+          navigate(`/restaurant/${id}/reserve`);
+        }} />}
       </div>
 
       {/* Bo'limlar — ikonkali chiplar */}

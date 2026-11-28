@@ -92,11 +92,14 @@ export function ReservationPage() {
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState(null);
   const submittingRef = useRef(false);
+  // Lokma admini qo'lda yopgan restoranda bron qabul qilinmaydi (server ham rad etadi)
+  const manualClosed = restaurant?.manualClosed === true;
+  const closedReason = String(restaurant?.closedReason || '').trim();
 
   // Bronni serverga saqlaydi — restoran shu orqali ko'radi,
   // mijozga bot orqali eslatma keladi.
   async function finishReservation(chosen, noteText = '') {
-    if (submittingRef.current) return;
+    if (submittingRef.current || manualClosed) return;
 
     /*
      * PHASE 3: auth/obuna faqat SHU YERDA tekshiriladi — ism/telefon
@@ -296,7 +299,17 @@ export function ReservationPage() {
 
         <RestaurantLocationMap restaurant={restaurant} />
 
-        <button onClick={() => { haptic(); setStep('preorder'); }} disabled={!valid} className="btn-primary btn-block">
+        {manualClosed && (
+          <div className="resv-closed" role="alert" data-testid="resv-closed">
+            <Icon name="clock" size={16} color="var(--danger)" />
+            <span>
+              {restaurant.name} hozir yopiq — bron qabul qilinmaydi
+              {closedReason && <> · {closedReason}</>}
+            </span>
+          </div>
+        )}
+
+        <button onClick={() => { haptic(); setStep('preorder'); }} disabled={!valid || manualClosed} className="btn-primary btn-block">
           {t('confirmReservation')}{time ? ` · ${dateLabel}, ${time}` : ''}
         </button>
       </div>

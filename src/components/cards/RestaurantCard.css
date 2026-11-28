@@ -136,3 +136,9 @@
 
 /* Ish kunlari (masalan "· Du–Ju") — vaqt yonida, kulrang */
 .rcard__days { color: var(--muted); white-space: nowrap; }
+.rcard__status { flex-shrink: 0; }
+/* Admin qo'lda yopganda qisqa sabab — bir qatorda, uzun bo'lsa ... */
+.rcard__reason {
+  min-width: 0; flex: 1 1 auto;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}

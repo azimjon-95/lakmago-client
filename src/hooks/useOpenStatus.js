@@ -125,13 +125,24 @@ export function useOpenStatus(source) {
    * shunda soat aynan yopilish daqiqasida ham darhol yangilanadi
    * (server javobini qayta so'ramasdan).
    */
-  const isOpen = source?.isOpen === false ? false : localIsOpen;
+  /*
+   * QO'LDA YOPILGAN (Lokma admini yopgan) restoran — jadvalga
+   * bog'liq emas: soat/kun/"ertaga ochiladi" ko'rsatilmaydi,
+   * "Bugun ishlamaydi" EMAS, oddiygina "Yopiq" (+ qisqa sabab).
+   * Taomda maydon `restaurantClosed`, restoranda `manualClosed`.
+   */
+  const manualClosed = source?.manualClosed === true || source?.restaurantClosed === true;
+  const closedReason = manualClosed
+    ? String(source?.closedReason ?? source?.restaurantClosedReason ?? '').trim()
+    : '';
 
-  const offToday = isOffToday(hours, now);
-  const hoursLabel = workHoursLabel(hours);
-  const daysLabel = workDaysLabel(hours);
-  const offLabel = offDaysLabel(hours);
-  const nextOpen = nextOpenLabel(hours, now);
+  const isOpen = manualClosed ? false : source?.isOpen === false ? false : localIsOpen;
+
+  const offToday = manualClosed ? false : isOffToday(hours, now);
+  const hoursLabel = manualClosed ? '' : workHoursLabel(hours);
+  const daysLabel = manualClosed ? null : workDaysLabel(hours);
+  const offLabel = manualClosed ? null : offDaysLabel(hours);
+  const nextOpen = manualClosed ? null : nextOpenLabel(hours, now);
 
   return {
     isOpen,
@@ -143,12 +154,17 @@ export function useOpenStatus(source) {
     offToday,            // bugun dam olish kuni
     daysLabel,           // "Du–Ju" (har kuni ishlasa null)
     offDaysLabel: offLabel, // "Sh, Ya"
+    manualClosed,        // admin qo'lda yopgan
+    closedReason,        // qisqa sabab ('' bo'lishi mumkin)
     /*
      * ClosedAlert uchun tayyor ma'lumot — chaqiruvchilar
      * `showClosed({ name, ...alertInfo })` qiladi, shunda
      * yangi maydon qo'shilsa har joyni qayta yozish shart emas.
      */
-    alertInfo: { hoursLabel, nextOpen, offToday, daysLabel, offDaysLabel: offLabel },
+    alertInfo: {
+      hoursLabel, nextOpen, offToday, daysLabel, offDaysLabel: offLabel,
+      manualClosed, closedReason,
+    },
   };
 }
 
@@ -168,6 +184,8 @@ export function useOpenDishes(dishes) {
  * Ish vaqti ko'rsatilmagan bo'lsa — doim ochiq.
  */
 export function isDishOpen(dish, now = serverNow()) {
+  // Admin qo'lda yopgan restoran — jadvalga qaramasdan yopiq
+  if (dish?.restaurantClosed === true || dish?.restaurant?.manualClosed === true) return false;
   const open = dish?.restaurantOpenTime || dish?.restaurant?.openTime;
   const close = dish?.restaurantCloseTime || dish?.restaurant?.closeTime;
   // Ish kunlari (dam olish kunida taom ham savatga olinmaydi)
