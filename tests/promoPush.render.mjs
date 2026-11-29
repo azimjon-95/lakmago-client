@@ -54,7 +54,14 @@ try {
   check('Profil: <PushToggle />', src('src/pages/Profile/ProfilePage.jsx').includes('<PushToggle />'));
   const libSrc = src('src/lib/promoPush.js');
   check('OS ruxsati faqat "Ha"/profil tugmasidan (requestPermissions boshqa joyda yo‘q)', (libSrc.match(/requestPermissions\(/g) || []).length === 1 && /export async function acceptConsent/.test(libSrc));
-  check('token faqat rozilik bo‘lsa serverga', /if \(read\(OPTIN_KEY\) !== '1' \|\| !token\) return;/.test(libSrc));
+  check('token faqat rozilik bo‘lsa serverga', /if \(!isOptedIn\(\) \|\| !token\) return;/.test(libSrc));
+  mem.delete('lokma_push_optin_v1');
+  check('standart YOQIQ: mijoz tanlamagan bo‘lsa — yoqiq', lib.isOptedIn() === true);
+  mem.set('lokma_push_optin_v1', '0');
+  check('mijoz o‘chirgan bo‘lsa ("Hozir emas"/profil) — o‘chiq qoladi', lib.isOptedIn() === false);
+  mem.delete('lokma_push_optin_v1');
+  check('native chaqiruvlar vaqt chegarasi bilan (tugma qotib qolmaydi)', /withTimeout\(/.test(libSrc) && !/disabled=\{busy\}/.test(src('src/components/PromoPush/PushToggle.jsx')));
+  check('eski native build (plagin yo‘q) — "yangilang" holati', /pushAvailable\(\)/.test(src('src/components/PromoPush/PushToggle.jsx')) && /isPluginAvailable\('PushNotifications'\)/.test(libSrc));
   check('Android kanal id = server (promo)', libSrc.includes("id: 'promo'"));
   const delegate = src('ios/App/App/AppDelegate.swift');
   check('iOS: APNs token plaginga uzatiladi', delegate.includes('capacitorDidRegisterForRemoteNotifications') && delegate.includes('capacitorDidFailToRegisterForRemoteNotifications'));
