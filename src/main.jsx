@@ -8,18 +8,18 @@ import { liveUpdateBoot } from './lib/liveUpdate';
 import { pushBoot } from './lib/promoPush';
 import { restoreLastHome } from './lib/lastHome';
 
-// Android shrift masshtabini render'dan OLDIN o'lchaymiz (lib/textScale.js)
+// Android şrift masştabini render'dan OLDIN ŏlçaymiz (lib/textScale.js)
 startTextScale();
 
-// Native ilova: joriy veb-versiya "tayyor" (aks holda 10 s da oldingisiga qaytadi) va oldin
-// fonda yuklangan yangi versiya bo'lsa — splash paytida qo'llanadi (lib/liveUpdate.js). Veb/Telegram'da hech narsa qilmaydi.
+// Native ilova: joriy veb-versiya "tayyor" (aks holda 10 s da oldiñisiga qaytadi) va oldin
+// fonda yuklañan yañi versiya bŏlsa — splash paytida qŏllanadi (lib/liveUpdate.js). Veb/Telegram'da heç narsa qilmaydi.
 liveUpdateBoot();
 
-// Native ilova: bildirishnoma bosilganini render'dan OLDIN tinglaymiz (sovuq ochilishda ham taom sahifasi ochilsin).
-// Rozilik bo'lmasa hech narsa so'ramaydi. Veb/Telegram'da hech narsa qilmaydi (lib/promoPush.js).
+// Native ilova: bildirişnoma bosilganini render'dan OLDIN tiñlaymiz (sovuq oçilişda ham taom sahifasi oçilsin).
+// Rozilik bŏlmasa heç narsa sŏramaydi. Veb/Telegram'da heç narsa qilmaydi (lib/promoPush.js).
 pushBoot();
 
-// Oxirgi bo'lim (Go / Market / To'yxonalar) — router ishga tushishidan oldin (lib/lastHome.js)
+// Oxirgi bŏlim (Go / Market / Tŏyxonalar) — router işga tuşişidan oldin (lib/lastHome.js)
 restoreLastHome();
 
 createRoot(document.getElementById('root')).render(
@@ -28,5 +28,5 @@ createRoot(document.getElementById('root')).render(
   </StrictMode>
 );
 
-// Mavsumiy ilova ikonkasi (faqat iOS/Android ilovada; sana bo'yicha avtomatik — APP-ICONS.md)
+// Mavsumiy ilova ikonkasi (faqat iOS/Android ilovada; sana bŏyiça avtomatik — APP-ICONS.md)
 startAppIconSync();

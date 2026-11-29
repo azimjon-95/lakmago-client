@@ -1,24 +1,24 @@
-// ===== KATEGORIYALAR — markaziy ro'yxat =====
+// ===== KATEGORIYALAR — markaziy rŏyxat =====
 export const CATEGORIES = [
   { id: 'milliy', label: 'Milliy taom', art: 'milliy' },
-  { id: 'osh', label: 'Osh', art: 'milliy' },
-  { id: 'shashlik', label: 'Shashlik', art: 'shashlik' },
-  { id: 'sup', label: "Sho'rva", art: 'milliy' },
+  { id: 'osh', label: 'Oş', art: 'milliy' },
+  { id: 'shashlik', label: 'Şaşlik', art: 'shashlik' },
+  { id: 'sup', label: "Şŏrva", art: 'milliy' },
   { id: 'salat', label: 'Salatlar', art: 'milliy', img: '/categories/salat.png' },
-  { id: 'choyxona', label: 'Choyxona', art: 'choyxona', img: '/categories/choy.png' },
-  { id: 'zavtroki', label: 'Nonushta', art: 'milliy' },
+  { id: 'choyxona', label: 'Çoyxona', art: 'choyxona', img: '/categories/choy.png' },
+  { id: 'zavtroki', label: 'Nonuşta', art: 'milliy' },
   { id: 'obed', label: 'Issiq taomlar', art: 'milliy' },
   { id: 'fastfood', label: 'Fast food', art: 'fastfood', img: '/categories/fastfood.png' },
-  { id: 'lavash', label: 'Lavash', art: 'lavash' },
+  { id: 'lavash', label: 'Lavaş', art: 'lavash' },
   { id: 'burger', label: 'Burger', art: 'fastfood' },
   { id: 'tovuq', label: 'Tovuq', art: 'fastfood' },
   { id: 'pitsa', label: 'Pitsa', art: 'pitsa' },
-  { id: 'sushi', label: 'Sushi', art: 'sushi' },
+  { id: 'sushi', label: 'Suşi', art: 'sushi' },
   { id: 'evropa', label: 'Yevropa', art: 'pitsa' },
   { id: 'turetskaya', label: 'Turk taomlari', art: 'shashlik' },
   { id: 'koffe', label: 'Qahva', art: 'ichimlik' },
-  { id: 'shirinlik', label: 'Shirinlik', art: 'shirinlik' },
-  { id: 'salqin', label: 'Ichimlik', art: 'ichimlik', img: '/categories/ichimlik.png' },
+  { id: 'shirinlik', label: 'Şirinlik', art: 'shirinlik' },
+  { id: 'salqin', label: 'Içimlik', art: 'ichimlik', img: '/categories/ichimlik.png' },
   { id: 'magazin_oziq', label: 'Gazaklar', art: 'milliy', img: '/categories/gazaklar.png' },
   { id: 'sous', label: 'Souslar', art: 'milliy' , img: '/categories/sous.png' },
   { id: 'non', label: 'Nonlar', art: 'milliy', img: '/categories/non.jpg' },
@@ -40,13 +40,13 @@ export function shuffled(list) {
 /*
  * ═══ ESKI (LEGACY) KATEGORIYA NOMLARI ═══
  *
- * Bazada ba'zi taomlar eski nom bilan saqlangan ('shorva',
- * 'ichimlik', 'issiq' ...). Ilova esa faqat yangi id'larni
- * biladi. Shu xarita tufayli "Sho'rva" tanlanganda 'shorva'
- * deb saqlangan taomlar ham topiladi.
+ * Bazada ba'zi taomlar eski nom bilan saqlañan ('şorva',
+ * 'içimlik', 'issiq' ...). Ilova esa faqat yañi id'larni
+ * biladi. Şu xarita tufayli "Şŏrva" tanlañanda 'şorva'
+ * deb saqlañan taomlar ham topiladi.
  *
  * MUHIM: serverdagi src/constants/dishCategories.js
- * (DISH_CATEGORY_ALIASES) bilan BIR XIL bo'lishi shart.
+ * (DISH_CATEGORY_ALIASES) bilan BIR XIL bŏlişi shart.
  */
 export const CATEGORY_ALIASES = Object.freeze({
   sup: ['sup', 'shorva'],
@@ -57,12 +57,12 @@ export const CATEGORY_ALIASES = Object.freeze({
   shashlik: ['shashlik', 'grill'],
 });
 
-/** Kategoriya id'siga mos keladigan barcha qiymatlar (alias bilan). */
+/** Kategoriya id'siga mos keladigan barça qiymatlar (alias bilan). */
 export function categoryValues(categoryId) {
   return CATEGORY_ALIASES[categoryId] || [categoryId];
 }
 
-/** Ro'yxatda mavjud (ma'lum) kategoriya id'simi. */
+/** Rŏyxatda mavjud (ma'lum) kategoriya id'simi. */
 export function isKnownCategory(categoryId) {
   return CATEGORIES.some((c) => c.id === categoryId);
 }
@@ -78,7 +78,7 @@ export function dishMatchesCategory(dish, categoryId) {
   if (!dish) return false;
   const values = categoryValues(categoryId);
   if (valueMatches(dish.category, values)) return true;
-  // `category` bo'sh bo'lsa — eski `categories` massiviga qaraymiz
+  // `category` bŏş bŏlsa — eski `categories` massiviga qaraymiz
   if (!dish.category && valueMatches(dish.categories, values)) return true;
   return false;
 }

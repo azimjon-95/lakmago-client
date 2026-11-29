@@ -1,6 +1,6 @@
 /* ═══ RESPONSIVE RESTAURANT DETAIL — yagona dizayn tizimi (ZIYNAT eталon) ═══
-   Hamma o'lcham clamp()/vw bilan (320–768+ px), qat'iy pikselga bog'lanmagan. Brend: --rp-accent (restoran brandColor'i bilan almashadi).
-   Breakpoint'lar: ≤359 compact · 360–389 standart · 390–430 keng · 431–600 kattaroq · 601–768 planshet (markazda) · 769+ max-width (app-shell). */
+   Hamma ŏlçam clamp()/vw bilan (320–768+ px), qat'iy pikselga boğlanmagan. Brend: --rp-accent (restoran brandColor'i bilan almaşadi).
+   Breakpoint'lar: ≤359 compact · 360–389 standart · 390–430 keñ · 431–600 kattaroq · 601–768 planşet (markazda) · 769+ max-width (app-shell). */
 .restaurant {
   --rp-accent: #17803F; --rp-accent-rgb: 23, 128, 63;
   --rp-accent-dark: #0D4A25; --rp-accent-deep: #093319; --rp-accent-soft: #E1EFE6;
@@ -9,9 +9,9 @@
   --rp-pad: clamp(14px, 4vw, 24px);
   --rp-gap: clamp(10px, 3vw, 12px);
   --rp-hero-h: clamp(176px, 48vw, 220px);
-  --rp-cols: 3; --rp-gaps: 2;                  /* karusel: ko'rinadigan ustunlar va oraliqlar soni */
+  --rp-cols: 3; --rp-gaps: 2;                  /* karusel: kŏrinadigan ustunlar va oraliqlar soni */
   width: 100%; max-width: 100%; overflow-x: clip;
-  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;     /* iOS matnni o'zboshimcha kattalashtirmasin */
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;     /* iOS matnni ŏzboşimça kattalaştirmasin */
 }
 /* 601–768 planshet: kontent markazda (max 640); 769+ keng ekran: max-width 720 */
 @media (min-width: 601px) { .restaurant.app-shell { max-width: 640px; margin-inline: auto; } }
@@ -21,11 +21,11 @@
 @media (min-width: 601px) { .restaurant { --rp-cols: 4.4; --rp-gaps: 4; } }
 .restaurant *, .restaurant *::before, .restaurant *::after { box-sizing: border-box; }
 
-/* ── Muqova (100% kenglik, 190–230 px, rasm cho'zilmaydi: cover) ── */
+/* ── Muqova (100% keñlik, 190–230 px, rasm çŏzilmaydi: cover) ── */
 .rp-hero { position: relative; z-index: 0; flex: none; width: 100%; height: var(--rp-hero-h); overflow: hidden; background: #1d1a16; }
 .rp-hero__shade { position: absolute; left: 0; right: 0; top: 0; height: 96px; pointer-events: none; background: linear-gradient(rgba(0, 0, 0, 0.5), transparent); }
 .rp-hbtn {
-  position: relative; width: 40px; height: 40px; border: 0; border-radius: 50%; color: #fff; flex: none;       /* ko'rinadigan 40; bosish maydoni 46 (≥44) */
+  position: relative; width: 40px; height: 40px; border: 0; border-radius: 50%; color: #fff; flex: none;       /* kŏrinadigan 40; bosiş maydoni 46 (≥44) */
   background: rgba(20, 18, 16, 0.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   display: flex; align-items: center; justify-content: center; -webkit-tap-highlight-color: transparent; transition: transform 140ms ease;
 }
@@ -101,13 +101,13 @@ button.rp-stat:active .rp-stat__ico { transform: scale(0.92); }
 .rp-stat--accent .rp-stat__ico { background: #FFF1E8; color: #E8590C; }
 .rp-stat--green .rp-stat__ico { background: #E3F4EA; color: #17803F; }
 .rp-stat--blue .rp-stat__ico { background: #E8F0FB; color: #1F5FA8; }
-/* Uzun matn (yoki katta shrift) boshqa ustunni siqmaydi: 2 qatorgacha wrap */
+/* Uzun matn (yoki katta şrift) boşqa ustunni siqmaydi: 2 qatorgaça wrap */
 .rp-stat__val, .rp-stat__lbl { max-width: 100%; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; line-height: 1.15; }
 .rp-stat__val { font-size: clamp(12px, 3.3vw, 13.5px); font-weight: 800; color: var(--ink, #14201A); }
 .rp-stat__lbl { font-size: clamp(10.5px, 2.85vw, 11.5px); color: var(--rp-text-2); }
 .rp-stat__lbl.is-accent { color: #136B34; font-weight: 700; }
 
-/* ── "Stol bron qilish" banneri: 76–90 px; chapda stol (aspect saqlanadi), markazda matn, o'ngda tugma ── */
+/* ── "Stol bron qiliş" banneri: 76–90 px; çapda stol (aspect saqlanadi), markazda matn, ŏñda tugma ── */
 .rp-reserve {
   position: relative; width: 100%; min-height: clamp(66px, 18vw, 80px); margin-top: clamp(8px, 2.6vw, 12px); padding: 5px clamp(10px, 3vw, 14px) 5px 0;
   display: grid; grid-template-columns: clamp(100px, 29vw, 134px) minmax(0, 1fr) auto; align-items: center; column-gap: 6px;
@@ -130,7 +130,7 @@ button.rp-stat:active .rp-stat__ico { transform: scale(0.92); }
   display: flex; align-items: center; justify-content: center; background: linear-gradient(160deg, #FBE3A1, #E2A83A); color: #3A1F0C; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
 }
 
-/* ── Kategoriya chiplari: bir qator, gorizontal scroll, ~2.5–3 ta ko'rinadi, 44–50 px ── */
+/* ── Kategoriya çiplari: bir qator, gorizontal scroll, ~2.5–3 ta kŏrinadi, 44–50 px ── */
 .rp-chips {
   position: sticky; top: 0; z-index: 10; display: flex; gap: clamp(7px, 2.2vw, 9px); overflow-x: auto; overflow-y: hidden;
   padding: clamp(8px, 2.6vw, 12px) var(--rp-pad); scroll-padding-inline: var(--rp-pad); scroll-snap-type: x proximity;

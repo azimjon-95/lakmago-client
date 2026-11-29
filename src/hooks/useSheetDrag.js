@@ -4,29 +4,29 @@ import { useUI } from '@/store/ui';
 
 /*
  * ═══════════════════════════════════════════════════════════
- * PASTGA TORTIB YOPISH (swipe to dismiss)
+ * PASTGA TORTIB YOPIŞ (swipe to dismiss)
  * ═══════════════════════════════════════════════════════════
  *
- * Telefon ilovalaridagi odatiy xulq: pastdan chiqadigan oynani
+ * Telefon ilovalaridagi odatiy xulq: pastdan çiqadigan oynani
  * barmoq bilan pastga tortib yopish.
  *
  * ─── ASOSIY TALAB: TASODIFAN YOPILMASLIK ───
- * Oynaga shunchaki tegish yoki ichidagi ro'yxatni aylantirish
- * uni YOPMASLIGI kerak. Shuning uchun uchta shart:
+ * Oynaga şunçaki tegiş yoki içidagi rŏyxatni aylantiriş
+ * uni YOPMASLIGI kerak. Şuniñ uçun uçta şart:
  *
- *   1. Harakat PASTGA bo'lishi kerak
- *   2. Aylanadigan blok TEPADA turishi kerak — aks holda mijoz
- *      ro'yxatni aylantiryapti, oynani tortmayapti
- *   3. Gorizontal siljish bo'lsa aralashmaymiz (karusellar)
+ *   1. Harakat PASTGA bŏlişi kerak
+ *   2. Aylanadigan blok TEPADA turişi kerak — aks holda mijoz
+ *      rŏyxatni aylantiryapti, oynani tortmayapti
+ *   3. Gorizontal siljiş bŏlsa aralaşmaymiz (karusellar)
  *
- * ─── YOPILISH QARORI ───
+ * ─── YOPILIŞ QARORI ───
  * Ikki mezondan biri yetarli:
- *   • uzoq tortildi (balandlikning ~30% dan ko'p), YOKI
- *   • tez tortildi — "otib yuborish" harakati
+ *   • uzoq tortildi (balandlikning ~30% dan kŏp), YOKI
+ *   • tez tortildi — "otib yuboriş" harakati
  *
- * Ikkinchisi muhim: tajribali foydalanuvchi oynani qisqa,
+ * Ikkinçisi muhim: tajribali foydalanuvçi oynani qisqa,
  * lekin tez harakat bilan yopadi. Faqat masofaga qarasak,
- * bunday harakat ishlamay ilova "og'ir" his qilinardi.
+ * bunday harakat işlamay ilova "oğir" his qilinardi.
  */
 
 const CLOSE_RATIO = 0.3;          // panel balandligiga nisbatan
@@ -40,15 +40,15 @@ export function useSheetDrag(onClose) {
   const [dy, setDy] = useState(0);
   const [closing, setClosing] = useState(false);
 
-  // Eng so'nggi qiymatlar — listener'lar qayta biriktirilmasligi uchun
+  // Eñ sŏñgi qiymatlar — listener'lar qayta biriktirilmasligi uçun
   const state = useRef({ dy: 0, closing: false, onClose });
   state.current = { dy, closing, onClose };
 
 /*
    * ═══ ORQA FON AYLANMASIN ═══
    *
-   * Hisoblagichli yagona qulf (scrollLock) — bir nechta sheet
-   * yoki useLockScroll bilan birga ochilganda ham overflow
+   * Hisoblagiçli yagona qulf (scrollLock) — bir neçta sheet
+   * yoki useLockScroll bilan birga oçilganda ham overflow
    * qolib ketmaydi.
    */
   useEffect(() => {
@@ -62,15 +62,15 @@ export function useSheetDrag(onClose) {
    * ═══ ANDROID / TELEGRAM "ORQAGA" TUGMASI ═══
    *
    * Bu hook DishModal, AddressSheet, RestaurantInfoSheet va
-   * OrderConfirmModal — barchasi tomonidan ishlatiladi, shuning
-   * uchun bu YAGONA joy ularning hammasini modal stekiga
-   * (store/ui.js) ro'yxatdan o'tkazadi — har birida alohida
-   * yozish shart emas.
+   * OrderConfirmModal — barçasi tomonidan işlatiladi, şuniñ
+   * uçun bu YAGONA joy ularniñ hammasini modal stekiga
+   * (store/ui.js) rŏyxatdan ŏtkazadi — har birida alohida
+   * yoziş şart emas.
    *
    * `state.current.onClose` yuqoridagi `state.current = {...}`
-   * orqali har renderda yangilanadi — shuning uchun stekka
-   * to'g'ridan-to'g'ri `state`ni beramiz: orqaga bosilganda
-   * har doim ENG SO'NGGI `onClose` chaqiriladi.
+   * orqali har renderda yañilanadi — şuniñ uçun stekka
+   * tŏğridan-tŏğri `state`ni beramiz: orqaga bosilganda
+   * har doim EÑ SŎÑGI `onClose` chaqiriladi.
    */
   useEffect(() => {
     const ref = { get current() { return state.current.onClose; } };
@@ -81,9 +81,9 @@ export function useSheetDrag(onClose) {
   /*
    * Barmoq ostidagi aylanadigan blok tepadami.
    *
-   * DIQQAT: panelning O'ZI ham tekshiriladi. Ko'p oynalarda
-   * aynan panel aylanadigan konteyner bo'ladi (max-height +
-   * overflow-y). Uni tekshirmasak, mijoz ro'yxat o'rtasida
+   * DIQQAT: panelniñ ŎZI ham tekshiriladi. Kŏp oynalarda
+   * aynan panel aylanadigan konteyner bŏladi (max-height +
+   * overflow-y). Uni tekşirmasak, mijoz rŏyxat ŏrtasida
    * turib pastga tortganda oyna yopilib ketardi.
    */
   const scrollAtTop = useCallback((target) => {
@@ -101,18 +101,18 @@ export function useSheetDrag(onClose) {
   }, []);
 
   /*
-   * ═══ NIMA UCHUN NATIV LISTENER, React onTouchMove EMAS ═══
+   * ═══ NIMA UÇUN NATIV LISTENER, React onTouchMove EMAS ═══
    *
-   * React touchmove'ni ko'p brauzerlarda PASSIV rejimda
-   * biriktiradi. Passiv listener ichida `e.preventDefault()`
+   * React touchmove'ni kŏp brauzerlarda PASSIV rejimda
+   * biriktiradi. Passiv listener içida `e.preventDefault()`
    * E'TIBORSIZ qoldiriladi.
    *
    * Natijada oyna barmoq ortidan surilar, LEKIN ayni paytda
    * sahifa ham aylanardi — ikkalasi bir vaqtda harakatlanib,
-   * tortish "sirpanchiq" his qilinardi.
+   * tortiş "sirpançiq" his qilinardi.
    *
    * touchstart/touchend passiv qolaveradi: ular preventDefault
-   * chaqirmaydi va passiv holat tezroq ishlaydi.
+   * çaqirmaydi va passiv holat tezroq ishlaydi.
    */
   useEffect(() => {
     const panel = panelRef.current;
@@ -125,7 +125,7 @@ export function useSheetDrag(onClose) {
         x: t.clientX,
         y: t.clientY,
         time: Date.now(),
-        // Xarita kabi o'z tortish harakatiga ega joylar (data-sheet-nodrag) varaqni yopmasin
+        // Xarita kabi ŏz tortiş harakatiga ega joylar (data-sheet-nodrag) varaqni yopmasin
         allowed: scrollAtTop(e.target) && !e.target.closest?.('[data-sheet-nodrag]'),
         decided: false,
         dragging: false,
@@ -142,7 +142,7 @@ export function useSheetDrag(onClose) {
       const deltaX = t.clientX - s.x;
 
       /*
-       * Yo'nalish BIR MARTA hal qilinadi va keyin o'zgarmaydi.
+       * Yŏnaliş BIR MARTA hal qilinadi va keyin ŏzgarmaydi.
        * Aks holda diagonal harakatda oyna "sakrab" turardi.
        */
       if (!s.decided) {
@@ -153,7 +153,7 @@ export function useSheetDrag(onClose) {
       if (!s.dragging) return;
 
       if (e.cancelable) e.preventDefault();
-      // Tepaga tortishga yo'l qo'ymaymiz, pastga to'liq ergashamiz
+      // Tepaga tortişga yŏl qŏymaymiz, pastga tŏliq ergaşamiz
       setDy(Math.max(0, deltaY));
     };
 
@@ -170,7 +170,7 @@ export function useSheetDrag(onClose) {
       if (cur.dy > height * CLOSE_RATIO || velocity > CLOSE_VELOCITY) {
         setClosing(true);
         setDy(height);
-        // Animatsiya tugagach yopamiz — sakrash bo'lmasin
+        // Animatsiya tugagaç yopamiz — sakraş bŏlmasin
         setTimeout(() => cur.onClose?.(), 200);
       } else {
         setDy(0);
@@ -196,13 +196,13 @@ export function useSheetDrag(onClose) {
       ref: panelRef,
       style: {
         transform: dy ? `translateY(${dy}px)` : undefined,
-        // Tortish davomida animatsiya YO'Q — barmoqqa aniq ergashsin
+        // Tortiş davomida animatsiya YŎQ — barmoqqa aniq ergaşsin
         transition: start.current ? 'none' : (closing ? EXIT : SPRING),
         opacity: closing ? 0.6 : undefined,
         touchAction: 'pan-y',
       },
     },
-    // Fon qorayishi ham tortishga ergashsin — bir butun his
+    // Fon qorayişi ham tortişga ergaşsin — bir butun his
     overlayStyle: {
       transition: closing ? 'opacity 220ms ease' : 'opacity 160ms ease',
       opacity: closing ? 0 : undefined,

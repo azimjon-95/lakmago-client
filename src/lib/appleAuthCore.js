@@ -1,12 +1,12 @@
 /*
- * Sign in with Apple — SOF mantiq (hech narsa import qilmaydi: node --test bilan to'g'ridan-to'g'ri sinaladi).
- * Haqiqiy tarmoq/native chaqiruvlar lib/appleAuth.js dan beriladi (dependency injection).
+ * Sign in with Apple — SOF mantiq (hech narsa import qilmaydi: node --test bilan tŏğridan-tŏğri sinaladi).
+ * Haqiqiy tarmoq/native çaqiruvlar lib/appleAuth.js dan beriladi (dependency injection).
  */
 export class AppleAuthError extends Error {
   constructor(kind, detail) { super(`apple:${kind}${detail ? `:${detail}` : ''}`); this.name = 'AppleAuthError'; this.kind = kind; this.detail = detail; }
 }
 
-/** Apple kirishi FAQAT haqiqiy iOS ilovada (Capacitor native, platform=ios) va native plugin mavjud bo'lganda. */
+/** Apple kirişi FAQAT haqiqiy iOS ilovada (Capacitor native, platform=ios) va native plugin mavjud bŏlganda. */
 export const canUseApple = ({ platform, isNative, hasPlugin }) => platform === 'ios' && isNative === true && hasPlugin === true;
 
 /** Native xatoni ajratadi: ASAuthorizationError.canceled = 1001 (foydalanuvchi oynani yopdi). */
@@ -18,7 +18,7 @@ export function classifyNativeError(e) {
 }
 
 /**
- * Oqim: challenge → Apple oynasi (nonce bilan) → serverda kirish.
+ * Oqim: çalleñe → Apple oynasi (nonce bilan) → serverda kirish.
  * @param {{ post: (path: string, body: object) => Promise<{http:number,data:object}>, authorize: (nonce: string) => Promise<object>, deviceId: string }} d
  * @returns {Promise<object>} server javobi
  * @throws {AppleAuthError} cancelled | blocked | failed

@@ -2,8 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { attachRefraction, attachLens, springKeyframes, isIOSDevice } from './liquidGlass';
 
 /*
- * Lokma To'yxonalar saytiga (wedding.lokma.uz) qo'yiladigan SUZUVCHI PASTKI MENYU — Lokma Go va Market bilan bir xil dizayn.
- * Bog'liqlik yo'q (faqat React). Uslublar: floating-nav.css + theme-wedding.css. Ulash tartibi — README.md.
+ * Lokma Tŏyxonalar saytiga (wedding.lokma.uz) qŏyiladigan SUZUVÇI PASTKI MENYU — Lokma Go va Market bilan bir xil dizayn.
+ * Boğliqlik yŏq (faqat React). Uslublar: floating-nav.css + theme-wedding.css. Ulaş tartibi — README.md.
  *
  *   <FloatingNav
  *     active="venues"
@@ -15,9 +15,9 @@ import { attachRefraction, attachLens, springKeyframes, isIOSDevice } from './li
  *       { id: 'profile',   label: 'Profil',      icon: <UserIcon />, photoUrl: telegramPhotoUrl },
  *     ]}
  *   />
- * Ikonkalar 23×23, stroke="currentColor" (faol/faolsiz rangni menyu o'zi beradi). Ikonka tagida yorliq (label) ko'rinadi.
- * liquidGlass.js — sinish filtri (Chromium), iOS 26 linzasi (hamma qurilmada) va prujina; floating-nav.css bilan birga nusxalanadi.
- * haptic — ixtiyoriy: linza yangi tab ustiga o'tganda chaqiriladi (masalan Telegram HapticFeedback.selectionChanged).
+ * Ikonkalar 23×23, stroke="currentColor" (faol/faolsiz rañni menyu ŏzi beradi). Ikonka tagida yorliq (label) kŏrinadi.
+ * liquidGlass.js — siniş filtri (Chromium), iOS 26 linzasi (hamma qurilmada) va prujina; floating-nav.css bilan birga nusxalanadi.
+ * haptic — ixtiyoriy: linza yañi tab ustiga ŏtganda çaqiriladi (masalan Telegram HapticFeedback.selectionChanged).
  */
 const IOS = isIOSDevice();
 
@@ -27,8 +27,8 @@ export function FloatingNav({ tabs, active, onSelect, haptic, theme = 'wedding' 
   const navRef = useRef(null); const pillRef = useRef(null); const pillIn = useRef(null); const glare = useRef(null);
   const glass = useRef(null); const lens = useRef(null); const prevActive = useRef(activeIndex);
   /*
-   * MUHIM: menyuni sahifa ICHIDA emas, ilova darajasida BIR MARTA chizing (har sahifada qayta yaratilsa, o'tishda o'chib-yonadi).
-   * Platforma: iOS — Liquid Glass tomchi (linza), bitta shakl suriladi; Android/boshqalar — prujinali kapsula + Chromium sinishi.
+   * MUHIM: menyuni sahifa IÇIDA emas, ilova darajasida BIR MARTA çiziñ (har sahifada qayta yaratilsa, ŏtişda ŏchib-yonadi).
+   * Platforma: iOS — Liquid Glass tomçi (linza), bitta şakl suriladi; Android/boshqalar — prujinali kapsula + Chromium sinishi.
    */
   const latest = useRef(null);
   latest.current = { tabs, onSelect, haptic, active };
@@ -67,7 +67,7 @@ export function FloatingNav({ tabs, active, onSelect, haptic, theme = 'wedding' 
   }, [activeIndex, shown]);
   return () => lens.dispose();
   }, []);
-  // Tab almashganda kapsula prujina bilan suriladi, suyuq cho'ziladi, yorug' chiziq ergashadi, shisha egiladi (Lokma Go/Market bilan bir xil)
+  // Tab almaşganda kapsula prujina bilan suriladi, suyuq çŏziladi, yoruğ çiziq ergaşadi, şişa egiladi (Lokma Go/Market bilan bir xil)
   useEffect(() => {
     if (activeIndex < 0 || shown === activeIndex) return;
     const from = shown;

@@ -11,20 +11,20 @@ import hero from '@/assets/location-hero.webp';
 import './LocationPrompt.css';
 
 /*
- * ═══ «JOYLASHUVINGIZNI ULASHING» OYNASI ═══
+ * ═══ «JOYLAŞUVIÑIZNI ULAŞIÑ» OYNASI ═══
  *
- * AVVAL AVTOMATIK: splash vaqtida dvigatel (useDistrictEngine.fullCheck) aniq GPS → qayta urinish → pastroq aniqlik
- * bilan joyni olishga harakat qiladi. Oyna FAQAT hammasi muvaffaqiyatsiz tugagach chiqadi (holat: GPS o'chiq,
- * ruxsat yo'q/rad etilgan, signal/aniqlik yetmadi). Joy olingan bo'lsa — umuman chiqmaydi.
+ * AVVAL AVTOMATIK: splash vaqtida dvigatel (useDistrictEngine.fullCheck) aniq GPS → qayta uriniş → pastroq aniqlik
+ * bilan joyni olişga harakat qiladi. Oyna FAQAT hammasi muvaffaqiyatsiz tugagaç çiqadi (holat: GPS ŏçiq,
+ * ruxsat yŏq/rad etilgan, signal/aniqlik yetmadi). Joy oliñan bŏlsa — umuman chiqmaydi.
  *
- * «Joylashuvni ulashish»:
- *   GPS o'chiq    → Android: tizimning Joylashuv sozlamasi; iOS/Web/Telegram: qisqa yo'riqnoma (dastur GPS'ni yoqa olmaydi)
- *   ruxsat rad    → Android: ruxsat qayta so'raladi → App info; iOS: ilova sozlamalari; Telegram: bot sozlamasi;
- *                   Web: sayt sozlamalari yo'riqnomasi
- *   so'ralmagan   → tizim ruxsat oynasi (to'liq avtomatik ketma-ketlik bilan)
- * Sozlamalardan qaytilganda (foreground) holat qayta tekshiriladi va joy olinsa oyna o'zi yopiladi.
- * X — yopadi (shu sessiyada qayta chiqmaydi), lekin avtomatik tekshiruv keyingi imkoniyatda (resume/qayta ochish) davom etadi.
- * «Keyinroq» tugmasi YO'Q (TZ). Faqat avto rejimda, bosh sahifada, reklama oynasi ustiga chiqmaydi.
+ * «Joylaşuvni ulaşiş»:
+ *   GPS ŏçiq    → Android: tizimniñ Joylaşuv sozlamasi; iOS/Web/Telegram: qisqa yŏriqnoma (dastur GPS'ni yoqa olmaydi)
+ *   ruxsat rad    → Android: ruxsat qayta sŏraladi → App info; iOS: ilova sozlamalari; Telegram: bot sozlamasi;
+ *                   Web: sayt sozlamalari yŏriqnomasi
+ *   sŏralmagan   → tizim ruxsat oynasi (tŏliq avtomatik ketma-ketlik bilan)
+ * Sozlamalardan qaytilganda (foreground) holat qayta tekşiriladi va joy olinsa oyna ŏzi yopiladi.
+ * X — yopadi (shu sessiyada qayta çiqmaydi), lekin avtomatik tekşiruv keyiñi imkoniyatda (resume/qayta oçiş) davom etadi.
+ * «Keyinroq» tugmasi YŎQ (TZ). Faqat avto rejimda, boş sahifada, reklama oynasi ustiga chiqmaydi.
  */
 const DISMISS_KEY = 'lokma-locprompt-dismissed';
 const NEED = new Set(['no_permission', 'denied', 'error', 'low_accuracy', 'services_off']);
@@ -48,7 +48,7 @@ export function LocationPrompt() {
   const failed = NEED.has(status) && !resolving;
   const want = enabled && !dismissed && pathname === '/' && mode === 'auto' && failed;
 
-  // Ochish: avtomatik urinishlar tugagach (holat barqaror 900 ms), reklama oynasi ko'rinmasa
+  // Oçiş: avtomatik urinişlar tugagaç (holat barqaror 900 ms), reklama oynasi kŏrinmasa
   useEffect(() => {
     if (open || !want) return undefined;
     let timer = null;
@@ -62,14 +62,14 @@ export function LocationPrompt() {
     return () => clearTimeout(timer);
   }, [want, open]);
 
-  // Muvaffaqiyat (joy olindi / tashqarida / chegarada) yoki qo'lda tanlov / boshqa sahifa — avtomatik yopiladi
+  // Muvaffaqiyat (joy olindi / taşqarida / çegarada) yoki qŏlda tanlov / boşqa sahifa — avtomatik yopiladi
   useEffect(() => {
     if (!open) return;
     const ok = !NEED.has(status) && status !== 'checking' && !resolving;
     if (ok || mode !== 'auto' || pathname !== '/') setOpen(false);
   }, [open, status, resolving, mode, pathname]);
 
-  // Sozlamalardan qaytish (foreground): ruxsat/GPS holatini qayta tekshirib, imkon bo'lsa joyni avtomatik olamiz
+  // Sozlamalardan qaytiş (foreground): ruxsat/GPS holatini qayta tekşirib, imkon bŏlsa joyni avtomatik olamiz
   useEffect(() => {
     if (!open) return undefined;
     let t = null;
@@ -88,7 +88,7 @@ export function LocationPrompt() {
     return () => { clearTimeout(t); document.removeEventListener('visibilitychange', onVis); window.removeEventListener('focus', onVis); };
   }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Ochiq paytda fon aylanmasin; Escape — yopish
+  // Oçiq paytda fon aylanmasin; Escape — yopiş
   useEffect(() => {
     if (!open) return undefined;
     const prev = document.body.style.overflow;
@@ -117,14 +117,14 @@ export function LocationPrompt() {
     const pr = await probeAccess();
     if (pr.services === 'off') {
       setHint('services');
-      await openAppLocationSettings('services');   // Android: Joylashuv sozlamasi; boshqalarda — yo'riqnoma ko'rinadi
+      await openAppLocationSettings('services');   // Android: Joylaşuv sozlamasi; boşqalarda — yŏriqnoma kŏrinadi
       return;
     }
     if (pr.permission === 'denied') {
       const r = await openAppLocationSettings('permission');
       if (r === 'granted') { await requestDistrictCheck({ interactive: true }); return; }
       setHint('denied');
-      if (r === 'manual') await requestDistrictCheck({ interactive: true });   // Web: sayt sozlamasini o'zgartirgan bo'lsa
+      if (r === 'manual') await requestDistrictCheck({ interactive: true });   // Web: sayt sozlamasini ŏzgartirgan bŏlsa
       return;
     }
     await requestDistrictCheck({ interactive: true });

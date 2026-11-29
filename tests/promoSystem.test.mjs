@@ -1,6 +1,6 @@
 /*
- * REKLAMA TIZIMI (mijoz): format tanlash, anonim mijoz belgisi, chastota belgisi header'da, CSS o'zgaruvchilari.
- * Brauzerdagi to'liq tekshiruv (5 format, X/Back/svayp, bloklash qoidalari) Playwright bilan o'tkazilgan.
+ * REKLAMA TIZIMI (mijoz): format tanlaş, anonim mijoz belgisi, çastota belgisi header'da, CSS ŏzgaruvchilari.
+ * Brauzerdagi tŏliq tekşiruv (5 format, X/Back/svayp, bloklaş qoidalari) Playwright bilan ŏtkazilgan.
  * npm run test:promo-system
  */
 import { createServer } from 'vite';
@@ -19,16 +19,16 @@ try {
   check('modal formatlar: faqat center/sheet/fullscreen', S.MODAL_FORMATS.join() === 'center,sheet,fullscreen');
   const V = await server.ssrLoadModule('/src/lib/promoViewer.js');
   const a = V.viewerId();
-  check('anonim belgi shakli va barqarorligi', /^[\w-]{8,64}$/.test(a) && V.viewerId() === a && mem.get('lokma_viewer_v1') === a);
+  check('anonim belgi şakli va barqarorligi', /^[\w-]{8,64}$/.test(a) && V.viewerId() === a && mem.get('lokma_viewer_v1') === a);
   const code = src('src/components/PromoModals/PromoModals.jsx');
-  check('Orqaga tugmasi va scroll qulfi ulangan', /useModalBackClose\(true/.test(code) && /useLockScroll\(true\)/.test(code));
+  check('Orqaga tugmasi va scroll qulfi ulañan', /useModalBackClose\(true/.test(code) && /useLockScroll\(true\)/.test(code));
   check('orqa sahifa inert', /setAttribute\('inert'/.test(code));
-  check('checkout/to‘lov/klaviatura/boshqa modal bloklanadi', /getPendingPayments/.test(code) && /keyboard/.test(code) && /modalCount/.test(code) && /allowPaths = \['\/'\]/.test(code));
+  check('checkout/tŏlov/klaviatura/boshqa modal bloklanadi', /getPendingPayments/.test(code) && /keyboard/.test(code) && /modalCount/.test(code) && /allowPaths = \['\/'\]/.test(code));
   check('bir sessiyada bitta modal (modalShown)', /!modalShown/.test(code));
   const css = src('src/components/PromoModals/PromoModals.css');
-  check('admin sozlamalari CSS o‘zgaruvchilari', ['--pm-open', '--pm-close', '--pm-blur', '--pm-overlay', '--pm-stagger'].every((v) => css.includes(v)));
+  check('admin sozlamalari CSS ŏzgaruvçilari', ['--pm-open', '--pm-close', '--pm-blur', '--pm-overlay', '--pm-stagger'].every((v) => css.includes(v)));
   check('reduce-motion himoyasi', /prefers-reduced-motion/.test(css) && /pmx--calm/.test(css));
-  check('to‘lov kodiga tegilmagan', !/pendingPayment\.js/.test(src('src/components/PromoModals/promoStore.js')));
+  check('tŏlov kodiga tegilmagan', !/pendingPayment\.js/.test(src('src/components/PromoModals/promoStore.js')));
 } finally { await server.close(); }
-console.log(failed ? `\n${failed} ta xato` : '\nHammasi o‘tdi');
+console.log(failed ? `\n${failed} ta xato` : '\nHammasi ŏtdi');
 process.exit(failed ? 1 : 0);

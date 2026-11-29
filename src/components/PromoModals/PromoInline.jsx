@@ -8,9 +8,9 @@ import { formatOf, usePromoStore } from './promoStore';
 import './PromoModals.css';
 
 /*
- * ═══ SAHIFA ICHIDAGI REKLAMA (inline) ═══
- * Modal emas: bosh sahifa tarkibida turadi, hech narsani to'smaydi. Ko'ringanda ("ko'rildi") bir marta sanaladi.
- * Yopish (X) — serverda "yopildi" deb yoziladi va shu sessiyada qaytmaydi.
+ * ═══ SAHIFA IÇIDAGI REKLAMA (inline) ═══
+ * Modal emas: boş sahifa tarkibida turadi, heç narsani tŏsmaydi. Kŏriñanda ("kŏrildi") bir marta sanaladi.
+ * Yopiş (X) — serverda "yopildi" deb yoziladi va şu sessiyada qaytmaydi.
  */
 export function PromoInline() {
   const navigate = useNavigate();

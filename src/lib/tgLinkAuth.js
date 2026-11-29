@@ -5,12 +5,12 @@ import { Browser } from '@capacitor/browser';
 
 
 /*
- * ═══ TELEGRAM BOT HAVOLASI ORQALI KIRISH (native ilova va brauzer) ═══
+ * ═══ TELEGRAM BOT HAVOLASI ORQALI KIRIŞ (native ilova va brauzer) ═══
  *
- * Telegram Login Widget native WebView'da ishonchsiz (popup yopiladi). Bu yerda boshqa yo'l:
- *   1) start  — server BIR MARTALIK so'rov yaratadi (code + yashirin pollSecret)
- *   2) openExternal(appLink) — Telegram ochiladi, bot mijozni tasdiqlaydi (ixtiyoriy: telefon ulashadi)
- *   3) poll   — ilova ~1.5 s da so'raydi; tasdiqlangach tokenlar keladi → kirildi
+ * Telegram Login Widget native WebView'da işonçsiz (popup yopiladi). Bu yerda boşqa yŏl:
+ *   1) start  — server BIR MARTALIK sŏrov yaratadi (code + yaşirin pollSecret)
+ *   2) openExternal(appLink) — Telegram oçiladi, bot mijozni tasdiqlaydi (ixtiyoriy: telefon ulaşadi)
+ *   3) poll   — ilova ~1.5 s da sŏraydi; tasdiqlañaç tokenlar keladi → kirildi
  * Server: services/tgLinkLogin.js
  */
 export const platformName = () => {
@@ -25,7 +25,7 @@ async function post(path, body, signal) {
   return { http: res.status, data };
 }
 
-/** Yangi so'rov. Muvaffaqiyatli bo'lsa: { code, pollSecret, appLink, deepLink, expiresIn, expiresAt } */
+/** Yañi sŏrov. Muvaffaqiyatli bŏlsa: { code, pollSecret, appLink, deepLink, expiresIn, expiresAt } */
 export async function startTgLogin(lang) {
   const { http, data } = await post('/auth/tg-link/start', { platform: platformName(), deviceId: getDeviceId(), lang });
   if (http !== 200 || !data.code) throw new Error(data?.error || `start: ${http}`);
@@ -33,10 +33,10 @@ export async function startTgLogin(lang) {
 }
 
 /*
- * Oldindan tayyorlash: Safari/WebView faqat FOYDALANUVCHI BOSISHIDAN keyin ~1 soniya ichida tashqi ilovani
- * ochishga ruxsat beradi. Server so'rovini bosishdan KEYIN kutsak, Telegram ochilmay qolishi mumkin.
- * Shuning uchun oyna ochilishi bilan so'rov fonda yaratiladi; bosish — kutishsiz (sinxron) ochadi.
- * Yaroqli so'rov qayta ishlatiladi (oyna qayta-qayta ochilsa bazani to'ldirmaydi).
+ * Oldindan tayyorlaş: Safari/WebView faqat FOYDALANUVÇI BOSIŞIDAN keyin ~1 soniya içida taşqi ilovani
+ * oçişga ruxsat beradi. Server sŏrovini bosişdan KEYIN kutsak, Telegram oçilmay qolişi mumkin.
+ * Şuniñ uçun oyna oçilişi bilan sŏrov fonda yaratiladi; bosiş — kutişsiz (sinxron) ochadi.
+ * Yaroqli sŏrov qayta işlatiladi (oyna qayta-qayta oçilsa bazani tŏldirmaydi).
  */
 let cache = null;
 export function prefetchTgLogin(lang) {
@@ -53,9 +53,9 @@ export async function pollTgLogin({ code, pollSecret }, signal) {
 }
 
 /**
- * Tashqi ilovani (Telegram) ochadi. <a>.click() — brauzer/WebView uchun eng ishonchli usul: tg:// sxemasi
- * Android'da Intent, iOS'da UIApplication.open orqali ochiladi (Capacitor); https — tizim brauzerida.
- * Faqat foydalanuvchi bosishi ichida chaqiring.
+ * Taşqi ilovani (Telegram) ochadi. <a>.click() — brauzer/WebView uçun eñ işonçli usul: tg:// sxemasi
+ * Android'da Intent, iOS'da UIApplication.open orqali oçiladi (Capacitor); https — tizim brauzerida.
+ * Faqat foydalanuvçi bosişi içida chaqiring.
  */
 export async function openExternal(url) {
   if (!url) {

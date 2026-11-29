@@ -1,17 +1,17 @@
 /*
  * ═══════════════════════════════════════════════════════════
- * MANZIL KOORDINATASI — YETKAZISHDA MAJBURIY
+ * MANZIL KOORDINATASI — YETKAZIŞDA MAJBURIY
  * ═══════════════════════════════════════════════════════════
  *
- * Yetkazishda kuryerga aniq nuqta kerak (xaritada "Yo'l ko'rsatish")
- * va per-km yetkazish narxi ham shunga bog'liq: nuqta bo'lmasa narx
- * 0 yoki qat'iy narxga tushib qolardi.
+ * Yetkazişda kuryerga aniq nuqta kerak (xaritada "Yŏl kŏrsatiş")
+ * va per-km yetkaziş narxi ham şuña boğliq: nuqta bŏlmasa narx
+ * 0 yoki qat'iy narxga tuşib qolardi.
  *
  * NEGA `Number(x)` + `Number.isFinite` YETARLI EMAS:
  *   Number(null) === 0,  Number('') === 0,  Number(false) === 0
- * va Number.isFinite(0) === true — ya'ni lat/lng `null` yoki bo'sh
- * satr bo'lgan (serverdan koordinatasiz kelgan) manzil tekshiruvdan
- * O'TIB KETARDI. Shuning uchun avval qiymatning TURI tekshiriladi.
+ * va Number.isFinite(0) === true — ya'ni lat/lng `null` yoki bŏş
+ * satr bŏlgan (serverdan koordinatasiz kelgan) manzil tekşiruvdan
+ * ŎTIB KETARDI. Şuniñ uçun avval qiymatniñ TURI tekshiriladi.
  */
 
 /** Son yoki sonli satr → son; qolgan hamma narsa (null, '', undefined, NaN, obyekt) → null. */
@@ -26,8 +26,8 @@ export function toCoord(value) {
 
 /**
  * Manzilda haqiqiy xarita nuqtasi bormi.
- * (0, 0) — "Null Island" — haqiqiy manzil emas, joylashuv olinmagan
- * paytdagi standart qiymat: rad etiladi (lib/location.js ham shunday).
+ * (0, 0) — "Null Island" — haqiqiy manzil emas, joylaşuv olinmagan
+ * paytdagi standart qiymat: rad etiladi (lib/location.js ham şunday).
  */
 export function hasValidCoords(address) {
   const lat = toCoord(address?.lat);
@@ -39,14 +39,14 @@ export function hasValidCoords(address) {
 }
 
 /**
- * Yetkazish buyurtmasidan oldingi manzil tekshiruvi.
+ * Yetkaziş buyurtmasidan oldiñi manzil tekshiruvi.
  *
  * @returns {{ ok: true } | { ok: false, reason: 'no_address'|'no_point', panel: 'sheet'|'flow' }}
- *   panel — qaysi oyna ochilishi kerak:
- *     'sheet' — manzillar ro'yxati (boshqa, nuqtali manzil tanlash mumkin
- *               yoki ro'yxatdan "qo'shish");
- *     'flow'  — xaritadan yangi manzil qo'shish oqimi (nuqtali manzil
- *               umuman yo'q — ro'yxat ochishning foydasi yo'q, mijoz 1 bosish
+ *   panel — qaysi oyna oçilişi kerak:
+ *     'sheet' — manzillar rŏyxati (boshqa, nuqtali manzil tanlaş mumkin
+ *               yoki rŏyxatdan "qŏşiş");
+ *     'flow'  — xaritadan yañi manzil qŏşiş oqimi (nuqtali manzil
+ *               umuman yŏq — rŏyxat oçişniñ foydasi yŏq, mijoz 1 bosiş
  *               tejaydi).
  */
 export function deliveryAddressCheck({ isPickup, selectedAddress, addresses = [] }) {

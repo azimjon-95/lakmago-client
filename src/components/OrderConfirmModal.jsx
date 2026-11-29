@@ -12,43 +12,43 @@ import { CurrentLocationStep } from './CurrentLocationStep';
 import './OrderConfirmModal.css';
 
 /**
- * Buyurtmani yuborishdan OLDINGI so'nggi tekshiruv.
+ * Buyurtmani yuborişdan OLDIÑI sŏñgi tekshiruv.
  *
- * NEGA KERAK: "To'lov summasi" tugmasi bosilishi bilan buyurtma
- * DARHOL ketardi — xato taom qo'shib qo'yilgan yoki manzil
- * noto'g'ri bo'lsa, orqaga qaytarib bo'lmasdi. Endi mijoz
- * chekni (printer taffasidagi kabi) ko'rib, ONGLI ravishda
+ * NEGA KERAK: "Tŏlov summasi" tugmasi bosilişi bilan buyurtma
+ * DARHOL ketardi — xato taom qŏşib qŏyilgan yoki manzil
+ * notŏğri bŏlsa, orqaga qaytarib bŏlmasdi. Endi mijoz
+ * çekni (printer taffasidagi kabi) kŏrib, OÑLI ravişda
  * yana bir marta tasdiqlaydi.
  */
 export function OrderConfirmModal({
   groups, pricing, total, onClose, onConfirm, submitting,
-  // Yetkazishda: 2-qadam — manzilni tasdiqlash. Olib ketishda `address` yo'q.
+  // Yetkazişda: 2-qadam — manzilni tasdiqlash. Olib ketişda `address` yŏq.
   address = null, addressBlock = null, onChooseAddress, onEditAddress,
-  // Bir martalik "Hozirgi joyim" manzili (faqat shu buyurtma uchun; saqlangan manzillarga QO'SHILMAYDI): tanlash / saqlangan manzilga qaytish
+  // Bir martalik "Hozirgi joyim" manzili (faqat şu buyurtma uçun; saqlañan manzillarga QŎŞILMAYDI): tanlaş / saqlañan manzilga qaytiş
   onUseOneTime, onClearOneTime,
-  // Saqlangan manzil bormi: yo'q bo'lsa "Saqlangan manzilga qaytish" ko'rsatilmaydi (qaytadigan joy yo'q — oyna bo'sh qolardi)
+  // Saqlañan manzil bormi: yŏq bŏlsa "Saqlañan manzilga qaytiş" kŏrsatilmaydi (qaytadigan joy yŏq — oyna bŏş qolardi)
   hasSavedAddress = true,
-  // Xarita uchun restoranlar koordinatasi: [{ id, name, lat, lng }]
+  // Xarita uçun restoranlar koordinatasi: [{ id, name, lat, lng }]
   restaurants = [],
 }) {
   const t = useT();
-  // Pastga tortib yopish (ikkala qadamda ham butun oynani yopadi)
+  // Pastga tortib yopiş (ikkala qadamda ham butun oynani yopadi)
   const { dragProps, overlayStyle } = useSheetDrag(onClose);
 
   /*
    * ═══ IKKI QADAM ═══
-   *   'check'   — chek: taomlar va summa (avvalgidek);
-   *   'address' — "Shu manzilga yetkazamizmi?" (faqat yetkazishda);
-   *   'gps'     — "Hozirgi joyimga yetkazish": bir martalik GPS manzil (address qadamidan ochiladi, orqaga — address).
+   *   'check'   — çek: taomlar va summa (avvalgidek);
+   *   'address' — "Şu manzilga yetkazamizmi?" (faqat yetkazişda);
+   *   'gps'     — "Hozirgi joyimga yetkaziş": bir martalik GPS manzil (address qadamidan oçiladi, orqaga — address).
    *
-   * Nega alohida oyna emas, shu oyna ichida: yuborish holati
-   * (`submitting`), yopilish va xatolar mantig'i CartPage'da shu
-   * oynaga bog'langan — ikkinchi oyna ularni takrorlashni talab
-   * qilardi. Ichki qadam esa hammasini o'zgartirmaydi.
+   * Nega alohida oyna emas, şu oyna içida: yuboriş holati
+   * (`submitting`), yopiliş va xatolar mantiği CartPage'da şu
+   * oynaga boğlañan — ikkinçi oyna ularni takrorlaşni talab
+   * qilardi. Içki qadam esa hammasini ŏzgartirmaydi.
    */
   const needsAddressStep = Boolean(address);
   const [step, setStep] = useState('check');
-  // 2-qadamga o'tgan paytdagi narx — manzil almashsa narx o'zgarganini ko'rsatish uchun
+  // 2-qadamga ŏtgan paytdagi narx — manzil almaşsa narx ŏzgarganini kŏrsatiş uçun
   const [seen, setSeen] = useState(null);
 
   const goAddress = () => {
@@ -60,15 +60,15 @@ export function OrderConfirmModal({
   const goGps = () => { haptic(); setStep('gps'); };
   const backFromGps = () => setStep('address');
 
-  // Bir martalik manzil — joriy joyning o'zi: "saqlangan manzilga uzoqmi?" tekshiruvi unga kerak emas
+  // Bir martalik manzil — joriy joyniñ ŏzi: "saqlañan manzilga uzoqmi?" tekşiruvi uña kerak emas
   const isOnce = address?.isOneTime === true;
-  // Joriy GPS ↔ saqlangan manzil (faqat manzil qadamida va faqat SAQLANGAN manzil uchun so'raladi)
+  // Joriy GPS ↔ saqlañan manzil (faqat manzil qadamida va faqat SAQLAÑAN manzil uçun sŏraladi)
   const [gps, recheckGps] = useAddressGpsCheck(address, step === 'address' && !isOnce);
-  // "Manzil to'g'ri" bosilsa ogohlantirish yig'iladi; GPS qayta tekshirilib holat o'zgarsa — yana ko'rinishi mumkin
+  // "Manzil tŏğri" bosilsa ogohlantiriş yiğiladi; GPS qayta tekşirilib holat ŏzgarsa — yana kŏrinişi mumkin
   const [farAcked, setFarAcked] = useState(false);
   useEffect(() => { if (gps.state !== 'far') setFarAcked(false); }, [gps.state]);
 
-  // Android "orqaga": 2-qadamda avval chekka qaytadi, keyingisi oynani yopadi
+  // Android "orqaga": 2-qadamda avval çekka qaytadi, keyiñisi oynani yopadi
   useModalBackClose(step === 'address' && !submitting, goCheck);
   useModalBackClose(step === 'gps' && !submitting, backFromGps);
 
@@ -78,15 +78,15 @@ export function OrderConfirmModal({
   };
 
 
-  // Manzil turiga mos belgi (Uy / Ish / Boshqa)
+  // Manzil turiga mos belgi (Uy / Iş / Boşqa)
   const labelIcon = isOnce ? 'navigation'
     : address?.labelId === 'home' ? 'house'
     : address?.labelId === 'work' ? 'briefcase' : 'pin';
 
-  // 2-qadamda narx o'zgarganmi (manzil almashtirilgach yetkazish narxi boshqacha chiqishi mumkin)
+  // 2-qadamda narx ŏzgarganmi (manzil almaştirilgaç yetkaziş narxi boşqaça çiqişi mumkin)
   const priceChanged = seen !== null && Math.round(seen.total) !== Math.round(total);
 
-  // Tugma holati: nima uchun bosib bo'lmayotgani mijozga aytiladi (jim o'chib qolmaydi)
+  // Tugma holati: nima uçun bosib bŏlmayotgani mijozga aytiladi (jim ŏçib qolmaydi)
   const blocked = addressBlock?.kind || null;
   const yesLabel = submitting ? t('sendingLabel')
     : blocked === 'calculating' ? t('addrPriceCalculating')
@@ -97,7 +97,7 @@ export function OrderConfirmModal({
       <div className={`ocm-sheet${step === 'address' || step === 'gps' ? ' ocm-sheet--map' : ''}`} onClick={(e) => e.stopPropagation()} {...dragProps}>
         <div className="ocm-handle" />
 
-        {/* Qadam ko'rsatkichi — mijoz "yana qancha qoldi" ni biladi */}
+        {/* Qadam kŏrsatkiçi — mijoz "yana qança qoldi" ni biladi */}
         {needsAddressStep && (
           <div className="ocm-steps" aria-hidden="true">
             <span className={`ocm-steps__dot ${step === 'check' ? 'is-active' : 'is-done'}`} />
@@ -155,8 +155,8 @@ export function OrderConfirmModal({
                   <span>{formatSom(pricing.serviceFee)}</span>
                 </div>
               )}
-              {/* Chegirmasiz qatorlar yig'indisi "Jami" ga to'g'ri
-                  kelmasdi — mijoz chekni o'qib chalkashardi */}
+              {/* Çegirmasiz qatorlar yiğindisi "Jami" ga tŏğri
+                  kelmasdi — mijoz çekni ŏqib çalkaşardi */}
               {pricing.pickupDiscount > 0 && (
                 <div className="ocm-receipt__row ocm-receipt__row--sum">
                   <span>{t('pickupDiscountFull')}</span>
@@ -188,7 +188,7 @@ export function OrderConfirmModal({
           </>
         )}
 
-        {/* ═══ 2-QADAM: MANZILNI TASDIQLASH ═══ */}
+        {/* ═══ 2-QADAM: MANZILNI TASDIQLAŞ ═══ */}
         {step === 'address' && address && (
           <div className="ocm-addr">
             <div className="ocm-head ocm-head--addr">
@@ -207,7 +207,7 @@ export function OrderConfirmModal({
               </button>
             </div>
 
-            {/* Haqiqiy xarita: restoran(lar), manzil, joriy GPS va HAQIQIY marshrut (joyida turadi, ostidagi qism aylanadi) */}
+            {/* Haqiqiy xarita: restoran(lar), manzil, joriy GPS va HAQIQIY marşrut (joyida turadi, ostidagi qism aylanadi) */}
             <div className="ocm-map">
               <DeliveryRouteMap
                 restaurants={restaurants}
@@ -219,7 +219,7 @@ export function OrderConfirmModal({
 
             <div className="ocm-addr__scroll">
 
-              {/* GPS holati va ogohlantirish — BITTA ixcham blok (avval ikki karta edi: biri aylanishda xarita tagiga yashirinardi) */}
+              {/* GPS holati va ogohlantiriş — BITTA ixçam blok (avval ikki karta edi: biri aylanişda xarita tagiga yaşirinardi) */}
               {!isOnce && (
                 <GpsCheck
                   gps={gps}
@@ -246,7 +246,7 @@ export function OrderConfirmModal({
                   </button>
                 </div>
                 <div className="ocm-addr-text" data-testid="addr-text">{address.address || address.street}</div>
-                {/* Shahar va kuryerga izoh — bitta ixcham qator (2 qatorgacha), alohida katta quti emas */}
+                {/* Şahar va kuryerga izoh — bitta ixçam qator (2 qatorgaça), alohida katta quti emas */}
                 {!isOnce && (address.city || address.note) && (
                   <div className="ocm-addr-sub">
                     {address.city}
@@ -256,7 +256,7 @@ export function OrderConfirmModal({
                 )}
               </div>
 
-              {/* "Hozirgi joyimga yetkazish" — bir martalik GPS manzil. Bir martalik tanlangan bo'lsa — saqlangan manzilga qaytish */}
+              {/* "Hozirgi joyimga yetkaziş" — bir martalik GPS manzil. Bir martalik tanlañan bŏlsa — saqlañan manzilga qaytiş */}
               {onUseOneTime && (isOnce ? (hasSavedAddress ? (
                 <button type="button" className="ocm-once-row ocm-once-row--back" onClick={() => { haptic(); onClearOneTime?.(); }} disabled={submitting} data-testid="once-back-saved">
                   <span className="ocm-once-row__ic"><Icon name="pin" size={20} color="var(--ink)" /></span>
@@ -270,7 +270,7 @@ export function OrderConfirmModal({
                 </button>
               ))}
 
-              {/* Nima uchun davom etib bo'lmayotgani — aniq va sodda */}
+              {/* Nima uçun davom etib bŏlmayotgani — aniq va sodda */}
               {blocked === 'no_point' && (
                 <div className="ocm-notice ocm-notice--warn" role="alert">{t('addrNoPointNotice')}</div>
               )}
@@ -280,7 +280,7 @@ export function OrderConfirmModal({
                 </div>
               )}
 
-              {/* Manzil almashgach narx boshqacha bo'lsa — mijoz albatta ko'rishi kerak */}
+              {/* Manzil almaşgaç narx boşqaça bŏlsa — mijoz albatta kŏrişi kerak */}
               {priceChanged && !blocked && (
                 <div className="ocm-notice ocm-notice--warn" role="status">
                   <b>{t('addrPriceChanged')}</b>
@@ -295,7 +295,7 @@ export function OrderConfirmModal({
 
             </div>
 
-            {/* Maketdagidek: "Jami" doim ko'rinadi — tasdiqlash tugmasi ustida, aylanmaydi */}
+            {/* Maketdagidek: "Jami" doim kŏrinadi — tasdiqlaş tugmasi ustida, aylanmaydi */}
             <div className="ocm-addr-total">
               <span>{t('total')}</span>
               <b>{formatSom(total)}</b>
@@ -330,7 +330,7 @@ export function OrderConfirmModal({
           </div>
         )}
 
-        {/* ═══ BIR MARTALIK GPS MANZIL: aniqlash → xarita → manzil va mo'ljal → tasdiqlash ═══ */}
+        {/* ═══ BIR MARTALIK GPS MANZIL: aniqlaş → xarita → manzil va mŏljal → tasdiqlaş ═══ */}
         {step === 'gps' && (
           <CurrentLocationStep
             restaurants={restaurants}
@@ -346,10 +346,10 @@ export function OrderConfirmModal({
 }
 
 /*
- * Joriy GPS ↔ saqlangan manzil holati — BITTA ixcham blok. Har holat aniq aytadi: nima bo'ldi va nima qilish mumkin.
- * Muammoli holatlarda (GPS yo'q / aniqlik past / uzoq kutilmoqda) doim ikki yo'l bor: qayta urinish VA manzilni
- * qo'lda tanlash — interfeys hech qachon "boshi berk" bo'lmaydi. Sezilarli uzoqlikda esa ogohlantirish shu blokning
- * o'zi bo'lib, "Manzil to'g'ri" / "O'zgartirish" amallarini beradi (buyurtmani to'smaydi).
+ * Joriy GPS ↔ saqlañan manzil holati — BITTA ixçam blok. Har holat aniq aytadi: nima bŏldi va nima qiliş mumkin.
+ * Muammoli holatlarda (GPS yŏq / aniqlik past / uzoq kutilmoqda) doim ikki yŏl bor: qayta uriniş VA manzilni
+ * qŏlda tanlaş — interfeys heç qaçon "boşi berk" bŏlmaydi. Sezilarli uzoqlikda esa ogohlantiriş şu blokniñ
+ * ŏzi bŏlib, "Manzil tŏğri" / "Ŏzgartiriş" amallarini beradi (buyurtmani tŏsmaydi).
  */
 function GpsCheck({ gps, acked, onKeep, onRetry, onChoose, busy, t }) {
   const st = gps.state;

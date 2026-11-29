@@ -8,14 +8,14 @@ import { useI18n } from '@/i18n';
 import './DiscountSlider.css';
 
 /*
- * ═══ CHEGIRMADAGI MAHSULOTLAR — jonli slayder (Lokma Market) ═══
+ * ═══ ÇEGIRMADAGI MAHSULOTLAR — jonli slayder (Lokma Market) ═══
  *
- *   • o'zi harakatlanadi (har 3.6 s da keyingi slayd, silliq), barmoq bilan ham suriladi;
- *   • foydalanuvchi tegsa/surilsa — 6 soniya pauza; ekrandan chiqsa yoki ilova fonga
- *     o'tsa — to'xtaydi (batareya va trafik tejaladi);
- *   • "harakatni kamaytirish" yoqilgan qurilmada animatsiya va avto-surish o'chiq;
- *   • slayd bosilsa — mahsulot oynasi (mavjud DishModal) ochiladi;
- *   • ostida faol slayd chizig'i taymer kabi to'lib boradi.
+ *   • ŏzi harakatlanadi (har 3.6 s da keyiñi slayd, silliq), barmoq bilan ham suriladi;
+ *   • foydalanuvçi tegsa/surilsa — 6 soniya pauza; ekrandan çiqsa yoki ilova foña
+ *     ŏtsa — tŏxtaydi (batareya va trafik tejaladi);
+ *   • "harakatni kamaytiriş" yoqilgan qurilmada animatsiya va avto-surish ŏçiq;
+ *   • slayd bosilsa — mahsulot oynasi (mavjud DishModal) oçiladi;
+ *   • ostida faol slayd çiziği taymer kabi tŏlib boradi.
  */
 const AUTO_MS = 3600;
 const RESUME_AFTER_MS = 6000;
@@ -42,7 +42,7 @@ const Slide = memo(function Slide({ dish, closed, onOpen, lang, emojiOf }) {
         <span className="mds-slide__name">{dish.name}</span>
         {dish.packSize && <span className="mds-slide__pack">{dish.packSize}</span>}
         <span className="mds-slide__prices">
-          <span className="mds-slide__price">{formatSomShort(dish.price)}<small> so'm{unit ? ` ${unit}` : ''}</small></span>
+          <span className="mds-slide__price">{formatSomShort(dish.price)}<small> sŏm{unit ? ` ${unit}` : ''}</small></span>
           {Number(dish.oldPrice) > Number(dish.price) && <span className="mds-slide__old">{formatSomShort(dish.oldPrice)}</span>}
         </span>
       </span>
@@ -51,7 +51,7 @@ const Slide = memo(function Slide({ dish, closed, onOpen, lang, emojiOf }) {
         <span className="mds-slide__photo">
           {hasPhoto(dish)
             ? <DishPhoto dish={dish} fill radius={999} iconSize={34} />
-            // Rasm yo'q — kategoriya emojisi (bo'sh doira o'rniga)
+            // Rasm yŏq — kategoriya emojisi (bŏsh doira ŏrniga)
             : <span className="mds-slide__emoji" aria-hidden="true">{emojiOf?.(dish) || '🛒'}</span>}
         </span>
         {pct > 0 && <span className="mds-slide__badge">−{pct}%</span>}
@@ -64,14 +64,14 @@ export function DiscountSlider({ items, loading, closedIds, onOpen, title, emoji
   const { lang } = useI18n();
   const trackRef = useRef(null);
   const [index, setIndex] = useState(0);
-  const [tick, setTick] = useState(0); // pauza tugagach taymerni qayta ishga tushirish uchun
+  const [tick, setTick] = useState(0); // pauza tugagaç taymerni qayta işga tuşiriş uçun
   const pausedUntil = useRef(0);
   const visibleRef = useRef(true);
   const slides = useMemo(() => items.slice(0, MAX_SLIDES), [items]);
   const n = slides.length;
   const motion = !reduced();
 
-  // Joriy slayd (surish paytida ham to'g'ri nuqta yonib turishi uchun)
+  // Joriy slayd (surish paytida ham tŏğri nuqta yonib turişi uçun)
   const onScroll = useCallback(() => {
     const el = trackRef.current;
     if (!el || !el.children.length) return;
@@ -90,7 +90,7 @@ export function DiscountSlider({ items, loading, closedIds, onOpen, title, emoji
   // Foydalanuvchi tegsa — avto-surish pauza
   const pause = useCallback(() => { pausedUntil.current = Date.now() + RESUME_AFTER_MS; }, []);
 
-  // Ekranda ko'rinyaptimi (IntersectionObserver) — ko'rinmasa avto-surish yo'q
+  // Ekranda kŏrinyaptimi (IntersectionObserver) — kŏrinmasa avto-surish yŏq
   useEffect(() => {
     const el = trackRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') return undefined;
@@ -99,12 +99,12 @@ export function DiscountSlider({ items, loading, closedIds, onOpen, title, emoji
     return () => io.disconnect();
   }, [n]);
 
-  // Avto-surish: indeks o'zgarganda taymer qayta boshlanadi (chiziq animatsiyasi bilan sinxron)
+  // Avto-surish: indeks ŏzgarganda taymer qayta boşlanadi (chiziq animatsiyasi bilan sinxron)
   useEffect(() => {
     if (n < 2 || !motion) return undefined;
     const timer = setTimeout(() => {
       if (document.hidden || !visibleRef.current || Date.now() < pausedUntil.current) {
-        setTick((x) => x + 1); // pauza/ko'rinmaydi — keyingi urinish
+        setTick((x) => x + 1); // pauza/kŏrinmaydi — keyiñi uriniş
         return;
       }
       goTo((index + 1) % n);
@@ -132,7 +132,7 @@ export function DiscountSlider({ items, loading, closedIds, onOpen, title, emoji
           {title}
         </div>
         {onAll ? (
-          <button type="button" className="mds__all" onClick={onAll} data-testid="mds-all">{allLabel || 'Barchasi'}<span className="mds__all-arrow" aria-hidden="true">›</span></button>
+          <button type="button" className="mds__all" onClick={onAll} data-testid="mds-all">{allLabel || 'Barçasi'}<span className="mds__all-arrow" aria-hidden="true">›</span></button>
         ) : (
           n > 0 && <span className="mds__count">{n}</span>
         )}
@@ -165,7 +165,7 @@ export function DiscountSlider({ items, loading, closedIds, onOpen, title, emoji
               className={`mds__dot${i === index ? ' is-active' : ''}`}
               onClick={() => { pause(); goTo(i); }}
             >
-              {/* Faol chiziq AUTO_MS davomida to'lib boradi (taymer) */}
+              {/* Faol çiziq AUTO_MS davomida tŏlib boradi (taymer) */}
               {i === index && motion && <span key={index} className="mds__dot-fill" style={{ animationDuration: `${AUTO_MS}ms` }} />}
             </button>
           ))}

@@ -3,13 +3,13 @@ import { DishScrollCard } from '@/components/DishScrollCard';
 import { useStoreMenuSection } from '@/hooks/queries';
 
 /*
- * ═══ KATTA DO'KON: bitta bo'lim (sarlavha + karusel/setka) — o'z sahifalari bilan ═══
+ * ═══ KATTA DŎKON: bitta bŏlim (sarlavha + karusel/setka) — ŏz sahifalari bilan ═══
  *
- * 2000+ mahsulotli do'konda hammasi bir yo'la yuklanmaydi:
- *   • bo'lim ekranga yaqinlashganda (≈600px) YUKLANADI — tez o'tib ketilgan bo'limlar so'rov yubormaydi (140ms kechikish);
- *   • birinchi sahifa (24 ta) kelguncha skeleton kartalar — joy o'zgarmaydi, sakrash yo'q;
- *   • karusel oxiriga yaqinlashganda (yonga surilganda) keyingi sahifa olinadi; "yoyilgan" setkada — pastga tushganda;
- *   • xato bo'lsa — "Qayta urinish" (butun sahifa yiqilmaydi); bir mahsulot ikki marta chiqmaydi (id bo'yicha).
+ * 2000+ mahsulotli dŏkonda hammasi bir yŏla yuklanmaydi:
+ *   • bŏlim ekraña yaqinlaşganda (≈600px) YUKLANADI — tez ŏtib ketilgan bŏlimlar sŏrov yubormaydi (140ms keçikiş);
+ *   • birinçi sahifa (24 ta) kelgunça skeleton kartalar — joy ŏzgarmaydi, sakraş yŏq;
+ *   • karusel oxiriga yaqinlaşganda (yonga surilganda) keyiñi sahifa olinadi; "yoyilgan" setkada — pastga tuşganda;
+ *   • xato bŏlsa — "Qayta uriniş" (butun sahifa yiqilmaydi); bir mahsulot ikki marta çiqmaydi (id bŏyiça).
  */
 const NEAR_MARGIN = '600px 0px';
 const ROW_PRELOAD_PX = 700;
@@ -28,7 +28,7 @@ export function StoreMenuSection({
   const sentinelRef = useRef(null);
   const [near, setNear] = useState(eager);
 
-  // Bo'lim ekranga yaqinlashganda (tez o'tib ketilmasa) so'rov yoqiladi
+  // Bŏlim ekraña yaqinlaşganda (tez ŏtib ketilmasa) sŏrov yoqiladi
   useEffect(() => {
     if (near) return undefined;
     const el = wrapRef.current;
@@ -64,7 +64,7 @@ export function StoreMenuSection({
     if (hasNextPage && !isFetching) fetchNextPage();
   }, [hasNextPage, isFetching, fetchNextPage]);
 
-  // Karusel: oxiriga yaqin (yoki hali yetarlicha uzun emas) bo'lsa keyingi sahifa
+  // Karusel: oxiriga yaqin (yoki hali yetarliça uzun emas) bŏlsa keyiñi sahifa
   const checkRow = useCallback(() => {
     const el = rowRef.current;
     if (!el) return;
@@ -81,7 +81,7 @@ export function StoreMenuSection({
     return () => { cancelAnimationFrame(raf); el.removeEventListener('scroll', onScroll); };
   }, [expanded, checkRow]);
 
-  // Har sahifadan keyin qayta tekshiriladi: keng ekranda birinchi sahifa yetmasa keyingisi o'zi keladi
+  // Har sahifadan keyin qayta tekşiriladi: keñ ekranda birinçi sahifa yetmasa keyiñisi ŏzi keladi
   useEffect(() => { if (!expanded && items.length) checkRow(); }, [items.length, expanded, checkRow]);
 
   // Yoyilgan setka: pastdagi kuzatuvchi
@@ -130,8 +130,8 @@ export function StoreMenuSection({
 
       {isError && (
         <div className="rest-more-error" role="alert">
-          <span>Yuklab bo&apos;lmadi</span>
-          <button type="button" onClick={() => refetch()}>Qayta urinish</button>
+          <span>Yuklab bŏlmadi</span>
+          <button type="button" onClick={() => refetch()}>Qayta uriniş</button>
         </div>
       )}
 

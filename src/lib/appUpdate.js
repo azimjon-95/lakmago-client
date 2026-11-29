@@ -2,25 +2,25 @@ import { isNativeApp, clientInfo } from './clientInfo';
 
 /*
  * ═══════════════════════════════════════════════════════════
- * ILOVA YANGILANISHI (faqat native iOS / Android ilova)
+ * ILOVA YAÑILANIŞI (faqat native iOS / Android ilova)
  * ═══════════════════════════════════════════════════════════
  *
  * Manbalar:
- *   • Do'kon (App Store / Google Play) — eng so'nggi versiya bormi
+ *   • Dŏkon (App Store / Google Play) — eñ sŏñgi versiya bormi
  *     (@capawesome/capacitor-app-update)
- *   • Server GET /api/app/config — minimal versiya (bundan eskisi ISHLAMAYDI),
- *     do'kon havolalari, taklif oralig'i
+ *   • Server GET /api/app/config — minimal versiya (bundan eskisi IŞLAMAYDI),
+ *     dŏkon havolalari, taklif oraliği
  *
  * Qaror (decide — sof funksiya, test qilinadi):
- *   joriy < minVersion            → 'force'    yopib bo'lmaydigan "Yangilang"
- *   Android, do'konda yangisi bor → 'flexible' Google Play fonda yuklaydi (ilova ishlayveradi),
- *                                   tayyor bo'lgach "Qayta ishga tushirish" tugmasi
- *   iOS, do'konda yangisi bor     → 'prompt'   "Yangi versiya" taklifi (N kunda bir marta)
+ *   joriy < minVersion            → 'force'    yopib bŏlmaydigan "Yañilañ"
+ *   Android, dŏkonda yañisi bor → 'flexible' Google Play fonda yuklaydi (ilova işlayveradi),
+ *                                   tayyor bŏlgaç "Qayta işga tuşiriş" tugmasi
+ *   iOS, dŏkonda yañisi bor     → 'prompt'   "Yañi versiya" taklifi (N kunda bir marta)
  *   aks holda                     → 'none'
  *
- * iOS'da ilova o'zini o'zi yangilay olmaydi (Apple ruxsat bermaydi) — iPhone'da
- * "Avtomatik yangilash" yoqilgan bo'lsa tizim o'zi yangilaydi, aks holda taklif.
- * Xato bo'lsa (tarmoq, do'kon javob bermadi) — jim: ilova HECH QACHON shu sabab bilan to'xtamaydi.
+ * iOS'da ilova ŏzini ŏzi yañilay olmaydi (Apple ruxsat bermaydi) — iPhone'da
+ * "Avtomatik yañilaş" yoqilgan bŏlsa tizim ŏzi yañilaydi, aks holda taklif.
+ * Xato bŏlsa (tarmoq, dŏkon javob bermadi) — jim: ilova HEÇ QAÇON şu sabab bilan tŏxtamaydi.
  */
 export const SNOOZE_KEY = 'lokma_update_snooze_v1';
 
@@ -48,7 +48,7 @@ export function decide({ platform, current, store = {}, cfg = {}, snooze = null,
   }
   if (!store.available) return { action: 'none' };
   if (platform === 'android') return store.flexibleAllowed ? { action: 'flexible' } : { action: 'prompt', storeUrl: p.storeUrl || '' };
-  // iOS: do'kondagi versiya haqiqatan yangiroqmi
+  // iOS: dŏkondagi versiya haqiqatan yañiroqmi
   if (store.version && current && compareVersions(store.version, current) <= 0) return { action: 'none' };
   const key = store.version || 'new';
   if (snooze && snooze.version === key && now < snooze.until) return { action: 'none' };
@@ -70,7 +70,7 @@ async function updater() {
   return plugin;
 }
 
-/** Do'kondan ma'lumot (xato — "yangilanish yo'q") */
+/** Dŏkondan ma'lumot (xato — "yañilaniş yŏq") */
 export async function storeInfo() {
   const AppUpdate = await updater();
   const info = await AppUpdate.getAppUpdateInfo({ country: 'UZ' });
@@ -85,7 +85,7 @@ export async function storeInfo() {
   };
 }
 
-/** Do'konni ochish: iOS — App Store sahifasi, Android — Google Play */
+/** Dŏkonni oçiş: iOS — App Store sahifasi, Android — Google Play */
 export async function openStore(storeUrl) {
   try {
     const AppUpdate = await updater();
@@ -96,15 +96,15 @@ export async function openStore(storeUrl) {
   if (storeUrl) window.open(storeUrl, '_blank', 'noopener');
 }
 
-/** Android: Google Play'ning o'z oynasi orqali darhol (majburiy) yangilash */
+/** Android: Google Play'niñ ŏz oynasi orqali darhol (majburiy) yañilaş */
 export async function immediateUpdate() {
   const AppUpdate = await updater();
   return AppUpdate.performImmediateUpdate();
 }
 
 /**
- * Android: fonda yuklab olish. onReady — yuklab bo'lingach (o'rnatishga tayyor).
- * Google Play mijozdan bir marta rozilik so'raydi, keyin ilova ishlayveradi.
+ * Android: fonda yuklab olish. onReady — yuklab bŏliñaç (ŏrnatishga tayyor).
+ * Google Play mijozdan bir marta rozilik sŏraydi, keyin ilova ishlayveradi.
  */
 export async function flexibleUpdate(onReady) {
   const AppUpdate = await updater();

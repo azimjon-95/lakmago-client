@@ -2,26 +2,26 @@
  * Buyurtma hisob-kitobi.
  *
  * MUHIM: bu mantiq serverda ham bor (services/orderPricing.js).
- * Ikkalasi AYNAN bir xil ishlashi shart — aks holda mijoz bir
- * summani ko'rib boshqasini to'laydi.
+ * Ikkalasi AYNAN bir xil işlaşi şart — aks holda mijoz bir
+ * summani kŏrib boşqasini tŏlaydi.
  *
- * O'zgartirsangiz ikkalasini birga o'zgartiring.
+ * Ŏzgartirsañiz ikkalasini birga ŏzgartiring.
  */
 
 /**
- * Yetkazish haqi — MAHALLIY taxmin.
+ * Yetkaziş haqi — MAHALLIY taxmin.
  *
- * Haqiqiy narxni SERVER hisoblaydi (masofa bo'yicha). Bu hisob
- * faqat manzil koordinatasi yo'q yoki server javobi hali
- * kelmagan paytda ko'rsatiladi.
+ * Haqiqiy narxni SERVER hisoblaydi (masofa bŏyiça). Bu hisob
+ * faqat manzil koordinatasi yŏq yoki server javobi hali
+ * kelmagan paytda kŏrsatiladi.
  *
  * Ikki rejim, server bilan BIR XIL mantiq:
  *   flat  — bitta narx;
- *   perKm — bepul masofadan keyin har km uchun narx. Masofa
- *           noma'lum bo'lgani uchun bu yerda qat'iy narxga
- *           qaytiladi (server aniqlashtiradi).
+ *   perKm — bepul masofadan keyin har km uçun narx. Masofa
+ *           noma'lum bŏlgani uçun bu yerda qat'iy narxga
+ *           qaytiladi (server aniqlaştiradi).
  *
- * @param {number} [distanceKm] server bergan masofa (bo'lsa)
+ * @param {number} [distanceKm] server bergan masofa (bŏlsa)
  */
 export function calcDeliveryFee(subtotal, restaurant, isPickup, distanceKm = null) {
   if (isPickup) return 0;
@@ -35,28 +35,28 @@ export function calcDeliveryFee(subtotal, restaurant, isPickup, distanceKm = nul
 
   if (mode === 'perKm') {
     /*
-     * Boshlang'ich narx: `freeKm` masofagacha olinadigan summa
-     * (0 = shu masofagacha bepul). Server: services/deliveryEngine.js.
+     * Boşlanğiç narx: `freeKm` masofagaça olinadigan summa
+     * (0 = şu masofagaça bepul). Server: services/deliveryEngine.js.
      *   narx = basePrice + (masofa - freeKm) * perKm
      */
     const basePrice = Math.max(0, Math.round(Number(restaurant?.delivery?.basePrice) || 0));
 
     /*
-     * Masofa FAQAT haqiqiy son bo'lsa ma'lum. `Number.isFinite(Number(x))`
+     * Masofa FAQAT haqiqiy son bŏlsa ma'lum. `Number.isFinite(Number(x))`
      * bu yerda XATO edi: Number(null) === 0, ya'ni masofa NOMA'LUM (null)
-     * bo'lsa ham "0 km" deb hisoblanib, narx 0 (bepul) chiqardi — server
+     * bŏlsa ham "0 km" deb hisoblanib, narx 0 (bepul) çiqardi — server
      * esa bunday holda qat'iy narxga qaytadi. Savatda narx avval "bepul"
-     * bo'lib turib, keyin sakrab o'zgarardi.
+     * bŏlib turib, keyin sakrab ŏzgarardi.
      */
     if (typeof distanceKm === 'number' && Number.isFinite(distanceKm)) {
       const perKm = Math.max(0, Math.round(Number(restaurant?.delivery?.perKm) || 0)); // server: Math.round
       const freeKm = Math.max(0, Number(restaurant?.delivery?.freeKm) || 0);
       const paidKm = Math.max(0, distanceKm - freeKm);
-      // Faqat km qismi 100 so'mgacha yaxlitlanadi — server bilan bir xil
+      // Faqat km qismi 100 sŏmgaça yaxlitlanadi — server bilan bir xil
       return basePrice + Math.round((paidKm * perKm) / 100) * 100;
     }
 
-    // Masofa noma'lum: qat'iy narx, lekin boshlang'ich narxdan kam emas (server bilan bir xil)
+    // Masofa noma'lum: qat'iy narx, lekin boşlanğiç narxdan kam emas (server bilan bir xil)
     return Math.max(flatFee, basePrice);
   }
 
@@ -88,7 +88,7 @@ export function checkMinOrder(subtotal, restaurant, isPickup) {
   return { ok: false, missing: min - subtotal, min };
 }
 
-/** Bepul yetkazishgacha qancha qolgan. null = ko'rsatilmaydi. */
+/** Bepul yetkazişgaça qança qolgan. null = kŏrsatilmaydi. */
 export function freeDeliveryGap(subtotal, restaurant, isPickup) {
   if (isPickup) return null;
 
@@ -102,18 +102,18 @@ export function freeDeliveryGap(subtotal, restaurant, isPickup) {
 }
 
 /**
- * Olib ketish chegirmasi.
+ * Olib ketiş chegirmasi.
  *
- * Restoran o'zi olib ketuvchilarga foiz beradi — kuryer
- * xarajati yo'q, shuning uchun mijozga ham arzonroq.
+ * Restoran ŏzi olib ketuvçilarga foiz beradi — kuryer
+ * xarajati yŏq, şuniñ uçun mijozga ham arzonroq.
  *
- * Faqat TAOMLAR summasidan hisoblanadi: yetkazish haqi
- * olib ketishda allaqachon nol, xizmat haqidan chegirma
- * berish esa restoran nazarda tutgan narsa emas.
+ * Faqat TAOMLAR summasidan hisoblanadi: yetkaziş haqi
+ * olib ketişda allaqaçon nol, xizmat haqidan çegirma
+ * beriş esa restoran nazarda tutgan narsa emas.
  *
  * Serverdagi controllers/misc.js bilan AYNAN bir xil
- * bo'lishi shart — aks holda mijoz bir summani ko'rib
- * boshqasini to'laydi.
+ * bŏlişi şart — aks holda mijoz bir summani kŏrib
+ * boşqasini tŏlaydi.
  */
 export function calcPickupDiscount(subtotal, restaurant, isPickup) {
   if (!isPickup) return 0;

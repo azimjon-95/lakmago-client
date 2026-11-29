@@ -18,19 +18,19 @@ export { resolveInstallPromos } from './promoStore';
 
 /*
  * ═══ REKLAMA TIZIMI (mijoz) ═══
- * 5 format: center / sheet / fullscreen (modal) + floating (suzuvchi) / inline (sahifa ichida, PromoInline.jsx).
+ * 5 format: center / sheet / fullscreen (modal) + floating (suzuvchi) / inline (sahifa içida, PromoInline.jsx).
  *
  * Qoidalar (TZ 4–5):
- *  • Ilova ochilishi bilan chiqmaydi: bosh sahifa ko'ringach `delaySec` (standart 2 s) kutiladi.
- *  • Bir vaqtda FAQAT bitta modal; bir sessiyada modal bir marta — yopilgach darhol keyingisi chiqmaydi.
- *  • Chiqmaydi: checkout / to'lov / buyurtma kuzatuvi, kutilayotgan to'lov, klaviatura ochiq, boshqa modal ochiq.
- *  • Yopish: X, Android Orqaga, sheet — pastga surish, (ixtiyoriy) orqa fon, Esc.
- *  • Chastota va targeting — serverda (foydalanuvchi/qurilma + kampaniya); localStorage faqat qo'shimcha himoya.
- *  • Ochiq paytda orqa sahifa: scroll qulfi + `inert` (bosilmaydi, fokus kirmaydi).
+ *  • Ilova oçilişi bilan çiqmaydi: boş sahifa kŏriñaç `delaySec` (standart 2 s) kutiladi.
+ *  • Bir vaqtda FAQAT bitta modal; bir sessiyada modal bir marta — yopilgaç darhol keyiñisi chiqmaydi.
+ *  • Çiqmaydi: checkout / tŏlov / buyurtma kuzatuvi, kutilayotgan tŏlov, klaviatura oçiq, boşqa modal ochiq.
+ *  • Yopiş: X, Android Orqaga, sheet — pastga suriş, (ixtiyoriy) orqa fon, Esc.
+ *  • Çastota va targetiñ — serverda (foydalanuvchi/qurilma + kampaniya); localStorage faqat qŏşimça himoya.
+ *  • Oçiq paytda orqa sahifa: scroll qulfi + `inert` (bosilmaydi, fokus kirmaydi).
  */
-const START_DELAY = 900;      // bosh sahifa ko'ringach eng kam kutish
+const START_DELAY = 900;      // boş sahifa kŏriñaç eñ kam kutiş
 const ARM_MS = 350;           // ochilish zahoti tasodifiy bosish (orqa fon) hisobga olinmaydi
-const POLL_MS = 700;          // xalaqit beruvchi holat tugashini kutish
+const POLL_MS = 700;          // xalaqit beruvçi holat tugaşini kutiş
 const FLOAT_AFTER_MODAL = 8000;
 
 const reduceMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -38,7 +38,7 @@ const track = (id, kind, btn) => api.trackPromoModal?.(id, kind, btn)?.catch?.((
 const plain = (s = '') => String(s).replace(/\*/g, '').replace(/\s+/g, ' ').trim();
 const num = (v, d) => (Number.isFinite(Number(v)) && v !== '' && v !== null ? Number(v) : d);
 
-/** Reklama ko'rsatish MUMKIN EMAS holatlar (null — mumkin) */
+/** Reklama kŏrsatiş MUMKIN EMAS holatlar (null — mumkin) */
 export function blockedReason(pathname, { allowPaths = ['/'] } = {}) {
   if (!allowPaths.includes(pathname)) return 'route';
   try { if (getPendingPayments().length) return 'payment'; } catch { /* xotira yopiq */ }
@@ -93,7 +93,7 @@ function PromoModalView({ promo, onDone }) {
   }, [onDone]);
 
   const close = useCallback((reason = 'dismiss', after) => {
-    if (closing.current) return;          // animatsiya tugamasdan qayta bosish — e'tiborsiz
+    if (closing.current) return;          // animatsiya tugamasdan qayta bosiş — e'tiborsiz
     closing.current = true;
     pending.current = after || null;
     if (reason !== 'click') track(promo.id, 'dismiss');
@@ -102,7 +102,7 @@ function PromoModalView({ promo, onDone }) {
     finish(vars._close + 20);
   }, [promo.id, finish, vars._close]);
 
-  // Ko'rildi: serverga + qurilmada; ochilish tugagach animatsiya klassi olib tashlanadi (drag uchun)
+  // Kŏrildi: serverga + qurilmada; oçiliş tugagaç animatsiya klassi olib taşlanadi (drag uçun)
   useEffect(() => {
     markSeen(promo);
     track(promo.id, 'shown');
@@ -114,7 +114,7 @@ function PromoModalView({ promo, onDone }) {
   useModalBackClose(true, () => close('back'));
   useLockScroll(true);
 
-  // Orqa sahifa: bosilmaydi va fokus kirmaydi; fokus oynaga o'tadi va yopilganda qaytadi
+  // Orqa sahifa: bosilmaydi va fokus kirmaydi; fokus oynaga ŏtadi va yopilganda qaytadi
   useEffect(() => {
     const root = document.getElementById('root');
     const prevFocus = document.activeElement;
@@ -129,7 +129,7 @@ function PromoModalView({ promo, onDone }) {
       root?.removeAttribute('inert');
       root?.removeAttribute('aria-hidden');
       document.documentElement.dataset.promoOpen = '';
-      try { prevFocus?.focus?.({ preventScroll: true }); } catch { /* element yo'q */ }
+      try { prevFocus?.focus?.({ preventScroll: true }); } catch { /* element yŏq */ }
     };
   }, [close]);
 
@@ -139,7 +139,7 @@ function PromoModalView({ promo, onDone }) {
     close('click', () => openLink(link, navigate));
   }, [promo.id, close, navigate]);
 
-  // Sheet: bosh barmoq bilan sinxron surish; yetarli bo'lsa yopiladi, bo'lmasa joyiga qaytadi
+  // Sheet: boş barmoq bilan sinxron suriş; yetarli bŏlsa yopiladi, bŏlmasa joyiga qaytadi
   const onPointerDown = (e) => {
     if (fmt !== 'sheet' || closing.current || phase === 'in' || (e.pointerType === 'mouse' && e.button !== 0)) return;
     drag.current = { y: e.clientY, x: e.clientX, t: performance.now(), dy: 0, on: false, id: e.pointerId };
@@ -207,7 +207,7 @@ function PromoModalView({ promo, onDone }) {
         {fmt === 'sheet' && <div className="pmx-grab" aria-hidden="true" />}
         <PromoCard {...cardProps} />
         {fmt === 'fullscreen' && showClose && (
-          <button type="button" className="pmx-fullclose" onClick={() => close('x')} aria-label="Yopish">
+          <button type="button" className="pmx-fullclose" onClick={() => close('x')} aria-label="Yopiş">
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" /></svg>
           </button>
         )}
@@ -258,7 +258,7 @@ export function PromoModals() {
   const onHome = path === '/';
   const floatPath = path === '/' || path === '/market';
   const pathRef = useRef(path);
-  pathRef.current = path; // router yo'li (window.location emas — HashRouter/MemoryRouter'da ham to'g'ri)
+  pathRef.current = path; // router yŏli (window.location emas — HashRouter/MemoryRouter'da ham tŏğri)
   const list = usePromoStore((s) => s.list);
   const hidden = usePromoStore((s) => s.hidden);
   const modalOpen = usePromoStore((s) => s.modalOpen);
@@ -270,14 +270,14 @@ export function PromoModals() {
   const labelRef = useRef(t('installAppCta'));
   labelRef.current = t('installAppCta');
 
-  // Ro'yxatni bir marta olamiz (bosh sahifa yoki bozor ko'ringach)
+  // Rŏyxatni bir marta olamiz (bosh sahifa yoki bozor kŏriñaç)
   useEffect(() => {
     if (!floatPath || list) return undefined;
     const timer = setTimeout(() => { loadPromos({ label: labelRef.current }); }, START_DELAY);
     return () => clearTimeout(timer);
   }, [floatPath, list]);
 
-  // MODAL: bosh sahifada, kechikishdan keyin, xalaqit beruvchi holat bo'lmasa
+  // MODAL: boş sahifada, keçikişdan keyin, xalaqit beruvçi holat bŏlmasa
   const candidate = list && !modalShown
     ? list.find((p) => MODAL_FORMATS.includes(formatOf(p)) && !hidden[p.id])
     : null;
@@ -298,7 +298,7 @@ export function PromoModals() {
     return () => { dead = true; clearTimeout(timer); };
   }, [onHome, candidate, modal]);
 
-  // Boshqa sahifaga o'tilsa — ochiq modal jimgina yopiladi (holat saqlanadi)
+  // Boşqa sahifaga ŏtilsa — oçiq modal jimgina yopiladi (holat saqlanadi)
   useEffect(() => {
     if (modal && !onHome) { usePromoStore.getState().hide(modal.id); usePromoStore.getState().closeModal(); setModal(null); }
   }, [onHome, modal]);
@@ -310,7 +310,7 @@ export function PromoModals() {
     setModal(null);
   }, [modal]);
 
-  // SUZUVCHI: modal yo'q paytda; modal ko'rsatilgan bo'lsa — yopilgandan keyin biroz kutib
+  // SUZUVÇI: modal yŏq paytda; modal kŏrsatilgan bŏlsa — yopilgandan keyin biroz kutib
   const floating = list?.find((p) => formatOf(p) === 'floating' && !hidden[p.id]) || null;
   useEffect(() => {
     setFloatReady(false);

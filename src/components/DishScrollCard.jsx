@@ -15,11 +15,11 @@ export const DishScrollCard = memo(function DishScrollCard({
 }) {
   const addItem = useCart((s) => s.addItem);
   const { lang } = useI18n();
-  // Do'kon mahsuloti: "/ kg" va qadoq hajmi (restoran taomida bo'sh)
+  // Dŏkon mahsuloti: "/ kg" va qadoq hajmi (restoran taomida bŏş)
   const unit = unitSuffix(dish.unit, lang);
   const discountPct = dish.oldPrice ? Math.round((1 - dish.price / dish.oldPrice) * 100) : null;
   const hasOptions = (dish.optionGroups?.length ?? 0) > 0;
-  // Sevimli (yurakcha) — faqat showFav bo'lganda ko'rinadi (DishModal bilan bir xil identifikator)
+  // Sevimli (yurakcha) — faqat showFav bŏlganda kŏrinadi (DishModal bilan bir xil identifikator)
   const favId = String(dish.id || dish._id || '');
   const isFav = useUser((st) => Boolean(st.user.favorites?.dishes?.includes(favId)));
   const toggleFavorite = useUser((st) => st.toggleFavorite);
@@ -27,7 +27,7 @@ export const DishScrollCard = memo(function DishScrollCard({
   function quickAdd(e) {
     e.stopPropagation();
     haptic();
-    // Restoran yopiq — savatga qo'shilmaydi, sabab ko'rsatiladi
+    // Restoran yopiq — savatga qŏşilmaydi, sabab kŏrsatiladi
     if (disabled) { onDisabledTap?.(); return; }
     if (hasOptions) onClick(dish);
     else addItem(dish, 1, []);
@@ -68,7 +68,7 @@ export const DishScrollCard = memo(function DishScrollCard({
         <div className="dscard__rest">{dish.restaurantName}</div>
       )}
       <div className="dscard__price">
-        <span className="dscard__price-main">{formatSomShort(dish.price)}{showCurrency && <small className="dscard__cur"> so'm</small>}{unit && <small className="dscard__unit"> {unit}</small>}</span>
+        <span className="dscard__price-main">{formatSomShort(dish.price)}{showCurrency && <small className="dscard__cur"> sŏm</small>}{unit && <small className="dscard__unit"> {unit}</small>}</span>
         {dish.oldPrice && <span className="dscard__price-old">{formatSomShort(dish.oldPrice)}</span>}
       </div>
     </button>

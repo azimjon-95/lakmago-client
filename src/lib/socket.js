@@ -2,9 +2,9 @@ import { io } from 'socket.io-client';
 
 const SOCKET_URL = import.meta.env.VITE_SOCKET_URL ?? '/';
 
-// Butun ilova uchun BITTA socket ulanishi.
-// Har komponent alohida ulanish ochsa — server yuklanadi va
-// xonalarga qo'shilish chalkashadi.
+// Butun ilova uçun BITTA socket ulanishi.
+// Har komponent alohida ulaniş oçsa — server yuklanadi va
+// xonalarga qŏşiliş chalkashadi.
 let socket = null;
 let joinedUserId = null;
 
@@ -17,7 +17,7 @@ export function getSocket() {
       reconnectionAttempts: Infinity,
     });
 
-    // Uzilib qayta ulansa — xonalarga qayta qo'shilamiz
+    // Uzilib qayta ulansa — xonalarga qayta qŏşilamiz
     socket.on('connect', () => {
       if (joinedUserId) socket.emit('join:user', joinedUserId);
     });
@@ -25,8 +25,8 @@ export function getSocket() {
   return socket;
 }
 
-// Mijoz o'z xonasiga qo'shiladi — bron holati, chat javobi,
-// buyurtma yangilanishi shu orqali keladi.
+// Mijoz ŏz xonasiga qŏşiladi — bron holati, çat javobi,
+// buyurtma yañilanişi şu orqali keladi.
 export function joinUserRoom(userId) {
   if (!userId) return;
   joinedUserId = String(userId);

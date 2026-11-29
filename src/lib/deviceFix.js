@@ -1,7 +1,7 @@
 /*
  * Buyurtma bilan SERVERGA yuboriladigan "qurilma qayerda" dalili (services/deviceCheck.js server tomonda baholaydi).
- * Faqat YANGI nuqta (≤ 15 daqiqa) yuboriladi — eski nuqta "mijoz hozir shu yerda" degan yolg'on dalil bo'lib qolmasin.
- * confirmedFar — mijoz uzoq manzilni AYNAN o'zi tasdiqlagan ("Ha, u yerda kutib olishadi") yoki bir martalik manzilni o'zi tanlagan.
+ * Faqat YAÑI nuqta (≤ 15 daqiqa) yuboriladi — eski nuqta "mijoz hozir şu yerda" degan yolğon dalil bŏlib qolmasin.
+ * confirmedFar — mijoz uzoq manzilni AYNAN ŏzi tasdiqlagan ("Ha, u yerda kutib olişadi") yoki bir martalik manzilni ŏzi tanlagan.
  */
 export const DEVICE_FIX_MAX_AGE_MS = 15 * 60 * 1000;
 const r6 = (n) => Math.round(n * 1e6) / 1e6;

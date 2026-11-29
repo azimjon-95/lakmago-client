@@ -1,11 +1,11 @@
 /* ===== Suzib turuvchi chat tugmasi (FAB) ===== */
 .support-fab {
   position: fixed;
-  /* O'NG CHEKKAGA yopishadi (yon notch hisobga olinadi).
+  /* ŎÑ ÇEKKAGA yopişadi (yon notch hisobga olinadi).
      Avval markazga yaqin turib kontent ustiga tushardi. */
   right: calc(14px + env(safe-area-inset-right, 0px));
-  /* Savat paneli (fixed) + pastki menyu USTIDA — to'qnashmaydi.
-     --cart-bar-offset: savat bo'lganda JS/CSS orqali oshiriladi. */
+  /* Savat paneli (fixed) + pastki menyu USTIDA — tŏqnashmaydi.
+     --cart-bar-offset: savat bŏlganda JS/CSS orqali oshiriladi. */
   /* Kapsula (menyu yoki savat) ustida — --nav-top va --cart-bar-offset bilan birga siljiydi */
   bottom: calc(var(--nav-top, 68px) + 12px + var(--cart-bar-offset, 0px));
   transition: bottom 320ms cubic-bezier(0.22, 1, 0.36, 1), width 320ms cubic-bezier(0.22, 1, 0.36, 1), height 320ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -13,9 +13,9 @@
   width: 56px; height: 56px;
   transition: bottom 320ms cubic-bezier(0.22, 1, 0.36, 1), width 320ms cubic-bezier(0.22, 1, 0.36, 1), height 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 0.15s ease;
   border-radius: 50%;
-  background: var(--brand);   /* rasm yuklanguncha shu rang (rasm ham to'q sariq — sakrash bo'lmaydi) */
+  background: var(--brand);   /* rasm yuklañunça şu rañ (rasm ham tŏq sariq — sakraş bŏlmaydi) */
   display: flex; align-items: center; justify-content: center;
-  /* Oq halqali rasm tagida yumshoq to'q sariq soya — tugma "ko'tarilib" turadi */
+  /* Oq halqali rasm tagida yumşoq tŏq sariq soya — tugma "kŏtarilib" turadi */
   box-shadow: 0 10px 22px -8px rgba(255, 92, 0, 0.65), 0 2px 8px rgba(0, 0, 0, 0.14);
 }
 .support-fab:active { transform: scale(0.94); }
@@ -25,7 +25,7 @@
 }
 .support-fab__icon .op-avatar { width: 100% !important; height: 100% !important; }
 
-/* Operator avatari (tugma va ixcham sarlavha) */
+/* Operator avatari (tugma va ixçam sarlavha) */
 .op-avatar { position: relative; display: inline-flex; flex: none; border-radius: 50%; }
 .op-avatar picture, .op-avatar img { display: block; width: 100%; height: 100%; border-radius: 50%; user-select: none; -webkit-user-drag: none; }
 .op-avatar__dot {
@@ -57,11 +57,11 @@
   display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px #fff;
 }
 
-/* ═══════════════════════ YORDAM XIZMATI (maket bo'yicha) ═══════════════════════ */
+/* ═══════════════════════ YORDAM XIZMATI (maket bŏyiça) ═══════════════════════ */
 .sc {
   --sc-ink: #222A3B; --sc-text: #3D4253; --sc-muted: #A4A9BC; --sc-orange: #F7741F; --sc-heart: #FA6509;
   --sc-card: #FDF9F8; --sc-card-2: #FEF5F0; --sc-card-mid: #FFFBF8;
-  /* Bo'lim urg'usi: gradientlar, tugma, nuqtalar, chiziqlar — shu o'zgaruvchilardan */
+  /* Bŏlim urğusi: gradientlar, tugma, nuqtalar, çiziqlar — şu ŏzgaruvçilardan */
   --sc-g1: #FF8A3D; --sc-g2: #F2620E; --sc-btn-a: #F76C19; --sc-btn-b: #FF731C; --sc-spark: #FB9A5C;
   --sc-brand-ring: rgba(255, 92, 0, 0.5);
   --sc-top: calc(var(--tg-top-offset, 0px) + 18px);
@@ -99,7 +99,7 @@
 }
 .sc-x:active { transform: scale(0.92); }
 
-/* ── Kontent kartasi (yuqorisi to'lqin) ── */
+/* ── Kontent kartasi (yuqorisi tŏlqin) ── */
 .sc-card {
   position: relative; z-index: 2; flex: 1; min-height: 0; margin-top: -12px;
   display: flex; flex-direction: column;
@@ -189,7 +189,7 @@
 .sc-send:disabled { cursor: default; }
 .sc-spark { position: absolute; right: -2px; top: -30px; width: 34px; height: 30px; fill: none; stroke: var(--sc-spark); stroke-width: 3; stroke-linecap: round; opacity: 0.85; }
 
-/* ── Ixcham rejim: klaviatura ochiq yoki yozishmalar ko'p ── */
+/* ── Ixçam rejim: klaviatura oçiq yoki yozişmalar kŏp ── */
 .sc--compact .sc-hero { height: 0; opacity: 0; }
 .sc--compact .sc-girl { animation: none; }
 .sc--compact .sc-title { max-height: 0; opacity: 0; margin: 0; }
@@ -212,7 +212,7 @@
   .sc-hero, .sc-title, .sc-x { transition: none; }
 }
 
-/* ═══ LOKMA MARKET — yordam chati yashil (bo'lim: :root[data-section='market']) ═══ */
+/* ═══ LOKMA MARKET — yordam çati yaşil (bŏlim: :root[data-section='market']) ═══ */
 :root[data-section='market'] .sc {
   --sc-orange: #148A43; --sc-heart: #148A43;
   --sc-card: #F4FBF6; --sc-card-2: #E9F6ED; --sc-card-mid: #F8FDF9;
@@ -227,6 +227,6 @@
 :root[data-section='market'] .sc-x { color: #145C35; }
 :root[data-section='market'] .support-fab__ring { border-color: rgba(20, 138, 67, 0.45); }
 
-/* Pastga scroll: operator tugmasi ham menyu bilan birga kichrayadi (56 → 46 px) */
+/* Pastga scroll: operator tugmasi ham menyu bilan birga kiçrayadi (56 → 46 px) */
 html.is-compact .support-fab { width: 46px; height: 46px; }
 @media (prefers-reduced-motion: reduce) { .support-fab { transition: none !important; } }

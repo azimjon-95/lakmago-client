@@ -1,10 +1,10 @@
 /*
  * ═══════════════════════════════════════════════════════════
- * RestaurantBannerFallback — TO'LIQ IZOLYATSIYA
+ * RestaurantBannerFallback — TŎLIQ IZOLYATSIYA
  * ═══════════════════════════════════════════════════════════
- * Barcha klasslar `.rbfb` prefiksi bilan. Boshqa hech qanday
+ * Barça klasslar `.rbfb` prefiksi bilan. Boşqa heç qanday
  * komponent yoki sahifa bu fayldan foydalanmaydi va bu yerdagi
- * qoidalar boshqa joyga tarqalmaydi.
+ * qoidalar boşqa joyga tarqalmaydi.
  */
 
 .rbfb {
@@ -12,8 +12,8 @@
   inset: 0;
   overflow: hidden;
   /*
-   * Och jigarrang qog'oz fon. Uchta yumshoq radial dog' +
-   * diagonal gradient — tekis rangdan ko'ra "qog'oz" hissi
+   * Oç jigarrañ qoğoz fon. Uçta yumşoq radial doğ +
+   * diagonal gradient — tekis rañdan kŏra "qoğoz" hissi
    * beradi, murakkab tekstura fayliga muhtoj emas.
    */
   background:
@@ -24,12 +24,12 @@
 }
 
 /*
- * Diagonal takrorlanuvchi nom.
+ * Diagonal takrorlanuvçi nom.
  *
- * `inset: -35% -25%` + `rotate(-16deg)` — burchakdan keyin
- * ham to'rtburchakning har bir chekkasi qoplanishi uchun
- * konteyner ota elementdan KATTAROQ va MARKAZDAN chiqarib
- * qo'yilgan. Aks holda burchaklarda oq bo'shliq qolardi.
+ * `inset: -35% -25%` + `rotate(-16deg)` — burçakdan keyin
+ * ham tŏrtburçakniñ har bir çekkasi qoplanişi uçun
+ * konteyner ota elementdan KATTAROQ va MARKAZDAN çiqarib
+ * qŏyilgan. Aks holda burçaklarda oq bŏşliq qolardi.
  */
 .rbfb__watermark {
   position: absolute;
@@ -50,8 +50,8 @@
   color: rgba(69, 33, 5, 0.16);
 }
 
-/* Eng tepa va eng pastki qator xiraroq — markazga chuqurlik
-   hissi beradi, tekis "devor qog'ozi"dan farqli */
+/* Eñ tepa va eñ pastki qator xiraroq — markazga çuqurlik
+   hissi beradi, tekis "devor qoğozi"dan farqli */
 .rbfb__row:first-child,
 .rbfb__row:last-child {
   color: rgba(69, 33, 5, 0.09);
@@ -64,8 +64,8 @@
 }
 
 /*
- * Yulduzcha — rasm yoki shriftga muhtoj emas, `clip-path` bilan
- * to'g'ridan-to'g'ri chiziladi (besh uchli yulduz shakli).
+ * Yulduzça — rasm yoki şriftga muhtoj emas, `clip-path` bilan
+ * tŏğridan-tŏğri çiziladi (besh uçli yulduz şakli).
  */
 .rbfb__spark {
   position: absolute;
@@ -84,10 +84,10 @@
 }
 
 /*
- * Bitta keyframe uchta narsani birga qiladi: paydo bo'lish
- * (opacity), suzib chiqish (translateY) va yengil aylanish
- * (rotate) — "real uchib yuradigan" hissi shundan kelib
- * chiqadi, statik miltillashdan farqli.
+ * Bitta keyframe uçta narsani birga qiladi: paydo bŏliş
+ * (opacity), suzib çiqiş (translateY) va yeñil aylaniş
+ * (rotate) — "real uçib yuradigan" hissi şundan kelib
+ * çiqadi, statik miltillaşdan farqli.
  */
 @keyframes rbfb-spark {
   0%   { opacity: 0;   transform: translateY(6px)   scale(0.4)  rotate(0deg); }

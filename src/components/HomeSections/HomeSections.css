@@ -1,6 +1,6 @@
-/* ═══ Bo'lim tugmalari: rasm fonli kartalar (Lokma Go · Market · To'yxonalar) ═══
- * To'yxona saytidagi (LokmaSwitch) tugmalar bilan bir xil uslub: orqa fonda rasm,
- * pastdan quyuqlashuv, chap yuqorida 3D belgi, pastda nom + izoh, o'ngda oq strelka.
+/* ═══ Bŏlim tugmalari: rasm fonli kartalar (Lokma Go · Market · Tŏyxonalar) ═══
+ * Tŏyxona saytidagi (LokmaSwitch) tugmalar bilan bir xil uslub: orqa fonda rasm,
+ * pastdan quyuqlaşuv, çap yuqorida 3D belgi, pastda nom + izoh, ŏñda oq strelka.
  */
 .home-sections {
   display: grid;
@@ -16,7 +16,7 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 6px;
-  min-height: 74px;            /* barcha bo'limlarda (Lokma Go, Market, To'yxonalar) bir xil — ixcham */
+  min-height: 74px;            /* barça bŏlimlarda (Lokma Go, Market, Tŏyxonalar) bir xil — ixçam */
   padding: 7px 8px 8px 8px;
   border-radius: 18px;
   overflow: hidden;
@@ -57,7 +57,7 @@
   flex: none;
   width: 32px; height: 32px;
   border-radius: 10px;
-  /* Oq quti xira shisha (blur): orqasidagi rasm ko'rinib turadi */
+  /* Oq quti xira şişa (blur): orqasidagi rasm kŏrinib turadi */
   background: rgba(255, 255, 255, 0.42);
   -webkit-backdrop-filter: blur(12px) saturate(1.4);
   backdrop-filter: blur(12px) saturate(1.4);
@@ -73,7 +73,7 @@
 .home-section-tile__text { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
 .home-section-tile__title {
   font-size: 13px; font-weight: 800; line-height: 1.15; color: #fff;
-  overflow-wrap: anywhere;               /* nom TO'LIQ ko'rinadi: sig'masa qatorga o'tadi */
+  overflow-wrap: anywhere;               /* nom TŎLIQ kŏrinadi: siğmasa qatorga ŏtadi */
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
 }
 .home-section-tile__sub {
@@ -88,7 +88,7 @@
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
 }
 
-/* Juda tor ekran: belgi va yozuv biroz kichrayadi */
+/* Juda tor ekran: belgi va yozuv biroz kiçrayadi */
 @media (max-width: 340px) {
   .home-section-tile { min-height: 70px; padding: 6px 7px 7px 7px; }
   .home-section-tile__icon-box { width: 32px; height: 32px; border-radius: 10px; }

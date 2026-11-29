@@ -1,5 +1,5 @@
 /* ═══ Reklama qatlami: fon, sahna, animatsiya tizimi (transform + opacity) ═══
- * Admin sozlamalari CSS o'zgaruvchilari orqali: --pm-open, --pm-close, --pm-blur, --pm-overlay, --pm-stagger.
+ * Admin sozlamalari CSS ŏzgaruvçilari orqali: --pm-open, --pm-close, --pm-blur, --pm-overlay, --pm-stagger.
  */
 .pmx {
   --pm-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -29,9 +29,9 @@
 .pmx--pre-spring { --pm-ease: cubic-bezier(0.34, 1.45, 0.64, 1); --pm-y0: 28px; --pm-s0: 0.86; }
 .pmx--pre-minimal { --pm-y0: 0px; --pm-s0: 1; --pm-y1: 0px; --pm-s1: 1; }
 
-/* Center: oyna yonidagi X (PromoCard o'zi chizadi) */
+/* Center: oyna yonidagi X (PromoCard ŏzi çizadi) */
 
-/* Bottom sheet: pastdan chiqadi, spring-ga yaqin (overshoot'siz) egri chiziq */
+/* Bottom sheet: pastdan çiqadi, spring-ga yaqin (overshoot'siz) egri çiziq */
 .pmx--sheet { align-items: flex-end; padding: 0; }
 .pmx--sheet { --pm-ease: cubic-bezier(0.16, 1, 0.3, 1); --pm-y0: 100%; --pm-s0: 1; --pm-y1: 100%; --pm-s1: 1; }
 .pmx--sheet .pmx-backdrop { background: rgba(12, 6, 2, calc(var(--pm-overlay, 0.5) * 0.9)); }
@@ -43,7 +43,7 @@
 .pmx--pre-minimal.pmx--sheet { --pm-y0: 24px; --pm-y1: 24px; }
 .pmx-grab { width: 40px; height: 5px; border-radius: 99px; background: rgba(0, 0, 0, 0.18); margin: 0 auto 10px; }
 
-/* To'liq ekran: fade + scale, yopish tugmasi doim ko'rinadi */
+/* Tŏliq ekran: fade + scale, yopiş tugmasi doim kŏrinadi */
 .pmx--fullscreen { padding: 0; }
 .pmx--fullscreen .pmx-backdrop { background: rgb(8, 4, 1); backdrop-filter: none; -webkit-backdrop-filter: none; }
 .pmx--fullscreen { --pm-y0: 0px; --pm-s0: 1.06; --pm-y1: 0px; --pm-s1: 0.98; }
@@ -57,7 +57,7 @@
 .pmx-fullclose:active { transform: scale(0.92); }
 .pmx-fullclose:focus-visible { outline: 3px solid #4C8DFF; outline-offset: 2px; }
 
-/* Genie (eski reklamalar uchun): pastdagi nuqtadan voronka shaklida */
+/* Genie (eski reklamalar uçun): pastdagi nuqtadan voronka şaklida */
 .pmx--pre-genie.pmx--center .pmx-stage { transform-origin: 50% 100%; }
 .pmx--pre-genie.pmx--center .pmx-stage--in { animation: pmx-genie-in var(--pm-open, 640ms) cubic-bezier(0.22, 0.9, 0.25, 1) both; }
 .pmx--pre-genie.pmx--center .pmx-stage--out { animation: pmx-genie-out var(--pm-close, 420ms) cubic-bezier(0.55, 0, 0.8, 0.35) both; }
@@ -74,7 +74,7 @@
   100% { transform: translateY(50vh) scale(0.12, 0.03); clip-path: polygon(46% 0, 54% 0, 50.5% 100%, 49.5% 100%); opacity: 0; filter: blur(6px); }
 }
 
-/* Kontent ketma-ket chiqadi: rasm → sarlavha → tavsif → tugma (opacity + individual translate/scale — kartaning o'z transformi buzilmaydi) */
+/* Kontent ketma-ket çiqadi: rasm → sarlavha → tavsif → tugma (opacity + individual translate/scale — kartaniñ ŏz transformi buzilmaydi) */
 .pmx-stage--in .pm-imgbox, .pmx-stage--in .pm-cover { animation: pmx-rise 380ms var(--pm-ease) both; animation-delay: calc(var(--pm-open, 400ms) * 0.3); }
 .pmx-stage--in .pm-titlebox { animation: pmx-rise 380ms var(--pm-ease) both; animation-delay: calc(var(--pm-open, 400ms) * 0.3 + var(--pm-stagger, 60ms)); }
 .pmx-stage--in .pm-foot, .pmx-stage--in .pm-footbox { animation: pmx-rise 380ms var(--pm-ease) both; animation-delay: calc(var(--pm-open, 400ms) * 0.3 + var(--pm-stagger, 60ms) * 2); }
@@ -85,7 +85,7 @@
 /* CTA bosilganda yengil kichrayadi */
 .pmx .pm-btns button:active, .pmx .pm-foot:active { scale: 0.97; transition: scale 0.1s ease; }
 
-/* Kamroq harakat: faqat yumshoq so'nish */
+/* Kamroq harakat: faqat yumşoq sŏniş */
 .pmx--calm .pmx-stage--in { animation: pmx-fade-in 200ms ease-out both; }
 .pmx--calm .pmx-stage--out { animation: pmx-fade-out 160ms ease-in both; }
 .pmx--calm .pmx-stage--in * { animation: none !important; }
@@ -105,5 +105,5 @@
 .pmf.pmx--calm .pb--floating { animation-name: pmx-fade-in; }
 .pmf--out.pmx--calm .pb--floating { animation-name: pmx-fade-out; }
 
-/* Sahifa ichidagi */
+/* Sahifa içidagi */
 .pmi { padding: 4px 16px 12px; }

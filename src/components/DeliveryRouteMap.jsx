@@ -6,19 +6,19 @@ import { useT } from '@/i18n';
 import './DeliveryRouteMap.css';
 
 /*
- * ═══ YETKAZISH MARSHRUTI XARITASI ("Shu manzilga yetkazamizmi?") ═══
+ * ═══ YETKAZIŞ MARŞRUTI XARITASI ("Şu manzilga yetkazamizmi?") ═══
  *
  * • Haqiqiy Yandex xaritasi (kalit serverdan: GET /maps/config).
- * • Markerlar: restoran(lar) — to'q sariq; yetkazish manzili — ko'k pin; mijozning JORIY GPS
- *   joylashuvi — ko'k nuqta + aniqlik doirasi ("Siz").
- * • Marshrut — FAQAT haqiqiy: Yandex Router (ymaps.route, avtomobil). Masofa = route.getLength(),
- *   vaqt = tirbandlik bilan (getJamsTime) yoki oddiy (getTime). Marshrut topilmasa — SOXTA chiziq
- *   yoki taxminiy raqam CHIZILMAYDI, ochiq xabar ko'rsatiladi.
- * • Xarita yuklanmasa (kalit yo'q / tarmoq) — "Xarita yuklanmadi" (sxematik soxta xarita yo'q).
+ * • Markerlar: restoran(lar) — tŏq sariq; yetkaziş manzili — kŏk pin; mijozniñ JORIY GPS
+ *   joylaşuvi — kŏk nuqta + aniqlik doirasi ("Siz").
+ * • Marşrut — FAQAT haqiqiy: Yandex Router (ymaps.route, avtomobil). Masofa = route.getLength(),
+ *   vaqt = tirbandlik bilan (getJamsTime) yoki oddiy (getTime). Marşrut topilmasa — SOXTA çiziq
+ *   yoki taxminiy raqam ÇIZILMAYDI, oçiq xabar kŏrsatiladi.
+ * • Xarita yuklanmasa (kalit yŏq / tarmoq) — "Xarita yuklanmadi" (sxematik soxta xarita yŏq).
  */
 const DEFAULT_CENTER = [41.311081, 69.240562];
-// Mijozning GPS nuqtasi manzildan shundan uzoq bo'lsa — ko'rinish chegarasiga KIRITILMAYDI: aks holda (masalan 2000 km)
-// xarita butun qit'aga kichrayib, restoran, manzil va marshrut ko'rinmay qoladi. Uzoqlik ogohlantirishda aytiladi.
+// Mijozniñ GPS nuqtasi manzildan şundan uzoq bŏlsa — kŏriniş çegarasiga KIRITILMAYDI: aks holda (masalan 2000 km)
+// xarita butun qit'aga kiçrayib, restoran, manzil va marşrut kŏrinmay qoladi. Uzoqlik ogohlantirişda aytiladi.
 const FIT_ME_MAX_M = 3000;
 const ORANGE = '#FF6A13';
 const BLUE = '#2563EB';
@@ -26,7 +26,7 @@ const ok = (p) => p && Number.isFinite(Number(p.lat)) && Number.isFinite(Number(
 const pt = (p) => (ok(p) ? [Number(p.lat), Number(p.lng)] : null);
 const esc = (s = '') => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-/** Masofani odam o'qiydigan ko'rinishda: 850 m · 1,2 km · 14 km */
+/** Masofani odam ŏqiydigan kŏrinişda: 850 m · 1,2 km · 14 km */
 export function formatDistance(m, t) {
   if (!Number.isFinite(m)) return '';
   if (m < 1000) return `${Math.max(10, Math.round(m / 10) * 10)} ${t('unitM')}`;
@@ -42,11 +42,11 @@ const markup = {
   dest: (label) => `<div class="drm-pin"><span class="drm-dest"><span class="drm-dest__core"></span></span>${label ? `<span class="drm-chip">${esc(label)}</span>` : ''}</div>`,
   me: (label) => `<div class="drm-pin"><span class="drm-me__halo"></span><span class="drm-me__dot"></span><span class="drm-chip drm-chip--me">${esc(label)}</span></div>`,
   route: (dist, time) => `<div class="drm-pin"><div class="drm-eta"><span class="drm-eta__pill">${CAR}<b>${esc(dist)}</b></span>${time ? `<span class="drm-eta__time">${esc(time)}</span>` : ''}</div></div>`,
-  // Past (ixcham) xaritada: yorliq chiziq ustida emas, burchakda — markerlarni yopmaydi
+  // Past (ixcham) xaritada: yorliq çiziq ustida emas, burçakda — markerlarni yopmaydi
   routeFixed: (dist, time) => `<div class="drm-eta drm-eta--row"><span class="drm-eta__pill">${CAR}<b>${esc(dist)}</b>${time ? `<i>·</i><span>${esc(time)}</span>` : ''}</span></div>`,
 };
 
-/** Haqiqiy avtomobil marshruti (Yandex Router). Muvaffaqiyatsiz bo'lsa — xato (zaxira chiziq YO'Q). */
+/** Haqiqiy avtomobil marşruti (Yandex Router). Muvaffaqiyatsiz bŏlsa — xato (zaxira çiziq YŎQ). */
 async function buildRoute(ymaps, from, to) {
   const r = await ymaps.route([from, to], { routingMode: 'auto', multiRoute: false, mapStateAutoApply: false });
   const points = [];
@@ -59,10 +59,10 @@ async function buildRoute(ymaps, from, to) {
 
 /**
  * @param restaurants  [{ id, name, lat, lng }]
- * @param destination  { lat, lng, label }   — yetkazish manzili (saqlangan)
+ * @param destination  { lat, lng, label }   — yetkaziş manzili (saqlangan)
  * @param me           { lat, lng, accuracy } | null — joriy GPS
  * @param onRoute      (info | null) => void — { meters, seconds } (eng uzoq restorandan) yoki null
- * @param onLocate     () => void — "joylashuvim" tugmasi (GPS ni qayta so'rash)
+ * @param onLocate     () => void — "joylaşuvim" tugmasi (GPS ni qayta sŏraş)
  */
 export function DeliveryRouteMap({ restaurants = [], destination, me = null, onRoute, onLocate }) {
   const t = useT();
@@ -85,7 +85,7 @@ export function DeliveryRouteMap({ restaurants = [], destination, me = null, onR
   modeRef.current = mode;
   routeRef.current = route.state;
 
-  /* Internet qaytganda — xarita yoki marshrut yuklanmagan bo'lsa O'ZI qayta urinadi (mijoz bosmasa ham) */
+  /* Internet qaytganda — xarita yoki marşrut yuklanmagan bŏlsa ŎZI qayta urinadi (mijoz bosmasa ham) */
   useEffect(() => {
     const back = () => {
       if (modeRef.current === 'failed') setAttempt((n) => n + 1);
@@ -135,9 +135,9 @@ export function DeliveryRouteMap({ restaurants = [], destination, me = null, onR
 
   const lastFit = useRef('');
   /*
-   * Ko'rinish chegarasi: manzil, restoran(lar), HAQIQIY marshrut va (yaqin bo'lsa) mijozning GPS nuqtasi.
-   * Zaxira (zoomMargin) xarita o'lchamiga mos: kichik xaritada ham markerlar va yozuvlar kesilmaydi.
-   * force=false bo'lsa — chegara o'zgarmagan bo'lsa qayta chizmaydi (GPS har yangilanganda xarita "sakramasin").
+   * Kŏriniş çegarasi: manzil, restoran(lar), HAQIQIY marşrut va (yaqin bŏlsa) mijozniñ GPS nuqtasi.
+   * Zaxira (zoomMargin) xarita ŏlçamiga mos: kiçik xaritada ham markerlar va yozuvlar kesilmaydi.
+   * force=false bŏlsa — çegara ŏzgarmagan bŏlsa qayta çizmaydi (GPS har yañilañanda xarita "sakramasin").
    */
   const fit = useCallback((force = true) => {
     const s = st.current; if (!s) return;
@@ -160,7 +160,7 @@ export function DeliveryRouteMap({ restaurants = [], destination, me = null, onR
   const fitRef = useRef(fit);
   fitRef.current = fit;
 
-  /* Xarita o'lchami o'zgarsa (klaviatura, pastdagi blok balandligi, burilish) — qayta moslash */
+  /* Xarita ŏlçami ŏzgarsa (klaviatura, pastdagi blok balandligi, buriliş) — qayta moslaş */
   useEffect(() => {
     if (mode !== 'ready' || !boxRef.current || typeof ResizeObserver === 'undefined') return undefined;
     let timer = null;
@@ -174,7 +174,7 @@ export function DeliveryRouteMap({ restaurants = [], destination, me = null, onR
     return () => { clearTimeout(timer); ro.disconnect(); };
   }, [mode]);
 
-  /* Restoran va manzil markerlari + HAQIQIY marshrut */
+  /* Restoran va manzil markerlari + HAQIQIY marşrut */
   useEffect(() => {
     if (mode !== 'ready' || !st.current) return undefined;
     const s = st.current;
@@ -198,7 +198,7 @@ export function DeliveryRouteMap({ restaurants = [], destination, me = null, onR
         });
         s.map.geoObjects.add(obj); s.lines.push({ obj, points: g.points });
       });
-      // Yetkazish vaqtini eng uzoq yo'l belgilaydi (bitta kuryer hammasini olib keladi)
+      // Yetkaziş vaqtini eñ uzoq yŏl belgilaydi (bitta kuryer hammasini olib keladi)
       const main = good.reduce((a, b) => (b.meters > a.meters ? b : a));
       const mid = main.points[Math.floor(main.points.length / 2)];
       const mins = main.seconds != null ? Math.max(1, Math.round(main.seconds / 60)) : null;
@@ -213,7 +213,7 @@ export function DeliveryRouteMap({ restaurants = [], destination, me = null, onR
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode, restKey, destKey, destination?.label, routeAttempt]);
 
-  /* Marshrut yorlig'i: oddiy xaritada chiziq ustida (maket), past xaritada burchakdagi qatorda */
+  /* Marşrut yorliği: oddiy xaritada çiziq ustida (maket), past xaritada burçakdagi qatorda */
   useEffect(() => {
     if (mode !== 'ready' || !st.current) return;
     if (route.state === 'ok' && !compact && route.mid) put('eta', route.mid, markup.route(route.distText, route.timeText), 40, 30);
@@ -221,7 +221,7 @@ export function DeliveryRouteMap({ restaurants = [], destination, me = null, onR
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode, route, compact]);
 
-  /* Joriy GPS — ko'k nuqta va aniqlik doirasi */
+  /* Joriy GPS — kŏk nuqta va aniqlik doirasi */
   useEffect(() => {
     if (mode !== 'ready' || !st.current) return;
     const s = st.current;

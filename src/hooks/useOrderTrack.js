@@ -4,13 +4,13 @@ import { getSocket, trackOrder } from '@/lib/socket';
 
 /*
  * ═══ BUYURTMA KUZATUVI — haqiqiy ma'lumot ═══
- * GET /orders/:id/track (server: services/orderTrack.js) — vaqt chizig'i, ETA, kuryer,
- * jonli joylashuv. Yangilanish:
- *   • soket 'order:status' / 'order:courier' kelsa — darhol qayta olinadi (3 s ichida bir martadan ko'p emas);
- *   • bundan tashqari so'rov: yo'lda — 8 s, boshqa faol holat — 20 s (soket uzilsa ham to'g'ri qoladi);
- *   • sahifa yashirin (boshqa tab/ilova fonda) bo'lsa — to'xtaydi, qaytganda darhol yangilanadi.
+ * GET /orders/:id/track (server: services/orderTrack.js) — vaqt çiziği, ETA, kuryer,
+ * jonli joylashuv. Yañilaniş:
+ *   • soket 'order:status' / 'order:courier' kelsa — darhol qayta olinadi (3 s içida bir martadan kŏp emas);
+ *   • bundan taşqari sŏrov: yŏlda — 8 s, boşqa faol holat — 20 s (soket uzilsa ham tŏğri qoladi);
+ *   • sahifa yaşirin (boshqa tab/ilova fonda) bŏlsa — tŏxtaydi, qaytganda darhol yangilanadi.
  *   • ETA "daqiqa" mijoz tomonida SERVER ETA VAQTIDAN (eta.at) hisoblanadi — har daqiqa
- *     so'rovsiz kamayib boradi (soxta hisoblagich emas: server bergan aniq vaqtga qarab).
+ *     sŏrovsiz kamayib boradi (soxta hisoblagiç emas: server bergan aniq vaqtga qarab).
  */
 const POLL_DELIVERING_MS = 8_000;
 const POLL_ACTIVE_MS = 20_000;
@@ -20,7 +20,7 @@ export function useOrderTrack(orderId) {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [now, setNow] = useState(() => Date.now());
-  // Soat farqi (mijoz − server): javob kelgan paytda BIR marta hisoblanadi (keyin o'zgarmaydi)
+  // Soat farqi (mijoz − server): javob kelgan paytda BIR marta hisoblanadi (keyin ŏzgarmaydi)
   const [skew, setSkew] = useState(0);
   const last = useRef(0);
   const inflight = useRef(false);
@@ -48,7 +48,7 @@ export function useOrderTrack(orderId) {
     return () => { alive.current = false; };
   }, [orderId, load]);
 
-  // Soket: holat yoki kuryer o'zgarsa darhol
+  // Soket: holat yoki kuryer ŏzgarsa darhol
   useEffect(() => {
     if (!orderId) return undefined;
     const socket = getSocket();

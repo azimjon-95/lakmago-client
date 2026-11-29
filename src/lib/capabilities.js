@@ -5,9 +5,9 @@ import { API_BASE } from '@/api';
 /*
  * ═══ ILOVA IMKONIYATLARI (serverdan) ═══
  *
- * Yangi imkoniyatlar (hisobni o'chirish) FAQAT server `GET /app/capabilities` da ochiq aytgandagina
- * ko'rsatiladi. ESKI server bu yo'lni bilmaydi (404 / HTML) — hammasi YASHIRIN qoladi: frontend serverdan oldin
- * chiqarilsa ham haqiqiy mijozlarga hech narsa o'zgarmaydi.
+ * Yañi imkoniyatlar (hisobni ŏçiriş) FAQAT server `GET /app/capabilities` da oçiq aytgandagina
+ * kŏrsatiladi. ESKI server bu yŏlni bilmaydi (404 / HTML) — hammasi YAŞIRIN qoladi: frontend serverdan oldin
+ * çiqarilsa ham haqiqiy mijozlarga heç narsa ŏzgarmaydi.
  */
 const NONE = { accountDeletion: false };
 let pending = null;
@@ -23,7 +23,7 @@ export function loadCapabilities(force = false) {
       const j = await res.json().catch(() => null);          // SPA zaxira sahifasi (HTML) — JSON emas
       return { accountDeletion: j?.accountDeletion === true };
     } catch {
-      pending = null;                                        // tarmoq xatosi — keyingi safar qayta urinadi
+      pending = null;                                        // tarmoq xatosi — keyiñi safar qayta urinadi
       return { ...NONE };
     } finally { clearTimeout(timer); }
   })();

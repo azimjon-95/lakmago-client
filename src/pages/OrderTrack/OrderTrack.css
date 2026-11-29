@@ -1,4 +1,4 @@
-/* ═══ Buyurtma kuzatuvi — Yandex Go uslubi (390 pt kenglik bo'yicha o'lchangan) ═══ */
+/* ═══ Buyurtma kuzatuvi — Yandex Go uslubi (390 pt keñlik bŏyiça ŏlçañan) ═══ */
 .ot-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 32px; min-height: 100dvh; }
 
 .ot {
@@ -30,13 +30,13 @@
   font-size: 12.5px; font-weight: 600; line-height: 1.15; color: #111;
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.14);
 }
-/* Restoran: to'q sariq doira (tort) + yer nuqtasi */
+/* Restoran: tŏq sariq doira (tort) + yer nuqtasi */
 .tm-rest { position: absolute; left: 0; top: 0; }
 .tm-rest__halo { position: absolute; width: 62px; height: 62px; left: -31px; top: -82px; border-radius: 50%; background: rgba(255, 106, 19, 0.16); }
 .tm-rest__core { position: absolute; width: 40px; height: 40px; left: -20px; top: -71px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(150deg, #FF8A3D, #FF6A13); box-shadow: 0 6px 14px -4px rgba(255, 106, 19, 0.65); }
 .tm-rest__stem { position: absolute; width: 12px; height: 12px; left: -6px; top: -6px; border-radius: 50%; background: #fff; border: 3px solid #FF6A13; box-shadow: 0 0 0 7px rgba(255, 106, 19, 0.15); }
 .tm-chip--rest { left: 26px; top: -44px; }
-/* Kuryer: oq doira ichida skuter, pulsatsiya, oq kartochka */
+/* Kuryer: oq doira içida skuter, pulsatsiya, oq kartoçka */
 .tm-cour__halo { position: absolute; width: 60px; height: 60px; left: -30px; top: -30px; border-radius: 50%; background: rgba(255, 106, 19, 0.22); animation: tm-pulse 1.8s ease-out infinite; }
 .tm-cour__core { position: absolute; width: 42px; height: 42px; left: -21px; top: -21px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 2.5px solid #FF6A13; box-shadow: 0 6px 14px -4px rgba(0, 0, 0, 0.35); }
 .tm-chip--cour { left: 30px; top: -30px; padding: 8px 14px 8px 9px; border-radius: 16px; gap: 8px; }
@@ -44,7 +44,7 @@
 .tm-chip__txt { display: flex; flex-direction: column; gap: 2px; }
 .tm-chip__txt b { font-weight: 700; font-size: 12.5px; }
 .tm-chip__txt small { font-weight: 500; font-size: 12px; color: #55554F; }
-/* Mijoz: ko'k nuqta, aniqlik doirasi */
+/* Mijoz: kŏk nuqta, aniqlik doirasi */
 .tm-me__halo { position: absolute; width: 92px; height: 92px; left: -46px; top: -46px; border-radius: 50%; background: rgba(37, 99, 235, 0.12); border: 1px solid rgba(37, 99, 235, 0.22); }
 .tm-me__dot { position: absolute; width: 18px; height: 18px; left: -9px; top: -9px; border-radius: 50%; background: #2563EB; border: 3.5px solid #fff; box-shadow: 0 2px 8px rgba(37, 99, 235, 0.6); }
 .tm-chip--me { left: 18px; top: 4px; color: #1D4ED8; }
@@ -92,7 +92,7 @@
 .ot-route { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 999px; background: #fff; font-weight: 600; font-size: 13.5px; color: #2563EB; box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.25); }
 
 /* ── Pastki varaq ── */
-.ot-sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; height: auto; max-height: 54vh; /* kontentga qarab — bo'sh joy xaritaga qoladi */ display: flex; flex-direction: column; background: #fff; border-radius: 22px 22px 0 0; box-shadow: 0 -8px 26px rgba(0, 0, 0, 0.1); transition: height 260ms ease; }
+.ot-sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; height: auto; max-height: 54vh; /* kontentga qarab — bŏş joy xaritaga qoladi */ display: flex; flex-direction: column; background: #fff; border-radius: 22px 22px 0 0; box-shadow: 0 -8px 26px rgba(0, 0, 0, 0.1); transition: height 260ms ease; }
 .ot-sheet.is-full { max-height: 86dvh; }
 .ot-sheet__grip { flex: none; height: 20px; display: grid; place-items: center; }
 .ot-sheet__grip span { width: 36px; height: 4px; border-radius: 999px; background: #D5D5D0; }
@@ -149,7 +149,7 @@
 .ot-actions__sec { flex: 1; min-width: 0; background: #E8F8EE; color: #0F7A3C; box-shadow: 0 6px 16px -10px rgba(34, 177, 90, 0.7); }
 .ot-actions__sec svg { stroke: #0F7A3C; }
 .ot-actions__pri { flex: 1.35; background: linear-gradient(150deg, #FF8A3D, #FF6A13); color: #fff; box-shadow: 0 8px 18px -10px rgba(255, 106, 19, 0.8); }
-/* Yashil — chiroyli, yorqin: "Savol berish" doim faol, asosiy yashil tugma */
+/* Yaşil — çiroyli, yorqin: "Savol beriş" doim faol, asosiy yaşil tugma */
 .ot-actions__sec { background: linear-gradient(150deg, #3DDC84, #14B45C); color: #fff; box-shadow: 0 10px 22px -10px rgba(20, 180, 92, 0.85), inset 0 1px 0 rgba(255,255,255,.35); }
 .ot-actions__sec svg { stroke: #fff; }
 .ot-actions__sec:active, .ot-actions__pri:active { transform: scale(0.98); }
@@ -157,7 +157,7 @@
 .ot-actions__pri.is-off svg { stroke: #A3A39D; }
 .ot-hint { margin: 0 16px 6px; padding: 9px 12px; border-radius: 12px; background: #FFF4E5; color: #8A4B00; font-size: 12px; line-height: 1.35; text-align: center; animation: ot-in 180ms ease-out; }
 @keyframes ot-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-/* Xarita ustidagi yozuvlar o'qilishi uchun yuqorida oq tuman (joy egallamaydi) */
+/* Xarita ustidagi yozuvlar ŏqilişi uçun yuqorida oq tuman (joy egallamaydi) */
 .ot-fade { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--ot-top) + 120px); z-index: 2; pointer-events: none; background: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.6) 55%, rgba(255,255,255,0) 100%); }
 
 .ot-skel i { display: block; height: 60px; margin-bottom: 10px; border-radius: 16px; background: linear-gradient(110deg, #F0F0EC 30%, #F8F8F5 50%, #F0F0EC 70%); background-size: 200% 100%; animation: ot-sk 1.2s linear infinite; }
@@ -167,7 +167,7 @@
 @media (max-width: 360px) { .ot-step__label { font-size: 9.5px; } .ot-actions__sec, .ot-actions__pri { font-size: 12.5px; } }
 @media (prefers-reduced-motion: reduce) { .tm-cour__halo, .ot-live__badge svg, .ot-skel i { animation: none; } .ot-sheet { transition: none; } }
 
-/* "Qabul qildingizmi?" — 1 soatdan keyin pastda ikkita tugma */
+/* "Qabul qildiñizmi?" — 1 soatdan keyin pastda ikkita tugma */
 .ot-got { margin: 0 16px 8px; padding: 10px; border-radius: 18px; background: #F1FBF5; border: 1px solid #BFE9CF; animation: ot-in 220ms ease-out; }
 .ot-got__q { font-size: 13px; font-weight: 700; color: #11643A; text-align: center; margin-bottom: 8px; }
 .ot-got__btns { display: flex; gap: 8px; }
@@ -176,7 +176,7 @@
 .ot-got__wait { background: #FFF3DF; color: #7A4B00; border: 1px solid #F6D9A8; }
 .ot-got__yes:disabled, .ot-got__wait:disabled { opacity: 0.6; }
 
-/* Qo'ng'iroq oynasi (Mini App'da tel: ochilmasa) */
+/* Qŏnğiroq oynasi (Mini App'da tel: oçilmasa) */
 .ot-call { position: absolute; inset: 0; z-index: 8; display: flex; align-items: flex-end; background: rgba(0, 0, 0, 0.42); animation: ot-fade 160ms ease-out; }
 @keyframes ot-fade { from { opacity: 0; } to { opacity: 1; } }
 .ot-call__panel { position: relative; width: 100%; padding: 22px 18px calc(var(--ot-bottom) + 18px); border-radius: 26px 26px 0 0; background: #fff; text-align: center; box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.18); animation: ot-up 240ms cubic-bezier(.2, .9, .3, 1); }

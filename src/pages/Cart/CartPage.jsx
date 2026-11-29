@@ -40,66 +40,66 @@ import { CARD_PAYMENT_ENABLED, filterCardProviders } from '@/config/features';
 
 
 /*
- * To'lov provayderi -> ko'rsatiladigan nom.
+ * Tŏlov provayderi -> kŏrsatiladigan nom.
  *
- * BITTA JOYDA: buyurtma tarixida ("Click orqali to'landi") va
- * savatdagi tanlash tugmalarida BIR XIL nom ishlatiladi. Ilgari
- * ikkalasi alohida, mos kelmasligi mumkin bo'lgan lug'at edi.
- * Paynet qo'shilganda faqat SHU YERGA bitta qator qo'shiladi.
+ * BITTA JOYDA: buyurtma tarixida ("Click orqali tŏlandi") va
+ * savatdagi tanlaş tugmalarida BIR XIL nom ishlatiladi. Ilgari
+ * ikkalasi alohida, mos kelmasligi mumkin bŏlgan luğat edi.
+ * Paynet qŏşilganda faqat ŞU YERGA bitta qator qŏshiladi.
  */
 const PROVIDER_LABEL = { payme: 'Payme', click: 'Click', paynet: 'Paynet' };
 
 /*
- * To'lov sahifasini ochish — ZAXIRA YO'L BILAN.
+ * Tŏlov sahifasini oçiş — ZAXIRA YŎL BILAN.
  *
- * MUAMMO (real qurilmada aniqlangan): "Ha, yuborish" bosilganda
- * buyurtma YARATILARDI va to'lov havolasi OLINARDI (server xatosi
- * yo'q — hech qanday ogohlantirish chiqmasdi), lekin Click sahifasi
- * OCHILMASDI. Tugma shunchaki oddiy holatiga qaytardi.
+ * MUAMMO (real qurilmada aniqlañan): "Ha, yuboriş" bosilganda
+ * buyurtma YARATILARDI va tŏlov havolasi OLINARDI (server xatosi
+ * yŏq — heç qanday ogohlantiriş çiqmasdi), lekin Click sahifasi
+ * OCHILMASDI. Tugma şunçaki oddiy holatiga qaytardi.
  *
- * SABAB: tg.openLink() foydalanuvchi bosishidan KEYIN, `await`
- * tugagach chaqiriladi — ya'ni brauzer nuqtai nazaridan bu endi
- * "foydalanuvchi harakati" (user gesture) doirasida emas. iOS
- * WKWebView bunday chaqiruvlarni jimgina bloklaydi: xato ham
+ * SABAB: tg.openLink() foydalanuvçi bosişidan KEYIN, `await`
+ * tugagaç çaqiriladi — ya'ni brauzer nuqtai nazaridan bu endi
+ * "foydalanuvçi harakati" (user gesture) doirasida emas. iOS
+ * WKWebView bunday çaqiruvlarni jimgina bloklaydi: xato ham
  * bermaydi, hodisa ham yubormaydi.
  *
- * YECHIM: openLink chaqiriladi, so'ng 1 soniya kutiladi. Agar
- * ilova hamon ko'rinib tursa (ya'ni hech qayerga o'tilmagan),
- * o'sha oynaning o'zini to'lov manziliga yo'naltiramiz —
+ * YEÇIM: openLink çaqiriladi, sŏng 1 soniya kutiladi. Agar
+ * ilova hamon kŏrinib tursa (ya'ni heç qayerga ŏtilmagan),
+ * ŏşa oynaniñ ŏzini tŏlov manziliga yŏnaltiramiz —
  * location.href user gesture talab qilmaydi, u har doim ishlaydi.
  *
- * Savat yo'qolmaydi: u localStorage'da saqlanadi va orderId
- * savePendingPayment() orqali yozib qo'yilgan, shuning uchun
- * Click'dan qaytgach holat avtomatik tekshiriladi.
+ * Savat yŏqolmaydi: u localStorage'da saqlanadi va orderId
+ * savePendingPayment() orqali yozib qŏyilgan, şuniñ uçun
+ * Click'dan qaytgaç holat avtomatik tekshiriladi.
  */
 /*
- * To'lov sahifasini ochish.
+ * Tŏlov sahifasini ochish.
  *
- * ═══ BU FUNKSIYA FAQAT FOYDALANUVCHI BOSISHI ICHIDA CHAQIRILADI ═══
+ * ═══ BU FUNKSIYA FAQAT FOYDALANUVÇI BOSIŞI IÇIDA ÇAQIRILADI ═══
  *
- * Sabab: iOS WKWebView `openLink` kabi chaqiruvlarni faqat
- * foydalanuvchi harakati (tap) doirasida bajaradi. Ilgari u
- * `await api.getPaymentLink()` tugagach chaqirilardi — bosish
- * konteksti allaqachon yopilgan bo'lardi va iOS chaqiruvni
- * JIMGINA bloklardi. Shuning uchun zaxira sifatida
- * `location.href` ishlatilardi, u esa Mini App'ning O'ZINI
- * Click sahifasiga almashtirib yuborardi:
- *   • orqaga qaytish tugmasi yo'qolardi
- *   • Click sahifasi to'liq ekranga chizilib, sarlavhasi
+ * Sabab: iOS WKWebView `openLink` kabi çaqiruvlarni faqat
+ * foydalanuvçi harakati (tap) doirasida bajaradi. Ilgari u
+ * `await api.getPaymentLink()` tugagaç çaqirilardi — bosiş
+ * konteksti allaqaçon yopilgan bŏlardi va iOS çaqiruvni
+ * JIMGINA bloklardi. Şuniñ uçun zaxira sifatida
+ * `location.href` işlatilardi, u esa Mini App'niñ ŎZINI
+ * Click sahifasiga almaştirib yuborardi:
+ *   • orqaga qaytiş tugmasi yŏqolardi
+ *   • Click sahifasi tŏliq ekraña çizilib, sarlavhasi
  *     Telegram tugmalari ostiga kirib ketardi
  *
- * ENDI: havola oldindan olinadi, mijozga tugma ko'rsatiladi va
- * u BOSGANDA shu funksiya ishlaydi. Chaqiruv haqiqiy bosish
- * ichida bo'lgani uchun `openLink` ishonchli ishlaydi —
- * Telegram Click'ni O'Z ichki brauzerida ochadi: to'g'ri
- * joylashuv, o'z sarlavhasi va orqaga/yopish tugmasi bilan.
+ * ENDI: havola oldindan olinadi, mijozga tugma kŏrsatiladi va
+ * u BOSGANDA şu funksiya ishlaydi. Çaqiruv haqiqiy bosiş
+ * içida bŏlgani uçun `openLink` işonçli işlaydi —
+ * Telegram Click'ni ŎZ içki brauzerida oçadi: tŏğri
+ * joylaşuv, ŏz sarlavhasi va orqaga/yopish tugmasi bilan.
  */
 function openPaymentUrl(url) {
   const tg = getTelegram();
   try {
     if (tg?.openLink) { tg.openLink(url); return; }
-  } catch { /* pastdagi zaxira ishlaydi */ }
-  // Telegram tashqarisida (oddiy brauzer) — yangi oyna
+  } catch { /* pastdagi zaxira işlaydi */ }
+  // Telegram taşqarisida (oddiy brauzer) — yañi oyna
   try {
     if (window.open(url, '_blank')) return;
   } catch { /* bloklangan */ }
@@ -115,19 +115,19 @@ export function CartPage() {
   const { ensureAuth, AuthGate } = useRequireAuth();
   const placeOrderRef = useRef(null);
   const { ensureSubscription, SubscriptionGate } = useRequireSubscription();
-  // Selectorlar alohida — useCart() to'liq obyekt qaytaradi va
-  // har store o'zgarishida qayta render bo'ladi.
+  // Selectorlar alohida — useCart() tŏliq obyekt qaytaradi va
+  // har store ŏzgarişida qayta render bŏladi.
   const items = useCart((s) => s.items);
   const addItem = useCart((s) => s.addItem);
   const decrement = useCart((s) => s.decrement);
   const removeItem = useCart((s) => s.removeItem);
-  // Buyurtma tasdiqlash modali — REACT HOOKLAR QOIDASI: bu yerda,
-  // pastdagi "savat bo'sh" erta return'idan OLDIN e'lon qilinishi
-  // SHART. Avval pastda edi — buyurtma yuborilgach savat
-  // tozalanib (items.length===0 bo'lib) komponent erta return'ga
-  // tushardi, lekin bu hook oldingi renderda chaqirilgan edi —
-  // "Rendered fewer hooks than expected" xatosi shu tufayli
-  // chiqardi. Endi barcha shart-sharoitlarda bir xil sonda
+  // Buyurtma tasdiqlaş modali — REACT HOOKLAR QOIDASI: bu yerda,
+  // pastdagi "savat bŏş" erta return'idan OLDIN e'lon qilinişi
+  // SHART. Avval pastda edi — buyurtma yuborilgaç savat
+  // tozalanib (items.length===0 bŏlib) komponent erta return'ga
+  // tuşardi, lekin bu hook oldiñi renderda çaqirilgan edi —
+  // "Rendered fewer hooks than expected" xatosi şu tufayli
+  // chiqardi. Endi barça shart-sharoitlarda bir xil sonda
   // hook chaqiriladi.
   const [showConfirm, setShowConfirm] = useState(false);
   const totalPrice = useCart((s) => s.totalPrice);
@@ -139,7 +139,7 @@ export function CartPage() {
   const addAddress = useUser((s) => s.addAddress);
   const setDefaultAddress = useUser((s) => s.setDefaultAddress);
   const updateAddress = useUser((s) => s.updateAddress);
-  // Bir martalik "Hozirgi joyim" manzili: xotirada, FAQAT shu buyurtma uchun (lib/oneTimeAddress.js). Saqlangan manzillarga aralashmaydi.
+  // Bir martalik "Hozirgi joyim" manzili: xotirada, FAQAT şu buyurtma uçun (lib/oneTimeAddress.js). Saqlañan manzillarga aralashmaydi.
   const oneTimeAddress = useOneTimeAddress((s) => s.address);
   const setOneTime = useOneTimeAddress((s) => s.set);
   const clearOneTime = useOneTimeAddress((s) => s.clear);
@@ -147,44 +147,44 @@ export function CartPage() {
   const setLastPaymentMethod = useUser((s) => s.setLastPaymentMethod);
   const placeOrder = useOrders((s) => s.placeOrder);
 
-  // Yetkazish narxi — masofaga qarab serverda hisoblanadi
+  // Yetkaziş narxi — masofaga qarab serverda hisoblanadi
   const [quotes, setQuotes] = useState({});
   const [quoteLoading, setQuoteLoading] = useState(false);
-  // Narx QAYSI manzil+savat uchun hisoblangani — manzil almashganda eski narx
-  // "yangi" deb ko'rsatilmasin (tasdiqlash qadami shunga qarab tugmani bloklaydi)
+  // Narx QAYSI manzil+savat uçun hisoblañani — manzil almaşganda eski narx
+  // "yañi" deb kŏrsatilmasin (tasdiqlash qadami şuña qarab tugmani bloklaydi)
   const [quotesKey, setQuotesKey] = useState('');
   const [showAddressEdit, setShowAddressEdit] = useState(false);
 
-  // Yopilgan restoran taomlari savatdan avtomatik chiqadi
+  // Yopilgan restoran taomlari savatdan avtomatik çiqadi
   const [removedNote, setRemovedNote] = useState(null);
 
   useCartCleanup((name) => {
-    setRemovedNote(`${name} yopilgani uchun taomlari savatdan olib tashlandi`);
+    setRemovedNote(`${name} yopilgani uçun taomlari savatdan olib taşlandi`);
     setTimeout(() => setRemovedNote(null), 6000);
   });
 
-  // Manzil yoki savat o'zgarganda yetkazish narxi qayta so'raladi.
+  // Manzil yoki savat ŏzgarganda yetkaziş narxi qayta sŏraladi.
   // Effekt selectedAddress e'lon qilingandan KEYIN turadi —
-  // pastga qarang. (Bog'liqlik massivi render paytida
-  // hisoblanadi, shuning uchun tartib muhim.)
+  // pastga qarang. (Boğliqlik massivi render paytida
+  // hisoblanadi, şuniñ uçun tartib muhim.)
 
-  // Sahifa ochilganda tepadan boshlanadi.
-  // Aks holda oldingi sahifadagi scroll holati saqlanib qoladi.
+  // Sahifa oçilganda tepadan boshlanadi.
+  // Aks holda oldiñi sahifadagi scroll holati saqlanib qoladi.
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
-    // Ichki scroll konteyner bo'lsa uni ham
+    // Içki scroll konteyner bŏlsa uni ham
     document.querySelector('.cart-scroll')?.scrollTo({ top: 0 });
   }, []);
 
   /*
-   * ═══ KUTILAYOTGAN TO'LOVNI TEKSHIRISH ═══
+   * ═══ KUTILAYOTGAN TŎLOVNI TEKŞIRIŞ ═══
    *
-   * null        — kutilayotgan to'lov yo'q, savat oddiy holatda
-   * 'checking'  — serverdan javob kutilmoqda
-   * { unpaid }  — tekshirildi, HALI TO'LANMAGAN (mijoz Click'dan
-   *               to'lamasdan qaytgan bo'lishi mumkin)
+   * null        — kutilayotgan tŏlov yŏq, savat oddiy holatda
+   * 'checkinğ  — serverdan javob kutilmoqda
+   * { unpaid }  — tekşirildi, HALI TŎLANMAGAN (mijoz Click'dan
+   *               tŏlamasdan qaytgan bŏlişi mumkin)
    *
-   * Tekshirish IKKI holatda ishga tushadi: sahifa ochilganda
+   * Tekşiriş IKKI holatda işga tuşadi: sahifa oçilganda
    * (mount) VA mijoz Telegram WebApp'ga qaytganda
    * (visibilitychange/focus) — aynan Click'dan qaytgan payt shu.
    */
@@ -194,16 +194,16 @@ export function CartPage() {
     let cancelled = false;
 
     /*
-     * BARCHA kutilayotgan to'lovlar tekshiriladi, bittasi emas.
+     * BARÇA kutilayotgan tŏlovlar tekşiriladi, bittasi emas.
      *
-     * Mijoz to'lovni boshlab, to'lamasdan qaytib, yana boshlashi
-     * mumkin — o'shanda ikkita 'awaiting_payment' buyurtma bo'ladi.
-     * Ilgari faqat oxirgisi saqlanardi va birinchisi "ko'rinmas"
-     * bo'lib qolardi: mijoz o'sha eski havola orqali to'lasa,
+     * Mijoz tŏlovni boşlab, tŏlamasdan qaytib, yana boşlaşi
+     * mumkin — ŏşanda ikkita 'awaiting_payment' buyurtma bŏladi.
+     * Ilgari faqat oxirgisi saqlanardi va birinçisi "kŏrinmas"
+     * bŏlib qolardi: mijoz ŏşa eski havola orqali tŏlasa,
      * ilova buni sezmasdi va savat tozalanmasdi.
      *
-     * Endi: agar ULARDAN BIRORTASI to'langan bo'lsa, savat
-     * tozalanadi va kuzatuv sahifasiga o'tiladi.
+     * Endi: agar ULARDAN BIRORTASI tŏlañan bŏlsa, savat
+     * tozalanadi va kuzatuv sahifasiga ŏtiladi.
      */
     async function check() {
       const pendings = getPendingPayments();
@@ -221,13 +221,13 @@ export function CartPage() {
 
         const known = orders.filter(Boolean);
         if (!known.length) {
-          // Hech biriga javob kelmadi — tarmoq muammosi.
-          // Yozuvlar SAQLANADI, keyingi tekshiruvda qayta urinamiz.
+          // Heç biriga javob kelmadi — tarmoq muammosi.
+          // Yozuvlar SAQLANADI, keyiñi tekşiruvda qayta urinamiz.
           setPendingCheck(null);
           return;
         }
 
-        // Bekor bo'lganlarni ro'yxatdan chiqaramiz
+        // Bekor bŏlganlarni rŏyxatdan çiqaramiz
         known
           .filter(({ order }) => order.status === 'cancelled')
           .forEach(({ pending }) => clearPendingPayment(pending.orderId));
@@ -237,14 +237,14 @@ export function CartPage() {
 
         if (paid) {
           /*
-           * PUL YECHILDI — endi va FAQAT endi savat tozalanadi
+           * PUL YEÇILDI — endi va FAQAT endi savat tozalanadi
            * va buyurtma faol qilinadi. loadActive() serverdan
            * HAQIQIY holatni oladi (Order.status), ya'ni
            * "Qabul qilindi" endi rost gap — restoran buyurtmani
-           * chindan ham ko'rmoqda.
+           * çindan ham kŏrmoqda.
            *
-           * Qolgan to'lanmagan yozuvlar ham tozalanadi: savat
-           * allaqachon bo'shagani uchun ular endi ma'nosiz.
+           * Qolgan tŏlanmagan yozuvlar ham tozalanadi: savat
+           * allaqaçon bŏşagani uçun ular endi ma'nosiz.
            */
           clearPendingPayment();
           useCart.getState().clear();
@@ -256,15 +256,15 @@ export function CartPage() {
           return;
         }
 
-        // Hali hech biri to'lanmagan — mijoz to'lamagan yoki
+        // Hali heç biri tŏlanmagan — mijoz tŏlamagan yoki
         // Click sahifasini yopib yuborgan. Savat TEGILMAYDI.
         const waiting = known.find(({ order }) => order.status === 'awaiting_payment');
         setPendingCheck(waiting
           ? { unpaid: true, orderId: waiting.pending.orderId, provider: waiting.pending.provider }
           : null);
       } catch {
-        // Kutilmagan xato — keyingi tekshiruvda qayta urinamiz,
-        // hozircha jim turamiz (savat baribir tegilmagan).
+        // Kutilmagan xato — keyiñi tekşiruvda qayta urinamiz,
+        // hozirça jim turamiz (savat baribir tegilmagan).
         if (!cancelled) setPendingCheck(null);
       }
     }
@@ -285,35 +285,35 @@ export function CartPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  /** Eski to'lanmagan buyurtma uchun havolani qayta ochish. */
+  /** Eski tŏlanmagan buyurtma uçun havolani qayta ochish. */
   const retryPendingPayment = async () => {
     if (!pendingCheck?.orderId || retrying) return;
     haptic();
     setRetrying(true);
     try {
       /*
-       * Provayder AYNAN to'lov boshlangandagisi bo'lishi shart.
-       * Ilgari bu yerda lastPaymentMethod ishlatilardi — mijoz
-       * shu orada "Naqd" ga o'tgan bo'lsa, server provider=cash
-       * uchun 400 qaytarardi.
+       * Provayder AYNAN tŏlov boşlañandagisi bŏlişi shart.
+       * Ilgari bu yerda lastPaymentMethod işlatilardi — mijoz
+       * şu orada "Naqd" ga ŏtgan bŏlsa, server provider=cash
+       * uçun 400 qaytarardi.
        */
       const provider = pendingCheck.provider || lastPaymentMethod;
       const { url } = await api.getPaymentLink(pendingCheck.orderId, provider);
-      // To'g'ridan-to'g'ri ochilmaydi — mijoz o'zi bosadi
+      // Tŏğridan-tŏğri oçilmaydi — mijoz ŏzi bosadi
       setPayUrl(url);
     } catch (e) {
-      alert(e.message || 'To‘lov havolasini olib bo‘lmadi');
+      alert(e.message || 'Tŏlov havolasini olib bŏlmadi');
     } finally {
       setRetrying(false);
     }
   };
 
   /*
-   * Eski to'lovdan voz kechish — savat allaqachon saqlangan,
-   * mijoz darhol yangi buyurtma bera oladi. Serverdagi eski
-   * 'awaiting_payment' yozuv shunchaki "osilib" qoladi — hech
-   * qachon hech kimga ko'rinmaydi va hech qanday pul harakati
-   * bo'lmagani uchun zarari yo'q.
+   * Eski tŏlovdan voz keçiş — savat allaqaçon saqlañan,
+   * mijoz darhol yañi buyurtma bera oladi. Serverdagi eski
+   * 'awaiting_payment' yozuv şunçaki "osilib" qoladi — heç
+   * qaçon heç kimga kŏrinmaydi va heç qanday pul harakati
+   * bŏlmagani uçun zarari yŏq.
    */
   const dismissPendingPayment = () => {
     haptic();
@@ -322,18 +322,18 @@ export function CartPage() {
   };
 
   // Guruhlar memolanadi — restaurantGroups() har chaqirilganda
-  // YANGI massiv qaytaradi, memosiz pastdagi useMemo'lar
-  // cheksiz qayta hisoblanardi.
+  // YAÑI massiv qaytaradi, memosiz pastdagi useMemŏlar
+  // çeksiz qayta hisoblanardi.
   const groups = useMemo(() => restaurantGroups(), [items, restaurantGroups]);
 
   /*
-   * Yetkazish xizmati mavjudmi — serverdan JONLI tekshiriladi.
+   * Yetkaziş xizmati mavjudmi — serverdan JONLI tekshiriladi.
    *
-   * Savatdagi `dish` obyektida bu ma'lumot bo'lmasligi mumkin
-   * (eski localStorage yozuvi), shuning uchun restoranlar
-   * ro'yxatidan olamiz. Savatdagi restoranlardan HECH BO'LMASA
-   * BITTASIDA yetkazish o'chirilgan bo'lsa — butun buyurtmani
-   * yetkazib bo'lmaydi (bitta kuryer hammasini olib keladi).
+   * Savatdagi `dish` obyektida bu ma'lumot bŏlmasligi mumkin
+   * (eski localStorage yozuvi), şuniñ uçun restoranlar
+   * rŏyxatidan olamiz. Savatdagi restoranlardan HEÇ BŎLMASA
+   * BITTASIDA yetkaziş ŏçirilgan bŏlsa — butun buyurtmani
+   * yetkazib bŏlmaydi (bitta kuryer hammasini olib keladi).
    */
   const { data: allRestaurants = [] } = useRestaurants();
   const deliveryOff = useMemo(() => {
@@ -347,9 +347,9 @@ export function CartPage() {
   const [paying, setPaying] = useState(false);
 
   /*
-   * Tayyor to'lov havolasi. Mavjud bo'lsa "To'lovga o'tish"
-   * oynasi ko'rsatiladi — havola mijozning o'z bosishi bilan
-   * ochilishi uchun (izohga qarang: openPaymentUrl).
+   * Tayyor tŏlov havolasi. Mavjud bŏlsa "Tŏlovga ŏtiş"
+   * oynasi kŏrsatiladi — havola mijozniñ ŏz bosişi bilan
+   * oçilişi uçun (izohga qarañ: openPaymentUrl).
    */
   const [payUrl, setPayUrl] = useState(null);
 
@@ -359,17 +359,17 @@ export function CartPage() {
   const [showAddressFlow, setShowAddressFlow] = useState(false);
   const [showOnceSheet, setShowOnceSheet] = useState(false);
 
-  // Yetkazish turi va vaqt
+  // Yetkaziş turi va vaqt
   const [fulfillment, setFulfillment] = useState('delivery'); // 'delivery' | 'pickup'
   const [timingMode, setTimingMode] = useState('asap');       // 'asap' | 'scheduled'
   const [scheduledFor, setScheduledFor] = useState(null);
   const isPickup = fulfillment === 'pickup';
 
   /*
-   * Yetkazish o'chirilgan bo'lsa — avtomatik "O'zim olib
-   * ketaman"ga o'tkazamiz. Foydalanuvchi tanlab qo'ygan bo'lsa
-   * ham: aks holda tugma bosib bo'lmaydigan holatda qolib,
-   * "nega buyurtma bermayapti" degan chalkashlik bo'lardi.
+   * Yetkaziş ŏçirilgan bŏlsa — avtomatik "Ŏzim olib
+   * ketaman"ga ŏtkazamiz. Foydalanuvçi tanlab qŏygan bŏlsa
+   * ham: aks holda tugma bosib bŏlmaydigan holatda qolib,
+   * "nega buyurtma bermayapti" degan çalkaşlik bŏlardi.
    */
   useEffect(() => {
     if (deliveryOff && fulfillment === 'delivery') {
@@ -382,28 +382,28 @@ export function CartPage() {
   const [paymentMethod, setPaymentMethod] = useState(lastPaymentMethod);
 
   /*
-   * ═══ TO'LOV PROVAYDERLARI — DINAMIK RO'YXAT ═══
+   * ═══ TŎLOV PROVAYDERLARI — DINAMIK RŎYXAT ═══
    *
    * ILGARI: faqat {payme, click} — ikkita nom KODGA QATTIQ
-   * YOZILGAN edi. Paynet qo'shilganda bu yerni ham, pastdagi
-   * tanlash tugmalarini ham qo'lda o'zgartirish kerak bo'lardi.
+   * YOZILGAN edi. Paynet qŏşilganda bu yerni ham, pastdagi
+   * tanlaş tugmalarini ham qŏlda ŏzgartiriş kerak bŏlardi.
    *
    * ENDI: server /payments/status.available orqali QANDAY
-   * provayder ulangan bo'lsa, o'shani qaytaradi — registry
-   * pattern (server: services/providers/index.js). Yangi
-   * shlyuz (Paynet, keyinroq boshqasi) qo'shilsa, u FAQAT
-   * serverda konfiguratsiya qilinishi bilan mijozga avtomatik
-   * chiqadi — bu faylni o'zgartirish shart emas.
+   * provayder ulañan bŏlsa, ŏşani qaytaradi — registry
+   * pattern (server: services/providers/index.js). Yañi
+   * şlyuz (Paynet, keyinroq boşqasi) qŏşilsa, u FAQAT
+   * serverda konfiguratsiya qilinişi bilan mijozga avtomatik
+   * çiqadi — bu faylni ŏzgartiriş şart emas.
    */
   const [providers, setProviders] = useState([]);
   const [providersLoaded, setProvidersLoaded] = useState(false);
   const onlineAvailable = providers.length > 0;
 
-  // Karta tanlanganda: birinchi mavjud provayder tanlanadi.
-  // Faqat BITTA provayder bo'lsa mijoz ortiqcha tanlov
-  // ko'rmaydi — to'g'ridan-to'g'ri o'shanga o'tadi.
+  // Karta tanlañanda: birinçi mavjud provayder tanlanadi.
+  // Faqat BITTA provayder bŏlsa mijoz ortiqça tanlov
+  // kŏrmaydi — tŏğridan-tŏğri ŏşaña ŏtadi.
   const pickCardProvider = () => {
-    if (!CARD_PAYMENT_ENABLED) return;   // vaqtincha o'chirilgan (config/features.js)
+    if (!CARD_PAYMENT_ENABLED) return;   // vaqtinça ŏçirilgan (config/features.js)
     haptic();
     if (providers.length > 0) setPaymentMethod(providers[0].name);
   };
@@ -411,20 +411,20 @@ export function CartPage() {
   /*
    * ═══ NAQD QABUL QILINADIMI ═══
    *
-   * Restoran naqdni o'chirgan bo'lsa, mijoz faqat karta orqali
-   * to'lay oladi. Savatda bir necha restoran bo'lsa — ulardan
-   * BITTASI ham naqdni o'chirgan bo'lsa, naqd ko'rsatilmaydi
-   * (aks holda buyurtmaning bir qismi serverda rad etilardi).
+   * Restoran naqdni ŏçirgan bŏlsa, mijoz faqat karta orqali
+   * tŏlay oladi. Savatda bir neça restoran bŏlsa — ulardan
+   * BITTASI ham naqdni ŏçirgan bŏlsa, naqd kŏrsatilmaydi
+   * (aks holda buyurtmaniñ bir qismi serverda rad etilardi).
    */
   /*
-   * XATO TUZATILDI: qiymat savatdagi NUSXADAN o'qilardi. Savatga
-   * taom restoran sozlamasi o'zgarishidan OLDIN solingan bo'lsa,
-   * nusxada eski qiymat turardi (yoki maydon umuman yo'q edi) —
-   * natijada admin naqdni o'chirgan bo'lsa ham mijozda "Naqd"
+   * XATO TUZATILDI: qiymat savatdagi NUSXADAN ŏqilardi. Savatga
+   * taom restoran sozlamasi ŏzgarişidan OLDIN soliñan bŏlsa,
+   * nusxada eski qiymat turardi (yoki maydon umuman yŏq edi) —
+   * natijada admin naqdni ŏçirgan bŏlsa ham mijozda "Naqd"
    * tugmasi aktiv qolaverardi.
    *
    * Endi avval JONLI ma'lumot (`freshRest` — serverdan olinadi),
-   * u hali kelmagan bo'lsa nusxa ishlatiladi.
+   * u hali kelmagan bŏlsa nusxa ishlatiladi.
    */
   const [freshRest, setFreshRest] = useState({});
 
@@ -435,8 +435,8 @@ export function CartPage() {
   });
 
   /*
-   * Admin naqd to'lovni o'chirgan mijoz (buyurtmadan voz kechgan): "Naqd" qulflangan,
-   * karta oldindan tanlanadi, "Naqd" bosilsa sababi ko'rsatiladi. Server ham tekshiradi.
+   * Admin naqd tŏlovni ŏçirgan mijoz (buyurtmadan voz keçgan): "Naqd" qulflañan,
+   * karta oldindan tanlanadi, "Naqd" bosilsa sababi kŏrsatiladi. Server ham tekshiradi.
    */
   const cashBlock = user?.cashDisabled?.active ? user.cashDisabled : null;
   const [cashLockedOpen, setCashLockedOpen] = useState(false);
@@ -448,26 +448,26 @@ export function CartPage() {
   const isCard = providers.some((p) => p.name === paymentMethod);
 
   /*
-   * ═══ TANLANGAN PROVAYDERNI HAQIQAT BILAN SOLISHTIRISH ═══
+   * ═══ TANLAÑAN PROVAYDERNI HAQIQAT BILAN SOLIŞTIRIŞ ═══
    *
    * MUAMMO (real qurilmada kuzatilgan): mijoz "Karta orqali"
-   * tanlagan bo'lsa ham serverdan "payme hali ulanmagan" xatosi
-   * kelardi, garchi Click ulangan bo'lsa ham.
+   * tanlagan bŏlsa ham serverdan "payme hali ulanmagan" xatosi
+   * kelardi, garçi Click ulañan bŏlsa ham.
    *
-   * SABAB: paymentMethod boshlang'ich qiymati saqlangan
+   * SABAB: paymentMethod boşlanğiç qiymati saqlañan
    * lastPaymentMethod dan olinadi (store'dagi eski standart —
-   * 'payme'). U MAVJUD provayderlar bilan hech qachon
+   * 'payme'). U MAVJUD provayderlar bilan heç qaçon
    * solishtirilmasdi. Natijada:
    *   • /payments/status faqat Click qaytaradi
-   *   • paymentMethod esa 'payme' bo'lib qolaveradi
+   *   • paymentMethod esa 'payme' bŏlib qolaveradi
    *   • mijoz "Karta orqali" bosganda providers hali yuklanmagan
-   *     bo'lsa, pickCardProvider hech narsa o'zgartirmaydi
+   *     bŏlsa, pickCardProvider heç narsa ŏzgartirmaydi
    *   • buyurtma 'payme' bilan yuboriladi -> 503
    *
-   * YECHIM: provayderlar ro'yxati kelishi bilan tanlovni
-   * tekshiramiz. Saqlangan provayder endi mavjud bo'lmasa —
-   * birinchi ishlaydiganiga o'tkazamiz, umuman bo'lmasa naqdga.
-   * Shu bilan eski saqlangan qiymat hech qachon serverga
+   * YEÇIM: provayderlar rŏyxati kelişi bilan tanlovni
+   * tekshiramiz. Saqlañan provayder endi mavjud bŏlmasa —
+   * birinçi işlaydiganiga ŏtkazamiz, umuman bŏlmasa naqdga.
+   * Şu bilan eski saqlañan qiymat heç qaçon serverga
    * yetib bormaydi.
    */
   useEffect(() => {
@@ -479,13 +479,13 @@ export function CartPage() {
 
   /*
    * Provayderlar yuklandi, lekin BIRORTASI ham ulanmagan —
-   * karta tanlab qo'yilgan bo'lsa naqdga qaytaramiz. Aks holda
-   * mijoz o'chirilgan tugma bilan qamalib qolardi.
+   * karta tanlab qŏyilgan bŏlsa naqdga qaytaramiz. Aks holda
+   * mijoz ŏçirilgan tugma bilan qamalib qolardi.
    */
   useEffect(() => {
     /*
-     * Restoran naqdni o'chirgan va mijoz naqdda turgan bo'lsa —
-     * kartaga o'tkazamiz (savat oldin ochilgan bo'lishi mumkin).
+     * Restoran naqdni ŏçirgan va mijoz naqdda turgan bŏlsa —
+     * kartaga ŏtkazamiz (savat oldin oçilgan bŏlişi mumkin).
      */
     if (!cashAllowed && paymentMethod === 'cash' && providers.length) {
       setPaymentMethod(providers[0].name);
@@ -499,13 +499,13 @@ export function CartPage() {
 
   /*
    * ILGARI xato jimgina yutilardi (.catch(() => {})). Natijada
-   * so'rov yiqilsa `providers` bo'sh qolib, "Karta orqali"
-   * tugmasi UMUMAN KO'RINMASDI — mijoz karta bilan to'lay
+   * sŏrov yiqilsa `providers` bŏş qolib, "Karta orqali"
+   * tugmasi UMUMAN KŎRINMASDI — mijoz karta bilan tŏlay
    * olmasdi va sababini ham bilmasdi.
    *
-   * Endi bir marta qayta urinamiz (tarmoq uzilishi ko'pincha
-   * bir martalik), keyin ham bo'lmasa holatni belgilab qo'yamiz —
-   * mijozga "to'lov tizimiga ulanib bo'lmadi" deb ko'rsatiladi.
+   * Endi bir marta qayta urinamiz (tarmoq uzilişi kŏpinça
+   * bir martalik), keyin ham bŏlmasa holatni belgilab qŏyamiz —
+   * mijozga "tŏlov tizimiga ulanib bŏlmadi" deb kŏrsatiladi.
    */
   const [providersFailed, setProvidersFailed] = useState(false);
 
@@ -531,21 +531,21 @@ export function CartPage() {
   }, []);
 
   /*
-   * ═══ SAQLANGAN KARTALAR OLIB TASHLANDI ═══
+   * ═══ SAQLAÑAN KARTALAR OLIB TAŞLANDI ═══
    *
-   * Ilgari shu yerda "saqlangan karta"larni yuklab, to'lov
-   * oldidan mijozga tanlatib qo'yardi. Tekshirib chiqilganda:
-   * tanlangan kartaning HAQIQIY to'lovga HECH QANDAY ta'siri
-   * yo'q edi — Click/Paynet baribir o'z sahifasiga
-   * yo'naltiradi va mijoz kartani O'SHA yerda (qayta) tanlaydi.
+   * Ilgari şu yerda "saqlañan karta"larni yuklab, tŏlov
+   * oldidan mijozga tanlatib qŏyardi. Tekşirib çiqilganda:
+   * tanlañan kartaniñ HAQIQIY tŏlovga HEÇ QANDAY ta'siri
+   * yŏq edi — Click/Paynet baribir ŏz sahifasiga
+   * yŏnaltiradi va mijoz kartani ŎŞA yerda (qayta) tanlaydi.
    *
    * Backend tomonda haqiqiy Click karta-token API'si
-   * (services/clickCardToken.js — SMS orqali bog'lash, hatto
-   * to'lash funksiyasi ham) bor, lekin mijoz uni HECH QACHON
-   * chaqirmagan — ya'ni "tanlangan karta" faqat ko'rinishda
-   * turardi, funksiyasi yo'q edi. Bu chalg'ituvchi bo'lgani
-   * uchun olib tashlandi (backend API tegilmadi — kelajakda
-   * to'g'ri ulash mumkin).
+   * (services/clickCardToken.js — SMS orqali boğlaş, hatto
+   * tŏlaş funksiyasi ham) bor, lekin mijoz uni HEÇ QAÇON
+   * çaqirmagan — ya'ni "tanlañan karta" faqat kŏrinişda
+   * turardi, funksiyasi yŏq edi. Bu çalğituvçi bŏlgani
+   * uçun olib taşlandi (backend API tegilmadi — kelajakda
+   * tŏğri ulaş mumkin).
    */
   const [bonusBalance, setBonusBalance] = useState(0);
   const [useBonus, setUseBonus] = useState(false);
@@ -556,24 +556,24 @@ export function CartPage() {
   }, []);
 
   /*
-   * ═══ RESTORAN SHARTLARINI YANGILAB OLAMIZ ═══
+   * ═══ RESTORAN ŞARTLARINI YAÑILAB OLAMIZ ═══
    *
-   * MUAMMO: savat restoran ma'lumotini taom qo'shilgan
+   * MUAMMO: savat restoran ma'lumotini taom qŏşilgan
    * paytdagi NUSXADAN oladi (cart store'dagi meta) va uni
-   * hech qachon yangilamaydi. Bundan ikki xil xato chiqadi:
+   * heç qaçon yangilamaydi. Bundan ikki xil xato çiqadi:
    *
-   *   1) Savatda eski taom yotgan bo'lsa va o'shandan beri
-   *      yangi maydon qo'shilgan bo'lsa (masalan olib ketish
-   *      chegirmasi) — u nusxada YO'Q va hisobga kirmaydi.
-   *      Mijoz uchun bu "chegirma ishlamayapti" bo'lib ko'rinadi.
+   *   1) Savatda eski taom yotgan bŏlsa va ŏşandan beri
+   *      yañi maydon qŏşilgan bŏlsa (masalan olib ketiş
+   *      çegirmasi) — u nusxada YŎQ va hisobga kirmaydi.
+   *      Mijoz uçun bu "çegirma işlamayapti" bŏlib kŏrinadi.
    *
-   *   2) Restoran shartni o'zgartirsa (chegirma, yetkazish
+   *   2) Restoran şartni ŏzgartirsa (chegirma, yetkaziş
    *      haqi, minimal summa) savatdagi eski qiymat qoladi va
-   *      mijoz ko'rgan summa server hisoblaganidan farq qiladi.
+   *      mijoz kŏrgan summa server hisoblaganidan farq qiladi.
    *
    * Server baribir hammasini QAYTA hisoblaydi va u haqiqat
-   * manbai. Shuning uchun mijozga ham aynan o'sha shartlarni
-   * ko'rsatishimiz kerak.
+   * manbai. Şuniñ uçun mijozga ham aynan ŏşa şartlarni
+   * kŏrsatişimiz kerak.
    */
   useEffect(() => {
     const ids = [...new Set(groups.map((g) => g.restaurant.id))];
@@ -590,13 +590,13 @@ export function CartPage() {
     });
 
     return () => { alive = false; };
-    // Restoranlar to'plami o'zgargandagina qayta so'raymiz —
-    // taom sonini o'zgartirish so'rov yubormasin
+    // Restoranlar tŏplami ŏzgargandagina qayta sŏraymiz —
+    // taom sonini ŏzgartiriş sŏrov yubormasin
   }, [groups.map((g) => g.restaurant.id).sort().join(',')]);
 
   /*
-   * Manzil tasdiqlash xaritasi uchun restoranlarning HAQIQIY koordinatalari (serverdan: freshRest, zaxira —
-   * restoranlar ro'yxati). Koordinatasi yo'q restoran xaritaga chiqmaydi (taxminiy nuqta qo'yilmaydi).
+   * Manzil tasdiqlaş xaritasi uçun restoranlarniñ HAQIQIY koordinatalari (serverdan: freshRest, zaxira —
+   * restoranlar rŏyxati). Koordinatasi yŏq restoran xaritaga çiqmaydi (taxminiy nuqta qŏyilmaydi).
    */
   const mapRestaurants = useMemo(() => groups.map((g) => {
     const r = freshRest[g.restaurant.id] || allRestaurants.find((x) => String(x.id || x._id) === String(g.restaurant.id));
@@ -606,16 +606,16 @@ export function CartPage() {
   }).filter(Boolean), [groups, freshRest, allRestaurants]);
 
   // ===== HISOB-KITOB =====
-  // Har restoran uchun alohida: yetkazish, xizmat haqi, minimal summa.
+  // Har restoran uçun alohida: yetkaziş, xizmat haqi, minimal summa.
   // Mantiq serverdagi bilan bir xil (lib/pricing.js ↔ orderPricing.js)
   const pricing = useMemo(() => {
     const perRestaurant = groups.map((g) => {
       const sub = g.subtotal ?? g.items.reduce((s, it) => s + it.unitPrice * it.quantity, 0);
 
       /*
-       * Jonli ma'lumot USTUN, nusxa esa zaxira: so'rov hali
-       * kelmagan yoki tarmoq yiqilgan bo'lsa ham savat
-       * ishlayveradi, faqat eski shartlar bilan.
+       * Jonli ma'lumot USTUN, nusxa esa zaxira: sŏrov hali
+       * kelmagan yoki tarmoq yiqilgan bŏlsa ham savat
+       * işlayveradi, faqat eski şartlar bilan.
        */
       const live = freshRest[g.restaurant.id];
       const rest = live ? { ...g.restaurant, ...live } : g.restaurant;
@@ -624,9 +624,9 @@ export function CartPage() {
         subtotal: sub,
         /*
          * Server hisobi USTUN — u masofani aniq biladi va
-         * kilometr rejimida narxni shunga qarab hisoblaydi.
-         * Server javobi yo'q bo'lsa mahalliy taxmin ko'rsatiladi
-         * (server bergan masofa bo'lsa, u ham hisobga olinadi).
+         * kilometr rejimida narxni şuña qarab hisoblaydi.
+         * Server javobi yŏq bŏlsa mahalliy taxmin kŏrsatiladi
+         * (server bergan masofa bŏlsa, u ham hisobga olinadi).
          */
         deliveryFee: quotes[rest.id]?.deliveryAvailable
           ? quotes[rest.id].deliveryPrice
@@ -653,9 +653,9 @@ export function CartPage() {
       ? []
       : perRestaurant.filter((r) => !isOpenNow(r.restaurant));
 
-    // Yetkazish radiusidan tashqarida qolganlar.
-    // Server quote'ida deliveryAvailable=false bo'lsa — shu manzilga
-    // yetkazib bo'lmaydi. Olib ketishda tekshirilmaydi.
+    // Yetkaziş radiusidan taşqarida qolganlar.
+    // Server quote'ida deliveryAvailable=false bŏlsa — şu manzilga
+    // yetkazib bŏlmaydi. Olib ketişda tekshirilmaydi.
     const outOfRange = isPickup
       ? []
       : perRestaurant.filter((r) => r.quote && r.quote.deliveryAvailable === false);
@@ -675,7 +675,7 @@ export function CartPage() {
     };
   }, [groups, isPickup, timingMode, quotes, freshRest]);
 
-  // Bepul yetkazishgacha qolgan eng kichik summa
+  // Bepul yetkazişgaça qolgan eñ kiçik summa
   const gapToFree = useMemo(() => {
     const gaps = pricing.perRestaurant
       .map((r) => r.freeGap)
@@ -683,7 +683,7 @@ export function CartPage() {
     return gaps.length ? Math.min(...gaps) : 0;
   }, [pricing]);
 
-  // LokmaGo sovg'a-bonusi (masalan 100 000 so'mdan 1 l Coca-Cola): server hisoblaydi, mijoz ko'radi
+  // LokmaGo sovğa-bonusi (masalan 100 000 sŏmdan 1 l Coca-Cola): server hisoblaydi, mijoz kŏradi
   const giftQuote = useGiftQuote(pricing.perRestaurant, isPickup, paymentMethod);
   const giftItems = useMemo(
     () => Object.values(giftQuote).flatMap((q) => q.gifts || []),
@@ -704,18 +704,18 @@ export function CartPage() {
   const fmtClock = (d) => d.toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit', hour12: false });
   const readyTimeLabel = fmtClock(new Date(Date.now() + prepMinutes * 60_000));
   const etaLabel = fmtClock(new Date(Date.now() + deliveryMinutes * 60_000));
-  // "taxminan 20–35 daqiqa": eng sekin restoran bo'yicha (etaLabel bilan bir xil mantiq)
+  // "taxminan 20–35 daqiqa": eñ sekin restoran bŏyiça (etaLabel bilan bir xil mantiq)
   const etaHi = deliveryMinutes;
   const etaLo = Math.min(
     groups.length ? Math.max(...groups.map((g) => g.restaurant.deliveryMin ?? 25)) : 25,
     etaHi,
   );
 
-  // Belgilangan vaqt uchun slotlar (30 daqiqalik oraliq, 8 soatgacha)
+  // Belgilañan vaqt uçun slotlar (30 daqiqalik oraliq, 8 soatgaça)
   const timeSlots = useMemo(() => {
     const slots = [];
     const start = new Date(Date.now() + (isPickup ? prepMinutes : deliveryMinutes) * 60_000);
-    // Keyingi yarim soatlikka yaxlitlaymiz
+    // Keyiñi yarim soatlikka yaxlitlaymiz
     start.setMinutes(start.getMinutes() > 30 ? 60 : 30, 0, 0);
     for (let i = 0; i < 16; i++) {
       const d = new Date(start.getTime() + i * 30 * 60_000);
@@ -723,7 +723,7 @@ export function CartPage() {
     }
     return slots;
   }, [isPickup, prepMinutes, deliveryMinutes]);
-  // Yetkazish vaqti (barcha restoranlar ичida eng kengi)
+  // Yetkaziş vaqti (barcha restoranlar ичida eñ keñi)
   const etaText = (() => {
     if (groups.length === 0) return '';
     const min = Math.min(...groups.map((g) => g.restaurant.deliveryMin ?? 25));
@@ -731,7 +731,7 @@ export function CartPage() {
     return `${min}–${max} daq`;
   })();
 
-  // Savatni tozalash (tasdiq bilan)
+  // Savatni tozalaş (tasdiq bilan)
   const confirmClear = () => {
     haptic();
     if (window.confirm(t('clearCartConfirm'))) {
@@ -740,32 +740,32 @@ export function CartPage() {
   };
 
   /*
-   * ═══ BONUS HOZIRCHA O'CHIRILGAN ═══
+   * ═══ BONUS HOZIRÇA ŎÇIRILGAN ═══
    *
-   * LokmaGo'da bonus tizimi hali yo'q va SERVER uni qo'llamaydi
-   * (yangi moliyaviy model bonusni bilmaydi — buyurtma to'liq
+   * LokmaGŏda bonus tizimi hali yŏq va SERVER uni qŏllamaydi
+   * (yangi moliyaviy model bonusni bilmaydi — buyurtma tŏliq
    * narxda yaratiladi).
    *
    * Agar bu yerda bonus ayirilsa, mijoz ekranda KAMROQ summa
-   * ko'rib, aslida TO'LIQ summa to'lardi — eng yomon xatolardan
-   * biri. Shuning uchun mijoz tomonda ham 0.
+   * kŏrib, aslida TŎLIQ summa tŏlardi — eñ yomon xatolardan
+   * biri. Şuniñ uçun mijoz tomonda ham 0.
    *
-   * Bonus qo'shilganda: serverda `finance` ga bonus maydonlari
-   * kiritilgach, bu yerdagi hisob ham tiklanadi.
+   * Bonus qŏşilganda: serverda `finance` ga bonus maydonlari
+   * kiritilgaç, bu yerdagi hisob ham tiklanadi.
    */
   const bonusApplied = 0;
   const total = orderSum;
   const savedAddress = user.addresses.find((a) => a.id === user.defaultAddressId) ?? user.addresses[0];
   /*
-   * YETKAZISH MANZILI: bir martalik "Hozirgi joyim" tanlangan bo'lsa — o'sha (faqat shu buyurtma uchun), aks holda saqlangan manzil.
-   * Quyidagi hamma narsa (narx, blok, yuborish) shu manzil bilan ishlaydi. Bir martalik manzil `user.addresses` ga
-   * HECH QACHON qo'shilmaydi va saqlangan-manzil funksiyalariga (update/setDefault/add) berilmaydi.
+   * YETKAZIŞ MANZILI: bir martalik "Hozirgi joyim" tanlañan bŏlsa — ŏşa (faqat şu buyurtma uçun), aks holda saqlañan manzil.
+   * Quyidagi hamma narsa (narx, blok, yuboriş) şu manzil bilan ishlaydi. Bir martalik manzil `user.addresses` ga
+   * HEÇ QAÇON qŏşilmaydi va saqlangan-manzil funksiyalariga (update/setDefault/add) berilmaydi.
    */
   const selectedAddress = oneTimeAddress ?? savedAddress;
   /*
-   * Tanlangan manzilda xarita nuqtasi (lat/lng) yo'qmi — faqat yetkazishda.
-   * Manzil maydoni shu bilan ogohlantirish ko'rsatadi va buyurtma
-   * bosilganda (handlePlaceOrder / confirmAndSubmit) yo'l berilmaydi.
+   * Tanlañan manzilda xarita nuqtasi (lat/lng) yŏqmi — faqat yetkazishda.
+   * Manzil maydoni şu bilan ogohlantiriş kŏrsatadi va buyurtma
+   * bosilganda (handlePlaceOrder / confirmAndSubmit) yŏl berilmaydi.
    */
   const needsPoint = !isPickup && Boolean(selectedAddress) && !hasValidCoords(selectedAddress);
 
@@ -773,32 +773,32 @@ export function CartPage() {
   /*
    * ═══ SAVAT IMZOSI ═══
    *
-   * XATO TUZATILDI: narx so'rovi faqat `groups.length` o'zgarganda
-   * qayta yuborilardi — ya'ni RESTORANLAR SONI o'zgarganda.
-   * Mijoz savatga yana bitta tort qo'shsa yoki sonini oshirsa,
-   * summa o'zgarsa ham so'rov qayta ketmasdi va server bepul
-   * yetkazish chegarasini eski summa bo'yicha hisoblab turardi.
-   * Faqat sahifani yangilaganda to'g'rilanardi.
+   * XATO TUZATILDI: narx sŏrovi faqat `groups.length` ŏzgarganda
+   * qayta yuborilardi — ya'ni RESTORANLAR SONI ŏzgarganda.
+   * Mijoz savatga yana bitta tort qŏşsa yoki sonini oşirsa,
+   * summa ŏzgarsa ham sŏrov qayta ketmasdi va server bepul
+   * yetkaziş çegarasini eski summa bŏyiça hisoblab turardi.
+   * Faqat sahifani yañilaganda tŏğrilanardi.
    *
-   * Imzoda restoran va uning summasi bor — summa o'zgarishi
-   * bilan so'rov qayta yuboriladi.
+   * Imzoda restoran va uniñ summasi bor — summa ŏzgarişi
+   * bilan sŏrov qayta yuboriladi.
    */
   const cartSignature = groups
     .map((g) => `${g.restaurant.id}:${g.subtotal ?? 0}`)
     .join('|');
-  // Narx so'rovi shu kalit uchun (bo'sh = so'rov yo'q: olib ketish yoki nuqtasiz manzil)
+  // Narx sŏrovi şu kalit uçun (bŏsh = sŏrov yŏq: olib ketiş yoki nuqtasiz manzil)
   const quoteKey = isPickup || !hasValidCoords(selectedAddress)
     ? ''
     : `${Number(selectedAddress.lat)},${Number(selectedAddress.lng)}|${cartSignature}`;
 
   /*
-   * Tasdiqlash oynasining 2-qadami (manzil) nima uchun "Ha, shu manzilga"
-   * ni bloklashi kerakligi:
-   *   no_point     — manzilda xarita nuqtasi yo'q;
-   *   calculating  — narx hali SHU manzil uchun hisoblanmagan (manzil
-   *                  almashtirilgan zahoti eski narx bilan yuborilmasin);
-   *   out_of_range — server: bu manzilga yetkazib bo'lmaydi.
-   * null — davom etish mumkin.
+   * Tasdiqlaş oynasiniñ 2-qadami (manzil) nima uçun "Ha, şu manzilga"
+   * ni bloklaşi kerakligi:
+   *   no_point     — manzilda xarita nuqtasi yŏq;
+   *   calculating  — narx hali ŞU manzil uçun hisoblanmagan (manzil
+   *                  almaştirilgan zahoti eski narx bilan yuborilmasin);
+   *   out_of_range — server: bu manzilga yetkazib bŏlmaydi.
+   * null — davom etiş mumkin.
    */
   const addressBlock = (() => {
     if (isPickup || !selectedAddress) return null;
@@ -810,8 +810,8 @@ export function CartPage() {
     return null;
   })();
 
-  // Manzil yoki savat o'zgarganda yetkazish narxi serverdan
-  // qayta so'raladi (masofaga qarab hisoblanadi).
+  // Manzil yoki savat ŏzgarganda yetkaziş narxi serverdan
+  // qayta sŏraladi (masofaga qarab hisoblanadi).
   useEffect(() => {
     if (isPickup || !selectedAddress?.lat || !selectedAddress?.lng) {
       setQuotes({});
@@ -829,7 +829,7 @@ export function CartPage() {
       ids.map((id) =>
         api.getDeliveryQuote(
           id, selectedAddress.lat, selectedAddress.lng,
-          // Bepul yetkazish chegarasi server tomonda qo'llanishi uchun
+          // Bepul yetkaziş çegarasi server tomonda qŏllanişi uçun
           groups.find((g) => g.restaurant.id === id)?.subtotal || 0,
         )
           .then((q) => [id, q])
@@ -843,28 +843,28 @@ export function CartPage() {
       })
       .finally(() => { if (!cancelled) setQuoteLoading(false); });
 
-    // Manzil tez o'zgarsa eski javob yangisini bosib ketmasin
+    // Manzil tez ŏzgarsa eski javob yañisini bosib ketmasin
     return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedAddress?.lat, selectedAddress?.lng, isPickup, cartSignature]);
 
   /*
-   * ═══ TAKRORIY YUBORISHDAN QULF ═══
-   * React holati darhol yangilanmaydi — tez ikki marta bosilsa
-   * `paying` hali false bo'lib turib, ikkita buyurtma
-   * yaratilishi mumkin edi. ref sinxron o'zgaradi, shuning
-   * uchun ikkinchi bosish shu yerda to'xtaydi.
+   * ═══ TAKRORIY YUBORIŞDAN QULF ═══
+   * React holati darhol yañilanmaydi — tez ikki marta bosilsa
+   * `paying` hali false bŏlib turib, ikkita buyurtma
+   * yaratilişi mumkin edi. ref sinxron ŏzgaradi, şuniñ
+   * uçun ikkinçi bosiş şu yerda tŏxtaydi.
    *
-   * DIQQAT — JOYLASHUVI MUHIM.
+   * DIQQAT — JOYLAŞUVI MUHIM.
    * Bu qator pastdagi `if (items.length === 0) return` dan
-   * KEYIN turgan edi va aynan shu React #300 xatosini
-   * keltirib chiqargan: savat bo'shaganda komponent oldinroq
-   * qaytadi, hook esa chaqirilmaydi. React chaqirilgan
-   * hooklar sonini har renderda solishtiradi va farq
-   * bo'lsa butun daraxtni yiqitadi.
+   * KEYIN turgan edi va aynan şu React #300 xatosini
+   * keltirib çiqargan: savat bŏşaganda komponent oldinroq
+   * qaytadi, hook esa chaqirilmaydi. React çaqirilgan
+   * hooklar sonini har renderda soliştiradi va farq
+   * bŏlsa butun daraxtni yiqitadi.
    *
-   * Qoida: BARCHA hooklar har qanday shartli return'dan
-   * OLDIN chaqirilishi shart.
+   * Qoida: BARÇA hooklar har qanday şartli return'dan
+   * OLDIN çaqirilişi shart.
    */
   const submitLock = useRef(false);
 
@@ -876,9 +876,9 @@ export function CartPage() {
         <p className="cart-empty__hint">{t('cartEmptyHint')}</p>
         <button onClick={() => navigate('/')} className="btn-primary">{t('allRestaurants')}</button>
         {/*
-          Savat bo'sh bo'lsa ham (masalan mijoz qo'lda
-          tozalagan), eski to'lanmagan buyurtma bo'lishi mumkin —
-          bu ma'lumot yo'qolib ketmasligi kerak.
+          Savat bŏş bŏlsa ham (masalan mijoz qŏlda
+          tozalagan), eski tŏlanmagan buyurtma bŏlişi mumkin —
+          bu ma'lumot yŏqolib ketmasligi kerak.
         */}
         {pendingCheck?.unpaid && (
           <PendingPaymentNotice
@@ -892,11 +892,11 @@ export function CartPage() {
   }
 
   /*
-   * Mijozga nima yetishmayotganini aytadi va uni SHU ZAHOTI to'g'ri
-   * oynaga olib boradi (savatga qaytish shart emas):
-   *   • boshqa nuqtali manzil bor — manzillar ro'yxati (1 bosishda tanlaydi);
-   *   • yo'q — to'g'ridan-to'g'ri xaritadan qo'shish oqimi.
-   * Xabar oynadan OLDIN ko'rsatiladi (oyna savatni yopib qo'yadi).
+   * Mijozga nima yetişmayotganini aytadi va uni ŞU ZAHOTI tŏğri
+   * oynaga olib boradi (savatga qaytiş şart emas):
+   *   • boşqa nuqtali manzil bor — manzillar rŏyxati (1 bosişda tanlaydi);
+   *   • yŏq — tŏğridan-tŏğri xaritadan qŏşiş oqimi.
+   * Xabar oynadan OLDIN kŏrsatiladi (oyna savatni yopib qŏyadi).
    */
   function openAddressFix() {
     const { panel } = deliveryAddressCheck({ isPickup, selectedAddress, addresses: user.addresses });
@@ -910,54 +910,54 @@ export function CartPage() {
   }
 
   /*
-   * "To'lov summasi" bosilganda TARTIB: 1) KIRISH (ro'yxatdan o'tish), 2) manzil, 3) telefon, 4) obuna, 5) tasdiq.
+   * "Tŏlov summasi" bosilganda TARTIB: 1) KIRIŞ (rŏyxatdan ŏtiş), 2) manzil, 3) telefon, 4) obuna, 5) tasdiq.
    *
-   * ILGARI avval manzil so'ralardi — yangi mijoz hech narsa bilmay turib xaritadan manzil tanlashga majbur bo'lardi,
-   * keyin esa baribir kirish so'rardi. Endi mehmon AVVAL bir bosishda kiradi; serverda manzillari bor mijoz
-   * (avval buyurtma bergan) manzil so'ralmasdan davom etadi, yo'q bo'lsa — SHUNDAN KEYIN so'raladi.
+   * ILGARI avval manzil sŏralardi — yañi mijoz heç narsa bilmay turib xaritadan manzil tanlaşga majbur bŏlardi,
+   * keyin esa baribir kiriş sŏrardi. Endi mehmon AVVAL bir bosişda kiradi; serverda manzillari bor mijoz
+   * (avval buyurtma bergan) manzil sŏralmasdan davom etadi, yŏq bŏlsa — ŞUNDAN KEYIN sŏraladi.
    *
-   * Kirishdan keyin store (manzillar, telefon) yangilanadi, lekin bu funksiyaning yopilgan `selectedAddress` va h.k.
-   * eski qiymatlarda qoladi — shuning uchun kirish tugagach funksiya YANGI holat bilan QAYTA chaqiriladi
-   * (placeOrderRef: har renderda eng so'nggi versiya).
+   * Kirişdan keyin store (manzillar, telefon) yañilanadi, lekin bu funksiyaniñ yopilgan `selectedAddress` va h.k.
+   * eski qiymatlarda qoladi — şuniñ uçun kiriş tugagaç funksiya YAÑI holat bilan QAYTA çaqiriladi
+   * (placeOrderRef: har renderda eñ sŏñgi versiya).
    */
   async function handlePlaceOrder() {
     if (!getAuthToken()) {
       setPendingIntent({ type: 'order', returnPath: '/cart' });
       const authed = await ensureAuth({ reason: 'order' });
       if (!authed) { clearPendingIntent(); return; }
-      setTimeout(() => placeOrderRef.current?.(), 150); // React yangi holatni (manzil/telefon) chizib bo'lsin
+      setTimeout(() => placeOrderRef.current?.(), 150); // React yañi holatni (manzil/telefon) çizib bŏlsin
       return;
     }
-    // Manzil faqat yetkazishda majburiy
+    // Manzil faqat yetkazişda majburiy
     if (!isPickup && !selectedAddress) { setShowAddressSheet(true); return; }
     /*
-     * YETKAZISHDA XARITA NUQTASI MAJBURIY: manzil matni bor, lekin
-     * lat/lng yo'q bo'lsa (masalan Profil'dagi matnli forma orqali
-     * saqlangan) buyurtma berilmaydi — aks holda kuryerga nuqta
-     * yetib bormaydi va per-km yetkazish narxi 0 bo'lib qoladi.
-     * placeOrder'ga UMUMAN kirmaymiz. Olib ketishda talab qilinmaydi.
+     * YETKAZIŞDA XARITA NUQTASI MAJBURIY: manzil matni bor, lekin
+     * lat/lng yŏq bŏlsa (masalan Profil'dagi matnli forma orqali
+     * saqlañan) buyurtma berilmaydi — aks holda kuryerga nuqta
+     * yetib bormaydi va per-km yetkaziş narxi 0 bŏlib qoladi.
+     * placeOrder'ga UMUMAN kirmaymiz. Olib ketişda talab qilinmaydi.
      */
     if (!isPickup && !hasValidCoords(selectedAddress)) { promptAddressPoint(); return; }
     if (!user.phone) { setPhoneDraft(''); setShowPhoneEdit(true); return; }
-    // Belgilangan vaqt tanlanmagan bo'lsa — birinchi slotni olamiz
+    // Belgilañan vaqt tanlanmagan bŏlsa — birinçi slotni olamiz
     if (timingMode === 'scheduled' && !scheduledFor && timeSlots.length) {
       setScheduledFor(timeSlots[0].value);
     }
 
     /*
-     * PHASE 3: auth/obuna faqat SHU YERDA, YAKUNIY qadam sifatida
-     * tekshiriladi — manzil/telefon YUQORIDA ALLAQACHON hal
-     * qilingan (ular guest holatida ham local ishlaydi, audit
-     * tasdiqlagan). Guest foydalanuvchi savatga taom qo'sha oladi,
-     * manzil/telefon kirita oladi — faqat ENDI, "Buyurtma berish"
-     * bosilganda, agar hali autentifikatsiya qilinmagan bo'lsa,
+     * PHASE 3: auth/obuna faqat ŞU YERDA, YAKUNIY qadam sifatida
+     * tekşiriladi — manzil/telefon YUQORIDA ALLAQAÇON hal
+     * qiliñan (ular guest holatida ham local işlaydi, audit
+     * tasdiqlagan). Guest foydalanuvçi savatga taom qŏşa oladi,
+     * manzil/telefon kirita oladi — faqat ENDI, "Buyurtma beriş"
+     * bosilganda, agar hali autentifikatsiya qilinmagan bŏlsa,
      * AuthGateModal ochiladi.
      *
      * pendingIntent — faqat KUTILMAGAN reload/remount fallback
      * signali (pendingIntent.js spetsifikatsiyasi, 24-band). Normal
-     * holatda (modal joyida ochiladi, komponent unmount bo'lmaydi)
-     * bu deyarli hech qachon o'qilmaydi — faqat yozib qo'yiladi va
-     * muvaffaqiyatli/bekor qilingan holatda darhol tozalanadi.
+     * holatda (modal joyida oçiladi, komponent unmount bŏlmaydi)
+     * bu deyarli heç qaçon ŏqilmaydi — faqat yozib qŏyiladi va
+     * muvaffaqiyatli/bekor qiliñan holatda darhol tozalanadi.
      */
     setPendingIntent({ type: 'order', returnPath: '/cart' });
 
@@ -968,27 +968,27 @@ export function CartPage() {
     if (!subscribed) { clearPendingIntent(); return; }
 
     /*
-     * Bu yerda ENDI to'g'ridan-to'g'ri yubormaymiz — avval
-     * SO'NGGI TEKSHIRUV modali ochiladi (OrderConfirmModal).
-     * Haqiqiy yuborish confirmAndSubmit() da, mijoz "Ha,
-     * yuborish" bosgandan keyin bo'ladi.
+     * Bu yerda ENDI tŏğridan-tŏğri yubormaymiz — avval
+     * SŎÑGI TEKŞIRUV modali oçiladi (OrderConfirmModal).
+     * Haqiqiy yuboriş confirmAndSubmit() da, mijoz "Ha,
+     * yuboriş" bosgandan keyin bŏladi.
      */
     setShowConfirm(true);
   }
 
-  placeOrderRef.current = handlePlaceOrder; // kirishdan keyin eng so'nggi (yangi holatli) versiya chaqiriladi
+  placeOrderRef.current = handlePlaceOrder; // kirişdan keyin eñ sŏñgi (yangi holatli) versiya çaqiriladi
 
   function confirmAndSubmit(opts) {
     if (submitLock.current) return;
-    // «Qayerga yetkazamiz?» da mijoz uzoq saqlangan manzilni o'zi tasdiqlaganmi (onClick hodisasi emas, obyekt keladi)
+    // «Qayerga yetkazamiz?» da mijoz uzoq saqlañan manzilni ŏzi tasdiqlaganmi (onClick hodisasi emas, obyekt keladi)
     const farConfirmed = opts?.farConfirmed === true;
 
     /*
-     * YAKUNIY HIMOYA: placeOrder aynan shu yerdan chaqiriladi.
-     * handlePlaceOrder'dagi tekshiruvdan keyin auth/obuna qadamlari
-     * (guest manzillari serverga sinxronlanishi mumkin) manzilni
-     * o'zgartirib yuborgan bo'lishi mumkin — shuning uchun yuborishdan
-     * oldin yana bir bor. Qulf (submitLock) hali O'RNATILMAGAN.
+     * YAKUNIY HIMOYA: placeOrder aynan şu yerdan chaqiriladi.
+     * handlePlaceOrder'dagi tekşiruvdan keyin auth/obuna qadamlari
+     * (guest manzillari serverga sinxronlanişi mumkin) manzilni
+     * ŏzgartirib yuborgan bŏlişi mumkin — şuniñ uçun yuborişdan
+     * oldin yana bir bor. Qulf (submitLock) hali ŎRNATILMAGAN.
      */
     if (!isPickup && (!selectedAddress || !hasValidCoords(selectedAddress))) {
       setShowConfirm(false);
@@ -997,32 +997,32 @@ export function CartPage() {
       return;
     }
     /*
-     * Manzil almashtirilgan bo'lsa narx SHU manzil uchun hisoblanmaguncha
-     * (yoki manzil radiusdan tashqarida bo'lsa) YUBORMAYMIZ. Tugma bu
-     * holatda o'chiq turadi; bu — poyga holatiga qarshi oxirgi qulf.
-     * submitLock O'RNATILMAGAN — mijoz kutib, qayta bosa oladi.
+     * Manzil almaştirilgan bŏlsa narx ŞU manzil uçun hisoblanmagunça
+     * (yoki manzil radiusdan taşqarida bŏlsa) YUBORMAYMIZ. Tugma bu
+     * holatda ŏçiq turadi; bu — poyga holatiga qarşi oxirgi qulf.
+     * submitLock ŎRNATILMAGAN — mijoz kutib, qayta bosa oladi.
      */
     if (!isPickup && addressBlock) return;
 
     /*
-     * OXIRGI HIMOYA: yuborish oldidan provayder yana bir bor
-     * tekshiriladi. Yuqoridagi useEffect odatda buni allaqachon
-     * hal qilgan bo'ladi, lekin poyga holati bo'lishi mumkin —
-     * mijoz ro'yxat yuklanib bo'lgunicha tugmani bosib ulgursa.
-     * Bu tekshiruvsiz serverga ulanmagan shlyuz nomi ketib,
+     * OXIRGI HIMOYA: yuboriş oldidan provayder yana bir bor
+     * tekshiriladi. Yuqoridagi useEffect odatda buni allaqaçon
+     * hal qilgan bŏladi, lekin poyga holati bŏlişi mumkin —
+     * mijoz rŏyxat yuklanib bŏlguniça tugmani bosib ulgursa.
+     * Bu tekşiruvsiz serverga ulanmagan şlyuz nomi ketib,
      * mijoz "... hali ulanmagan" xatosini olardi.
      */
     if (paymentMethod !== 'cash' && !providers.some((p) => p.name === paymentMethod)) {
       if (providers.length) {
         setPaymentMethod(providers[0].name);
-        return; // keyingi bosishda to'g'ri provayder bilan ketadi
+        return; // keyiñi bosişda tŏğri provayder bilan ketadi
       }
       setPaymentMethod('cash');
       alert(t('cardPaymentUnavailable'));
       return;
     }
 
-    // Naqd o'chirilgan mijoz — sababini ko'rsatamiz (server baribir rad etardi)
+    // Naqd ŏçirilgan mijoz — sababini kŏrsatamiz (server baribir rad etardi)
     if (paymentMethod === 'cash' && cashBlock) {
       setShowConfirm(false);
       setCashLockedOpen(true);
@@ -1034,16 +1034,16 @@ export function CartPage() {
     /*
      * MODAL ENDI DARHOL YOPILMAYDI.
      *
-     * ILGARI: setShowConfirm(false) birinchi qator edi. Modal
-     * ko'zdan yo'qolardi, uning `submitting` holati esa hech
-     * qachon ko'rinmasdi. Mijoz uchun manzara shunday edi:
-     * "Ha, yuborish" bosdim -> oyna yopildi -> bir necha soniya
-     * HECH NARSA -> keyin birdan Click sahifasi. "Bosildimi
-     * yoki yo'qmi?" degan shubha aynan shundan edi.
+     * ILGARI: setShowConfirm(false) birinçi qator edi. Modal
+     * kŏzdan yŏqolardi, uniñ `submitting` holati esa heç
+     * qaçon kŏrinmasdi. Mijoz uçun manzara şunday edi:
+     * "Ha, yuboriş" bosdim -> oyna yopildi -> bir neça soniya
+     * HEÇ NARSA -> keyin birdan Click sahifasi. "Bosildimi
+     * yoki yŏqmi?" degan şubha aynan şundan edi.
      *
-     * ENDI: modal ochiq qoladi, tugma "Yuborilmoqda..." ga
-     * o'tadi va bloklanadi. Mijoz jarayonni ko'rib turadi.
-     * Modal faqat natija ma'lum bo'lgandan keyin yopiladi.
+     * ENDI: modal oçiq qoladi, tugma "Yuborilmoqda..." ga
+     * ŏtadi va bloklanadi. Mijoz jarayonni kŏrib turadi.
+     * Modal faqat natija ma'lum bŏlgandan keyin yopiladi.
      */
     setPaying(true);
     setLastPaymentMethod(paymentMethod);
@@ -1052,12 +1052,12 @@ export function CartPage() {
     const paymentLabel = paymentMethod === 'cash'
       ? t('cash')
       : (PROVIDER_LABEL[paymentMethod] || t('cash'));
-    // Backendga yuboradi (async). Xato bo'lsa ham local rejim ishlaydi.
+    // Backendga yuboradi (async). Xato bŏlsa ham local rejim ishlaydi.
     placeOrder(groups, total, addrLabel, paymentLabel, paymentMethod, user.phone, bonusApplied, {
       fulfillment,
       timingMode,
       scheduledFor: timingMode === 'scheduled' ? (scheduledFor || timeSlots[0]?.value) : undefined,
-      // Yetkazish nuqtasi — kuryer xaritada ko'radi
+      // Yetkaziş nuqtasi — kuryer xaritada kŏradi
       ...(!isPickup && selectedAddress?.lat && selectedAddress?.lng
         ? {
             addressLat: Number(selectedAddress.lat),
@@ -1071,24 +1071,24 @@ export function CartPage() {
           }
         : {}),
       /*
-       * Qurilma qayerda ekani (YANGI GPS nuqta ≤ 15 daqiqa) — server yetkazish manzili bilan masofani hisoblab buyurtmaga yozadi,
-       * restoran "mijoz manzildan 8 km uzoqda" belgisini ko'radi. Bir martalik manzilni mijoz o'zi tanlagan — bu ham tasdiq.
+       * Qurilma qayerda ekani (YANGI GPS nuqta ≤ 15 daqiqa) — server yetkaziş manzili bilan masofani hisoblab buyurtmaga yozadi,
+       * restoran "mijoz manzildan 8 km uzoqda" belgisini kŏradi. Bir martalik manzilni mijoz ŏzi tanlagan — bu ham tasdiq.
        */
       ...(!isPickup ? buildDeviceFields({ fix: useDeviceLocation.getState().fix, confirmedFar: farConfirmed || Boolean(oneTimeAddress) }) : {}),
     })
       .then(async (created) => {
         /*
-         * Order so'rovi MUVAFFAQIYATLI yuborildi (cash yoki karta,
-         * ikkalasi ham shu blok ichida) — checkout "niyati" endi
+         * Order sŏrovi MUVAFFAQIYATLI yuborildi (cash yoki karta,
+         * ikkalasi ham şu blok içida) — checkout "niyati" endi
          * bajarildi, pendingIntent kerak emas. Xato holatida
-         * ATAYLAB tozalanmaydi (pastga qarang, 17-band: pendingIntent
-         * order yaratish uchun avtoritet emas, TTL o'zi tozalaydi).
+         * ATAYLAB tozalanmaydi (pastga qarañ, 17-band: pendingIntent
+         * order yaratiş uçun avtoritet emas, TTL ŏzi tozalaydi).
          */
         clearPendingIntent();
-        // Bir martalik manzil faqat shu buyurtma uchun edi: keyingi buyurtmada avtomatik tanlanmasin (xato bo'lsa — qoladi, qayta urinish mumkin)
+        // Bir martalik manzil faqat şu buyurtma uçun edi: keyiñi buyurtmada avtomatik tanlanmasin (xato bŏlsa — qoladi, qayta uriniş mumkin)
         clearOneTime();
 
-        // NAQD — buyurtma darhol restoranga boradi
+        // NAQD — buyurtma darhol restoraña boradi
         if (paymentMethod === 'cash') {
           useCart.getState().clear();
           setPaying(false);
@@ -1099,31 +1099,31 @@ export function CartPage() {
         }
 
         /*
-         * KARTA — buyurtma "to'lov kutilmoqda" holatida
-         * yaratildi, restoranga hali KO'RINMAYDI.
+         * KARTA — buyurtma "tŏlov kutilmoqda" holatida
+         * yaratildi, restoraña hali KŎRINMAYDI.
          *
          * ═══ SAVAT ENDI DARHOL TOZALANMAYDI ═══
          *
-         * ILGARI: Click havolasi olinishi bilanoq savat
+         * ILGARI: Click havolasi olinişi bilanoq savat
          * tozalanardi va mijoz "Buyurtmalar" sahifasiga
-         * yo'naltirilardi — pul hali yechilmagan bo'lsa ham!
-         * Mijoz Click'dan to'lamasdan orqaga qaytsa: savati
-         * yo'q, buyurtma "qabul qilindi" bo'lib ko'rinardi
+         * yŏnaltirilardi — pul hali yeçilmagan bŏlsa ham!
+         * Mijoz Click'dan tŏlamasdan orqaga qaytsa: savati
+         * yŏq, buyurtma "qabul qilindi" bŏlib kŏrinardi
          * (store/orders.js dagi eski xato bilan birga), holbuki
-         * na pul yechilgan, na buyurtma restoranga chiqqan edi.
+         * na pul yeçilgan, na buyurtma restoraña çiqqan edi.
          *
          * ENDI: savat SAQLANADI. orderId localStorage'ga
          * yoziladi (lib/pendingPayment.js). Mijoz Click'dan
-         * qaytganda, CartPage qayta ochilganda serverdan
-         * HAQIQIY holat so'raladi (pastdagi useEffect) — faqat
-         * isPaid:true bo'lsagina savat tozalanadi va buyurtma
+         * qaytganda, CartPage qayta oçilganda serverdan
+         * HAQIQIY holat sŏraladi (pastdagi useEffect) — faqat
+         * isPaid:true bŏlsagina savat tozalanadi va buyurtma
          * faol qilinadi.
          */
         const orderId = created?.orderId;
 
         if (!orderId) {
-          // Buyurtma ID kelmadi — to'lovni boshlab bo'lmaydi.
-          // Savat saqlanadi, mijoz qayta urinishi mumkin.
+          // Buyurtma ID kelmadi — tŏlovni boşlab bŏlmaydi.
+          // Savat saqlanadi, mijoz qayta urinişi mumkin.
           setPaying(false);
           setShowConfirm(false);
           submitLock.current = false;
@@ -1137,9 +1137,9 @@ export function CartPage() {
           savePendingPayment(orderId, paymentMethod);
 
           /*
-           * Tartib MUHIM: avval havola ochiladi, keyin holat
+           * Tartib MUHIM: avval havola oçiladi, keyin holat
            * tozalanadi. Aks holda tugma bir lahzaga oddiy
-           * holatiga qaytib, "hech narsa bo'lmadi" taassuroti
+           * holatiga qaytib, "heç narsa bŏlmadi" taassuroti
            * berardi.
            */
           setPayUrl(url);
@@ -1150,15 +1150,15 @@ export function CartPage() {
           /*
            * NAVIGATE QILINMAYDI. Mijoz CartPage'da qoladi —
            * Telegram `openLink` WebApp'ni yopmaydi, orqa fonda
-           * ochiq turadi. Click'dan "orqaga" qaytganda mijoz
-           * xuddi shu sahifani, xuddi shu savatni ko'radi.
-           * Sahifa pastdagi useEffect orqali to'lov holatini
-           * o'zi kuzatib boshlaydi (pollingCheck).
+           * oçiq turadi. Click'dan "orqaga" qaytganda mijoz
+           * xuddi şu sahifani, xuddi şu savatni kŏradi.
+           * Sahifa pastdagi useEffect orqali tŏlov holatini
+           * ŏzi kuzatib boşlaydi (pollingCheck).
            */
         } catch (e) {
-          // To'lov havolasi olinmadi — savat SAQLANADI.
+          // Tŏlov havolasi olinmadi — savat SAQLANADI.
           // Buyurtma 'awaiting_payment' holatida qoladi va
-          // restoranga ko'rinmaydi. Mijoz qayta urinishi mumkin.
+          // restoraña kŏrinmaydi. Mijoz qayta urinişi mumkin.
           setPaying(false);
           setShowConfirm(false);
           submitLock.current = false;
@@ -1170,18 +1170,18 @@ export function CartPage() {
       })
       .catch((e) => {
         // Buyurtma YARATILMADI — savat saqlanadi, mijoz
-        // taomlarini yo'qotmaydi va qayta urinishi mumkin.
+        // taomlarini yŏqotmaydi va qayta urinişi mumkin.
         setPaying(false);
         setShowConfirm(false);
         submitLock.current = false;
-        // Admin naqdni hozirgina o'chirgan (ilova eski ma'lumotda edi) — qulflaymiz va sababini ko'rsatamiz
+        // Admin naqdni hozirgina ŏçirgan (ilova eski ma'lumotda edi) — qulflaymiz va sababini kŏrsatamiz
         if (e?.code === 'CUSTOMER_CASH_DISABLED') {
           updateUser({ cashDisabled: { active: true, reason: e.data?.reason || '', at: e.data?.at || null } });
           if (providers.length) setPaymentMethod(providers[0].name);
           setCashLockedOpen(true);
           return;
         }
-        if (e?.code === 'USER_BLOCKED') return; // butun ekranli "bloklangan" oynasi ochiladi
+        if (e?.code === 'USER_BLOCKED') return; // butun ekranli "bloklañan" oynasi oçiladi
         alert(
           (e?.message === 'STALE_CART_ID' ? t('staleCartError') : (e?.message || t('orderNotSent')))
           + '\n\n' + t('cartSavedRetry'),
@@ -1191,7 +1191,7 @@ export function CartPage() {
 
   function savePhone() {
     updateUser({ phone: phoneDraft });
-    syncPhoneToServer(phoneDraft); // hisobga ham (bir marta; buyurtmani to'xtatmaydi)
+    syncPhoneToServer(phoneDraft); // hisobga ham (bir marta; buyurtmani tŏxtatmaydi)
     setShowPhoneEdit(false);
   }
 
@@ -1202,7 +1202,7 @@ export function CartPage() {
           <Icon name="arrowLeft" size={21} color="var(--ink)" />
         </button> 
 
-        {/* Sarlavha o'rniga foydali ma'lumot: vaqt va muassasa */}
+        {/* Sarlavha ŏrniga foydali ma'lumot: vaqt va muassasa */}
         <div className="cart-header__center">
           {groups.length > 0 && (
             <div className="cart-header__sub">
@@ -1219,11 +1219,11 @@ export function CartPage() {
       </header>
 
       {/*
-        Eski to'lanmagan buyurtma — mijoz Click'dan to'lamasdan
-        qaytgan bo'lishi mumkin. Savat SAQLANGAN (endi darhol
-        tozalanmaydi), lekin mijoz nima bo'lganini bilishi kerak:
-        yo eski to'lovni davom ettiradi, yo undan voz kechib
-        yangisini beradi.
+        Eski tŏlanmagan buyurtma — mijoz Click'dan tŏlamasdan
+        qaytgan bŏlişi mumkin. Savat SAQLAÑAN (endi darhol
+        tozalanmaydi), lekin mijoz nima bŏlganini bilişi kerak:
+        yo eski tŏlovni davom ettiradi, yo undan voz keçib
+        yañisini beradi.
       */}
       {pendingCheck?.unpaid && (
         <PendingPaymentNotice
@@ -1294,11 +1294,11 @@ export function CartPage() {
       ))}
 
       {/*
-        ═══ BUYURTMA BO'LIMLARI — yangi dizayn (CheckoutParts.jsx / CheckoutSections.css) ═══
-        Faqat KO'RINISH o'zgargan: holat, shartlar va bosish mantiqi avvalgidek.
+        ═══ BUYURTMA BŎLIMLARI — yañi dizayn (CheckoutParts.jsx / CheckoutSections.css) ═══
+        Faqat KŎRINIŞ ŏzgargan: holat, şartlar va bosiş mantiqi avvalgidek.
       */}
 
-      {/* Buyurtma turi — kuryer yoki o'zim olib ketaman */}
+      {/* Buyurtma turi — kuryer yoki ŏzim olib ketaman */}
       <CoCard icon="bag" title={t('orderTypeTitle')}>
         <div className="co-grid2">
           <CoOption
@@ -1322,7 +1322,7 @@ export function CartPage() {
           />
         </div>
 
-        {/* Yetkazish mavjud emasligi haqida aniq ogohlantirish */}
+        {/* Yetkaziş mavjud emasligi haqida aniq ogohlantiriş */}
         {deliveryOff && (
           <div className="cart-delivery-off">
             <Icon name="info" size={16} color="var(--appetite)" />
@@ -1336,7 +1336,7 @@ export function CartPage() {
         )}
       </CoCard>
 
-      {/* Qachon — hozir yoki belgilangan vaqt */}
+      {/* Qaçon — hozir yoki belgilañan vaqt */}
       <CoCard icon="clock" title={t('whenLabel')}>
         <div className="co-grid2 co-grid2--time">
           <button
@@ -1397,7 +1397,7 @@ export function CartPage() {
         )}
       </CoCard>
 
-      {/* Manzil — faqat yetkazishda */}
+      {/* Manzil — faqat yetkazişda */}
       {!isPickup && (
         <CoCard icon="pin" title={t('address')} warn={Boolean(selectedAddress) && needsPoint}>
           {selectedAddress ? (
@@ -1411,7 +1411,7 @@ export function CartPage() {
                     : <div className="co-sub">{oneTimeAddress ? t('onceSub') : t('deliveryAddress')}</div>}
                 </div>
                 {oneTimeAddress ? (
-                  /* Bir martalik: saqlangan manzilga qaytish (saqlangan manzil tahrirlash oynasi unga mos EMAS); saqlangani yo'q bo'lsa — tugma yo'q */
+                  /* Bir martalik: saqlañan manzilga qaytiş (saqlangan manzil tahrirlaş oynasi uña mos EMAS); saqlañani yŏq bŏlsa — tugma yŏq */
                   savedAddress && (
                     <button
                       type="button"
@@ -1424,7 +1424,7 @@ export function CartPage() {
                     </button>
                   )
                 ) : (
-                  /* Xarita: tanlangan manzilni xaritada ko'rish/nuqtasini to'g'rilash (mavjud AddressEditSheet) */
+                  /* Xarita: tanlañan manzilni xaritada kŏrish/nuqtasini tŏğrilaş (mavjud AddressEditSheet) */
                   <button
                     type="button"
                     data-testid="co-addr-map"
@@ -1462,7 +1462,7 @@ export function CartPage() {
         </CoCard>
       )}
 
-      {/* Olib ketish manzili — restoran qayerdan olinadi */}
+      {/* Olib ketiş manzili — restoran qayerdan olinadi */}
       {isPickup && groups.length > 0 && (
         <CoCard icon="pin" title={t('pickupAddressTitle')}>
           {groups.map((g) => (
@@ -1474,7 +1474,7 @@ export function CartPage() {
         </CoCard>
       )}
 
-      {/* Bog'lanish — telefon */}
+      {/* Boğlaniş — telefon */}
       <CoCard icon="phone" title={t('contactTitle')}>
         <button
           type="button"
@@ -1505,11 +1505,11 @@ export function CartPage() {
         />
       )}
 
-      {/* To'lov */}
+      {/* Tŏlov */}
       <CoCard icon="wallet" title={t('paymentLabel')}>
         <div className="co-grid2">
           {/*
-            Restoran naqdni qabul qilmasa tugma KO'RSATILMAYDI —
+            Restoran naqdni qabul qilmasa tugma KŎRSATILMAYDI —
             mijoz tanlab, keyin serverda rad javobini olmasin.
           */}
           {cashAllowed && (cashBlock ? (
@@ -1545,15 +1545,15 @@ export function CartPage() {
         </div>
 
         {/*
-          Onlayn to'lov mavjud emasligini tushuntiramiz.
+          Onlayn tŏlov mavjud emasligini tushuntiramiz.
 
           IKKI XIL SABAB, IKKI XIL XABAR:
-          • providersFailed — serverga ulanib bo'lmadi. Karta
-            aslida ishlayotgan bo'lishi mumkin, shunchaki
-            ro'yxatni ololmadik. Mijozga "ulanib bo'lmadi" deb
-            aytish to'g'ri (ilgari bu holat "karta mavjud emas"
-            deb ko'rsatilardi — chalg'ituvchi edi).
-          • aks holda — hech qanday shlyuz ulanmagan, naqd qoladi.
+          • providersFailed — serverga ulanib bŏlmadi. Karta
+            aslida işlayotgan bŏlişi mumkin, şunçaki
+            rŏyxatni ololmadik. Mijozga "ulanib bŏlmadi" deb
+            aytiş tŏğri (ilgari bu holat "karta mavjud emas"
+            deb kŏrsatilardi — çalğituvçi edi).
+          • aks holda — heç qanday şlyuz ulanmagan, naqd qoladi.
         */}
         {!onlineAvailable && (
           <p className="cart-payment__note">
@@ -1562,10 +1562,10 @@ export function CartPage() {
         )}
 
         {/*
-          Qaysi tizim orqali — IKKITADAN KO'P provayder ulangan
-          bo'lsagina ko'rsatiladi. Bitta bo'lsa tanlov ma'nosiz
-          (u allaqachon avtomatik tanlangan, pickCardProvider),
-          shuning uchun mijozga ortiqcha qadam ko'rsatilmaydi.
+          Qaysi tizim orqali — IKKITADAN KŎP provayder ulañan
+          bŏlsagina kŏrsatiladi. Bitta bŏlsa tanlov ma'nosiz
+          (u allaqaçon avtomatik tanlañan, pickCardProvider),
+          şuniñ uçun mijozga ortiqça qadam kŏrsatilmaydi.
         */}
         {isCard && providers.length > 1 && (
           <div className="co-providers">
@@ -1583,13 +1583,13 @@ export function CartPage() {
         )}
       </CoCard>
 
-      {/* Qo'shimcha tavsiya — "Hech narsani unutmadingizmi?" */}
+      {/* Qŏşimça tavsiya — "Heç narsani unutmadiñizmi?" */}
       <CartUpsell groups={groups} />
 
       {/*
-        Bonus tugmasi hozircha KO'RSATILMAYDI: server bonusni
-        qo'llamaydi, shuning uchun uni taklif qilish mijozni
-        chalg'itadi. Balans o'z joyida saqlanadi — bonus tizimi
+        Bonus tugmasi hozirça KŎRSATILMAYDI: server bonusni
+        qŏllamaydi, şuniñ uçun uni taklif qiliş mijozni
+        chalğitadi. Balans ŏz joyida saqlanadi — bonus tizimi
         yoqilganda tugma qaytadi.
       */}
       {false && bonusBalance > 0 && (
@@ -1607,7 +1607,7 @@ export function CartPage() {
         </button>
       )}
 
-      {/* LokmaGo sovg'a-bonusi: olingan sovg'a yoki "yana X so'm" */}
+      {/* LokmaGo sovğa-bonusi: oliñan sovğa yoki "yana X sŏm" */}
       <GiftBonusBanner perRestaurant={pricing.perRestaurant} quote={giftQuote} />
 
       {/* Hisob */}
@@ -1632,8 +1632,8 @@ export function CartPage() {
         {pricing.serviceFee > 0 && (
           <Row label={t('serviceFee')} value={formatSom(pricing.serviceFee)} />
         )}
-        {/* Olib ketish chegirmasi — mijoz nima uchun arzonlaganini
-            ko'rishi kerak, aks holda summa tushunarsiz o'zgaradi */}
+        {/* Olib ketiş çegirmasi — mijoz nima uçun arzonlaganini
+            kŏrişi kerak, aks holda summa tuşunarsiz ŏzgaradi */}
         {pricing.pickupDiscount > 0 && (
           <div className="cart-summary__row cart-summary__row--bonus">
             <span>{t('pickupDiscountLabel')}</span>
@@ -1655,7 +1655,7 @@ export function CartPage() {
       <div style={{ flex: 1 }} />
 
       <div className="cart-footer">
-        {/* Yetkazish qatori */}
+        {/* Yetkaziş qatori */}
         <div className="cart-footer__delivery">
           <Icon
             name="truck"
@@ -1672,14 +1672,14 @@ export function CartPage() {
           <span className="cart-footer__eta">{etaText}</span>
         </div>
 
-        {/* Bepul yetkazishgacha qolgan summa */}
+        {/* Bepul yetkazişgaça qolgan summa */}
         {gapToFree > 0 && (
           <div className="cart-footer__gap">
             {t('gapToFreeText')} <b>{formatSom(gapToFree)}</b> {t('gapToFreeSuffix')}
           </div>
         )}
 
-        {/* Yetkazish radiusidan tashqarida */}
+        {/* Yetkaziş radiusidan taşqarida */}
         {pricing.outOfRange?.map((r) => (
           <div key={`range-${r.restaurant.id}`} className="cart-footer__warn cart-footer__warn--closed">
             <Icon name="info" size={14} color="var(--danger)" />
@@ -1714,11 +1714,11 @@ export function CartPage() {
         ))}
 
         {/*
-          To'lov tugmasi (soni + summa). Eski to'lanmagan
-          buyurtma bo'lsa O'CHIRILADI — mijoz avval yuqoridagi
-          eslatmadan uni hal qilishi kerak (davom ettirish yoki
-          bekor qilish). Aks holda ikkita parallel buyurtma
-          paydo bo'lishi mumkin edi.
+          Tŏlov tugmasi (soni + summa). Eski tŏlanmagan
+          buyurtma bŏlsa ŎÇIRILADI — mijoz avval yuqoridagi
+          eslatmadan uni hal qilişi kerak (davom ettiriş yoki
+          bekor qiliş). Aks holda ikkita parallel buyurtma
+          paydo bŏlişi mumkin edi.
         */}
         <button
           onClick={handlePlaceOrder}
@@ -1742,7 +1742,7 @@ export function CartPage() {
         />
       )}
 
-      {/* Yangi manzil qo'shish oqimi (joylashuv → qidiruv → tafsilotlar) */}
+      {/* Yañi manzil qŏşiş oqimi (joylashuv → qidiruv → tafsilotlar) */}
       {showAddressFlow && (
         <AddressFlow
           onSave={(addr) => { clearOneTime(); addAddress(addr); }}
@@ -1750,7 +1750,7 @@ export function CartPage() {
         />
       )}
 
-      {/* Hozirgi joyimga yetkazish — mustaqil oyna (saqlangan manzili yo'q mijoz ham buyurtma bera oladi) */}
+      {/* Hozirgi joyimga yetkaziş — mustaqil oyna (saqlangan manzili yŏq mijoz ham buyurtma bera oladi) */}
       {showOnceSheet && (
         <CurrentLocationSheet
           restaurants={mapRestaurants}
@@ -1760,7 +1760,7 @@ export function CartPage() {
         />
       )}
 
-      {/* Tanlangan manzilni tahrirlash (tasdiqlash qadamidan) */}
+      {/* Tanlañan manzilni tahrirlaş (tasdiqlash qadamidan) */}
       {showAddressEdit && selectedAddress && !oneTimeAddress && (
         <AddressEditSheet
           address={selectedAddress}
@@ -1784,7 +1784,7 @@ export function CartPage() {
             <button onClick={savePhone} disabled={phoneDraft.trim().length < 9} className="btn-primary btn-block">
               {t('save')}
             </button>
-            {/* Ixtiyoriy: raqamni Telegram orqali ulashish — yozish shart emas, raqam hisobga tasdiqlanadi */}
+            {/* Ixtiyoriy: raqamni Telegram orqali ulaşiş — yoziş şart emas, raqam hisobga tasdiqlanadi */}
             {canRequestContact() && (
               <button
                 type="button"
@@ -1804,7 +1804,7 @@ export function CartPage() {
         </div>
       )}
 
-      {/* SO'NGGI TEKSHIRUV — chek ko'rinishida, ongli tasdiqlash */}
+      {/* SŎÑGI TEKŞIRUV — çek kŏrinişida, oñli tasdiqlaş */}
       {payUrl && (
         <PaymentRedirectSheet
           url={payUrl}
@@ -1821,7 +1821,7 @@ export function CartPage() {
           submitting={paying}
           onClose={() => setShowConfirm(false)}
           onConfirm={confirmAndSubmit}
-          // Yetkazishda 2-qadam: "Shu manzilga yetkazamizmi?"
+          // Yetkazişda 2-qadam: "Şu manzilga yetkazamizmi?"
           address={isPickup ? null : selectedAddress}
           addressBlock={addressBlock}
           onChooseAddress={() => setShowAddressSheet(true)}
@@ -1847,8 +1847,8 @@ function Row({ label, value }) {
   );
 }
 
-// "Hech narsani unutmadingizmi?" — savatдаgi restoran menyusидан tavsiya.
-// Savatда bo'lmagan taomlarни ko'rsatadi (upsell).
+// "Heç narsani unutmadiñizmi?" — savatдаgi restoran menyusидан tavsiya.
+// Savatда bŏlmagan taomlarни kŏrsatadi (upsell).
 function CartUpsell({ groups }) {
   const t = useT();
   const addItem = useCart((s) => s.addItem);
@@ -1860,7 +1860,7 @@ function CartUpsell({ groups }) {
 
   // Savatда bor taomlar ID'lari
   const inCartIds = new Set(items.map((i) => i.dish.id || i.dish._id));
-  // Savatда yo'q, mavjud taomlar (eng ko'pi 6 ta)
+  // Savatда yŏq, mavjud taomlar (eng kŏpi 6 ta)
   const suggestions = dishes
     .filter((d) => !inCartIds.has(d.id || d._id) && d.isAvailable !== false)
     .slice(0, 6);
@@ -1870,7 +1870,7 @@ function CartUpsell({ groups }) {
   const meta = groups[0].restaurant;
   const add = (dish) => {
     haptic();
-    // Restoran meta'sini biriktiramiz (savat to'g'ri ishlashi uchun)
+    // Restoran meta'sini biriktiramiz (savat tŏğri işlaşi uçun)
     addItem({
       ...dish,
       restaurantId: firstRestaurantId,
@@ -1905,25 +1905,25 @@ function CartUpsell({ groups }) {
 }
 
 /**
- * "To'lov hali yakunlanmagan" eslatmasi.
+ * "Tŏlov hali yakunlanmagan" eslatmasi.
  *
- * Mijoz Click sahifasidan to'lamasdan qaytganda ko'rinadi.
- * Ikki chiqish yo'li: to'lovni DAVOM ETTIRISH (eski buyurtma
- * uchun yangi havola) yoki undan VOZ KECHISH (savat saqlanadi,
- * yangi buyurtma bera oladi — eski awaiting_payment yozuv
+ * Mijoz Click sahifasidan tŏlamasdan qaytganda kŏrinadi.
+ * Ikki çiqiş yŏli: tŏlovni DAVOM ETTIRIŞ (eski buyurtma
+ * uçun yañi havola) yoki undan VOZ KEÇIŞ (savat saqlanadi,
+ * yañi buyurtma bera oladi — eski awaiting_payment yozuv
  * serverda zararsiz osilib qoladi).
  */
 /*
- * TO'LOVGA O'TISH OYNASI.
+ * TŎLOVGA ŎTIŞ OYNASI.
  *
- * Havola allaqachon tayyor. Bu oynaning yagona vazifasi —
- * ochishni MIJOZNING O'Z BOSISHIGA bog'lash, chunki iOS
- * `openLink` ni faqat bosish konteksti ichida bajaradi
+ * Havola allaqaçon tayyor. Bu oynaniñ yagona vazifasi —
+ * oçişni MIJOZNIÑ ŎZ BOSIŞIGA boğlaş, çunki iOS
+ * `openLink` ni faqat bosiş konteksti içida bajaradi
  * (batafsil: openPaymentUrl izohi).
  *
- * Qo'shimcha foydasi: mijoz nima bo'layotganini biladi va
- * Click'dan qaytganda shu oyna joyida turadi — savati ham,
- * buyurtmasi ham yo'qolmaydi.
+ * Qŏşimça foydasi: mijoz nima bŏlayotganini biladi va
+ * Click'dan qaytganda şu oyna joyida turadi — savati ham,
+ * buyurtmasi ham yŏqolmaydi.
  */
 function PaymentRedirectSheet({ url, provider, onClose }) {
   const t = useT();

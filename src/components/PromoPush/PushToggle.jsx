@@ -8,11 +8,11 @@ import { api } from '@/api';
 import './PromoPush.css';
 
 /**
- * Profil → "Taom takliflari": reklama push'ini yoqish/o'chirish (Apple 4.5.4: o'chirish imkoni ilova ichida).
- * Faqat iOS/Android ilovada ko'rinadi. Standart — YOQIQ (mijoz o'chirmagan bo'lsa).
- *  • Bosilganda kalit DARHOL suriladi (kutib qolmaydi), natija kelgach haqiqiy holatga keltiriladi.
- *  • Tizimda rad etilgan bo'lsa — telefon sozlamalari ochiladi.
- *  • Eski ilova build'ida push plagini yo'q — "ilovani yangilang" va do'kon ochiladi.
+ * Profil → "Taom takliflari": reklama push'ini yoqish/ŏchirish (Apple 4.5.4: ŏçiriş imkoni ilova içida).
+ * Faqat iOS/Android ilovada kŏrinadi. Standart — YOQIQ (mijoz ŏçirmagan bŏlsa).
+ *  • Bosilganda kalit DARHOL suriladi (kutib qolmaydi), natija kelgaç haqiqiy holatga keltiriladi.
+ *  • Tizimda rad etilgan bŏlsa — telefon sozlamalari ochiladi.
+ *  • Eski ilova build'ida push plagini yŏq — "ilovani yañilañ" va dŏkon ochiladi.
  */
 export function PushToggle() {
   const { t } = useI18n();
@@ -24,7 +24,7 @@ export function PushToggle() {
   const sync = useCallback(async () => {
     const p = await permissionState();
     setDenied(p === 'denied');
-    // Ruxsat hali so'ralmagan bo'lsa ham tanlov ko'rinadi (yoqiq) — bosilganda ruxsat so'raladi
+    // Ruxsat hali sŏralmagan bŏlsa ham tanlov kŏrinadi (yoqiq) — bosilganda ruxsat sŏraladi
     setOn(isOptedIn() && p !== 'denied' && p !== 'unsupported');
   }, []);
 

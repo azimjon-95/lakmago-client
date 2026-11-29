@@ -3,23 +3,23 @@ import { useUI } from '@/store/ui';
 
 /**
  * Modalni Android tizim / Telegram "orqaga" tugmasi bilan
- * yopish navbatiga ro'yxatdan o'tkazadi.
+ * yopiş navbatiga rŏyxatdan ŏtkazadi.
  *
- * `useLockScroll(open)` bilan bir xil naqsh — faqat `isOpen`
- * true bo'lganda ro'yxatda turadi, false bo'lsa yoki komponent
- * unmount bo'lsa avtomatik chiqariladi.
+ * `useLockScroll(open)` bilan bir xil naqş — faqat `isOpen`
+ * true bŏlganda rŏyxatda turadi, false bŏlsa yoki komponent
+ * unmount bŏlsa avtomatik chiqariladi.
  *
- * @param {boolean} isOpen — modal HOZIR ko'rinadimi. Ba'zi
- *   modallar doim mount bo'lib turadi va faqat shu bayroq bilan
- *   yashiriladi (masalan AuthGateModal) — shuning uchun mount/
- *   unmount emas, aynan shu qiymat kuzatiladi.
- * @param {() => void} onBack — orqaga bosilganda chaqiriladigan
- *   funksiya (odatda modalning o'z yopish funksiyasi). Har
- *   renderda YANGILANADI — masalan AddressFlow kabi ko'p
- *   bosqichli oqimlar bosqichga qarab turli funksiya berishi
- *   mumkin (avval ICHKI bosqichni qaytaradi, oxirida modalni
- *   butunlay yopadi) — eski (stale) funksiya emas, HAR DOIM eng
- *   so'nggisi chaqiriladi.
+ * @param {boolean} isOpen — modal HOZIR kŏrinadimi. Ba'zi
+ *   modallar doim mount bŏlib turadi va faqat şu bayroq bilan
+ *   yaşiriladi (masalan AuthGateModal) — şuniñ uçun mount/
+ *   unmount emas, aynan şu qiymat kuzatiladi.
+ * @param {() => void} onBack — orqaga bosilganda çaqiriladigan
+ *   funksiya (odatda modalniñ ŏz yopiş funksiyasi). Har
+ *   renderda YAÑILANADI — masalan AddressFlow kabi kŏp
+ *   bosqiçli oqimlar bosqiçga qarab turli funksiya berişi
+ *   mumkin (avval IÇKI bosqiçni qaytaradi, oxirida modalni
+ *   butunlay yopadi) — eski (stale) funksiya emas, HAR DOIM eñ
+ *   sŏñgisi chaqiriladi.
  */
 export function useModalBackClose(isOpen, onBack) {
   const ref = useRef(onBack);

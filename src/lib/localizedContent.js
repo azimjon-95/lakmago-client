@@ -1,6 +1,6 @@
 import { latinToCyrillic } from './translitUz';
 
-/* HTML teglar (<b>) o'girilmaydi — faqat matn qismi */
+/* HTML teglar (<b>) ŏgirilmaydi — faqat matn qismi */
 const cyr = (s) => String(s).split(/(<[^>]+>)/g).map((x) => (x.startsWith('<') ? x : latinToCyrillic(x))).join('');
 function deep(v, fn) {
   if (typeof v === 'string') return fn(v);

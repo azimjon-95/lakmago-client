@@ -13,10 +13,10 @@ export const SPECIALS = [
   { id: 'fresh', labelKey: 'specialFresh', icon: 'flame', color: 'var(--brand)' },
 ];
 
-// Yetkazish vaqti
+// Yetkaziş vaqti
 export const TIMES = [30, 45, 60, null]; // null = 60+
 
-// Kategoriyalar markaziy ro'yxatdan — bosh sahifa bilan bir xil
+// Kategoriyalar markaziy rŏyxatdan — boş sahifa bilan bir xil
 export { CATEGORIES } from '@/data/categories';
 
 // Saralash
@@ -90,7 +90,7 @@ export function FilterSheet({
             </div>
           </section>
 
-          {/* Oshxonalar va kategoriyalar */}
+          {/* Oşxonalar va kategoriyalar */}
           <section className="filter-block">
             <h3 className="filter-block__title">{t('cuisinesCategoriesTitle')}</h3>
             <div className="filter-cats">

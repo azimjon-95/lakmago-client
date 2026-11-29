@@ -4,18 +4,18 @@ const config: CapacitorConfig = {
   appId: 'uz.lokma.go',
   appName: 'Lokma Go',
   webDir: 'dist',
-  // Veb-ko'rinish foni = ishga tushirish ekrani foni: native ekran tugagach oq "chaqnash" bo'lmasin (Splash.css bilan bir xil)
+  // Veb-kŏrinish foni = işga tuşiriş ekrani foni: native ekran tugagaç oq "çaqnaş" bŏlmasin (Splash.css bilan bir xil)
   backgroundColor: '#032A37',
   plugins: {
-    // Taom takliflari: ilova ochiq turganda banner chiqmaydi (mijoz allaqachon ilovada); yopiq/fonda — tizim ko'rsatadi
+    // Taom takliflari: ilova oçiq turganda banner çiqmaydi (mijoz allaqaçon ilovada); yopiq/fonda — tizim kŏrsatadi
     PushNotifications: {
       presentationOptions: ['badge'],
     },
     /*
-     * Jim yangilanish (veb-qism) — O'Z serverimizdan, bulutsiz (lib/liveUpdate.js, scripts/build-ota.mjs).
-     * Plaginning avtomatik rejimi va Capgo serverlariga hech qanday so'rov O'CHIQ.
-     * Yangi versiya 10 s ichida "tayyorman" demasa (notifyAppReady) — oldingisiga avtomatik qaytadi.
-     * resetWhenUpdate: mijoz do'kondan yangi native ilova o'rnatsa — eski yuklangan veb-versiyalar tashlanadi.
+     * Jim yañilaniş (veb-qism) — ŎZ serverimizdan, bulutsiz (lib/liveUpdate.js, scripts/build-ota.mjs).
+     * Plaginniñ avtomatik rejimi va Capgo serverlariga heç qanday sŏrov ŎCHIQ.
+     * Yañi versiya 10 s içida "tayyorman" demasa (notifyAppReady) — oldiñisiga avtomatik qaytadi.
+     * resetWhenUpdate: mijoz dŏkondan yañi native ilova ŏrnatsa — eski yuklañan veb-versiyalar tashlanadi.
      */
     CapacitorUpdater: {
       autoUpdate: false,

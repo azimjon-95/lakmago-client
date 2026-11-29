@@ -6,7 +6,7 @@ const hook = rd('src/hooks/useOpenStatus.js');
 assert.match(hook, /source\?\.manualClosed === true \|\| source\?\.restaurantClosed === true/);
 assert.match(hook, /const isOpen = manualClosed \? false/);
 assert.match(hook, /dish\?\.restaurantClosed === true/);
-// qo'lda yopilganda jadval ma'lumoti ko'rsatilmaydi
+// qŏlda yopilganda jadval ma'lumoti kŏrsatilmaydi
 assert.match(hook, /const offToday = manualClosed \? false/);
 assert.match(hook, /const nextOpen = manualClosed \? null/);
 

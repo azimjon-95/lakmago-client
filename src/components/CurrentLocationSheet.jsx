@@ -2,10 +2,10 @@ import { CurrentLocationStep } from './CurrentLocationStep';
 import { useModalBackClose } from '@/hooks/useModalBackClose';
 
 /*
- * "Hozirgi joyimga yetkazish" — MUSTAQIL oyna (savat sahifasidan: manzillar ro'yxati / manzil yo'q holati).
- * Saqlangan manzili yo'q yangi mijoz ham buyurtma bera olishi uchun kerak: tasdiqlash oynasining manzil qadami faqat manzil
- * tanlangach ochiladi. Ichki qadam — bir xil CurrentLocationStep (tasdiqlash oynasidagi bilan).
- * Overlay bosilganda YOPILMAYDI (xarita surilganda tasodifan yopilib ketmasin); yopish — orqaga/× tugmasi yoki tizim "orqaga".
+ * "Hozirgi joyimga yetkaziş" — MUSTAQIL oyna (savat sahifasidan: manzillar rŏyxati / manzil yŏq holati).
+ * Saqlañan manzili yŏq yañi mijoz ham buyurtma bera olişi uçun kerak: tasdiqlaş oynasiniñ manzil qadami faqat manzil
+ * tanlañaç ochiladi. Içki qadam — bir xil CurrentLocationStep (tasdiqlash oynasidagi bilan).
+ * Overlay bosilganda YOPILMAYDI (xarita surilganda tasodifan yopilib ketmasin); yopiş — orqaga/× tugmasi yoki tizim "orqaga".
  */
 export function CurrentLocationSheet({ restaurants = [], initial = null, onConfirm, onClose }) {
   useModalBackClose(true, onClose);

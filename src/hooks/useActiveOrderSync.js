@@ -4,12 +4,12 @@ import { useUser } from '@/store/user';
 import { useOrderTracking } from '@/hooks/useOrderTracking';
 
 /*
- * ═══ FAOL BUYURTMANI JONLI SAQLASH ═══
- * "Sizning buyurtmangiz" nishoni uchun (App darajasida, har sahifada ishlaydi):
- *   • ilova ochilganda (yangilash/refresh ham) — serverdan faol buyurtma TIKLANADI;
- *   • soket orqali holat o'zgarsa — darhol; soket uzilsa ham — davriy so'rov
- *     (12 s, ilova ko'rinib turganda), ilova qaytganda ham darhol;
- *   • buyurtma yakunlansa/bekor qilinsa — nishon yo'qoladi (server ro'yxati bo'sh → tozalanadi).
+ * ═══ FAOL BUYURTMANI JONLI SAQLAŞ ═══
+ * "Sizniñ buyurtmañiz" nişoni uçun (App darajasida, har sahifada işlaydi):
+ *   • ilova oçilganda (yangilash/refresh ham) — serverdan faol buyurtma TIKLANADI;
+ *   • soket orqali holat ŏzgarsa — darhol; soket uzilsa ham — davriy sŏrov
+ *     (12 s, ilova kŏrinib turganda), ilova qaytganda ham darhol;
+ *   • buyurtma yakunlansa/bekor qilinsa — nişon yŏqoladi (server rŏyxati bŏş → tozalanadi).
  */
 const POLL_MS = 12_000;
 
@@ -17,12 +17,12 @@ export function useActiveOrderSync() {
   const authStatus = useUser((s) => s.authStatus);
   const loadActive = useOrders((s) => s.loadActive);
   const applyBackendStatus = useOrders((s) => s.applyBackendStatus);
-  // Selektor BARQAROR bo'lishi shart: har chaqiruvda yangi massiv qaytarsa zustand cheksiz qayta chizadi.
-  // Shuning uchun primitiv (vergul bilan birlashtirilgan satr) olinadi va keyin massivga bo'linadi.
+  // Selektor BARQAROR bŏlişi şart: har çaqiruvda yañi massiv qaytarsa zustand çeksiz qayta chizadi.
+  // Şuniñ uçun primitiv (vergul bilan birlaştirilgan satr) olinadi va keyin massivga bŏlinadi.
   const idsKey = useOrders((s) => (s.activeOrder?.subOrders || []).map((x) => x.backendId).filter(Boolean).join(','));
   const ids = useMemo(() => (idsKey ? idsKey.split(',') : []), [idsKey]);
 
-  // Ilova ochilganda va hisob tayyor bo'lgach — tiklash
+  // Ilova oçilganda va hisob tayyor bŏlgaç — tiklaş
   useEffect(() => {
     if (authStatus === 'done') loadActive();
   }, [authStatus, loadActive]);
@@ -30,11 +30,11 @@ export function useActiveOrderSync() {
   // Jonli: soket holatlari
   useOrderTracking(ids, (backendId, status) => {
     applyBackendStatus(backendId, status);
-    // Yakunlangan/bekor — serverdan tasdiqlab nishonni tozalaymiz
+    // Yakunlangan/bekor — serverdan tasdiqlab nişonni tozalaymiz
     if (status === 'delivered' || status === 'cancelled') loadActive();
   });
 
-  // Davriy so'rov (faqat faol buyurtma bor va ilova ko'rinib turganda) + qaytganda darhol
+  // Davriy sŏrov (faqat faol buyurtma bor va ilova kŏrinib turganda) + qaytganda darhol
   const hasActive = ids.length > 0;
   useEffect(() => {
     if (authStatus !== 'done' || !hasActive) return undefined;

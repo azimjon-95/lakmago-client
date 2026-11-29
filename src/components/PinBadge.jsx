@@ -1,12 +1,12 @@
 import { useId } from 'react';
 
 /*
- * Kichik REAL (vektor) pin — kanselyar knopkasi (push pin / thumbtack):
- * yumshoq gradientli bosh, korpus, tag-plastinka va po'lat igna, ~40° qiyalikda
- * (kartaga "qadalgan" ko'rinish). Rasm emas, emoji emas — SVG: har qanday
- * ekranda o'tkir, bir necha baytga teng.
+ * Kiçik REAL (vektor) pin — kanselyar knopkasi (push pin / thumbtack):
+ * yumşoq gradientli boş, korpus, tag-plastinka va pŏlat igna, ~40° qiyalikda
+ * (kartaga "qadalgan" kŏriniş). Rasm emas, emoji emas — SVG: har qanday
+ * ekranda ŏtkir, bir neça baytga teng.
  *
- * Gradient id'lari `useId` bilan noyob: ro'yxatda o'nlab karta bor, takroriy id
+ * Gradient id'lari `useId` bilan noyob: rŏyxatda ŏnlab karta bor, takroriy id
  * brauzerni adashtirmasin.
  */
 export function PinBadge({ label = '' }) {

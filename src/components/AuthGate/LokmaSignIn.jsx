@@ -6,20 +6,20 @@ import {
   applyLoginTokens, clearTgLoginCache, openExternal, pollTgLogin, prefetchTgLogin, profileFromLogin,
 } from '@/lib/tgLinkAuth';
 import './LokmaSignIn.css';
-import { AppleSignInButton } from './AppleSignInButton';   // Sign in with Apple (faqat iOS ilova; Telegram kirishidan mustaqil)
+import { AppleSignInButton } from './AppleSignInButton';   // Sign in with Apple (faqat iOS ilova; Telegram kirişidan mustaqil)
 
 /*
- * ═══ LOKMA GO — KREATIV KIRISH (native ilova va brauzer) ═══
+ * ═══ LOKMA GO — KREATIV KIRIŞ (native ilova va brauzer) ═══
  *
- * Mijoz uchun "Telegram'ga ulanish" emas, "bir bosishda kirish" bo'lib tuyuladi:
- *   idle     — brend ikonkasi, aylanayotgan taomlar, 1 ta katta tugma ("Davom etish")
- *   waiting  — Telegram ochiladi, ilova va Telegram orasida uchayotgan qog'oz samolyot, 3 qadamli ko'rsatkich;
- *              ilova O'ZI so'rab turadi va mijoz qaytishi bilan avtomatik kiradi (qo'lda hech narsa kiritilmaydi)
- *   success  — "Salom, Ali!" + tantana, so'ng avtomatik davom etadi
- *   error    — do'stona xabar + "Qayta urinish"
+ * Mijoz uçun "Telegram'ga ulaniş" emas, "bir bosişda kiriş" bŏlib tuyuladi:
+ *   idle     — brend ikonkasi, aylanayotgan taomlar, 1 ta katta tugma ("Davom etiş")
+ *   waiting  — Telegram oçiladi, ilova va Telegram orasida uçayotgan qoğoz samolyot, 3 qadamli kŏrsatkiç;
+ *              ilova ŎZI sŏrab turadi va mijoz qaytişi bilan avtomatik kiradi (qŏlda heç narsa kiritilmaydi)
+ *   success  — "Salom, Ali!" + tantana, sŏng avtomatik davom etadi
+ *   error    — dŏstona xabar + "Qayta uriniş"
  *
- * Oqim va xavfsizlik: lib/tgLinkAuth.js (server: services/tgLinkLogin.js). Telegram ochish uchun so'rov
- * oyna ochilishi bilan OLDINDAN yaratiladi — bosish kutishsiz ochadi (Safari/WebView talabi).
+ * Oqim va xavfsizlik: lib/tgLinkAuth.js (server: services/tgLinkLogin.js). Telegram oçiş uçun sŏrov
+ * oyna oçilişi bilan OLDINDAN yaratiladi — bosiş kutişsiz oçadi (Safari/WebView talabi).
  */
 const POLL_MS = 1500;
 const mmss = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
@@ -42,7 +42,7 @@ export function LokmaSignIn({ reason = 'order', onLoggedIn, onOtherMethod }) {
   const doneRef = useRef(onLoggedIn);
   doneRef.current = onLoggedIn;
 
-  // Oyna ochilishi bilan so'rovni fonda tayyorlaymiz
+  // Oyna oçilişi bilan sŏrovni fonda tayyorlaymiz
   useEffect(() => {
     alive.current = true;
     prefetchTgLogin(lang).then((r) => { if (alive.current) req.current = r; }).catch(() => {});
@@ -86,7 +86,7 @@ export function LokmaSignIn({ reason = 'order', onLoggedIn, onOtherMethod }) {
     }
   }, [fail]);
 
-  // Kutish: har 1.5 s so'raymiz; ilovaga QAYTILGANDA (ko'rinadigan bo'lganda) darhol
+  // Kutiş: har 1.5 s sŏraymiz; ilovaga QAYTILGANDA (kŏrinadigan bŏlganda) darhol
   useEffect(() => {
     if (phase !== 'waiting') return undefined;
     const iv = setInterval(poll, POLL_MS);
@@ -118,7 +118,7 @@ export function LokmaSignIn({ reason = 'order', onLoggedIn, onOtherMethod }) {
   const go = async () => {
     haptic?.('light');
     let r = req.current;
-    // Tayyor so'rov bor — Telegram'ni SINXRON ochamiz (foydalanuvchi bosishi ichida)
+    // Tayyor sŏrov bor — Telegram'ni SINXRON oçamiz (foydalanuvchi bosişi içida)
     if (r && r.expiresAt - Date.now() > 20_000) { openExternal(r.appLink); begin(r); return; }
     setPhase('starting');
     try {
@@ -140,7 +140,7 @@ export function LokmaSignIn({ reason = 'order', onLoggedIn, onOtherMethod }) {
   const sub = t(reason === 'profile' ? 'lsi_sub_profile' : 'lsi_sub_order');
 
   /* ───────────── Muvaffaqiyat ───────────── */
-  // Apple orqali kirish natijasi (faqat iOS): Telegram bilan bir xil token va profil qo'llash
+  // Apple orqali kiriş natijasi (faqat iOS): Telegram bilan bir xil token va profil qŏllaş
   const onAppleOk = (data) => {
     applyLoginTokens(data);
     clearTgLoginCache();
@@ -198,7 +198,7 @@ export function LokmaSignIn({ reason = 'order', onLoggedIn, onOtherMethod }) {
 
         <ol className="lsi-steps">
           {[['lsi_step1', 1], ['lsi_step2', 2], ['lsi_step3', 3]].map(([k, n]) => (
-            // 1 — Telegram ochildi (bajarilgan), 2 — mijoz botda tasdiqlayapti (faol; bot ochilgach kuchliroq), 3 — keyingi
+            // 1 — Telegram oçildi (bajarilgan), 2 — mijoz botda tasdiqlayapti (faol; bot oçilgaç kuçliroq), 3 — keyiñi
             <li key={k} className={`lsi-step ${n === 1 ? 'is-done' : ''} ${n === 2 ? 'is-active' : ''} ${n === 2 && awaiting ? 'is-hot' : ''}`}>
               <span className="lsi-step__dot">{n === 1 ? <Icon name="check" size={13} color="#fff" /> : n}</span>
               <span>{t(k)}</span>
@@ -215,7 +215,7 @@ export function LokmaSignIn({ reason = 'order', onLoggedIn, onOtherMethod }) {
     );
   }
 
-  /* ───────────── Boshlang'ich ───────────── */
+  /* ───────────── Boşlanğiç ───────────── */
   return (
     <div className="lsi">
       <div className="lsi-hero" aria-hidden="true">
@@ -246,7 +246,7 @@ export function LokmaSignIn({ reason = 'order', onLoggedIn, onOtherMethod }) {
 }
 
 /**
- * Profil sahifasida (mehmon uchun): yumshoq taklif kartochkasi — "Profilingizni yarating".
+ * Profil sahifasida (mehmon uçun): yumşoq taklif kartoçkasi — "Profiliñizni yaratiñ".
  */
 export function GuestHero({ onSignIn }) {
   const t = useT();

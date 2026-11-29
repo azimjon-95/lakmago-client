@@ -13,9 +13,9 @@
 .rcard__icon { position: relative; }
 
 /*
- * Haqiqiy rasm. Boshida ko'rinmas — faqat yuklanib bo'lgach
- * (`is-loaded`) yumshoq eriydi. Shu bilan porlash animatsiyasi
- * bilan to'qnashib, ikkalasi bir vaqtda ko'rinmaydi.
+ * Haqiqiy rasm. Boşida kŏrinmas — faqat yuklanib bŏlgaç
+ * (`is-loaded`) yumşoq eriydi. Şu bilan porlaş animatsiyasi
+ * bilan tŏqnaşib, ikkalasi bir vaqtda kŏrinmaydi.
  */
 .rcard__img {
   position: absolute; inset: 0;
@@ -26,8 +26,8 @@
 }
 .rcard__img.is-loaded { opacity: 1; }
 
-/* Rasm yo'q/yuklanmagan holat — RestaurantBannerFallback.jsx
-   komponenti orqali ko'rsatiladi (o'z CSS fayli bilan) */
+/* Rasm yŏq/yuklanmagan holat — RestaurantBannerFallback.jsx
+   komponenti orqali kŏrsatiladi (ŏz CSS fayli bilan) */
 .rcard__rating {
   position: absolute; top: 10px; left: 10px;
   background: rgba(0,0,0,0.7); color: var(--brand-100);
@@ -51,7 +51,7 @@
 
 /* ===== Uzum uslubidagi restoran kartasi ===== */
 
-/* Yetkazish vaqti — banner o'ng pastki burchagida */
+/* Yetkaziş vaqti — banner ŏñ pastki burçagida */
 .rcard__eta {
   position: absolute; right: 10px; bottom: 10px;
   background: rgba(0, 0, 0, 0.62);
@@ -70,7 +70,7 @@
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   margin: 0;
 }
-/* Reyting endi banner ustida emas — nom yonida */
+/* Reytiñ endi banner ustida emas — nom yonida */
 .rcard__body .rcard__rating {
   position: static;
   display: flex; align-items: center; gap: 4px;
@@ -97,7 +97,7 @@
   width: 1px; height: 12px; background: var(--line);
 }
 
-/* Ish vaqti va holat */
+/* Iş vaqti va holat */
 .rcard__hours {
   display: flex; align-items: center; gap: 5px;
   font-size: 11.5px; color: var(--muted);
@@ -119,9 +119,9 @@
 }
 
 /*
- * PIN BELGISI — admin "Top joy"ga qo'ygan restoran kartasining yuqori-chap burchagida
- * kichik shisha-doira ichida real SVG pin (components/PinBadge.jsx). Faqat bosh sahifa.
- * Pastdagi shaffof oq fon rasm ustida ham, qorong'u rasmda ham ko'rinadi.
+ * PIN BELGISI — admin "Top joy"ga qŏygan restoran kartasiniñ yuqori-chap burçagida
+ * kiçik shisha-doira içida real SVG pin (components/PinBadge.jsx). Faqat boş sahifa.
+ * Pastdagi şaffof oq fon rasm ustida ham, qoronğu rasmda ham kŏrinadi.
  */
 .pinbadge {
   position: absolute; top: 8px; left: 8px; z-index: 2;
@@ -137,7 +137,7 @@
 /* Ish kunlari (masalan "· Du–Ju") — vaqt yonida, kulrang */
 .rcard__days { color: var(--muted); white-space: nowrap; }
 .rcard__status { flex-shrink: 0; }
-/* Admin qo'lda yopganda qisqa sabab — bir qatorda, uzun bo'lsa ... */
+/* Admin qŏlda yopganda qisqa sabab — bir qatorda, uzun bŏlsa ... */
 .rcard__reason {
   min-width: 0; flex: 1 1 auto;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;

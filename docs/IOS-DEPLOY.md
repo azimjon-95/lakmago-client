@@ -1,47 +1,47 @@
 # iOS avtomatik deploy — TestFlight va App Store
 
-Lokma Go iOS ilovasi (`uz.lokma.go`, jamoa `8A38QL5HR2`) GitHub Actions'da macOS mashinada
-yig'iladi, imzolanadi va **TestFlight**'ga yuklanadi. Xohlansa App Store'ga **"Submit for Review"**
-ham yuboriladi. Ilovani **chiqarish (Release) har doim qo'lda** qilinadi: Apple tasdiqlagach,
+Lokma Go iOS ilovasi (`uz.lokma.go`, jamoa `8A38QL5HR2`) GitHub Actions'da macOS maşinada
+yiğiladi, imzolanadi va **TestFlight**'ga yuklanadi. Xohlansa App Store'ga **"Submit for Review"**
+ham yuboriladi. Ilovani **çiqariş (Release) har doim qŏlda** qilinadi: Apple tasdiqlagaç,
 App Store Connect'da tugma bosiladi.
 
 | Fayl | Vazifasi |
 |---|---|
-| `.github/workflows/ios-release.yml` | Qachon ishga tushishi, veb-qism build, `cap sync`, fastlane |
-| `ios/App/fastlane/Fastfile` | Imzolash, build raqami, TestFlight / review |
+| `.github/workflows/ios-release.yml` | Qaçon işga tuşişi, veb-qism build, `cap sync`, fastlane |
+| `ios/App/fastlane/Fastfile` | Imzolaş, build raqami, TestFlight / review |
 | `ios/App/Gemfile` | fastlane versiyasi |
 
 ---
 
-## 1. Bir martalik sozlash
+## 1. Bir martalik sozlaş
 
 ### 1.1 App Store Connect API kaliti
 1. [App Store Connect](https://appstoreconnect.apple.com) → **Users and Access** → **Integrations** →
    **App Store Connect API** → **Team Keys** → **+**.
-2. Nomi: `GitHub CI`. Ruxsat: **Admin**. Bu ruxsat kerak, chunki provisioning profile eskirsa yoki
-   yo'q bo'lsa, CI uni o'zi yaratadi.
-3. `AuthKey_XXXXXXXXXX.p8` faylini yuklab oling. **Faqat bir marta beriladi**, yo'qolsa yangi kalit
+2. Nomi: `GitHub CI`. Ruxsat: **Admin**. Bu ruxsat kerak, çunki provisioniñ profile eskirsa yoki
+   yŏq bŏlsa, CI uni ŏzi yaratadi.
+3. `AuthKey_XXXXXXXXXX.p8` faylini yuklab oling. **Faqat bir marta beriladi**, yŏqolsa yañi kalit
    yaratiladi. **Key ID** va sahifa tepasidagi **Issuer ID**ni yozib oling.
 
-### 1.2 Tarqatish sertifikati (.p12)
+### 1.2 Tarqatiş sertifikati (.p12)
 **Mac'da:** Xcode → Settings → Accounts → jamoa → **Manage Certificates** → **+** → **Apple Distribution**.
-Keyin Keychain Access'da sertifikatni (kaliti bilan birga) tanlab **Export → .p12** qiling va kuchli parol qo'ying.
+Keyin Keyçain Access'da sertifikatni (kaliti bilan birga) tanlab **Export → .p12** qiliñ va kuçli parol qŏying.
 
-**Mac bo'lmasa:**
+**Mac bŏlmasa:**
 ```bash
 openssl req -new -newkey rsa:2048 -nodes -keyout dist.key -out dist.csr -subj "/CN=Lokma Go Distribution"
 # developer.apple.com → Certificates → + → Apple Distribution → dist.csr ni yuklang → distribution.cer ni oling
 openssl x509 -inform der -in distribution.cer -out dist.pem
 openssl pkcs12 -export -legacy -inkey dist.key -in dist.pem -out dist.p12   # parol so'raydi
 ```
-Jamoada Apple Distribution sertifikatlari soni cheklangan. Mavjudi bo'lsa, yangisini yaratmasdan
-o'shani eksport qiling.
+Jamoada Apple Distribution sertifikatlari soni cheklangan. Mavjudi bŏlsa, yañisini yaratmasdan
+ŏşani eksport qiling.
 
 ### 1.3 GitHub: Environment va Secrets
 Repo `lakmago-client` → **Settings** → **Environments** → **New environment**: `app-store`.
-Bu yerda **Required reviewers**ni yoqish tavsiya etiladi: har bir yuklash siz tasdiqlagandan keyingina boshlanadi.
+Bu yerda **Required reviewers**ni yoqiş tavsiya etiladi: har bir yuklaş siz tasdiqlagandan keyiñina boshlanadi.
 
-`app-store` muhitiga **Secrets** qo'shing:
+`app-store` muhitiga **Secrets** qŏşiñ:
 
 | Secret | Qiymati |
 |---|---|
@@ -54,86 +54,86 @@ Bu yerda **Required reviewers**ni yoqish tavsiya etiladi: har bir yuklash siz ta
 macOS'da `base64 -i fayl | pbcopy` natijani nusxalaydi. Linux'da `base64 -w0 fayl` ishlating.
 
 ### 1.4 GitHub: Variables (veb-qism sozlamalari)
-Veb-qism ilova **ichiga** joylanadi, shuning uchun server manzili **to'liq** bo'lishi shart:
-`capacitor://localhost` ichida `/api` ishlamaydi. Qiymatlarni **Vercel → lakmago-client →
-Settings → Environment Variables (Production)** dan aynan ko'chiring.
+Veb-qism ilova **içiga** joylanadi, şuniñ uçun server manzili **tŏliq** bŏlişi şart:
+`capacitor://localhost` içida `/api` ishlamaydi. Qiymatlarni **Vercel → lakmago-client →
+Settings → Environment Variables (Production)** dan aynan kŏchiring.
 
 | Variable | Majburiy |
 |---|---|
-| `VITE_API_URL` | **ha**, `https://...` (bo'lmasa build boshlanmaydi) |
+| `VITE_API_URL` | **ha**, `https://...` (bŏlmasa build boşlanmaydi) |
 | `VITE_SOCKET_URL` | ha |
 | `VITE_WEBAPP_NAME`, `VITE_SHARE_BASE` | Vercel'dagidek |
 | `VITE_DISTRICT_SELECTOR_ENABLED`, `VITE_DISTRICT_AUTO_DETECT_ENABLED` | Vercel'dagidek |
 | `VITE_BOT_USERNAME`, `VITE_WEDDING_URL` | ixtiyoriy |
-| `IOS_AUTO_ON_MAIN` | ixtiyoriy: `true` bo'lsa main'ga har push TestFlight'ga ketadi (6-bo'lim) |
+| `IOS_AUTO_ON_MAIN` | ixtiyoriy: `true` bŏlsa main'ga har push TestFlight'ga ketadi (6-bŏlim) |
 
-Bular sir emas, chunki ilova kodiga ochiq joylanadi. Shuning uchun Secret emas, **Variable**.
+Bular sir emas, çunki ilova kodiga oçiq joylanadi. Şuniñ uçun Secret emas, **Variable**.
 
 ---
 
-## 2. Ishlatish
+## 2. Işlatiş
 
-**Yangi versiya (asosiy yo'l):**
+**Yañi versiya (asosiy yŏl):**
 ```bash
 git checkout main && git pull
 git tag ios-v1.1.0 && git push origin ios-v1.1.0
 ```
-Natijada `1.1.0` versiya yig'iladi va TestFlight'ga yuklanadi. Build raqami avtomatik oshiriladi.
+Natijada `1.1.0` versiya yiğiladi va TestFlight'ga yuklanadi. Build raqami avtomatik oshiriladi.
 
-**Qo'lda:** GitHub → **Actions** → **iOS release** → **Run workflow**:
+**Qŏlda:** GitHub → **Actions** → **iOS release** → **Run workflow**:
 - `beta`: faqat TestFlight.
-- `release`: TestFlight, keyin processing kutiladi, keyin App Store'ga **Submit for Review**.
-  App Store Connect'da shu versiyaning ma'lumotlari (tavsif, skrinshotlar) oldindan to'ldirilgan bo'lishi kerak.
+- `release`: TestFlight, keyin processiñ kutiladi, keyin App Store'ga **Submit for Review**.
+  App Store Connect'da şu versiyaniñ ma'lumotlari (tavsif, skrinşotlar) oldindan tŏldirilgan bŏlişi kerak.
 
-Natija ish sahifasining **Summary** bo'limida ko'rinadi: versiya, build raqami va xato bo'lsa sababi.
+Natija iş sahifasiniñ **Summary** bŏlimida kŏrinadi: versiya, build raqami va xato bŏlsa sababi.
 IPA va dSYM 14 kun **Artifacts**da saqlanadi.
 
 ---
 
 ## 3. Qoidalar
 
-- **Build raqami** = TestFlight'dagi eng kattasi (yoki loyihadagi) + 1. Repoga yozilmaydi.
-  Takroriy raqam xatosi bo'lmaydi.
-- **Versiya**: App Store'da chiqarilgan versiya raqamiga yangi build qo'shib bo'lmaydi (Apple
-  "train" yopiladi). Har chiqarishdan keyin keyingi tegni oshiring: `ios-v1.1.1`, `ios-v1.2.0` ...
-- **Imzolash** repoda `Automatic` bo'lib qoladi, Mac'da Xcode bilan ishlash o'zgarmaydi.
-  CI faqat o'z nusxasida `Manual` + App Store profiliga o'tkazadi.
-- **Shifrlash deklaratsiyasi**: `Info.plist` → `ITSAppUsesNonExemptEncryption = NO`. Ilova faqat
-  standart HTTPS ishlatadi, shuning uchun TestFlight'da "Missing Compliance" so'ralmaydi. Agar ilovaga
-  o'ziga xos shifrlash qo'shilsa, bu qiymatni qayta ko'rib chiqing.
+- **Build raqami** = TestFlight'dagi eñ kattasi (yoki loyihadagi) + 1. Repoga yozilmaydi.
+  Takroriy raqam xatosi bŏlmaydi.
+- **Versiya**: App Store'da çiqarilgan versiya raqamiga yañi build qŏşib bŏlmaydi (Apple
+  "train" yopiladi). Har çiqarişdan keyin keyiñi tegni oşiriñ: `ios-v1.1.1`, `ios-v1.2.0` ...
+- **Imzolaş** repoda `Automatic` bŏlib qoladi, Mac'da Xcode bilan işlaş ŏzgarmaydi.
+  CI faqat ŏz nusxasida `Manual` + App Store profiliga ŏtkazadi.
+- **Şifrlaş deklaratsiyasi**: `Info.plist` → `ITSAppUsesNonExemptEncryption = NO`. Ilova faqat
+  standart HTTPS işlatadi, şuniñ uçun TestFlight'da "Missing Compliance" sŏralmaydi. Agar ilovaga
+  ŏziga xos şifrlaş qŏşilsa, bu qiymatni qayta kŏrib chiqing.
 - `CFBundleVersion` endi `$(CURRENT_PROJECT_VERSION)`. Ilgari `5` qattiq yozilgan edi va loyihadagi
   raqam bilan mos emas edi.
-- Veb-o'zgarishlar (Vercel) iPhone ilovasiga **faqat yangi iOS build bilan** yetadi, chunki veb-qism
-  ilova ichida. Muhim tuzatishdan keyin `ios-v...` teg qo'yishni unutmang.
+- Veb-ŏzgarishlar (Vercel) iPhone ilovasiga **faqat yañi iOS build bilan** yetadi, çunki veb-qism
+  ilova ichida. Muhim tuzatişdan keyin `ios-v...` teg qŏyişni unutmang.
 
 ---
 
 ## 4. Xavfsizlik
 
-- `.p8`, `.p12`, `.mobileprovision` repoga **hech qachon** qo'shilmaydi (`ios/.gitignore`).
-- Sirlar faqat fastlane qadamiga beriladi. `.p12` vaqtinchalik keychain'ga o'rnatiladi va diskdan
-  o'chiriladi. GitHub runner har ishdan keyin yo'q qilinadi.
-- Kalit sizib chiqsa: App Store Connect → Integrations → kalitni **Revoke**, yangisini yarating,
-  Secret'ni almashtiring. Sertifikat sizib chiqsa: developer.apple.com → **Revoke**, yangisini oling.
+- `.p8`, `.p12`, `.mobileprovision` repoga **heç qaçon** qŏşilmaydi (`ios/.gitignore`).
+- Sirlar faqat fastlane qadamiga beriladi. `.p12` vaqtinçalik keyçain'ga ŏrnatiladi va diskdan
+  ŏchiriladi. GitHub runner har işdan keyin yŏq qilinadi.
+- Kalit sizib çiqsa: App Store Connect → Integrations → kalitni **Revoke**, yañisini yaratiñ,
+  Secret'ni almashtiring. Sertifikat sizib çiqsa: developer.apple.com → **Revoke**, yañisini oling.
 
 ---
 
 ## 5. Xatolar
 
-| Xabar | Sabab / yechim |
+| Xabar | Sabab / yeçim |
 |---|---|
-| `VITE_API_URL to'liq https manzil bo'lishi shart` | 1.4-bo'limdagi Variable qo'shilmagan |
-| `App Store Connect API kaliti yo'q` | Secret nomi xato yoki `app-store` muhitiga qo'shilmagan |
-| `No signing certificate "iOS Distribution" found` / `Could not find a matching code signing identity` | .p12 paroli xato yoki sertifikat jamoaga tegishli emas |
-| `Bundle version must be higher...` | Bo'lmasligi kerak; bo'lsa versiyani oshiring (`ios-v...`) |
-| `The train version ... is closed` | Bu versiya chiqarilgan, keyingi teg bilan versiyani oshiring |
-| `Invalid Provisioning Profile` (Sign in with Apple) | developer.apple.com → Identifiers → `uz.lokma.go` → **Sign In with Apple** yoqilganini tekshiring |
+| `VITE_API_URL to'liq https manzil bo'lishi shart` | 1.4-bŏlimdagi Variable qŏşilmagan |
+| `App Store Connect API kaliti yo'q` | Secret nomi xato yoki `app-store` muhitiga qŏşilmagan |
+| `No signing certificate "iOS Distribution" found` / `Could not find a matching code signing identity` | .p12 paroli xato yoki sertifikat jamoaga tegişli emas |
+| `Bundle version must be higher...` | Bŏlmasligi kerak; bŏlsa versiyani oşiriñ (`ios-v...`) |
+| `The train version ... is closed` | Bu versiya çiqarilgan, keyiñi teg bilan versiyani oşiriñ |
+| `Invalid Provisioning Profile` (Sign in with Apple) | developer.apple.com → Identifiers → `uz.lokma.go` → **Sign In with Apple** yoqilganini tekşiriñ |
 
 ---
 
 ## 6. Xarajat (macOS daqiqalari)
 
 Yopiq (private) repoda GitHub macOS daqiqasini **10 barobar** hisoblaydi. Bitta build taxminan
-15–25 daqiqa davom etadi, bu limitdan 150–250 daqiqa sarflaydi. Shuning uchun standart holatda
-faqat **teg** yoki **qo'lda** ishga tushadi. `IOS_AUTO_ON_MAIN=true` qilinsa, `main`ga har push
-(ilova kodi o'zgarganda) TestFlight'ga ketadi. Bu qulay, lekin limitni tez yeydi.
+15–25 daqiqa davom etadi, bu limitdan 150–250 daqiqa sarflaydi. Şuniñ uçun standart holatda
+faqat **teg** yoki **qŏlda** işga tushadi. `IOS_AUTO_ON_MAIN=true` qilinsa, `main`ga har push
+(ilova kodi ŏzgarganda) TestFlight'ga ketadi. Bu qulay, lekin limitni tez yeydi.

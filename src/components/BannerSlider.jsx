@@ -5,12 +5,12 @@ import './cards/BannerSlider.css';
 
 /*
  * ═══ ASOSIY BANNER ═══
- * • Tartib TASODIFIY: har kirishda (mount) va pastga tortib yangilashda (shuffleKey) qayta aralashtiriladi.
- *   Oxirgi safar birinchi ko'rsatilgan banner yana birinchi chiqmaydi (localStorage).
- *   Fon refetch (id'lar o'zgarmasa) tartibni BUZMAYDI — mijoz ko'z oldida banner sakramaydi.
- * • Almashuv: hamma slayd ustma-ust turadi va oldindan yuklanadi; yangisi eskisining USTIDA yumshoq paydo bo'ladi
- *   (eski slayd yangi to'liq qoplaguncha joyida qoladi — oq chaqnash/ko'z qamashishi yo'q). Rasmda sekin zoom (GPU).
- * • Ilova fonda bo'lsa avtoaylanish to'xtaydi.
+ * • Tartib TASODIFIY: har kirişda (mount) va pastga tortib yañilaşda (shuffleKey) qayta aralashtiriladi.
+ *   Oxirgi safar birinçi kŏrsatilgan banner yana birinçi çiqmaydi (localStorage).
+ *   Fon refetch (id'lar ŏzgarmasa) tartibni BUZMAYDI — mijoz kŏz oldida banner sakramaydi.
+ * • Almaşuv: hamma slayd ustma-ust turadi va oldindan yuklanadi; yañisi eskisiniñ USTIDA yumşoq paydo bŏladi
+ *   (eski slayd yañi tŏliq qoplagunça joyida qoladi — oq chaqnash/kŏz qamaşişi yŏq). Rasmda sekin zoom (GPU).
+ * • Ilova fonda bŏlsa avtoaylaniş tŏxtaydi.
  */
 const INTERVAL_MS = 4000;
 const LAST_FIRST_KEY = 'lokma-banner-first';
@@ -37,15 +37,15 @@ export function BannerSlider({ banners, onAdClick, shuffleKey = 0 }) {
   const latest = useRef(banners);
   latest.current = banners;
 
-  // Tartib: id'lar to'plami yoki shuffleKey o'zgarganda qayta aralashtiriladi
+  // Tartib: id'lar tŏplami yoki shuffleKey ŏzgarganda qayta aralaştiriladi
   const order = useMemo(() => shuffle(latest.current), [idsKey, shuffleKey]); // eslint-disable-line react-hooks/exhaustive-deps
-  // Ma'lumot yangilansa (id bir xil) — eng so'nggi obyektlar ishlatiladi, tartib o'sha
+  // Ma'lumot yañilansa (id bir xil) — eñ sŏñgi obyektlar işlatiladi, tartib ŏşa
   const slides = useMemo(() => {
     const byId = new Map(banners.map((b, i) => [idOf(b, i), b]));
     return order.map((b, i) => byId.get(idOf(b, i)) || b);
   }, [order, banners]);
 
-  // Holat id bo'yicha: yangilashda ham ko'rinib turgan slayddan yangisiga silliq o'tiladi (DOM elementlari id kalitli)
+  // Holat id bŏyiça: yañilaşda ham kŏrinib turgan slayddan yañisiga silliq ŏtiladi (DOM elementlari id kalitli)
   const [activeId, setActiveId] = useState(null);
   const [prevId, setPrevId] = useState(null);
   const shown = useRef(null);
@@ -54,7 +54,7 @@ export function BannerSlider({ banners, onAdClick, shuffleKey = 0 }) {
     setPrevId(shown.current); setActiveId(id); shown.current = id;
   };
 
-  // Yangi tartib — uning birinchi slaydiga (oldingi ko'rinib turgani ostida qoladi va yangi qoplagach yo'qoladi)
+  // Yañi tartib — uniñ birinçi slaydiga (oldingi kŏrinib turgani ostida qoladi va yañi qoplagaç yŏqoladi)
   useEffect(() => {
     if (!order[0]) return;
     const first = idOf(order[0], 0);
@@ -80,7 +80,7 @@ export function BannerSlider({ banners, onAdClick, shuffleKey = 0 }) {
     return () => { clearInterval(timer); document.removeEventListener('visibilitychange', onVis); };
   }, [slides.length, order]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Havolani Telegram ichida yoki brauzerda ochamiz
+  // Havolani Telegram içida yoki brauzerda oçamiz
   const openLink = (url) => {
     const tg = window.Telegram?.WebApp;
     if (!url) return;
@@ -90,7 +90,7 @@ export function BannerSlider({ banners, onAdClick, shuffleKey = 0 }) {
   };
 
   const handleClick = (b) => {
-    // Restoran/taom reklamasi — havola emas, modal ochiladi (dastur ichida qoladi)
+    // Restoran/taom reklamasi — havola emas, modal oçiladi (dastur içida qoladi)
     if (b.isAd) { onAdClick?.(b); return; }
     if (b.hasButton && b.linkUrl) openLink(b.linkUrl);
   };

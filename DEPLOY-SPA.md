@@ -1,10 +1,10 @@
-# SPA yo'naltirish (sahifa yangilanganda 404 bo'lmasligi uchun)
+# SPA yŏnaltiriş (sahifa yañilañanda 404 bŏlmasligi uçun)
 
-React Router ichki yo'llarni brauzerda boshqaradi. Sahifa
-yangilanganda server `/menu` degan faylni qidiradi va topolmaydi —
-shuning uchun 404 chiqadi.
+React Router içki yŏllarni brauzerda boshqaradi. Sahifa
+yañilañanda server `/menu` degan faylni qidiradi va topolmaydi —
+şuniñ uçun 404 chiqadi.
 
-Yechim: barcha so'rovlarni `index.html` ga yo'naltirish.
+Yeçim: barça sŏrovlarni `index.html` ga yŏnaltirish.
 
 ## Vercel
 `vercel.json` fayli loyiha ildizida — avtomatik ishlaydi.
@@ -12,7 +12,7 @@ Yechim: barcha so'rovlarni `index.html` ga yo'naltirish.
 ## Netlify
 `public/_redirects` fayli — avtomatik ishlaydi.
 
-## Nginx (o'z VPS'ingizda)
+## Ñinx (ŏz VPS'iñizda)
 
 ```nginx
 server {
@@ -35,7 +35,7 @@ server {
 
     # Hash'langan assetlar (masalan /assets/index-b0dff25.js) —
     # aksincha, CHEKSIZ uzoq muddat keshlanishi MUMKIN va KERAK,
-    # chunki mazmun o'zgarsa fayl nomi (hash) ham o'zgaradi —
+    # çunki mazmun ŏzgarsa fayl nomi (hash) ham ŏzgaradi —
     # eski nom bilan eski fayl hech qachon "eskirmaydi".
     location /assets/ {
         add_header Cache-Control "public, max-age=31536000, immutable";
@@ -48,28 +48,28 @@ server {
 }
 ```
 
-**Deploy qilingandan keyin nginx qayta yuklanishi kerak:**
+**Deploy qiliñandan keyin ñinx qayta yuklanişi kerak:**
 ```bash
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
-**Agar bu sozlama YO'Q bo'lsa va sizda Telegram ilovasi ESKI JS bilan
-"qotib qolgan" bo'lsa** (masalan kod deploy qilingan, lekin ilova
-xatti-harakati o'zgarmayapti) — buni tekshirish uchun:
+**Agar bu sozlama YŎQ bŏlsa va sizda Telegram ilovasi ESKI JS bilan
+"qotib qolgan" bŏlsa** (masalan kod deploy qiliñan, lekin ilova
+xatti-harakati ŏzgarmayapti) — buni tekşiriş uçun:
 ```bash
 curl -I https://lokma.uz/
 # Cache-Control qatorini qidiring — agar YO'Q bo'lsa yoki
 # "max-age" katta raqam bo'lsa, shu sozlama yetishmayapti.
 ```
-Serverda sozlama to'g'rilangandan keyin ham, Telegram ilovasining
-o'zidagi ESKI keshni tozalash kerak bo'lishi mumkin: Telegram →
-Sozlamalar → Ma'lumot va xotira → Xotiradan foydalanish → Keshni
-tozalash (yoki Mini App'ni to'liq yopib — ilovalar almashtirgichdan
-yuqoriga surib — qayta oching).
+Serverda sozlama tŏğrilañandan keyin ham, Telegram ilovasiniñ
+ŏzidagi ESKI keşni tozalaş kerak bŏlişi mumkin: Telegram →
+Sozlamalar → Ma'lumot va xotira → Xotiradan foydalaniş → Keşni
+tozalaş (yoki Mini App'ni tŏliq yopib — ilovalar almaştirgiçdan
+yuqoriga surib — qayta oçiñ).
 
 Muhim qator: `try_files $uri $uri/ /index.html;`
 
-## Apache
+## Apaçe
 `public/.htaccess`:
 
 ```apache

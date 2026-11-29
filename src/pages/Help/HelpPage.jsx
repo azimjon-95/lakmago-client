@@ -9,9 +9,9 @@ import { HELP_RAW, HELP_UI_RAW } from '@/data/helpContent';
 import './Help.css';
 
 /*
- * «Ko'p beriladigan savollar» — Lokma Go (to'q sariq) va Lokma Market (yashil) uchun alohida.
- * Bo'lim almashganda rang ham yumshoq almashadi. Javob panellari grid 0fr→1fr bilan ochiladi (balandlik hisoblanmaydi,
- * shuning uchun sakramaydi). Bir vaqtda bitta savol ochiq. prefers-reduced-motion hurmat qilinadi.
+ * «Kŏp beriladigan savollar» — Lokma Go (tŏq sariq) va Lokma Market (yashil) uçun alohida.
+ * Bŏlim almaşganda rañ ham yumşoq almashadi. Javob panellari grid 0fr→1fr bilan oçiladi (balandlik hisoblanmaydi,
+ * şuniñ uçun sakramaydi). Bir vaqtda bitta savol ochiq. prefers-reduced-motion hurmat qilinadi.
  */
 export function HelpPage() {
   const navigate = useNavigate();

@@ -2,10 +2,10 @@ import { renderMarked, promoImg } from './PromoCard';
 import './PromoBanner.css';
 
 /*
- * ═══ KOMPAKT REKLAMA BANNERI — "Suzuvchi" (floating) va "Sahifa ichidagi" (inline) formatlar ═══
- * Mijoz ilovasi va admin oldindan ko'rishida BIR XIL kod. Modal emas: asosiy interfeysni to'smaydi.
- * Chapda rasm, o'rtada sarlavha (+ pastki yozuv), o'ngda tugma-doira. Butun banner bosiladi (havola bo'lsa).
- * `*urg'u*` matni brend rangida (renderMarked).
+ * ═══ KOMPAKT REKLAMA BANNERI — "Suzuvçi" (floating) va "Sahifa içidagi" (inline) formatlar ═══
+ * Mijoz ilovasi va admin oldindan kŏrişida BIR XIL kod. Modal emas: asosiy interfeysni tŏsmaydi.
+ * Çapda rasm, ŏrtada sarlavha (+ pastki yozuv), ŏñda tugma-doira. Butun banner bosiladi (havola bŏlsa).
+ * `*urg'u*` matni brend rañida (renderMarked).
  */
 export function PromoBanner({ promo, variant = 'inline', onAction, onClose, preview = false }) {
   const img = promoImg(promo?.imageUrl || '');
@@ -33,7 +33,7 @@ export function PromoBanner({ promo, variant = 'inline', onAction, onClose, prev
         )}
       </Main>
       {onClose && (
-        <button type="button" className="pb-close" onClick={onClose} aria-label="Yopish">
+        <button type="button" className="pb-close" onClick={onClose} aria-label="Yopiş">
           <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg>
         </button>
       )}

@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import { api } from '@/api';
 import { calcDeliveryFee, calcServiceFee } from '@/lib/pricing';
 
-// Backenddan kelgan Order'larni mijoz ekranidagi "subOrder" formatiga o'giradi.
+// Backenddan kelgan Order'larni mijoz ekranidagi "subOrder" formatiga ŏgiradi.
 function toSubOrder(o, i) {
   return {
     id: String(o._id),
@@ -28,10 +28,10 @@ function toSubOrder(o, i) {
     subtotal: o.subtotal,
     deliveryFee: o.deliveryFee ?? 0,
     total: o.total,
-    // Soxta qiymat yo'q: kuryer ismi va taxminiy vaqt faqat serverdan (OrderTrack — /orders/:id/track)
+    // Soxta qiymat yŏq: kuryer ismi va taxminiy vaqt faqat serverdan (OrderTrack — /orders/:id/track)
     etaMinutes: o.etaMinutes ?? null,
     status: o.status === 'pending' ? 'accepted' : o.status,
-    // Haqiqiy holat ("kutilmoqda" ham) — nishon va kuzatuv to'g'ri ko'rsatishi uchun
+    // Haqiqiy holat ("kutilmoqda" ham) — nişon va kuzatuv tŏğri kŏrsatişi uçun
     rawStatus: o.status,
     courierName: o.courierName || '',
     rated: !!o.rating,
@@ -60,13 +60,13 @@ export const useOrders = create((set, get) => ({
   pastOrders: [],
   reviews: {},
 
-  // Buyurtma berish — backendga batch yuboradi, javobni activeOrder qiladi.
+  // Buyurtma beriş — backendga batch yuboradi, javobni activeOrder qiladi.
   placeOrder: async (groups, total, address, paymentLabel, paymentMethod, phone, useBonus = 0, opts = {}) => {
-    // MongoDB ObjectId formatи (24 belgili hex) — eski/noto'g'ri ID'ni oldindan aniqlaymiz
+    // MongoDB ObjectId formatи (24 belgili hex) — eski/notŏğri ID'ni oldindan aniqlaymiz
     const isObjectId = (v) => typeof v === 'string' && /^[a-f\d]{24}$/i.test(v);
     const pickId = (obj) => String(obj?._id || obj?.id || '');
 
-    // Tekshiruv: savatda eski (mock) ID qolgan bo'lsa — aniq xato beramiz
+    // Tekşiruv: savatda eski (mock) ID qolgan bŏlsa — aniq xato beramiz
     for (const g of groups) {
       const rid = pickId(g.restaurant);
       if (!isObjectId(rid)) {
@@ -74,18 +74,18 @@ export const useOrders = create((set, get) => ({
       }
     }
 
-    // Backend uchun payload
+    // Backend uçun payload
     const payload = {
       address,
       phone,
       /*
-       * Haqiqiy tanlangan tizim yuboriladi (masalan 'click').
-       * ILGARI cash'dan boshqa HAMMA narsa 'payme' bo'lib ketardi —
-       * Click bilan to'lanayotgan buyurtma ham to'langunga qadar
-       * bazada "Payme" bo'lib turardi (admin panelda chalkashlik).
-       * To'lov oqimi bunga bog'liq EMAS: havola provider bilan
-       * alohida so'raladi, to'lov o'tgach server baribir haqiqiy
-       * nomni yozadi. Server qabul qilmaydigan nom bo'lsa — eski
+       * Haqiqiy tanlañan tizim yuboriladi (masalan 'click').
+       * ILGARI cash'dan boşqa HAMMA narsa 'payme' bŏlib ketardi —
+       * Click bilan tŏlanayotgan buyurtma ham tŏlañuña qadar
+       * bazada "Payme" bŏlib turardi (admin panelda çalkaşlik).
+       * Tŏlov oqimi buña boğliq EMAS: havola provider bilan
+       * alohida sŏraladi, tŏlov ŏtgaç server baribir haqiqiy
+       * nomni yozadi. Server qabul qilmaydigan nom bŏlsa — eski
        * xatti-harakat ('payme') saqlanadi.
        */
       paymentMethod: paymentMethod === 'cash'
@@ -93,7 +93,7 @@ export const useOrders = create((set, get) => ({
         : (['click', 'payme', 'uzum'].includes(paymentMethod) ? paymentMethod : 'payme'),
       paymentLabel,
       useBonus,
-      // Yetkazish turi va vaqt (olib ketish / belgilangan vaqt)
+      // Yetkaziş turi va vaqt (olib ketiş / belgilañan vaqt)
       fulfillment: opts.fulfillment || 'delivery',
       timingMode: opts.timingMode || 'asap',
       ...(opts.scheduledFor ? { scheduledFor: opts.scheduledFor } : {}),
@@ -102,12 +102,12 @@ export const useOrders = create((set, get) => ({
        * ═══ MANZIL KOORDINATALARI ═══
        *
        * XATO TUZATILDI: CartPage bu qiymatlarni `opts` orqali
-       * berardi, lekin ular so'rov tanasiga QO'SHILMASDI. Server
-       * va kuryer paneli ularni qabul qilishga tayyor edi, ya'ni
-       * kuryerga har doim `lat/lng: null` borardi va yetkazish
-       * blokida "Yo'l ko'rsatish" umuman chiqmasdi.
+       * berardi, lekin ular sŏrov tanasiga QŎSHILMASDI. Server
+       * va kuryer paneli ularni qabul qilişga tayyor edi, ya'ni
+       * kuryerga har doim `lat/lng: null` borardi va yetkaziş
+       * blokida "Yŏl kŏrsatiş" umuman chiqmasdi.
        *
-       * Ikkalasi ham bo'lgandagina yuboriladi: bittasi yetishmasa
+       * Ikkalasi ham bŏlgandagina yuboriladi: bittasi yetişmasa
        * xarita nuqtani aniqlay olmaydi. NaN ham rad etiladi —
        * bazaga yaroqsiz son tushmasin.
        */
@@ -137,12 +137,12 @@ export const useOrders = create((set, get) => ({
         // ma'lumot uchun. Mantiq lib/pricing.js da.
         deliveryFee: calcDeliveryFee(g.subtotal, g.restaurant, opts.fulfillment === 'pickup'),
         serviceFee: calcServiceFee(g.subtotal, g.restaurant),
-        // Taxminiy vaqt: restoran oralig'ining O'RTASI (tasodifiy emas); haqiqiy ETA serverda hisoblanadi
+        // Taxminiy vaqt: restoran oraliğiniñ ŎRTASI (tasodifiy emas); haqiqiy ETA serverda hisoblanadi
         etaMinutes: Math.round((g.restaurant.deliveryMin + g.restaurant.deliveryMax) / 2),
       })),
     };
 
-    // Backendga yuboramiz (xato bo'lsa yuqoriга uzatiladi — mock yo'q)
+    // Backendga yuboramiz (xato bŏlsa yuqoriга uzatiladi — mock yŏq)
     const res = await api.createOrder(payload);
     const groupId = res.groupId;
 
@@ -151,16 +151,16 @@ export const useOrders = create((set, get) => ({
      *
      * ILGARI bu yerda har doim `status: 'accepted'` deb
      * yozilardi - server buyurtmani 'awaiting_payment' bilan
-     * yaratgan bo'lsa ham (karta to'lovi hali amalga
-     * oshmagan). Natijada mijoz to'lovni hali boshlamasdan
-     * turib "Qabul qilindi" degan progressni ko'rardi.
+     * yaratgan bŏlsa ham (karta tŏlovi hali amalga
+     * oşmagan). Natijada mijoz tŏlovni hali boşlamasdan
+     * turib "Qabul qilindi" degan progressni kŏrardi.
      *
-     * Endi serverning HAQIQIY statusi ishlatiladi. 'pending'
-     * (naqd, darhol restoranga ketadi) 'accepted' deb
-     * ko'rsatiladi - bu to'g'ri, chunki naqd buyurtma
+     * Endi serverniñ HAQIQIY statusi ishlatiladi. 'pendinğ
+     * (naqd, darhol restoraña ketadi) 'accepted' deb
+     * kŏrsatiladi - bu tŏğri, çunki naqd buyurtma
      * haqiqatan ham qabul qilingan. 'awaiting_payment' esa
-     * O'ZGARTIRILMAYDI - pastda activateOrder() shuni
-     * tekshiradi va faqat pul yechilgach chaqiriladi.
+     * ŎZGARTIRILMAYDI - pastda activateOrder() şuni
+     * tekşiradi va faqat pul yeçilgaç chaqiriladi.
      */
     const subOrders = res.orders.map((o, i) => {
       const g = groups[i];
@@ -172,7 +172,7 @@ export const useOrders = create((set, get) => ({
         subtotal: o.subtotal,
         etaMinutes: o.etaMinutes ?? null,
         status: o.status === 'pending' ? 'accepted' : o.status,
-        // Haqiqiy holat ("kutilmoqda" ham) — nishon va kuzatuv to'g'ri ko'rsatishi uchun
+        // Haqiqiy holat ("kutilmoqda" ham) — nişon va kuzatuv tŏğri kŏrsatişi uçun
         rawStatus: o.status,
         courierName: o.courierName || '',
         rated: false,
@@ -182,22 +182,22 @@ export const useOrders = create((set, get) => ({
     const order = {
       id: groupId, groupId, subOrders, address, paymentLabel,
       paymentMethod, total, createdAt: Date.now(),
-      // To'lov havolasi uchun — birinchi buyurtma ID si
-      // (bir nechta restoran bo'lsa har biriga alohida to'lov kerak,
-      //  hozircha birinchisiga yo'naltiramiz)
+      // Tŏlov havolasi uçun — birinçi buyurtma ID si
+      // (bir neçta restoran bŏlsa har biriga alohida tŏlov kerak,
+      //  hozirça birinçisiga yŏnaltiramiz)
       orderId: res.orders[0] ? String(res.orders[0]._id) : null,
       orderIds: res.orders.map((o) => String(o._id)),
     };
 
     /*
-     * activeOrder FAQAT haqiqatan faol bo'lsa o'rnatiladi -
-     * ya'ni hech bo'lmasa bitta sub-buyurtma 'awaiting_payment'
-     * DAN BOSHQA holatda bo'lsa.
+     * activeOrder FAQAT haqiqatan faol bŏlsa ŏrnatiladi -
+     * ya'ni heç bŏlmasa bitta sub-buyurtma 'awaiting_payment'
+     * DAN BOŞQA holatda bŏlsa.
      *
-     * Sof karta to'lovida (barcha sub-buyurtmalar
+     * Sof karta tŏlovida (barcha sub-buyurtmalar
      * awaiting_payment) - activeOrder BU YERDA
-     * o'rnatilmaydi. CartPage.jsx pul yechilganini
-     * tasdiqlagach activateOrder() ni chaqiradi.
+     * ŏrnatilmaydi. CartPage.jsx pul yeçilganini
+     * tasdiqlagaç activateOrder() ni chaqiradi.
      */
     const hasConfirmed = subOrders.some((s) => s.status !== 'awaiting_payment');
     if (hasConfirmed) set({ activeOrder: order });
@@ -206,19 +206,19 @@ export const useOrders = create((set, get) => ({
   },
 
   /**
-   * Karta to'lovi TASDIQLANGANDAN keyin chaqiriladi
-   * (CartPage.jsx, serverdan isPaid:true kelgach).
+   * Karta tŏlovi TASDIQLAÑANDAN keyin çaqiriladi
+   * (CartPage.jsx, serverdan isPaid:true kelgaç).
    * placeOrder() qaytargan `order` obyektini oladi va uni
-   * activeOrder qiladi - bu yerda alohida server so'rovi
-   * qilinmaydi, chaqiruvchi allaqachon tekshirgan.
+   * activeOrder qiladi - bu yerda alohida server sŏrovi
+   * qilinmaydi, çaqiruvçi allaqaçon tekshirgan.
    */
   activateOrder: (order) => set({ activeOrder: order }),
 
-  // Faol buyurtmani backenddan tiklash (sahifa yangilanганda)
+  // Faol buyurtmani backenddan tiklaş (sahifa yañilanганda)
   /*
-   * Server — HAQIQAT MANBAI. Sahifa yangilanganda ham, davriy sinxronizatsiyada ham chaqiriladi.
-   * Serverda faol buyurtma YO'Q bo'lsa (yakunlangan/bekor qilingan) — mahalliy nishon ham tozalanadi.
-   * Istisno: faqat karta to'lovi kutilayotgan buyurtma (activateOrder hali chaqirilmagan) — tegilmaydi.
+   * Server — HAQIQAT MANBAI. Sahifa yañilañanda ham, davriy sinxronizatsiyada ham chaqiriladi.
+   * Serverda faol buyurtma YŎQ bŏlsa (yakunlangan/bekor qiliñan) — mahalliy nişon ham tozalanadi.
+   * Istisno: faqat karta tŏlovi kutilayotgan buyurtma (activateOrder hali çaqirilmagan) — tegilmaydi.
    */
   loadActive: async () => {
     try {
@@ -236,7 +236,7 @@ export const useOrders = create((set, get) => ({
       const total = sameGroup.reduce((s, o) => s + o.total, 0);
       set({ activeOrder: { id: groupId, groupId, subOrders, address: sameGroup[0].address, total, createdAt: Date.now() } });
     } catch {
-      // e'tiborsiz (faol buyurtma yo'q yoki tarmoq xatosi)
+      // e'tiborsiz (faol buyurtma yŏq yoki tarmoq xatosi)
     }
   },
 
@@ -251,7 +251,7 @@ export const useOrders = create((set, get) => ({
       };
     }),
 
-  // Socket'dan kelgan status (backendId bo'yicha topadi)
+  // Socket'dan kelgan status (backendId bŏyiça topadi)
   applyBackendStatus: (backendId, status) =>
     set((state) => {
       if (!state.activeOrder) return state;
@@ -273,11 +273,11 @@ export const useOrders = create((set, get) => ({
     const sub = state.activeOrder.subOrders.find((s) => s.id === subId);
 
     /*
-     * XATO TUZATILDI: shart `sub?.backendId && !DEMO` edi, `DEMO`
-     * esa hech qayerda aniqlanmagan — olib tashlangan demo
+     * XATO TUZATILDI: şart `sub?.backendId && !DEMO` edi, `DEMO`
+     * esa heç qayerda aniqlanmagan — olib taşlañan demo
      * rejimidan qolgan qoldiq. Mijoz "Ha, oldim" tugmasini bosganda
-     * ReferenceError chiqib, baho serverga UMUMAN bormasdi va
-     * yetkazish tasdiqlanmasdi.
+     * ReferenceError çiqib, baho serverga UMUMAN bormasdi va
+     * yetkaziş tasdiqlanmasdi.
      */
     if (sub?.backendId) {
       try { await api.confirmDelivery(sub.backendId, rating, comment); } catch { /* ignore */ }

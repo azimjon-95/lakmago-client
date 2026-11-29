@@ -10,11 +10,11 @@ import { saveWeddingSurface } from '@/lib/lastHome';
 import '@/components/WeddingHost/WeddingHost.css';
 
 /*
- * /weddings va /weddings/venue/:slug — to'yxonalar sahifasi.
- * Sayt o'zi doimiy iframe'da (components/WeddingHost) turadi; bu sahifa uni
- * faqat KO'RSATADI (va chuqur havola bo'lsa kerakli sahifani ochtiradi).
+ * /weddings va /weddings/venue/:slug — tŏyxonalar sahifasi.
+ * Sayt ŏzi doimiy iframe'da (components/WeddingHost) turadi; bu sahifa uni
+ * faqat KŎRSATADI (va çuqur havola bŏlsa kerakli sahifani oçtiradi).
  */
-/* To'yxonalar fonlari: hero rasmining to'q tusi va sahifaning iliq fil suyagi rangi */
+/* Tŏyxonalar fonlari: hero rasminiñ tŏq tusi va sahifaniñ iliq fil suyagi rañi */
 const WEDDING_SURFACE = { dark: '#1E1A16', light: '#FBF7F2' };
 
 export function WeddingsPage() {
@@ -44,9 +44,9 @@ export function WeddingsPage() {
   }, [allowed, setVisible, setPath]);
 
   /*
-   * Telegram tepa qismi (status bar, "Назад" / "⌄ ⋯") sayt fonidan rang oladi:
-   * rasm ustida to'q -> oq belgilar; och fonga aylantirilganda -> qora belgilar.
-   * Chiqishda yuqoridagi effekt bo'lim rangini qaytaradi.
+   * Telegram tepa qismi (status bar, "Назад" / "⌄ ⋯") sayt fonidan rañ oladi:
+   * rasm ustida tŏq -> oq belgilar; oç foña aylantirilganda -> qora belgilar.
+   * Çiqişda yuqoridagi effekt bŏlim rañini qaytaradi.
    */
   useEffect(() => {
     if (!allowed) return;

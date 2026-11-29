@@ -14,20 +14,20 @@ import { api } from '@/api';
 import { useI18n } from '@/i18n';
 import { useMarketCategories } from '@/hooks/queries';
 import { homeCatLabel } from '@/data/marketHomeCategories';
-// DishGridCard ning asosiy uslublari Home.css da — sahifa to'g'ridan-to'g'ri ochilganda (havola/yangilash) ham yuklansin (MarketPage kabi)
+// DishGridCard niñ asosiy uslublari Home.css da — sahifa tŏğridan-tŏğri oçilganda (havola/yangilash) ham yuklansin (MarketPage kabi)
 import '@/pages/Home/Home.css';
 import './Market.css';
 import './MarketProducts.css';
 
-const PAGE = 24;           // bir so'rovda keladigan mahsulotlar
+const PAGE = 24;           // bir sŏrovda keladigan mahsulotlar
 const SKELETON_COUNT = 6;  // dastlabki yuklashda
-const MORE_SKELETON = 4;   // keyingi sahifa yuklanayotganda (pastda)
-const PRELOAD_MARGIN = '700px 0px';   // pastga shuncha qolganda keyingi sahifani oldindan so'raymiz
+const MORE_SKELETON = 4;   // keyiñi sahifa yuklanayotganda (pastda)
+const PRELOAD_MARGIN = '700px 0px';   // pastga şunça qolganda keyiñi sahifani oldindan sŏraymiz
 
 /*
- * Ro'yxat oxiriga yaqinlashganda `onVisible` chaqiriladi (IntersectionObserver).
- * Kuzatuvchi HAR safar (sahifa yuklangach) qayta quriladi: sentinel hali ko'rinib tursa ham yangi tekshiruv
- * darhol ishlaydi — aks holda IntersectionObserver faqat "kirish/chiqish" o'zgarganda ishlaydi va yuklash to'xtab qolardi.
+ * Rŏyxat oxiriga yaqinlaşganda `onVisible` çaqiriladi (IntersectionObserver).
+ * Kuzatuvçi HAR safar (sahifa yuklañaç) qayta quriladi: sentinel hali kŏrinib tursa ham yañi tekşiruv
+ * darhol işlaydi — aks holda IntersectionObserver faqat "kirish/chiqish" ŏzgarganda işlaydi va yuklaş tŏxtab qolardi.
  */
 function useNearEnd({ enabled, onVisible, deps }) {
   const ref = useRef(null);
@@ -46,13 +46,13 @@ function useNearEnd({ enabled, onVisible, deps }) {
   return ref;
 }
 
-/* Barcha mahsulotlar — alohida sahifa (Market'dagi "Barchasi" tugmasi shu yerga olib keladi) */
+/* Barça mahsulotlar — alohida sahifa (Market'dagi "Barçasi" tugmasi şu yerga olib keladi) */
 export function MarketProductsPage() {
   const { t, lang } = useI18n();
   const goBack = useBack();
   const [params] = useSearchParams();
   const catalogCategory = params.get('category') || undefined;
-  // Sarlavha: kategoriya bilan ochilsa — kategoriya nomi ("Choy"), aks holda "Barchasi"
+  // Sarlavha: kategoriya bilan oçilsa — kategoriya nomi ("Çoy"), aks holda "Barçasi"
   const { data: catMeta } = useMarketCategories(Boolean(catalogCategory));
   const catTitle = catalogCategory ? homeCatLabel((catMeta?.catalogCategories || []).find((c) => c.key === catalogCategory), lang) : '';
   const [modalDish, setModalDish] = useState(null);
@@ -118,11 +118,11 @@ export function MarketProductsPage() {
               {items.map((d) => (
                 <DishGridCard key={d._id || d.id} dish={d} onClick={openModal} photoHeight={88} photoFit="contain" />
               ))}
-              {/* Keyingi sahifa yuklanayotganda — ro'yxat davomida skeleton */}
+              {/* Keyiñi sahifa yuklanayotganda — rŏyxat davomida skeleton */}
               {isFetchingNextPage && Array.from({ length: MORE_SKELETON }).map((_, i) => <ProductCardSkeleton key={`s${i}`} />)}
             </div>
 
-            {/* Yuklash qo'riqchisi: ko'rinishga yaqinlashsa keyingi sahifa so'raladi */}
+            {/* Yuklaş qŏriqçisi: kŏrinişga yaqinlaşsa keyiñi sahifa sŏraladi */}
             {hasNextPage && !isFetchNextPageError && <div ref={sentinelRef} className="mpp-sentinel" aria-hidden="true" />}
 
             {isFetchNextPageError && (
@@ -130,7 +130,7 @@ export function MarketProductsPage() {
                 <button type="button" className="mpp-retry" onClick={() => fetchNextPage()}>{t('retry')}</button>
               </div>
             )}
-            {/* IntersectionObserver bo'lmagan eski brauzer: qo'lda yuklash */}
+            {/* IntersectionObserver bŏlmagan eski brauzer: qŏlda yuklaş */}
             {hasNextPage && !observerSupported && !isFetchingNextPage && !isFetchNextPageError && (
               <div className="mpp-foot">
                 <button type="button" className="mpp-retry" onClick={() => fetchNextPage()}>{t('showMore')}</button>

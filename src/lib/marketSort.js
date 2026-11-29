@@ -1,11 +1,11 @@
 import { distanceM } from './gpsCheck.js';
 
 /*
- * Market do'konlarini saralash (sof funksiya — tests/marketSort.test.mjs).
- *   near   — sizga yaqin (joylashuv bo'lsa; bo'lmasa asl tartib)
- *   rating — reyting (teng bo'lsa — sharhlar soni)
- *   fast   — eng tez yetkazish (deliveryMin+Max)
- * Har doim OCHIQ do'konlar oldinda. Barqaror: teng holatda serverdagi tartib saqlanadi.
+ * Market dŏkonlarini saralaş (sof funksiya — tests/marketSort.test.mjs).
+ *   near   — sizga yaqin (joylashuv bŏlsa; bŏlmasa asl tartib)
+ *   rating — reytiñ (teng bŏlsa — şarhlar soni)
+ *   fast   — eñ tez yetkaziş (deliveryMin+Max)
+ * Har doim OÇIQ dŏkonlar oldinda. Barqaror: teñ holatda serverdagi tartib saqlanadi.
  * Qaytaradi: [{ store, distanceKm | null }]
  */
 export const STORE_SORTS = ['near', 'rating', 'fast'];
@@ -28,7 +28,7 @@ export function sortStores(list = [], mode = 'near', origin = null) {
     .map(({ store, distanceKm }) => ({ store, distanceKm: Number.isFinite(distanceKm) ? distanceKm : null }));
 }
 
-/** "Tavsiya etamiz": eng yuqori reytingli OCHIQ do'kon (reyting ≥ 4.5). Yo'q bo'lsa — null (belgi ko'rsatilmaydi). */
+/** "Tavsiya etamiz": eñ yuqori reytiñli OÇIQ dŏkon (reyting ≥ 4.5). Yŏq bŏlsa — null (belgi kŏrsatilmaydi). */
 export function recommendedStoreId(list = []) {
   let best = null;
   for (const s of list) {
@@ -38,7 +38,7 @@ export function recommendedStoreId(list = []) {
   return best ? String(best._id || best.id) : null;
 }
 
-/** Joylashuv manbai: yangi GPS nuqta (≤15 daq) → asosiy (saqlangan) manzil → null. */
+/** Joylaşuv manbai: yañi GPS nuqta (≤15 daq) → asosiy (saqlangan) manzil → null. */
 export function marketOrigin({ fix, user, now = Date.now() } = {}) {
   if (fix && Number.isFinite(fix.lat) && Number.isFinite(fix.lng) && now - Number(fix.at || 0) <= 15 * 60 * 1000) return { lat: fix.lat, lng: fix.lng, source: 'gps' };
   const list = user?.addresses || [];

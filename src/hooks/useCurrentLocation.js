@@ -14,21 +14,21 @@ const capped = (promise, ms) => new Promise((resolve, reject) => {
 /*
  * ═══ HOZIRGI JOYIM: GPS → BARQAROR NUQTA → MANZIL MATNI ═══
  *
- * Mantiq lib/currentFix.js (bir nechta yangi o'lchov, barqarorlashishni kutadi). Bu hook uni interfeysga ulaydi va KAFOLATLAYDI:
- *  • GPS FAQAT shu hook ishga tushganda (mijoz "Hozirgi joyimga yetkazish" bosganda) so'raladi — ilova ochilishida emas (guest-first);
- *  • interfeys qotmaydi: birinchi o'lchovga FIRST_FIX_CAP_MS, so'ng barqarorlashga BUDGET_MS; 8 s dan ko'p topilmasa `slow`;
- *  • qayta aniqlash / oyna yopilishi — eskirgan javob holatni buzmaydi, GPS oqimi YOPILADI (batareya);
- *  • koordinata → manzil (reverse geocoding) matni textarea'ga AVTOMATIK yoziladi, lekin mijoz matnni o'zi tahrirlagan bo'lsa — ustidan YOZILMAYDI.
+ * Mantiq lib/currentFix.js (bir neçta yañi ŏlçov, barqarorlaşişni kutadi). Bu hook uni interfeysga ulaydi va KAFOLATLAYDI:
+ *  • GPS FAQAT şu hook işga tuşganda (mijoz "Hozirgi joyimga yetkaziş" bosganda) sŏraladi — ilova oçilişida emas (guest-first);
+ *  • interfeys qotmaydi: birinçi ŏlçovga FIRST_FIX_CAP_MS, sŏng barqarorlaşga BUDGET_MS; 8 s dan kŏp topilmasa `slow`;
+ *  • qayta aniqlaş / oyna yopilişi — eskirgan javob holatni buzmaydi, GPS oqimi YOPILADI (batareya);
+ *  • koordinata → manzil (reverse geocoding) matni textarea'ga AVTOMATIK yoziladi, lekin mijoz matnni ŏzi tahrirlagan bŏlsa — ustidan YOZILMAYDI.
  *
  * Holat (st):
- *   stage    'locating' | 'ready' | 'error'
- *   quality  'ok' | 'weak' | 'poor' (stage 'ready' da; xaritadan qo'lda tanlangan nuqta — doim 'ok')
- *   pos      { lat, lng, accuracy } — joriy baho (locating paytida ham, xarita markeri uchun)
- *   manual   nuqta xaritadan qo'lda tanlangan (GPS emas)
+ *   stage    'locatinğ | 'ready' | 'error'
+ *   quality  'ok' | 'weak' | 'poor' (stage 'ready' da; xaritadan qŏlda tanlañan nuqta — doim 'ok')
+ *   pos      { lat, lng, accuracy } — joriy baho (locating paytida ham, xarita markeri uçun)
+ *   manual   nuqta xaritadan qŏlda tanlañan (GPS emas)
  *   code     'denied' | 'unsupported' | 'unavailable' (stage 'error')
  *   slow     uzoq kutilmoqda
  *
- * initial — mavjud bir martalik manzil (tahrirlash): GPS ISHGA TUSHMAYDI, joriy qiymatlar ko'rsatiladi.
+ * initial — mavjud bir martalik manzil (tahrirlash): GPS IŞGA TUŞMAYDI, joriy qiymatlar kŏrsatiladi.
  */
 export function useCurrentLocation({ initial = null } = {}) {
   const [st, setSt] = useState(() => (initial
@@ -36,7 +36,7 @@ export function useCurrentLocation({ initial = null } = {}) {
     : { stage: 'locating' }));
   const [text, setTextState] = useState(initial?.address || '');
   const [geo, setGeo] = useState('idle');                 // idle | loading | done | failed
-  const touched = useRef(Boolean(initial?.address));      // mijoz matnni o'zi yozgan/tahrirlagan
+  const touched = useRef(Boolean(initial?.address));      // mijoz matnni ŏzi yozgan/tahrirlagan
   const run = useRef({ id: 0, source: null, slow: null, geoId: 0 });
 
   const stop = useCallback(() => {
@@ -67,7 +67,7 @@ export function useCurrentLocation({ initial = null } = {}) {
     const cancelled = () => run.current.id !== id;
     const source = createFixSource();
     run.current.source = source;
-    // Qayta urinishda oldingi marker yo'qolib qolmasin
+    // Qayta urinişda oldiñi marker yŏqolib qolmasin
     setSt((s) => ({ stage: 'locating', pos: s.pos, manual: false }));
     run.current.slow = setTimeout(() => {
       if (!cancelled()) setSt((s) => (s.stage === 'locating' && !s.pos ? { ...s, slow: true } : s));
@@ -93,7 +93,7 @@ export function useCurrentLocation({ initial = null } = {}) {
     }
   }, [stop, resolveText]);
 
-  /** Xaritadan qo'lda tanlangan nuqta ({ lat, lng, full?, ... } — MapAddressPicker.onPick). GPS to'xtatiladi. */
+  /** Xaritadan qŏlda tanlañan nuqta ({ lat, lng, full?, ... } — MapAddressPicker.onPick). GPS tŏxtatiladi. */
   const pickManual = useCallback((picked) => {
     stop();
     setSt({ stage: 'ready', quality: 'ok', pos: { lat: picked.lat, lng: picked.lng, accuracy: null }, manual: true });

@@ -30,7 +30,7 @@
 .addr-sheet__type.is-active { background: var(--brand-tint); color: var(--brand-100); border-color: var(--brand); }
 .addr-sheet__actions { display: flex; gap: 10px; }
 
-/* Bir martalik "Hozirgi joyimga yetkazish" qatori (ro'yxat tepasida) */
+/* Bir martalik "Hozirgi joyimga yetkaziş" qatori (rŏyxat tepasida) */
 .addr-sheet__current {
   width: 100%; display: flex; align-items: center; gap: 12px; margin-bottom: 12px; padding: 12px 14px; text-align: left;
   border-radius: 12px; border: 1.5px solid #BFD3FB; background: #F3F7FF;

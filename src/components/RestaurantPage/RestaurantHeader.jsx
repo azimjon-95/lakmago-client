@@ -3,12 +3,12 @@ import { monogram } from '@/lib/restaurantUi';
 import './RestaurantHeader.css';
 
 /*
- * RESTORAN / DO'KON SAHIFASI — YAGONA SARLAVHA DIZAYNI (hamma restoranda bir xil).
+ * RESTORAN / DŎKON SAHIFASI — YAGONA SARLAVHA DIZAYNI (hamma restoranda bir xil).
  *   Muqova (+ orqaga · sevimli · ma'lumot)  →  oq varaq: belgi, NOM, tasdiq, tur, holat/ish vaqti
- *   →  statistika kartasi  →  "Stol bron qilish" banneri.
- * Hammasi restoranning O'Z ma'lumotidan (nom, tur, soat, reyting, logoUrl, brandColor, muqova); komponent hammasi uchun BIR XIL
- * (TOTLI, LORUS, ZIYNAT...) — farq faqat brend rangi, logotip, banner va kontent.
- * O'lchamlar RestaurantHeader.css dagi `clamp()` tokenlariga bog'langan (320–768+ px), qat'iy pikselga emas.
+ *   →  statistika kartasi  →  "Stol bron qiliş" banneri.
+ * Hammasi restoranniñ ŎZ ma'lumotidan (nom, tur, soat, reytiñ, logoUrl, brandColor, muqova); komponent hammasi uçun BIR XIL
+ * (TOTLI, LORUS, ZIYNAT...) — farq faqat brend rañi, logotip, banner va kontent.
+ * Ŏlçamlar RestaurantHeader.css dagi `clamp()` tokenlariga boğlañan (320–768+ px), qat'iy pikselga emas.
  */
 
 const S = ({ children, size = 20, sw = 2, ...p }) => (
@@ -77,8 +77,8 @@ export function RestaurantIdentity({ restaurant, isOpen, offToday, hoursLabel, o
 }
 
 /**
- * Har doim 4 ta TENG ustun (yetkazish · reyting · yo'nalish · shartlar).
- * items: [{ key, tone, icon, value, label, onClick?, disabled? }] — ma'lumot bo'lmasa ustun o'chirilmaydi, xiralashadi (kolonkalar siljimaydi).
+ * Har doim 4 ta TEÑ ustun (yetkazish · reytiñ · yŏnaliş · şartlar).
+ * items: [{ key, tone, icon, value, label, onClick?, disabled? }] — ma'lumot bŏlmasa ustun ŏçirilmaydi, xiralaşadi (kolonkalar siljimaydi).
  */
 export function RestaurantStats({ items }) {
   const ico = { time: <IcoClockBig />, star: <IcoStar />, nav: <IcoNav />, info: <IcoInfo /> };

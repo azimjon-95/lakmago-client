@@ -34,9 +34,9 @@ function formatPhone(v) {
 
 function nextDays(count, todayLabel) {
   const out = [];
-  // Toshkent "bugun"idan boshlanadi — qurilma vaqt mintaqasidan
-  // qat'i nazar (masalan Moskvadan kirgan foydalanuvchi uchun
-  // ham "Bugun" tugmasi Toshkent kalendariga mos bo'lishi kerak)
+  // Toşkent "bugun"idan boşlanadi — qurilma vaqt mintaqasidan
+  // qat'i nazar (masalan Moskvadan kirgan foydalanuvçi uçun
+  // ham "Bugun" tugmasi Toşkent kalendariga mos bŏlişi kerak)
   const base = tashkentTodayAsLocalDate();
   for (let i = 0; i < count; i++) {
     const d = new Date(base);
@@ -59,28 +59,28 @@ export function ReservationPage() {
   const [time, setTime] = useState(null);
   const [timeOpen, setTimeOpen] = useState(false);
   const [guests, setGuests] = useState(4);
-  // Profildagi ma'lumot bilan avtomatik to'ldiriladi (qayta yozish shart emas)
+  // Profildagi ma'lumot bilan avtomatik tŏldiriladi (qayta yoziş şart emas)
   const user = useUser((st) => st.user);
   const [name, setName] = useState(() =>
     [user?.firstName, user?.lastName].filter(Boolean).join(' ').trim());
   const [phone, setPhone] = useState(() => user?.phone || '');
   const [step, setStep] = useState('form');
   const [preOrderDishes, setPreOrderDishes] = useState([]);
-  // Tasdiqlash oynasidagi izoh va tanlangan taomlar — formaga qaytib-kelganda yo'qolmasin
+  // Tasdiqlaş oynasidagi izoh va tanlañan taomlar — formaga qaytib-kelganda yŏqolmasin
   const [note, setNote] = useState('');
   const selectionsRef = useRef({});
 
   const selectedDate = days[dayIdx].date;
 
-  // Bo'sh vaqtlar restoran ish vaqtidan hosil qilinadi.
-  // Sana o'zgarsa qayta hisoblanadi — bugungi kunda o'tib
+  // Bŏş vaqtlar restoran iş vaqtidan hosil qilinadi.
+  // Sana ŏzgarsa qayta hisoblanadi — buguñi kunda ŏtib
   // ketgan vaqtlar chiqmaydi.
   const slots = useMemo(
     () => buildSlots(restaurant, selectedDate),
     [restaurant, selectedDate],
   );
 
-  // Tanlangan vaqt yangi ro'yxatda bo'lmasa — eng yaqiniga o'tadi
+  // Tanlañan vaqt yañi rŏyxatda bŏlmasa — eñ yaqiniga ŏtadi
   useEffect(() => {
     setTime((prev) => keepOrReset(prev, slots));
   }, [slots]);
@@ -92,26 +92,26 @@ export function ReservationPage() {
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState(null);
   const submittingRef = useRef(false);
-  // Lokma admini qo'lda yopgan restoranda bron qabul qilinmaydi (server ham rad etadi)
+  // Lokma admini qŏlda yopgan restoranda bron qabul qilinmaydi (server ham rad etadi)
   const manualClosed = restaurant?.manualClosed === true;
   const closedReason = String(restaurant?.closedReason || '').trim();
 
-  // Bronni serverga saqlaydi — restoran shu orqali ko'radi,
+  // Bronni serverga saqlaydi — restoran şu orqali kŏradi,
   // mijozga bot orqali eslatma keladi.
   async function finishReservation(chosen, noteText = '') {
     if (submittingRef.current || manualClosed) return;
 
     /*
-     * PHASE 3: auth/obuna faqat SHU YERDA tekshiriladi — ism/telefon
-     * FORM MAYDONLARI (yuqorida, "name"/"phone") allaqachon har
-     * bron uchun alohida so'raladi (mijoz boshqa odam uchun bron
-     * qilishi mumkin, shuning uchun bu ataylab profilga
-     * bog'lanmagan — o'zgartirilmadi).
+     * PHASE 3: auth/obuna faqat ŞU YERDA tekşiriladi — ism/telefon
+     * FORM MAYDONLARI (yuqorida, "name"/"phone") allaqaçon har
+     * bron uçun alohida sŏraladi (mijoz boşqa odam uçun bron
+     * qilişi mumkin, şuniñ uçun bu ataylab profilga
+     * boğlanmagan — ŏzgartirilmadi).
      *
-     * MUHIM: bu tekshiruv submittingRef qulflanishidan OLDIN —
-     * aks holda foydalanuvchi auth/obuna modalini bekor qilsa,
+     * MUHIM: bu tekşiruv submittingRef qulflanişidan OLDIN —
+     * aks holda foydalanuvçi auth/obuna modalini bekor qilsa,
      * submittingRef abadiy "true" holida qolib, qayta urinib
-     * bo'lmas edi (finally blokigacha yetib bormaydi).
+     * bŏlmas edi (finally blokigaça yetib bormaydi).
      */
     setPendingIntent({ type: 'booking', returnPath: `/restaurant/${id}/reserve` });
 
@@ -138,8 +138,8 @@ export function ReservationPage() {
         guests,
         name: name.trim(),
         phone: phone.trim(),
-        // Oldindan tanlangan taomlar izohga yoziladi
-        // Oldindan tanlangan taomlar — nom va soni bilan
+        // Oldindan tanlañan taomlar izohga yoziladi
+        // Oldindan tanlañan taomlar — nom va soni bilan
         preOrder: chosen
           .filter((c) => c.dish)
           .map((c) => ({
@@ -148,7 +148,7 @@ export function ReservationPage() {
             quantity: c.qty || 1,
             price: c.dish.price || 0,
           })),
-        // Restoranga, restoran botiga va admin guruhiga boradigan qo'shimcha tavsif
+        // Restoraña, restoran botiga va admin guruhiga boradigan qŏşimça tavsif
         note: String(noteText || '').trim(),
       });
       clearPendingIntent();
@@ -196,7 +196,7 @@ export function ReservationPage() {
         </p>
         {preOrderDishes.length > 0 && (
           <div className="resv-done__preorder">
-            <div className="resv-done__preorder-title">OLDINDAN TANLANGAN TAOMLAR</div>
+            <div className="resv-done__preorder-title">OLDINDAN TANLAÑAN TAOMLAR</div>
             {preOrderDishes.map((d) => (
               <div key={d.dish.id} className="resv-done__preorder-row">
                 <span>{d.dish.name} ×{d.qty}</span>
@@ -213,9 +213,9 @@ export function ReservationPage() {
   return (
     <div className="app-shell reservation">
       <header className="page-header">
-        {/* replace: true — tarix stekiga yangi yozuv qo'shmaydi.
-            Aks holda Restoran<->Bron orasida bir necha marta
-            o'tilsa, stek o'sib ketib, boshqa sahifalardagi
+        {/* replace: true — tarix stekiga yañi yozuv qŏshmaydi.
+            Aks holda Restoran<->Bron orasida bir neça marta
+            ŏtilsa, stek ŏsib ketib, boşqa sahifalardagi
             "orqaga" tugmalari kutilmagan joyga olib borardi. */}
         <button onClick={() => navigate(`/restaurant/${id}`, { replace: true })} aria-label={t('back')}>
           <Icon name="arrowLeft" size={22} color="var(--ink)" />
@@ -232,7 +232,7 @@ export function ReservationPage() {
             <div>
               <div className="resv-restaurant__name">{restaurant.name}</div>
               <div className="resv-restaurant__meta">
-                <Icon name="star" size={12} color="var(--brand)" /> {restaurant.rating.toFixed(1)} · Toshkent
+                <Icon name="star" size={12} color="var(--brand)" /> {restaurant.rating.toFixed(1)} · Toşkent
               </div>
             </div>
           </div>
@@ -272,7 +272,7 @@ export function ReservationPage() {
           </div>
         </div>
 
-        {/* Aloqa ma'lumotlari — restoran siz bilan bog'lanishi uchun */}
+        {/* Aloqa ma'lumotlari — restoran siz bilan boğlanişi uçun */}
         <div className="resv-field">
           <label className="resv-field__label">{t('fullNameLabel')}</label>
           <input

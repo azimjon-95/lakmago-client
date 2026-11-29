@@ -1,6 +1,6 @@
 /*
- * Mavsumiy ikonka: JS ro'yxati ↔ iOS ↔ Android ↔ generator BIR XIL ekanini tekshiradi (biri unutilsa — ikonka jimgina almashmay qoladi).
- * Haqiqiy qurilmasiz tekshirib bo'ladigan hamma narsa: manifest, Swift/Java matnlari, pbxproj, rasm fayllari. npm run test:icons
+ * Mavsumiy ikonka: JS rŏyxati ↔ iOS ↔ Android ↔ generator BIR XIL ekanini tekşiradi (biri unutilsa — ikonka jimgina almaşmay qoladi).
+ * Haqiqiy qurilmasiz tekşirib bŏladigan hamma narsa: manifest, Swift/Java matnlari, pbxproj, rasm fayllari. npm run test:icons
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -31,12 +31,12 @@ test('Android: har mavzuga activity-alias; faqat IconDefault yoqiq; MainActivity
     assert.ok(a, `alias Icon${cap(t)}`);
     assert.ok(a.includes('android:targetActivity=".MainActivity"'), `${t}: targetActivity`);
     assert.ok(a.includes('android.intent.category.LAUNCHER'), `${t}: LAUNCHER filtri`);
-    assert.ok(a.includes(`android:enabled="${t === 'default'}"`), `${t}: enabled faqat default uchun true`);
+    assert.ok(a.includes(`android:enabled="${t === 'default'}"`), `${t}: enabled faqat default uçun true`);
     const base = t === 'default' ? 'ic_launcher' : `ic_launcher_${t}`;
     assert.ok(a.includes(`android:icon="@mipmap/${base}"`) && a.includes(`android:roundIcon="@mipmap/${base}_round"`), `${t}: icon/roundIcon`);
   }
   const main = m.match(/<activity\s[^>]*android:name="\.MainActivity"[\s\S]*?(\/>|<\/activity>)/)[0];
-  assert.ok(!main.includes('LAUNCHER'), 'MainActivity\'da LAUNCHER filtri qolmasligi kerak (aks holda ikkita ikonka chiqadi)');
+  assert.ok(!main.includes('LAUNCHER'), 'MainActivity\'da LAUNCHER filtri qolmasligi kerak (aks holda ikkita ikonka çiqadi)');
 });
 
 test('Android: rasm resurslari (legacy, round, foreground, adaptive xml)', () => {
@@ -49,14 +49,14 @@ test('Android: rasm resurslari (legacy, round, foreground, adaptive xml)', () =>
   }
 });
 
-test('Android plagin: THEMES ro\'yxati bir xil, alias prefiksi manifest bilan mos, MainActivity ro\'yxatga oladi', () => {
+test('Android plagin: THEMES rŏyxati bir xil, alias prefiksi manifest bilan mos, MainActivity rŏyxatga oladi', () => {
   const j = read('android/app/src/main/java/uz/lokmago/app/AppIconPlugin.java');
   const list = j.match(/THEMES = \{(.*?)\}/)[1].match(/"(\w+)"/g).map((s) => s.slice(1, -1));
   assert.deepEqual(list, ICON_THEMES);
   assert.ok(j.includes('ALIAS_PREFIX = "uz.lokmago.app.Icon"'));
   assert.ok(j.includes('@CapacitorPlugin(name = "AppIcon")'));
   assert.ok(read('android/app/src/main/java/uz/lokmago/app/MainActivity.java').includes('registerPlugin(AppIconPlugin.class)'));
-  assert.match(read('android/app/build.gradle'), /namespace = "uz\.lokmago\.app"/, 'alias klass nomlari namespace bo\'yicha');
+  assert.match(read('android/app/build.gradle'), /namespace = "uz\.lokmago\.app"/, 'alias klass nomlari namespace bŏyiça');
 });
 
 test('iOS: har mavzuga appiconset, Swift xaritasi va pbxproj nomlari bir xil', () => {
@@ -73,11 +73,11 @@ test('iOS: har mavzuga appiconset, Swift xaritasi va pbxproj nomlari bir xil', (
     assert.equal(c.images[0].size, '1024x1024');
     assert.ok(has(`${set}/${c.images[0].filename}`), `${t}: 1024 rasm`);
   }
-  assert.deepEqual(Object.keys(map).sort(), [...seasonal].sort(), 'Swift xaritasida ortiqcha/yetishmayotgan mavzu yo\'q');
+  assert.deepEqual(Object.keys(map).sort(), [...seasonal].sort(), 'Swift xaritasida ortiqcha/yetishmayotgan mavzu yŏq');
   assert.ok(has('ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png'));
 });
 
-test('iOS: plagin ildiz kontrollerda ro\'yxatga olinadi va loyihaga qo\'shilgan', () => {
+test('iOS: plagin ildiz kontrollerda rŏyxatga olinadi va loyihaga qŏşilgan', () => {
   assert.ok(read('ios/App/App/SceneDelegate.swift').includes('window?.rootViewController = MainViewController()'));
   assert.ok(read('ios/App/App/MainViewController.swift').includes('registerPluginInstance(AppIconPlugin())'));
   assert.ok(read('ios/App/App/AppIconPlugin.swift').includes('jsName = "AppIcon"'));
@@ -88,7 +88,7 @@ test('iOS: plagin ildiz kontrollerda ro\'yxatga olinadi va loyihaga qo\'shilgan'
   }
 });
 
-test('JS: plagin nomi native bilan bir xil, main.jsx ishga tushiradi', () => {
+test('JS: plagin nomi native bilan bir xil, main.jsx işga tuşiradi', () => {
   assert.ok(read('src/lib/appIcon.js').includes("registerPlugin('AppIcon')"));
   assert.ok(read('src/main.jsx').includes('startAppIconSync()'));
 });

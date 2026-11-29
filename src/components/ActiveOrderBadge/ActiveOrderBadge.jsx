@@ -6,15 +6,15 @@ import { Icon } from '@/components/Icon';
 import './ActiveOrderBadge.css';
 
 /*
- * ═══ "SIZNING BUYURTMANGIZ" NISHONI ═══
- * Buyurtma berilgach bosh sahifada chiqadi; bosilsa shu buyurtmaning kuzatuv sahifasi ochiladi.
+ * ═══ "SIZNIÑ BUYURTMAÑIZ" NIŞONI ═══
+ * Buyurtma berilgaç boş sahifada çiqadi; bosilsa şu buyurtmaniñ kuzatuv sahifasi ochiladi.
  *
- *  • Holat JONLI almashadi (soket + davriy so'rov — hooks/useActiveOrderSync): Tasdiq kutilmoqda →
- *    Qabul qilindi → Tayyorlanmoqda → Tayyor → Yo'lda. Almashganda matn tepaga siljib o'zgaradi,
- *    ikonka sakraydi, nishon bir lahza yaltirab oladi, pastdagi 5 bosqichli chiziq to'lib boradi.
- *  • Buyurtma YAKUNLANSA yoki bekor qilinsa — nishon ko'rinmaydi (qaytib chiqmaydi).
- *  • Sahifa yangilansa ham chiqib turadi — faol buyurtma serverdan tiklanadi.
- *  Ko'rinish joyi (faqat bosh sahifa) — App.jsx FloatingLayer.
+ *  • Holat JONLI almaşadi (soket + davriy sŏrov — hooks/useActiveOrderSync): Tasdiq kutilmoqda →
+ *    Qabul qilindi → Tayyorlanmoqda → Tayyor → Yŏlda. Almaşganda matn tepaga siljib ŏzgaradi,
+ *    ikonka sakraydi, nişon bir lahza yaltirab oladi, pastdagi 5 bosqiçli çiziq tŏlib boradi.
+ *  • Buyurtma YAKUNLANSA yoki bekor qilinsa — nişon kŏrinmaydi (qaytib çiqmaydi).
+ *  • Sahifa yañilansa ham çiqib turadi — faol buyurtma serverdan tiklanadi.
+ *  Kŏriniş joyi (faqat boş sahifa) — App.jsx FloatingLayer.
  */
 const STAGES = [
   { key: 'pending', i18n: 'orderPending', icon: 'clock' },
@@ -41,18 +41,18 @@ export function ActiveOrderBadge() {
   const subs = activeOrder?.subOrders || [];
   const open = subs.filter((s) => !FINISHED.includes(s.rawStatus || s.status));
 
-  // Bir nechta restoran bo'lsa — eng "orqada" turgani ko'rsatiladi
+  // Bir neçta restoran bŏlsa — eñ "orqada" turgani kŏrsatiladi
   const stage = open.length ? Math.min(...open.map(stageOf)) : -1;
   const prev = useRef(stage);
   const [changed, setChanged] = useState(0);
   useEffect(() => {
     if (stage >= 0 && prev.current >= 0 && stage !== prev.current) {
-      setChanged((n) => n + 1);          // key o'zgaradi → animatsiya qayta ishga tushadi
+      setChanged((n) => n + 1);          // key ŏzgaradi → animatsiya qayta işga tuşadi
     }
     prev.current = stage;
   }, [stage]);
 
-  // Hammasi yakunlangan / buyurtma yo'q — nishon yo'q
+  // Hammasi yakunlañan / buyurtma yŏq — nişon yŏq
   if (!activeOrder || !open.length) return null;
 
   const cur = STAGES[stage];
