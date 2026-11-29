@@ -26,6 +26,8 @@ const MarketProductsPage = lazy(() => import('@/pages/Market/MarketProductsPage'
 const WeddingsPage = lazy(() => import('@/pages/Weddings/WeddingsPage').then((m) => ({ default: m.WeddingsPage })));
 import { useUser } from '@/store/user';
 import { authenticateWithTelegram, getStartParam, isTelegramEnv } from '@/lib/telegram';
+import { shouldShowLanding } from '@/lib/surface';
+import LandingPage from '@/pages/Landing/LandingPage';
 import { api, getAuthToken, hasRefreshToken, restoreSession } from '@/api';
 import { joinUserRoom } from '@/lib/socket';
 import { syncGuestAddresses } from '@/lib/syncGuestAddresses';
@@ -89,6 +91,8 @@ export default function App() {
    * to'liq ekranni bloklardi — Main Page'ni umuman ko'rsatmasdi.
    */
   const inTelegram = isTelegramEnv();
+  // Oddiy brauzerdagi mehmon — kompaniya landingi (lib/surface.js). Ilova/Telegram/?app=1 — ilova.
+  const landing = shouldShowLanding();
 
   /*
    * ═══ SESSIYANI TIKLASH (o'zgarishsiz — mavjud mexanizm) ═══
@@ -101,7 +105,7 @@ export default function App() {
    * uchun Main Page HECH QANDAY kechikishsiz ochiladi.
    */
   const [restoring, setRestoring] = useState(
-    () => !inTelegram && !getAuthToken() && hasRefreshToken(),
+    () => !landing && !inTelegram && !getAuthToken() && hasRefreshToken(),
   );
 
   useEffect(() => {
@@ -112,6 +116,8 @@ export default function App() {
       .finally(() => { if (!cancelled) setRestoring(false); });
     return () => { cancelled = true; };
   }, [restoring]);
+
+  if (landing) return <LandingPage />;
 
   return (
     <I18nProvider>
