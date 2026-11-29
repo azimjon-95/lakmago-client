@@ -464,6 +464,10 @@ const WEBAPP_NAME = cleanName(import.meta.env.VITE_WEBAPP_NAME, '');
 // Taomга olib boruvchi Telegram Mini App havolasi.
 // WEBAPP_NAME bo'lsa: t.me/Bot/nom?startapp=dish_<id>
 // bo'lmasa:         t.me/Bot?startapp=dish_<id>  (ikkalasi ham webapp'ni ochadi)
+/** Ilovani ochish uchun asosiy Telegram havolasi (landing sahifadagi tugma) */
+export function botOpenLink() {
+  return WEBAPP_NAME ? `https://t.me/${BOT_USERNAME}/${WEBAPP_NAME}` : `https://t.me/${BOT_USERNAME}`;
+}
 function buildMiniAppLink(dishId) {
   const base = WEBAPP_NAME
     ? `https://t.me/${BOT_USERNAME}/${WEBAPP_NAME}`
