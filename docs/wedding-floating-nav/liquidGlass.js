@@ -1,11 +1,11 @@
 /*
- * ═══ LIQUID GLASS: haqiqiy sinish (refraction) + sprinq harakati ═══
- * 1) attachRefraction(nav): menyu o'lchamiga mos "siljitish xaritasi" (displacement map) chizadi va SVG filtr (feDisplacementMap)
- *    yaratadi. Filtr `backdrop-filter: url(#…)` orqali shisha ortidagi kontentni kapsula chetida egadi/cho'zadi (lupa linzasi).
- *    Xarita: chetdan ichkariga qarab kuchsizlashuvchi (qavariq linza profili) siljish, markazda — nol.
- *    Faqat Chromium (Chrome, Android WebView, Telegram Android) `backdrop-filter: url()` ni qo'llaydi; iOS/Safari WebKit — yo'q,
- *    u yerda toza CSS shisha (blur + qirra) qoladi (class `fnav--refract` qo'yilmaydi).
- * 2) springKeyframes(): prujinali (spring) siljish kadrlari — Framer Motion o'rnatilmagan, shuning uchun Web Animations API.
+ * ═══ LIQUID GLASS: haqiqiy siniş (refraction) + sprinq harakati ═══
+ * 1) attachRefraction(nav): menyu ŏlçamiga mos "siljitiş xaritasi" (displacement map) çizadi va SVG filtr (feDisplacementMap)
+ *    yaratadi. Filtr `backdrop-filter: url(#…)` orqali şişa ortidagi kontentni kapsula çetida egadi/chŏzadi (lupa linzasi).
+ *    Xarita: çetdan içkariga qarab kuçsizlaşuvçi (qavariq linza profili) siljiş, markazda — nol.
+ *    Faqat Chromium (Chrome, Android WebView, Telegram Android) `backdrop-filter: url()` ni qŏllaydi; iOS/Safari WebKit — yŏq,
+ *    u yerda toza CSS şişa (blur + qirra) qoladi (class `fnav--refract` qŏyilmaydi).
+ * 2) springKeyframes(): prujinali (spring) siljiş kadrlari — Framer Motion ŏrnatilmagan, şuniñ uçun Web Animations API.
  */
 const NS = 'http://www.w3.org/2000/svg';
 let uid = 0;
@@ -17,7 +17,7 @@ export function isIOSDevice() {
   return /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && (navigator.maxTouchPoints || 0) > 1);
 }
 
-/** Prujina holati t soniyada (0 → 1): stiffness 300, damping 28 — kapsula va linza uchun bir xil. */
+/** Prujina holati t soniyada (0 → 1): stiffness 300, damping 28 — kapsula va linza uçun bir xil. */
 export function springPos(t, stiffness = 300, damping = 28) {
   const w0 = Math.sqrt(stiffness); const zeta = damping / (2 * w0); const wd = w0 * Math.sqrt(Math.max(1 - zeta * zeta, 0.0001));
   return 1 - Math.exp(-zeta * w0 * t) * (Math.cos(wd * t) + (zeta * w0 / wd) * Math.sin(wd * t));
@@ -26,7 +26,7 @@ export function springPos(t, stiffness = 300, damping = 28) {
 export function supportsRefraction() {
   if (typeof window === 'undefined' || typeof document === 'undefined') return false;
   const ua = navigator.userAgent || '';
-  if (/iPhone|iPad|iPod/.test(ua)) return false;           // iOS'dagi barcha brauzerlar/WebView = WebKit
+  if (/iPhone|iPad|iPod/.test(ua)) return false;           // iOS'dagi barça brauzerlar/WebView = WebKit
   if (!/Chrom(e|ium)\/\d+/.test(ua)) return false;
   try { return CSS.supports('backdrop-filter', 'blur(1px)') && typeof ResizeObserver !== 'undefined'; } catch { return false; }
 }
@@ -48,7 +48,7 @@ function buildMap(w, h, bezel) {
       let dx = 0; let dy = 0;
       if (len > 0.001 && d < bezel) {
         const t = Math.max(0, d) / bezel;                   // 0 = chet, 1 = bezel oxiri
-        const m = (1 - t) * (1 - t) * (1 - t * 0.2);        // chetda kuchli, ichkarida silliq so'nadi
+        const m = (1 - t) * (1 - t) * (1 - t * 0.2);        // çetda kuçli, içkarida silliq sŏnadi
         dx = (vx / len) * m; dy = (vy / len) * m;           // tashqariga qarab: chetdagi piksel ichkaridan "tortiladi" → lupa
       }
       img.data[i] = Math.round(128 + dx * 127);
@@ -97,7 +97,7 @@ export function attachRefraction(nav, { scale = 84, bezel = 26 } = {}) {
   const ro = new ResizeObserver(() => { clearTimeout(timer); timer = setTimeout(rebuild, 120); });
   ro.observe(nav);
 
-  // Tab almashganda shisha "suyuq" egiladi: sinish kuchi vaqtincha oshadi va qaytadi
+  // Tab almaşganda şişa "suyuq" egiladi: siniş kuçi vaqtinça oşadi va qaytadi
   const pulse = (ms = 560, peak = 1.5) => {
     cancelAnimationFrame(raf);
     const t0 = performance.now();
@@ -116,9 +116,9 @@ export function attachRefraction(nav, { scale = 84, bezel = 26 } = {}) {
 }
 
 /**
- * Prujinali siljish: from → to (tab raqamlari). Qaytaradi { move, stretch, ms } — Web Animations kadrlari.
- * move: pill'ning translateX(%) kadrlari; stretch: tezlikka mutanosib suyuq cho'zilish (scaleX↑, scaleY↓).
- * Sal-pal oshib ketadi (≈2%), keyin o'rnashadi — "haddan tashqari sakrash" yo'q.
+ * Prujinali siljiş: from → to (tab raqamlari). Qaytaradi { move, stretch, ms } — Web Animations kadrlari.
+ * move: pill'niñ translateX(%) kadrlari; stretch: tezlikka mutanosib suyuq çŏziliş (scaleX↑, scaleY↓).
+ * Sal-pal oşib ketadi (≈2%), keyin ŏrnaşadi — "haddan taşqari sakraş" yŏq.
  */
 export function springKeyframes(from, to, { stiffness = 300, damping = 28, steps = 44, maxMs = 620 } = {}) {
   const dist = to - from;
@@ -139,17 +139,17 @@ export function springKeyframes(from, to, { stiffness = 300, damping = 28, steps
 
 /*
  * ═══ LINZA — iOS 26 Liquid Glass tab bar (FAQAT iOS; Android'da avvalgi kapsula) ═══
- * Menyu ilovada BITTA va doimiy (NavHost) — sahifa almashganda qayta yaratilmaydi, shuning uchun linza uzilmaydi.
- *   • Tab almashganda (bosish yoki orqaga) — slide(from, to): tanlov TINIQ SHISHA TOMCHISIGA aylanib, prujina bilan
- *     yangi tabga suriladi; yo'lidagi ikonkalar kattalashib o'tadi (lensScales), keyin oddiy rangli kapsulaga o'tiradi.
- *     Ekranda bir vaqtda faqat BITTA shakl harakatlanadi (eski prujinali kapsula iOS'da ishlatilmaydi).
- *   • Menyu bo'ylab barmoq surish — tomchi barmoqqa ergashadi, har yangi tabda yengil tebranish, qo'yib yuborilganda
- *     eng yaqin tab ochiladi.
- * Hammasi transform/opacity bilan (WebKit `backdrop-filter: url()` ni qo'llamaydi). Harakat kamaytirilgan bo'lsa — o'chiq.
+ * Menyu ilovada BITTA va doimiy (NavHost) — sahifa almaşganda qayta yaratilmaydi, şuniñ uçun linza uzilmaydi.
+ *   • Tab almaşganda (bosish yoki orqaga) — slide(from, to): tanlov TINIQ ŞIŞA TOMÇISIGA aylanib, prujina bilan
+ *     yañi tabga suriladi; yŏlidagi ikonkalar kattalaşib ŏtadi (lensScales), keyin oddiy rañli kapsulaga ŏtiradi.
+ *     Ekranda bir vaqtda faqat BITTA şakl harakatlanadi (eski prujinali kapsula iOS'da işlatilmaydi).
+ *   • Menyu bŏylab barmoq suriş — tomçi barmoqqa ergaşadi, har yañi tabda yeñil tebraniş, qŏyib yuborilganda
+ *     eñ yaqin tab ochiladi.
+ * Hammasi transform/opacity bilan (WebKit `backdrop-filter: url()` ni qŏllamaydi). Harakat kamaytirilgan bŏlsa — ŏchiq.
  */
 const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
 
-/** Linza markazi x da bo'lsa har tabning kattalashishi: 1 … 1+peak (radius tashqarisida 1). */
+/** Linza markazi x da bŏlsa har tabniñ kattalaşişi: 1 … 1+peak (radius taşqarisida 1). */
 export function lensScales(x, centers, radius, peak = 0.24) {
   return centers.map((c) => {
     const t = clamp(1 - Math.abs(x - c) / radius, 0, 1);
@@ -189,8 +189,8 @@ export function attachLens(nav, { onSelect, haptic, getActive, dragThreshold = 8
     const s = lensScales(x, g.cs, g.w * 0.95);
     g.ts.forEach((t, i) => t.style.setProperty('--fn-mag', s[i].toFixed(3)));
   };
-  // Telegram/iOS 26 ritmi: bosilganda tomchi darhol paydo bo'lib kattalashadi (is-press), suriladi, sal kattaroq
-  // qo'nadi (is-land) va ~140 ms da rangli kapsulaga aylanadi. Butun yo'l ≈ 0,5 s (avval ~0,8 s).
+  // Telegram/iOS 26 ritmi: bosilganda tomçi darhol paydo bŏlib kattalaşadi (is-press), suriladi, sal kattaroq
+  // qŏnadi (is-land) va ~140 ms da rañli kapsulaga aylanadi. Butun yŏl ≈ 0,5 s (avval ~0,8 s).
   const show = () => { clearTimeout(settle); nav.classList.remove('is-land'); nav.classList.add('is-lens', 'is-press'); };
   const release = (land = true) => {
     cancelAnimationFrame(anim);
@@ -202,9 +202,9 @@ export function attachLens(nav, { onSelect, haptic, getActive, dragThreshold = 8
       tabsOf().forEach((t) => t.style.removeProperty('--fn-mag'));
     }, land ? 90 : 60);
   };
-  /** Tanlovni from → to tabga tomchi bilan suradi. true — linza ko'rsatildi (kapsula yashirin turishi kerak). */
+  /** Tanlovni from → to tabga tomçi bilan suradi. true — linza kŏrsatildi (kapsula yaşirin turişi kerak). */
   const slide = (from, to) => {
-    if (skipSlideTo === to) { skipSlideTo = -1; return false; }  // surib tanlangan — tomchi allaqachon o'sha yerda
+    if (skipSlideTo === to) { skipSlideTo = -1; return false; }  // surib tanlañan — tomçi allaqaçon ŏşa yerda
     if (from < 0 || to < 0 || from === to || st) return false;
     const g = geo();
     if (!g.cs[from] && g.cs[from] !== 0) return false;
@@ -231,7 +231,7 @@ export function attachLens(nav, { onSelect, haptic, getActive, dragThreshold = 8
     const i = g.ts.indexOf(tab);
     if (i < 0) return;
     st = { id: e.pointerId, x0: e.clientX, dragging: false, idx: i, g };
-    // Barmoq tekkan zahoti: tomchi joriy tanlov ustida paydo bo'lib kattalashadi (sahifa yuklanishini kutmaydi)
+    // Barmoq tekkan zahoti: tomçi joriy tanlov ustida paydo bŏlib kattalaşadi (sahifa yuklanişini kutmaydi)
     const cur = typeof getActive === 'function' ? getActive() : -1;
     if (cur >= 0 && g.cs[cur] !== undefined) { cancelAnimationFrame(anim); place(g.cs[cur], g); show(); }
   };
@@ -255,7 +255,7 @@ export function attachLens(nav, { onSelect, haptic, getActive, dragThreshold = 8
     if (!st || e.pointerId !== st.id) return;
     const s = st; st = null;
     if (!s.dragging) {
-      // Oddiy bosish: click tanlovni o'zgartiradi → slide() tomchini suradi. O'sha tabning o'zi bo'lsa — joyida qo'nadi.
+      // Oddiy bosiş: click tanlovni ŏzgartiradi → slide() tomçini suradi. Ŏşa tabniñ ŏzi bŏlsa — joyida qŏnadi.
       const cur = typeof getActive === 'function' ? getActive() : -1;
       if (s.idx === cur) release();
       else settle = setTimeout(() => { if (!nav.classList.contains('is-dragging')) release(); }, 250);
@@ -263,7 +263,7 @@ export function attachLens(nav, { onSelect, haptic, getActive, dragThreshold = 8
     }
     place(s.g.cs[s.idx], s.g);
     release();
-    suppressClick = true;                    // surishdan keyingi "click" ikkinchi marta ochmasin
+    suppressClick = true;                    // surişdan keyiñi "click" ikkinçi marta oçmasin
     setTimeout(() => { suppressClick = false; }, 400);
     skipSlideTo = s.idx;
     setTimeout(() => { if (skipSlideTo === s.idx) skipSlideTo = -1; }, 1500);

@@ -11,35 +11,35 @@ import { syncPhoneToServer } from '@/lib/syncPhone';
 import './WeddingHost.css';
 
 /*
- * ═══ LOKMA TO'YXONALARI — Lokma Go ICHIDA (doimiy iframe) ═══
+ * ═══ LOKMA TŎYXONALARI — Lokma Go IÇIDA (doimiy iframe) ═══
  *
- * To'yxonalar — alohida sayt (wedding.lokma.uz, alohida server), lekin mijoz
+ * Tŏyxonalar — alohida sayt (wedding.lokma.uz, alohida server), lekin mijoz
  * buni sezmasligi kerak:
- *   • iframe Lokma ochilgach FONDA isitiladi (bosh sahifa bo'sh turganda) —
- *     to'yxonalar sahifasi ochilganda darhol ko'rinadi, ro'yxat tayyor;
- *   • foydalanuvchi, manzillar va TIL ko'prik orqali uzatiladi; Lokma'da
- *     o'zgarsa (til, manzil, profil) darhol yangilanadi;
+ *   • iframe Lokma oçilgaç FONDA isitiladi (bosh sahifa bŏş turganda) —
+ *     tŏyxonalar sahifasi oçilganda darhol kŏrinadi, rŏyxat tayyor;
+ *   • foydalanuvçi, manzillar va TIL kŏprik orqali uzatiladi; Lokma'da
+ *     ŏzgarsa (til, manzil, profil) darhol yañilanadi;
  *   • profil amallari (ism, telefon, manzil, til, taklif) va "Bronlarim" ota
- *     ilova orqali bajariladi — tokenlar iframe'ga HECH QACHON berilmaydi.
+ *     ilova orqali bajariladi — tokenlar iframe'ga HEÇ QAÇON berilmaydi.
  *
- * Xabarlar (postMessage), ikki tomonda ham manzil (origin) qat'iy tekshiriladi:
+ * Xabarlar (postMessage), ikki tomonda ham manzil (origin) qat'iy tekşiriladi:
  *   sayt → 'lokma-wedding:ready'         tayyor; caps: ['edge-to-edge'] — sayt tepadagi
- *                                        bo'shliqni o'zi hisobga oladi (iframe ekran tepasidan)
+ *                                        bŏşliqni ŏzi hisobga oladi (iframe ekran tepasidan)
  *   biz  → 'lokma-wedding:context'       ism, telefon, manzillar, til (FAQAT wedding.lokma.uz ga)
- *   biz  → 'lokma-wedding:visible'       ko'rinish holati (GPS faqat ko'ringanda so'raladi)
- *   biz  → 'lokma-wedding:open'          sahifaga o'tish (chuqur havola)
+ *   biz  → 'lokma-wedding:visible'       kŏriniş holati (GPS faqat kŏriñanda sŏraladi)
+ *   biz  → 'lokma-wedding:open'          sahifaga ŏtiş (chuqur havola)
  *   sayt → 'lokma-wedding:navigate'      Lokma Go ('/') yoki Market ('/market')
- *   sayt → 'lokma-wedding:rpc'           amal so'rovi; javob: 'lokma-wedding:rpc-result'
- *   sayt → 'lokma-wedding:route'         { canGoBack } — ichkarida orqaga qaytish mumkinmi
- *   sayt → 'lokma-wedding:chrome'        { tone: 'dark'|'light' } — tepadagi fon (Telegram rangi uchun)
- *   biz  → 'lokma-wedding:back'          Telegram "Назад": iframe ichida bir qadam orqaga
+ *   sayt → 'lokma-wedding:rpc'           amal sŏrovi; javob: 'lokma-wedding:rpc-result'
+ *   sayt → 'lokma-wedding:route'         { canGoBack } — içkarida orqaga qaytiş mumkinmi
+ *   sayt → 'lokma-wedding:chrome'        { tone: 'dark'|'light' } — tepadagi fon (Telegram rañi uçun)
+ *   biz  → 'lokma-wedding:back'          Telegram "Назад": iframe içida bir qadam orqaga
  */
 export const WEDDING_URL = String(import.meta.env.VITE_WEDDING_URL || 'https://wedding.lokma.uz').replace(/\/+$/, '');
 const WEDDING_ORIGIN = (() => { try { return new URL(WEDDING_URL).origin; } catch { return 'https://wedding.lokma.uz'; } })();
 const LOAD_TIMEOUT_MS = 20_000;
 const WARMUP_MS = 2500;
 
-/* Lokma'ning tizim bo'shlig'i (px) — CSS o'zgaruvchisini piksel qilib o'lchaymiz */
+/* Lokma'niñ tizim bŏşliği (px) — CSS ŏzgaruvçisini piksel qilib ŏlçaymiz */
 function measureCssVar(name) {
   try {
     const probe = document.createElement('div');
@@ -75,16 +75,16 @@ export function WeddingHost() {
   const [failed, setFailed] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
   /*
-   * Edge-to-edge: sayt buni qo'llasa (ready.caps), iframe ekranning ENG TEPASIDAN
-   * boshlanadi — to'yxonalar rasmi status bar va Telegram tugmalari ORTIGA chiqadi,
-   * tepa bo'shliqni sayt o'zi (insets.top) hisobga oladi. Eski sayt versiyasida
-   * avvalgidek: bo'shliqni Lokma qoldiradi.
+   * Edge-to-edge: sayt buni qŏllasa (ready.caps), iframe ekranniñ EÑ TEPASIDAN
+   * boşlanadi — tŏyxonalar rasmi status bar va Telegram tugmalari ORTIGA çiqadi,
+   * tepa bŏşliqni sayt ŏzi (insets.top) hisobga oladi. Eski sayt versiyasida
+   * avvalgidek: bŏşliqni Lokma qoldiradi.
    */
   const [edge, setEdge] = useState(false);
   const latest = useRef({});
   latest.current = { user, lang, edge };
 
-  // Fonda isitish: Lokma ochilgach bo'sh vaqtda (yoki to'yxonalarga kirilganda darhol)
+  // Fonda isitiş: Lokma oçilgaç bŏş vaqtda (yoki tŏyxonalarga kirilganda darhol)
   useEffect(() => {
     if (!allowed || armed) return undefined;
     if (visible) { setArmed(true); return undefined; }
@@ -95,7 +95,7 @@ export function WeddingHost() {
 
   const post = useCallback((msg) => {
     const win = frameRef.current?.contentWindow;
-    // targetOrigin — FAQAT to'yxona sayti
+    // targetOrigin — FAQAT tŏyxona sayti
     if (win) win.postMessage(msg, WEDDING_ORIGIN);
   }, []);
 
@@ -108,7 +108,7 @@ export function WeddingHost() {
           firstName: u?.firstName || '', lastName: u?.lastName || '', phone: u?.phone || null, photoUrl: u?.photoUrl || '',
           username: u?.username || '', photoInitials: u?.photoInitials || '', telegramId: u?.telegramId ? String(u.telegramId) : '',
         },
-        // Faqat ko'rsatish/qidirish uchun kerakli maydonlar
+        // Faqat kŏrsatish/qidirish uçun kerakli maydonlar
         addresses: (u?.addresses || []).map((a) => ({
           id: String(a.id || a._id || ''), title: a.title || '', address: a.address || '', city: a.city || '',
           lat: typeof a.lat === 'number' ? a.lat : undefined, lng: typeof a.lng === 'number' ? a.lng : undefined, labelId: a.labelId || '',
@@ -124,7 +124,7 @@ export function WeddingHost() {
     });
   }, [post]);
 
-  // Telegram "Назад" iframe ichida orqaga qaytara olishi uchun
+  // Telegram "Назад" iframe içida orqaga qaytara olişi uçun
   useEffect(() => {
     const { setGoBack, setCanGoBack } = useWeddingFrame.getState();
     if (!ready) { setCanGoBack(false); setGoBack(null); return undefined; }
@@ -132,14 +132,14 @@ export function WeddingHost() {
     return () => { setGoBack(null); setCanGoBack(false); };
   }, [ready, post]);
 
-  // Profil / til / manzil / edge o'zgarsa — yangisini yuboramiz
+  // Profil / til / manzil / edge ŏzgarsa — yañisini yuboramiz
   useEffect(() => { if (ready) sendContext(); }, [ready, user, lang, edge, sendContext]);
 
-  // Xavfsiz zona o'zgarsa (aylantirish, fullscreen, Telegram tugmalari) — o'lchamlarni qayta yuboramiz
+  // Xavfsiz zona ŏzgarsa (aylantirish, fullscreen, Telegram tugmalari) — ŏlçamlarni qayta yuboramiz
   useEffect(() => {
     if (!ready) return undefined;
     let raf = 0;
-    // telegram.js CSS o'zgaruvchilarini yangilab ulgurishi uchun keyingi kadrda o'lchaymiz
+    // telegram.js CSS ŏzgaruvçilarini yañilab ulgurişi uçun keyiñi kadrda ŏlçaymiz
     const resend = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => sendContext()); };
     const tg = getTelegram();
     const events = ['safeAreaChanged', 'contentSafeAreaChanged', 'fullscreenChanged'];
@@ -154,27 +154,27 @@ export function WeddingHost() {
   useEffect(() => { if (ready) post({ type: 'lokma-wedding:visible', visible }); }, [ready, visible, post]);
   useEffect(() => { if (ready && visible && path && path !== '/') post({ type: 'lokma-wedding:open', path }); }, [ready, visible, path, post]);
 
-  /* Sayt so'ragan amallar (faqat ruxsat etilgan ro'yxat; qiymatlar tekshiriladi) */
+  /* Sayt sŏragan amallar (faqat ruxsat etilgan rŏyxat; qiymatlar tekşiriladi) */
   const handleRpc = useCallback(async (action, payload = {}) => {
     const us = useUser.getState();
     switch (action) {
       case 'updateUser': {
         const patch = {};
-        if ('firstName' in payload) { const v = str(payload.firstName, 60); if (!v) throw new Error('Ismni kiriting'); patch.firstName = v; }
+        if ('firstName' in payload) { const v = str(payload.firstName, 60); if (!v) throw new Error('Ismni kiritiñ'); patch.firstName = v; }
         if ('lastName' in payload) patch.lastName = str(payload.lastName, 60);
         if ('phone' in payload) {
           const v = str(payload.phone, 20).replace(/[^\d+]/g, '');
           if (!/^\+998\d{9}$/.test(v)) throw new Error('Telefon: +998XXXXXXXXX');
           patch.phone = v;
         }
-        if (!Object.keys(patch).length) throw new Error('Bo‘sh so‘rov');
+        if (!Object.keys(patch).length) throw new Error('Bŏş sŏrov');
         us.updateUser(patch);
         if (patch.phone) syncPhoneToServer(patch.phone); // hisobga ham
         return true;
       }
       case 'addAddress': {
         const address = str(payload.address, 200);
-        if (address.length < 5) throw new Error('Manzilni to‘liq kiriting');
+        if (address.length < 5) throw new Error('Manzilni tŏliq kiritiñ');
         await us.addAddress({ title: str(payload.title, 30) || 'Uy', address });
         return true;
       }
@@ -208,7 +208,7 @@ export function WeddingHost() {
       if (!d || typeof d !== 'object') return;
       if (d.type === 'lokma-wedding:ready') {
         const isEdge = Array.isArray(d.caps) && d.caps.includes('edge-to-edge');
-        latest.current.edge = isEdge; // birinchi kontekst darhol to'g'ri o'lcham bilan ketsin
+        latest.current.edge = isEdge; // birinçi kontekst darhol tŏğri ŏlçam bilan ketsin
         setEdge(isEdge);
         setReady(true); setFailed(false);
         sendContext();
@@ -234,7 +234,7 @@ export function WeddingHost() {
     return () => window.removeEventListener('message', onMsg);
   }, [sendContext, post, handleRpc, navigate, setSection]);
 
-  // Sayt javob bermasa — xato ekrani (faqat ko'rinib turganda ko'rsatiladi)
+  // Sayt javob bermasa — xato ekrani (faqat kŏrinib turganda kŏrsatiladi)
   useEffect(() => {
     if (!armed || ready) return undefined;
     const timer = setTimeout(() => setFailed(true), LOAD_TIMEOUT_MS);

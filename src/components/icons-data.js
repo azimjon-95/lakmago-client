@@ -1,5 +1,5 @@
 export const ICONS = {
-  // Market qayta dizayni (lucide): "Barchasi" setkasi, savat, chaqmoq
+  // Market qayta dizayni (lucide): "Barçasi" setkasi, savat, çaqmoq
   layoutGrid: [['rect', { width: '7', height: '7', x: '3', y: '3', rx: '1.5' }], ['rect', { width: '7', height: '7', x: '14', y: '3', rx: '1.5' }], ['rect', { width: '7', height: '7', x: '14', y: '14', rx: '1.5' }], ['rect', { width: '7', height: '7', x: '3', y: '14', rx: '1.5' }]],
   shoppingCart: [['circle', { cx: '8', cy: '21', r: '1' }], ['circle', { cx: '19', cy: '21', r: '1' }], ['path', { d: 'M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12' }]],
   zap: [['path', { d: 'M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z' }]],
@@ -77,6 +77,6 @@ export const ICONS = {
   helpCircle: [['circle', { cx: '12', cy: '12', r: '10' }], ['path', { d: 'M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3' }], ['path', { d: 'M12 17h.01' }]],
   lock: [['rect', { width: '18', height: '11', x: '3', y: '11', rx: '2', ry: '2' }], ['path', { d: 'M7 11V7a5 5 0 0 1 10 0v4' }]],
   fileText: [['path', { d: 'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z' }], ['path', { d: 'M14 2v4a2 2 0 0 0 2 2h4' }], ['path', { d: 'M10 9H8' }], ['path', { d: 'M16 13H8' }], ['path', { d: 'M16 17H8' }]],
-  // Telegram paper-plane — to'ldirilgan shakl (fill bilan chiziladi)
+  // Telegram paper-plane — tŏldirilgan şakl (fill bilan çiziladi)
   telegram: [['path', { d: 'M21.94 3.3a1 1 0 0 0-1.06-.16L2.5 10.9a1 1 0 0 0 .07 1.86l4.4 1.5 1.7 5.2a1 1 0 0 0 1.66.4l2.5-2.4 4.5 3.3a1 1 0 0 0 1.57-.6l3.4-15.9a1 1 0 0 0-.36-.96zM9.6 14.2l-.5 3.6-1.1-3.4 8.8-6.3z', fill: 'currentColor', stroke: 'none' }]]
 };

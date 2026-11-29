@@ -17,10 +17,10 @@ import { useT } from '@/i18n';
 import './Food.css';
 
 /**
- * Taomning alohida sahifasi.
+ * Taomniñ alohida sahifasi.
  *
- * Ulashilgan havola (t.me/bot?startapp=food_<id>) shu yerga
- * olib keladi. Taom backenddan tekshiriladi — frontenddan
+ * Ulaşilgan havola (t.me/bot?startapp=food_<id>) şu yerga
+ * olib keladi. Taom backenddan tekşiriladi — frontenddan
  * kelgan ID ga ishonilmaydi.
  */
 export function FoodPage() {
@@ -32,7 +32,7 @@ export function FoodPage() {
 
   const [dish, setDish] = useState(null);
   const [restaurant, setRestaurant] = useState(null);
-  // Do'kon taomi bo'lsa — Lokma Market bo'limi (ranglar, pastki menyu, "Назад"); ma'lumot kelguncha tegilmaydi
+  // Dŏkon taomi bŏlsa — Lokma Market bŏlimi (ranglar, pastki menyu, "Назад"); ma'lumot kelgunça tegilmaydi
   useSyncSection(restaurant ? isStoreRestaurant(restaurant) : undefined);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
@@ -57,13 +57,13 @@ export function FoodPage() {
         }
         setDish(d);
 
-        // Restoran ma'lumoti — yetkazish shartlari uchun
+        // Restoran ma'lumoti — yetkaziş şartlari uçun
         const rid = d.restaurantId || d.restaurant?.id;
         if (rid) {
           try {
             const r = await api.getRestaurant(rid);
             if (!cancelled) setRestaurant(r);
-          } catch { /* restoran topilmasa taom baribir ko'rinadi */ }
+          } catch { /* restoran topilmasa taom baribir kŏrinadi */ }
         }
       })
       .catch(() => { if (!cancelled) setNotFound(true); })
@@ -72,7 +72,7 @@ export function FoodPage() {
     return () => { cancelled = true; };
   }, [id]);
 
-  // Ish vaqti — yopiq bo'lsa qo'shib bo'lmaydi
+  // Iş vaqti — yopiq bŏlsa qŏşib bŏlmaydi
   const { isOpen, alertInfo } = useOpenStatus(restaurant || dish);
   const { closedInfo, showClosed, hideClosed } = useClosedAlert();
 
@@ -94,7 +94,7 @@ export function FoodPage() {
           restaurantDeliveryMin: restaurant.deliveryMin,
           restaurantDeliveryMax: restaurant.deliveryMax,
           restaurantDeliveryFee: restaurant.deliveryFee,
-          // Naqd qabul qilinadimi — savatda to'lov tanlovi uchun
+          // Naqd qabul qilinadimi — savatda tŏlov tanlovi uçun
           restaurantCashEnabled: restaurant?.cashEnabled,
           restaurantFreeDeliveryThreshold: restaurant.freeDeliveryThreshold,
           restaurantMinOrderAmount: restaurant.minOrderAmount,
@@ -208,7 +208,7 @@ export function FoodPage() {
           </button>
         )}
 
-        {/* Og'irlik/hajm va kaloriya */}
+        {/* Oğirlik/hajm va kaloriya */}
         {(dish.weight || dish.volume || dish.calories > 0 || dish.prepMinutes > 0) && (
           <div className="food-facts">
             {dish.weight && (

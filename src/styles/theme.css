@@ -1,17 +1,17 @@
 
 /*
- * ═══ YUQORI BO'SHLIQ — YAGONA MANBA ═══
+ * ═══ YUQORI BŎŞLIQ — YAGONA MANBA ═══
  *
- * `env(safe-area-inset-top)` iOS'da to'g'ri ishlaydi, Android
- * WebView'da esa ko'pincha 0 qaytaradi. Telegram beradigan
+ * `env(safe-area-inset-top)` iOS'da tŏğri işlaydi, Android
+ * WebView'da esa kŏpinça 0 qaytaradi. Telegram beradigan
  * `--tg-safe-top` (tg.safeAreaInset) esa ikkala platformada
- * ham to'g'ri.
+ * ham tŏğri.
  *
- * max() ikkalasining kattarog'ini oladi — qaysi biri
- * ishlasa o'sha ishlaydi, ikkitasi qo'shilib ketmaydi.
+ * max() ikkalasiniñ kattaroğini oladi — qaysi biri
+ * işlasa ŏşa işlaydi, ikkitasi qŏşilib ketmaydi.
  *
- * Bu o'zgaruvchi barcha joyda ishlatiladi, shuning uchun
- * kelajakda tuzatish ham bitta joyda bo'ladi.
+ * Bu ŏzgaruvçi barça joyda işlatiladi, şuniñ uçun
+ * kelajakda tuzatiş ham bitta joyda bŏladi.
  */
 :root {
   --tg-top-offset: calc(
@@ -20,30 +20,30 @@
   );
 
   /*
-   * ═══ PASTKI BO'SHLIQ — YAGONA MANBA ═══
+   * ═══ PASTKI BŎŞLIQ — YAGONA MANBA ═══
    *
-   * Xuddi yuqoridagi bilan bir xil muammo, pastki chetda:
-   * Samsung (One UI) kabi ba'zi Android qurilmalarida
+   * Xuddi yuqoridagi bilan bir xil muammo, pastki çetda:
+   * Samsuñ (One UI) kabi ba'zi Android qurilmalarida
    * `env(safe-area-inset-bottom)` navigatsiya panelini hisobga
-   * olmay 0 qaytaradi — iPhone'da va ba'zi Android'larda to'g'ri
-   * ishlasa ham. Natijada "Savatga", "Buyurtma berish" kabi
+   * olmay 0 qaytaradi — iPhone'da va ba'zi Android'larda tŏğri
+   * işlasa ham. Natijada "Savatga", "Buyurtma beriş" kabi
    * pastki tugmalar tizim tugmalari bilan qoplanib qolardi.
    *
-   * `lib/telegram.js` `tg.safeAreaInset.bottom` ni o'qib,
-   * platformadan qat'i nazar to'g'ri qiymatni beradi.
+   * `lib/telegram.js` `tg.safeAreaInset.bottom` ni ŏqib,
+   * platformadan qat'i nazar tŏğri qiymatni beradi.
    *
-   * ═══ LEKIN: TESKARI XATO HAM BO'LISHI MUMKIN ═══
+   * ═══ LEKIN: TESKARI XATO HAM BŎLIŞI MUMKIN ═══
    *
-   * Ba'zi qurilmalarda (3 tugmali navigatsiya rejimi) aksincha —
+   * Ba'zi qurilmalarda (3 tugmali navigatsiya rejimi) aksinça —
    * Telegram HAQIQIY tugmalar balandligidan KATTAROQ qiymat
-   * berishi mumkin, natijada "Savatga" kabi tugmalar ostida
-   * KERAKSIZ katta bo'sh joy paydo bo'lardi.
+   * berişi mumkin, natijada "Savatga" kabi tugmalar ostida
+   * KERAKSIZ katta bŏş joy paydo bŏlardi.
    *
-   * 48px — Android 3 tugmali navigatsiya panelining odatiy
-   * balandligi (~48dp). Haqiqiy qiymat undan katta bo'lishi
-   * DEYARLI MUMKIN EMAS (jest paneli esa ancha kichik, ~24px) —
-   * shuning uchun bu yuqori chegara HAQIQIY himoyani kamaytirmaydi,
-   * faqat noto'g'ri (haddan tashqari katta) qiymatlarni kesadi.
+   * 48px — Android 3 tugmali navigatsiya paneliniñ odatiy
+   * balandligi (~48dp). Haqiqiy qiymat undan katta bŏlişi
+   * DEYARLI MUMKIN EMAS (jest paneli esa ança kiçik, ~24px) —
+   * şuniñ uçun bu yuqori çegara HAQIQIY himoyani kamaytirmaydi,
+   * faqat notŏğri (haddan taşqari katta) qiymatlarni kesadi.
    */
   --tg-bottom-offset: min(
     max(env(safe-area-inset-bottom, 0px), var(--tg-safe-bottom, 0px)),
@@ -52,39 +52,39 @@
 }
 
 /* ============================================
-   LokmaGo — Dizayn tokenlari (dark, ishtaha ochuvchi)
+   LokmaGo — Dizayn tokenlari (dark, iştaha oçuvçi)
 
-   RANG PSIXOLOGIYASI ASOSI:
-   • Iliq to'q sariq/amber — ishtahani kuchaytiradi, tezkorlik hissi
-     (fast-food brendlari shuning uchun sariq/qizil ishlatadi)
-   • Qizg'ish urg'u — shoshilinchlik, chegirma, "hoziroq ol" hissi
-   • TO'Q ILIQ fon (sovuq qora emas) — taom rasmlari yorqin ajralib
-     turadi, ko'z charchamaydi, premium taassurot
-   • Sovuq ranglar (ko'k/mint) MINIMAL — ular ishtahani pasaytiradi,
-     faqat "bepul yetkazish" kabi ishonch signallari uchun
+   RAÑ PSIXOLOGIYASI ASOSI:
+   • Iliq tŏq sariq/amber — iştahani kuçaytiradi, tezkorlik hissi
+     (fast-food brendlari şuniñ uçun sariq/qizil işlatadi)
+   • Qizğiş urğu — şoşilinçlik, çegirma, "hoziroq ol" hissi
+   • TŎQ ILIQ fon (sovuq qora emas) — taom rasmlari yorqin ajralib
+     turadi, kŏz çarçamaydi, premium taassurot
+   • Sovuq rañlar (kŏk/mint) MINIMAL — ular iştahani pasaytiradi,
+     faqat "bepul yetkaziş" kabi işonç signallari uçun
    ============================================ */
 /* ============================================
-   LokmaGo — Dizayn tokenlari (Express24 uslubi, yorug')
+   LokmaGo — Dizayn tokenlari (Express24 uslubi, yoruğ)
 
-   Ranglar Express24 skrinshoti asosida aniq belgilangan:
+   Rañlar Express24 skrinşoti asosida aniq belgilañan:
    • Asosiy fon oq — taom rasmlari va kartalar aniq ajralib
-     turishi uchun soyalar va nozik chegaralar ishlatiladi
-   • To'q sariq (#FF5C00) — brend, banner, faol nav, chegirma
+     turişi uçun soyalar va nozik çegaralar işlatiladi
+   • Tŏq sariq (#FF5C00) — brend, banner, faol nav, çegirma
      blok sarlavhasi
-   • To'q ko'k (#0F4B82) — kategoriya doiralari, "+" tugmasi,
-     bo'lim sarlavhalari (screenshot'da "+" tugmasi ko'k, matn
+   • Tŏq kŏk (#0F4B82) — kategoriya doiralari, "+" tugmasi,
+     bŏlim sarlavhalari (screenshot'da "+" tugmasi kŏk, matn
      tavsifidagi "tugmalar (+) oranjeviy" degan band bilan
-     ziddiyatli — vizual dalilga ishonildi)
+     ziddiyatli — vizual dalilga işonildi)
    ============================================ */
 :root {
-  /* Pastki menyu balandligi. BottomNav render bo'lganda 62px,
-     menyusiz sahifada 0px (BottomNav.jsx boshqaradi). */
+  /* Pastki menyu balandligi. BottomNav render bŏlganda 62px,
+     menyusiz sahifada 0px (BottomNav.jsx boşqaradi). */
   --bottom-nav-h: 0px;
 
-  /* ---- FON: oq, nozik kulrang chegaralar bilan ---- */
+  /* ---- FON: oq, nozik kulrañ çegaralar bilan ---- */
   --canvas: #FFFFFF;       /* eng orqa fon */
   --surface: #FFFFFF;      /* kartalar, panellar */
-  --surface-2: #F4F5F7;    /* ikkilamchi yuza — qidiruv, manzil, bosilganda */
+  --surface-2: #F4F5F7;    /* ikkilamçi yuza — qidiruv, manzil, bosilganda */
   --line: #E2E8F0;         /* chegaralar */
 
   /* ---- MATN ---- */
@@ -92,28 +92,28 @@
   --muted: #8C919E;        /* ikkilamchi — kafe nomi, eski narx */
   --muted-2: #B0B5BF;      /* eng past darajali matn */
 
-  /* ---- BREND: to'q sariq (Express Orange) ---- */
-  /* Brend rangi RGB ko'rinishida — shaffof soya/fonlar uchun: rgba(var(--brand-rgb), .2).
-     Market bo'limida yashilga almashadi (pages/Market/Market.css) */
+  /* ---- BREND: tŏq sariq (Express Orañe) ---- */
+  /* Brend rañi RGB kŏrinişida — şaffof soya/fonlar uçun: rgba(var(--brand-rgb), .2).
+     Market bŏlimida yaşilga almaşadi (pages/Market/Market.css) */
   --brand-rgb: 255, 92, 0;
   --brand: #FF5C00;        /* asosiy — banner, faol nav, chegirma sarlavhasi */
-  --brand-400: #FF5C00;    /* moslik uchun alias */
-  --brand-600: #E04E00;    /* bosilgan holat — to'qroq */
+  --brand-400: #FF5C00;    /* moslik uçun alias */
+  --brand-600: #E04E00;    /* bosilgan holat — tŏqroq */
   --brand-text: #FFFFFF;   /* brend fon ustidagi matn/ikon — OQ */
-  --brand-tint: #FFF1E8;   /* och sariq fon (tanlangan holat, yorug' rejim) */
-  --brand-100: #E8590C;    /* AKTIV MATN uchun (narx, ID, urg'u) — oq
-                              fonda yaxshi kontrast beradigan to'q
-                              sariq. Pastel #FFB380 matn uchun juda
-                              och edi (47+ joyda ishlatiladi). */
+  --brand-tint: #FFF1E8;   /* oç sariq fon (tanlangan holat, yoruğ rejim) */
+  --brand-100: #E8590C;    /* AKTIV MATN uçun (narx, ID, urğu) — oq
+                              fonda yaxşi kontrast beradigan tŏq
+                              sariq. Pastel #FFB380 matn uçun juda
+                              oç edi (47+ joyda işlatiladi). */
   --brand-50: #FFF6EF;     /* juda och fon */
 
-  /* ---- IKKINCHI AKSENT: to'q ko'k ----
-     Kategoriya doiralari hoshiyasi, "+" savat tugmasi,
-     bo'lim sarlavhalari ("Tavsiya qilamiz"). */
+  /* ---- IKKINÇI AKSENT: tŏq kŏk ----
+     Kategoriya doiralari hoşiyasi, "+" savat tugmasi,
+     bŏlim sarlavhalari ("Tavsiya qilamiz"). */
   --accent-2: #0F4B82;
   --accent-2-text: #FFFFFF;
 
-  /* ---- ISHTAHA URG'ULARI / CHEGIRMA ---- */
+  /* ---- IŞTAHA URĞULARI / ÇEGIRMA ---- */
   --appetite: #E53935;     /* chegirma badge foni — yorqin qizil */
   --appetite-soft: #FDECEC;
 
@@ -123,9 +123,9 @@
   --success-bg: #EAF8EE;
   --info: #0F4B82;
 
-  /* ---- TAOM KARTALARI UCHUN OCH FONLAR ----
-     Rasm yo'q taomlar uchun — och, iliq pastel ohang
-     (oq fonda ko'rinishi uchun to'q emas, OCH bo'lishi kerak). */
+  /* ---- TAOM KARTALARI UÇUN OÇ FONLAR ----
+     Rasm yŏq taomlar uçun — oç, iliq pastel ohañ
+     (oq fonda kŏrinişi uçun tŏq emas, OÇ bŏlişi kerak). */
   --food-tint-1: #FFF4E8;
   --food-tint-2: #FFEFE9;
   --food-tint-3: #FFFBE8;
@@ -135,22 +135,22 @@
   --shadow-md: 0 8px 24px rgba(16,24,40,0.10);
   --shadow-lg: 0 16px 40px rgba(16,24,40,0.16);
 
-  /* Taom/restoran kartalari uchun — ikki qatlamli, "ko'tarilgan"
-     3D taassurot beradigan soya. Chekka atrofida aniqroq chiziq
-     (birinchi qatlam) + pastda yumshoq, kengroq chuqurlik
-     (ikkinchi qatlam) — kartalar sahifadan biroz "ko'tarilib"
-     turadi, lekin haddan tashqari og'ir/soxta ko'rinmaydi. */
+  /* Taom/restoran kartalari uçun — ikki qatlamli, "kŏtarilgan"
+     3D taassurot beradigan soya. Çekka atrofida aniqroq çiziq
+     (birinchi qatlam) + pastda yumşoq, keñroq çuqurlik
+     (ikkinchi qatlam) — kartalar sahifadan biroz "kŏtarilib"
+     turadi, lekin haddan taşqari oğir/soxta kŏrinmaydi. */
   --card-lift: 0 1px 3px rgba(16,24,40,0.09), 0 10px 22px rgba(16,24,40,0.12);
 
 
   /* Animatsiya */
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
 
-  /* ---- BURCHAK RADIUSI ----
-     MUHIM: bu o'zgaruvchi avval HECH QAYERDA ta'riflanmagan
-     edi — 17 joyda `var(--radius)` ishlatilgan, lekin
-     qiymati yo'q edi, shuning uchun kartalar burchagi
-     TO'G'RI (0px) chiqib qolardi. */
+  /* ---- BURÇAK RADIUSI ----
+     MUHIM: bu ŏzgaruvçi avval HEÇ QAYERDA ta'riflanmagan
+     edi — 17 joyda `var(--radius)` işlatilgan, lekin
+     qiymati yŏq edi, şuniñ uçun kartalar burçagi
+     TŎĞRI (0px) çiqib qolardi. */
   --radius: 15px;
   --radius-sm: 10px;
 }
@@ -161,10 +161,10 @@
 html {
   color-scheme: light;
   -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
-  /* Pastga/tepaga chetdan oshib "sakrash" (rubber-band) effektini
-     o'chiradi — bu effekt Telegram WebView'da ba'zan orqadagi
+  /* Pastga/tepaga çetdan oşib "sakraş" (rubber-band) effektini
+     ŏçiradi — bu effekt Telegram WebView'da ba'zan orqadagi
      eski/tasodifiy kontentni (masalan splash video kadrini)
-     bir lahzaga ko'rsatib yuborardi, scroll oxiriga yetganda. */
+     bir lahzaga kŏrsatib yuborardi, scroll oxiriga yetganda. */
   overscroll-behavior-y: none;
 }
 
@@ -182,10 +182,10 @@ input, textarea, select { font-family: inherit; }
 a { color: inherit; text-decoration: none; }
 ul { list-style: none; }
 
-/* Ilova karkasi — mobil kenglik, markazda */
+/* Ilova karkasi — mobil keñlik, markazda */
 .app-shell {
-  /* Telegram Mini App viewport balandligи (JS o'rnatadi), aks holда 100vh.
-     100dvh — mobil brauzerда panel ochilganда ham to'g'ri ishlaydi. */
+  /* Telegram Mini App viewport balandligи (JS ŏrnatadi), aks holда 100vh.
+     100dvh — mobil brauzerда panel oçilganда ham tŏğri ishlaydi. */
   min-height: var(--tg-viewport-height, 100dvh);
   max-width: var(--app-width);
   margin: 0 auto;
@@ -193,27 +193,27 @@ ul { list-style: none; }
   position: relative;
   display: flex;
   flex-direction: column;
-  /* Yuqori bo'shliq: iPhone notch + Telegram tugmalari (to'liq ekranda).
-     --tg-content-top ni telegram.js o'rnatadi. */
+  /* Yuqori bŏşliq: iPhone notch + Telegram tugmalari (tŏliq ekranda).
+     --tg-content-top ni telegram.js ŏrnatadi. */
   padding-top: var(--tg-top-offset);
 }
 
 /*
- * TO'LIQ EKRAN — TEPADAGI OQ QATLAM
+ * TŎLIQ EKRAN — TEPADAGI OQ QATLAM
  *
- * BotFather'da Mode: Fullscreen yoqilgach ilova butun ekranni,
- * shu jumladan status bar (soat, antenna, batareya) ostidagi
- * hududni ham egallaydi. Bu shuni anglatadiki, sahifa
- * aylantirilganda rasmlar va kartalar soat ostidan o'tib ketadi
- * — soat va antenna o'qib bo'lmaydigan holga keladi (och
- * rasmda oq matn, to'q rasmda qora matn).
+ * BotFather'da Mode: Fullscreen yoqilgaç ilova butun ekranni,
+ * şu jumladan status bar (soat, antenna, batareya) ostidagi
+ * hududni ham egallaydi. Bu şuni añlatadiki, sahifa
+ * aylantirilganda rasmlar va kartalar soat ostidan ŏtib ketadi
+ * — soat va antenna ŏqib bŏlmaydigan holga keladi (och
+ * rasmda oq matn, tŏq rasmda qora matn).
  *
- * Yechim: status bar hududini doimiy oq qatlam bilan yopamiz.
- * Kontent uning ostida aylanadi, lekin ko'rinmaydi — soat va
+ * Yeçim: status bar hududini doimiy oq qatlam bilan yopamiz.
+ * Kontent uniñ ostida aylanadi, lekin kŏrinmaydi — soat va
  * antenna esa har doim toza oq fonda qoladi.
  *
- * pointer-events: none — qatlam bosishlarni ushlab qolmasin
- * (Telegram'ning o'z tugmalari shu hududda turadi).
+ * pointer-events: none — qatlam bosişlarni uşlab qolmasin
+ * (Telegram'niñ ŏz tugmalari şu hududda turadi).
  */
 .app-shell::before {
   content: '';
@@ -261,8 +261,8 @@ ul { list-style: none; }
 /* Sahifa sarlavhasi (orqaga tugma + nom) */
 .page-header {
   position: sticky;
-  /* To'liq ekranda Telegram tugmalari (Закрыть, ⌄, ⋯) ostiga yopishadi —
-     aks holda sarlavha ular bilan ustma-ust tushadi */
+  /* Tŏliq ekranda Telegram tugmalari (Закрыть, ⌄, ⋯) ostiga yopişadi —
+     aks holda sarlavha ular bilan ustma-ust tuşadi */
   top: var(--tg-top-offset);
   z-index: 10;
   display: flex;
@@ -310,7 +310,7 @@ ul { list-style: none; }
 .qty-btn--plus { background: var(--brand); }
 .qty-value { font-size: 15px; font-weight: 600; color: var(--ink); min-width: 14px; text-align: center; }
 
-/* Kiritish maydonlari */
+/* Kiritiş maydonlari */
 .input-lg {
   width: 100%;
   box-sizing: border-box;
@@ -360,7 +360,7 @@ ul { list-style: none; }
 }
 .sheet__title { font-size: 16px; font-weight: 600; color: var(--ink); margin-bottom: 14px; }
 
-/* Bo'sh holat */
+/* Bŏş holat */
 .empty-state {
   flex: 1;
   display: flex;
@@ -390,7 +390,7 @@ ul { list-style: none; }
 }
 
 /* ============================================
-   LANDSHAFT (yotiq) va KENG EKRAN moslashuvi
+   LANDŞAFT (yotiq) va KEÑ EKRAN moslaşuvi
    Telefon yotqizilganda yoki planshet/desktopda
    ilova tor ustunda qolib ketmasin.
    ============================================ */
@@ -398,18 +398,18 @@ ul { list-style: none; }
 /* Yotiq rejim (balandlik kichik, kenglik katta) */
 @media (orientation: landscape) and (max-height: 500px) {
   :root {
-    /* Yotiqda kengroq — ekranni to'liqroq egallaydi.
-       Pixel qiymat (foiz emas) — calc() bilan ishlaydigan tugmalar uchun. */
+    /* Yotiqda keñroq — ekranni tŏliqroq egallaydi.
+       Pixel qiymat (foiz emas) — calc() bilan işlaydigan tugmalar uchun. */
     --app-width: 900px;
   }
   .app-shell {
     max-width: 100%;
-    /* Yon tomonlarda "notch" bo'lishi mumkin (yotiq iPhone) */
+    /* Yon tomonlarda "notch" bŏlişi mumkin (yotiq iPhone) */
     padding-left: env(safe-area-inset-left, 0px);
     padding-right: env(safe-area-inset-right, 0px);
   }
 
-  /* Restoran va taom kartalari — yotiqda ustunlarga bo'linadi */
+  /* Restoran va taom kartalari — yotiqda ustunlarga bŏlinadi */
   .home-restaurants { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .home-dishes-grid { grid-template-columns: repeat(4, 1fr); }
 
@@ -417,20 +417,20 @@ ul { list-style: none; }
   .bottom-nav { padding: 6px 0 calc(6px + var(--tg-bottom-offset, 0px)); }
   .bottom-nav__tab span { font-size: 9px; }
 
-  /* Taom oynasi — yotiqda rasm kichikroq, kontent ko'proq ko'rinadi */
+  /* Taom oynasi — yotiqda rasm kiçikroq, kontent kŏproq kŏrinadi */
   .dish-modal { height: 96vh; max-height: 96vh; }
   .dish-modal__photo { min-height: 120px; flex: 0 1 40%; }
   .dish-modal__body { max-height: none; }
 
-  /* Manzil oqimi — yotiqda ixcham */
+  /* Manzil oqimi — yotiqda ixçam */
   .addrflow__hero { min-height: 100px; padding: 12px 24px 4px; }
   .loc-illustration { width: 84px; height: 84px; }
   .addrflow__title { font-size: 19px; margin-bottom: 6px; }
   .addrflow__text { font-size: 13px; margin-bottom: 14px; }
   .addrflow__actions { padding-bottom: 14px; }
 
-  /* To'liq ekran oynalari (manzil, obuna, Telegram-only) — yotiqda
-     kontent markazda va scroll qilinadigan bo'lsin */
+  /* Tŏliq ekran oynalari (manzil, obuna, Telegram-only) — yotiqda
+     kontent markazda va scroll qilinadigan bŏlsin */
   .addrflow-overlay .addrflow,
   .sub-gate,
   .tg-only { overflow-y: auto; }
@@ -453,21 +453,21 @@ ul { list-style: none; }
   }
 }
 
-/* Planshet (o'rta kenglik) */
+/* Planşet (ŏrta keñlik) */
 @media (min-width: 720px) and (min-height: 600px) {
   :root { --app-width: 680px; }
-  /* Ro'yxatlar kengroq ekranda 2 ustun */
+  /* Rŏyxatlar keñroq ekranda 2 ustun */
   .home-restaurants { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
 }
 
 /* ============================================
    DESKTOP (Telegram Mini App kompyuterda)
-   Ilova tor ustunda qolib ketmasin — ustun kengayadi
-   va ro'yxatlar ustunlarga bo'linadi.
+   Ilova tor ustunda qolib ketmasin — ustun keñayadi
+   va rŏyxatlar ustunlarga bŏlinadi.
 
-   To'liq ekranga cho'zmaymiz: 1100px dan keng matn
-   qatori o'qishga noqulay bo'ladi va kartalar cho'zilib
-   ketadi. Shuning uchun markazlashgan ustun.
+   Tŏliq ekraña çŏzmaymiz: 1100px dan keñ matn
+   qatori ŏqişga noqulay bŏladi va kartalar çŏzilib
+   ketadi. Şuniñ uçun markazlaşgan ustun.
    ============================================ */
 @media (min-width: 900px) and (min-height: 600px) {
   :root { --app-width: 1080px; }
@@ -485,23 +485,23 @@ ul { list-style: none; }
     gap: 16px;
   }
 
-  /* Kategoriyalar sig'sa markazda; sig'masa chapdan boshlanadi.
-     Oddiy 'center' overflow-x konteynerda boshini kesib qo'yadi
-     va scroll bilan ham yetib bo'lmaydi — shuning uchun 'safe'. */
+  /* Kategoriyalar siğsa markazda; siğmasa çapdan boshlanadi.
+     Oddiy 'center' overflow-x konteynerda boşini kesib qŏyadi
+     va scroll bilan ham yetib bŏlmaydi — şuniñ uçun 'safe'. */
   .home-categories { justify-content: safe center; }
 
-  /* Oynalar ustun kengligiga cho'zilmasin — o'qishga noqulay.
-     Ular alohida, ixchamroq kenglikda qoladi. */
+  /* Oynalar ustun keñligiga çŏzilmasin — ŏqişga noqulay.
+     Ular alohida, ixçamroq keñlikda qoladi. */
   .sheet,
   .dish-modal { max-width: 560px; }
   .sheet { border-radius: 22px; margin-bottom: 24px; }
   .sheet-overlay { align-items: center; }
 
-  /* Savat tugmasi — butun ustun bo'ylab cho'zilmasin */
+  /* Savat tugmasi — butun ustun bŏylab çŏzilmasin */
   .cart-bar,
   .cart-bar-promo { max-width: 620px; }
 
-  /* Pastki menyu — tugmalar ustun markazida to'planadi */
+  /* Pastki menyu — tugmalar ustun markazida tŏplanadi */
   .bottom-nav {
     max-width: var(--app-width);
     margin: 0 auto;
@@ -509,7 +509,7 @@ ul { list-style: none; }
     gap: 72px;
   }
 
-  /* Suzuvchi tugmalar ustunga yopishsin, ekran chetiga emas */
+  /* Suzuvçi tugmalar ustuña yopişsin, ekran çetiga emas */
   .support-fab {
     right: calc(50% - (var(--app-width) / 2) + 16px);
   }
@@ -519,9 +519,9 @@ ul { list-style: none; }
    ISHTAHA PSIXOLOGIYASI — vizual kuchaytirishlar
    ============================================ */
 
-/* 1) NARX — Express24 uslubida qora/to'q, qalin.
-   Rangli narx oq fonda past kontrast beradi — sodda va aniq
-   qora matn narxni tezroq o'qishga yordam beradi. */
+/* 1) NARX — Express24 uslubida qora/tŏq, qalin.
+   Rañli narx oq fonda past kontrast beradi — sodda va aniq
+   qora matn narxni tezroq ŏqişga yordam beradi. */
 .dish-row__price-main,
 .dscard__price-main,
 .dgcard__price,
@@ -530,8 +530,8 @@ ul { list-style: none; }
   font-weight: 700;
 }
 
-/* 2) ESKI NARX — o'chiq, chizilgan.
-   Kontrast qancha katta bo'lsa, chegirma shuncha "foydali" ko'rinadi. */
+/* 2) ESKI NARX — ŏçiq, chizilgan.
+   Kontrast qança katta bŏlsa, çegirma şunça "foydali" kŏrinadi. */
 .dish-row__price-old,
 .dscard__price-old,
 .dgcard__price-old {
@@ -540,8 +540,8 @@ ul { list-style: none; }
   font-size: 0.85em;
 }
 
-/* 3) TAOM RASMI — yumshoq issiq soya.
-   Rasm "ko'tarilgan" ko'rinadi, ovqat yaqinroq/hidli tuyuladi. */
+/* 3) TAOM RASMI — yumşoq issiq soya.
+   Rasm "kŏtarilgan" kŏrinadi, ovqat yaqinroq/hidli tuyuladi. */
 .dish-row__photo,
 .dscard__photo,
 .dgcard__photo,
@@ -551,7 +551,7 @@ ul { list-style: none; }
   overflow: hidden;
 }
 
-/* 4) KARTALARDA ILIQ CHEGARA — sovuq kulrang emas */
+/* 4) KARTALARDA ILIQ ÇEGARA — sovuq kulrañ emas */
 .rcard, .dgcard, .upsell-card {
   border: 1px solid var(--line);
 }
@@ -566,7 +566,7 @@ ul { list-style: none; }
   transition: transform 0.08s ease;
 }
 
-/* 6) "SAVATGA" TUGMASI — Express24 uslubida ko'k (accent-2). */
+/* 6) "SAVATGA" TUGMASI — Express24 uslubida kŏk (accent-2). */
 .dish-row__add,
 .dscard__add,
 .dgcard__add {
@@ -574,7 +574,7 @@ ul { list-style: none; }
   box-shadow: 0 2px 10px rgba(15, 75, 130, 0.25);
 }
 
-/* 7) BEPUL YETKAZISH — iliq yashil (ishonch, lekin sovuq emas) */
+/* 7) BEPUL YETKAZIŞ — iliq yaşil (ishonch, lekin sovuq emas) */
 .rcard__free, .cart-footer__delivery .is-free {
   color: var(--success);
   font-weight: 600;
@@ -582,7 +582,7 @@ ul { list-style: none; }
 
 /* ===== Kategoriya fotolari =====
    Avval oq fon (var(--ink)) berilardi — dark theme'da yorqin
-   kvadratlar bo'lib ajralib turardi. Endi surface rangida,
+   kvadratlar bŏlib ajralib turardi. Endi surface rañida,
    qolgan kartalar bilan bir xil. */
 .home-cat__art:has(.cat-photo),
 .search-cat__art:has(.cat-photo),
@@ -590,7 +590,7 @@ ul { list-style: none; }
   background: var(--surface-2);
   padding: 6px;
 }
-/* Tanlangan holat ustun turishi kerak — aks holda :has()
+/* Tanlañan holat ustun turişi kerak — aks holda :has()
    qoidasi amber fonni bosib ketardi */
 .home-cat.is-active .home-cat__art:has(.cat-photo),
 .search-cat.is-active .search-cat__art:has(.cat-photo),
@@ -599,7 +599,7 @@ ul { list-style: none; }
 }
 .cat-photo {
   border-radius: 10px;
-  /* Oq fonli PNG'lar uchun: qorong'i fonga yumshoq qo'shiladi */
+  /* Oq fonli PNĞlar uçun: qoronği foña yumşoq qŏşiladi */
   mix-blend-mode: normal;
 }
 
@@ -642,8 +642,8 @@ ul { list-style: none; }
   max-height: 160px; overflow-y: auto;
 }
 
-/* Xato matni — WebApp ichida konsol yo'q, shuning uchun
-   foydalanuvchi tafsilotni ochib nusxa ola bilishi kerak */
+/* Xato matni — WebApp içida konsol yŏq, şuniñ uçun
+   foydalanuvçi tafsilotni oçib nusxa ola bilişi kerak */
 .err-screen__msg {
   margin: 16px 0 0;
   font-size: 11.5px;
@@ -698,13 +698,13 @@ ul { list-style: none; }
 
 .ptr-loader {
   display: flex; align-items: center; justify-content: center;
-  /* Balandlik o'zgarganda sakramasin */
+  /* Balandlik ŏzgarganda sakramasin */
   flex: none;
   transition: opacity 0.12s linear;
 }
 
-/* Chegaraga yetganda kichik sakrash — foydalanuvchi matn
-   o'qimasdan ham "endi qo'yib yuborsam bo'ladi" deb tushunadi */
+/* Çegaraga yetganda kiçik sakraş — foydalanuvçi matn
+   ŏqimasdan ham "endi qŏyib yuborsam bŏladi" deb tuşunadi */
 .ptr-loader.is-ready {
   animation: ptr-pop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
@@ -722,7 +722,7 @@ ul { list-style: none; }
   to { transform: rotate(360deg); }
 }
 
-/* Yoy uzunligi silliq o'zgarsin — tortishda sakrab qolmasin */
+/* Yoy uzunligi silliq ŏzgarsin — tortişda sakrab qolmasin */
 .ptr-loader__arc {
   transition: stroke-dashoffset 0.08s linear;
 }
@@ -730,8 +730,8 @@ ul { list-style: none; }
   transition: none;
 }
 
-/* Harakatni kamaytirish yoqilgan bo'lsa — aylanish sekinroq,
-   sakrash umuman yo'q */
+/* Harakatni kamaytiriş yoqilgan bŏlsa — aylaniş sekinroq,
+   sakraş umuman yŏq */
 @media (prefers-reduced-motion: reduce) {
   .ptr-loader.is-ready { animation: none; }
   .ptr-loader.is-spinning svg { animation-duration: 1.8s; }

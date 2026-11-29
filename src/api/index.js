@@ -1,5 +1,5 @@
 // LokmaGo API mijozi — faqat real backend (Express + MongoDB).
-// Mock/demo rejim yo'q: barcha ma'lumot serverdan keladi.
+// Mock/demo rejim yŏq: barça ma'lumot serverdan keladi.
 
 import { withCatalogDistrict } from '@/lib/catalogDistrict';
 import { clientHeaders, clientReady } from '@/lib/clientInfo';
@@ -11,16 +11,16 @@ export const API_BASE = import.meta.env.VITE_API_URL ?? '/api';
 /*
  * ===== AUTH TOKENLARI =====
  *
- * accessToken — qisqa muddatli (server: 1 soat), HAR SO'ROVDA
+ * accessToken — qisqa muddatli (server: 1 soat), HAR SŎROVDA
  * Authorization header'da yuboriladi. sessionStorage'da (sahifa
- * yangilanganda saqlanadi, tab/brauzer yopilganda yo'qoladi —
- * ESKI xatti-harakat, o'zgartirilmadi).
+ * yañilañanda saqlanadi, tab/brauzer yopilganda yŏqoladi —
+ * ESKI xatti-harakat, ŏzgartirilmadi).
  *
  * refreshToken — uzoq muddatli (server: 30 kun), FAQAT accessToken
  * muddati tugaganda (401 kelganda) ishlatiladi. localStorage'da —
- * accessToken'dan farqli, chunki uning butun maqsadi FOYDALANUVCHINI
- * TAB/BRAUZER YOPILGANDAN KEYIN HAM ESLAB QOLISH (sessionStorage'ga
- * qo'ysak, refresh token'ning uzoq-muddatliligi ma'nosiz qolardi).
+ * accessToken'dan farqli, çunki uniñ butun maqsadi FOYDALANUVÇINI
+ * TAB/BRAUZER YOPILGANDAN KEYIN HAM ESLAB QOLIŞ (sessionStorage'ga
+ * qŏysak, refresh token'niñ uzoq-muddatliligi ma'nosiz qolardi).
  */
 const TOKEN_KEY = 'lokmago_token';
 const REFRESH_TOKEN_KEY = 'lokmago_refresh_token';
@@ -37,7 +37,7 @@ export function setAuthToken(token) {
   try {
     if (token) sessionStorage.setItem(TOKEN_KEY, token);
     else sessionStorage.removeItem(TOKEN_KEY);
-  } catch { /* sessionStorage bloklangan bo'lishi mumkin */ }
+  } catch { /* sessionStorage bloklañan bŏlişi mumkin */ }
 }
 
 export function getAuthToken() {
@@ -49,7 +49,7 @@ export function setRefreshToken(token) {
   try {
     if (token) localStorage.setItem(REFRESH_TOKEN_KEY, token);
     else localStorage.removeItem(REFRESH_TOKEN_KEY);
-  } catch { /* localStorage bloklangan bo'lishi mumkin */ }
+  } catch { /* localStorage bloklañan bŏlişi mumkin */ }
 }
 
 export function getRefreshToken() {
@@ -64,7 +64,7 @@ export function clearAuthTokens() {
 
 // MongoDB `_id` ni `id` ga ham nusxalaymиz (rekursiv).
 // Sabab: backend `_id` (ObjectId) beradi, UI kодда `.id` ishlatiladi.
-// Shu tufayli hech qayerда `undefined` id bo'lmaydi va serverга to'g'ri ObjectId ketadi.
+// Şu tufayli heç qayerда `undefined` id bŏlmaydi va serverга tŏğri ObjectId ketadi.
 function normalizeIds(data) {
   if (Array.isArray(data)) return data.map(normalizeIds);
   if (data && typeof data === 'object') {
@@ -72,7 +72,7 @@ function normalizeIds(data) {
     for (const [k, v] of Object.entries(data)) {
       out[k] = normalizeIds(v);
     }
-    // _id bor va id yo'q bo'lsa — id ni qo'shamiz (string ko'rinishда)
+    // _id bor va id yŏq bŏlsa — id ni qŏşamiz (string kŏrinişда)
     if (out._id !== undefined && out.id === undefined) {
       out.id = String(out._id);
     }
@@ -81,17 +81,17 @@ function normalizeIds(data) {
   return data;
 }
 
-// Umumiy fetch — AbortController (signal) qo'llab-quvvatlaydi, JWT qo'shadi.
+// Umumiy fetch — AbortController (signal) qŏllab-quvvatlaydi, JWT qŏshadi.
 async function doFetch(path, { signal, ...options } = {}) {
   const url = `${API_BASE}${path}`;
   let res;
-  // Native ilovada versiya/qurilma ID tayyor bo'lsin (ko'pi bilan ~0.8 s, faqat birinchi so'rovlarda)
+  // Native ilovada versiya/qurilma ID tayyor bŏlsin (kŏpi bilan ~0.8 s, faqat birinçi sŏrovlarda)
   await clientReady;
   try {
     /*
-     * resilientFetch: 15 s vaqt chegarasi + o'qish so'rovlarida
-     * server qayta ishga tushganda qayta urinish. Yozish
-     * so'rovlari (buyurtma, to'lov) hech qachon takrorlanmaydi.
+     * resilientFetch: 15 s vaqt çegarasi + ŏqiş sŏrovlarida
+     * server qayta işga tuşganda qayta urinish. Yoziş
+     * sŏrovlari (buyurtma, tŏlov) heç qaçon takrorlanmaydi.
      */
     res = await resilientFetch(url, {
       ...options,
@@ -104,11 +104,11 @@ async function doFetch(path, { signal, ...options } = {}) {
       },
     });
   } catch (e) {
-    // Tarmoq darajasidagi xato: CORS, Mixed Content (HTTPS→HTTP), server o'chiq
+    // Tarmoq darajasidagi xato: CORS, Mixed Content (HTTPS→HTTP), server ŏçiq
     if (e.name === 'AbortError') throw e;
-    // Vaqt chegarasi — o'z tushunarli xabari bilan qaytadi
+    // Vaqt çegarasi — ŏz tuşunarli xabari bilan qaytadi
     if (e.kind === 'timeout') throw e;
-    const err = new Error('Serverga ulanib bo‘lmadi');
+    const err = new Error('Serverga ulanib bŏlmadi');
     err.kind = 'network';
     err.url = url;
     err.detail = e.message;
@@ -118,29 +118,29 @@ async function doFetch(path, { signal, ...options } = {}) {
 }
 
 /*
- * Bir vaqtda bir nechta so'rov 401 qaytarsa (masalan sahifa
- * ochilganda 5 ta parallel so'rov), HAR BIRI ALOHIDA
- * /auth/refresh chaqirmasin — bitta "inflight" promise'ni
+ * Bir vaqtda bir neçta sŏrov 401 qaytarsa (masalan sahifa
+ * oçilganda 5 ta parallel sŏrov), HAR BIRI ALOHIDA
+ * /auth/refresh çaqirmasin — bitta "inflight" promise'ni
  * hammasi kutadi (deduplication).
  */
 let refreshPromise = null;
 
 /*
- * Saqlangan refresh token bormi.
+ * Saqlañan refresh token bormi.
  *
- * NIMA UCHUN KERAK: accessToken sessionStorage'da — brauzer yoki
- * tab yopilganda O'CHADI. refreshToken esa localStorage'da qoladi.
- * Ilova ochilganda "kirganmi?" degan savolga faqat accessToken
- * bo'yicha javob berilsa, allaqachon ro'yxatdan o'tgan mijozga
- * HAR SAFAR kirish ekrani ko'rsatilardi.
+ * NIMA UÇUN KERAK: accessToken sessionStorage'da — brauzer yoki
+ * tab yopilganda ŎCHADI. refreshToken esa localStorage'da qoladi.
+ * Ilova oçilganda "kirganmi?" degan savolga faqat accessToken
+ * bŏyiça javob berilsa, allaqaçon rŏyxatdan ŏtgan mijozga
+ * HAR SAFAR kiriş ekrani kŏrsatilardi.
  */
 export function hasRefreshToken() {
   return Boolean(refreshTokenValue);
 }
 
 /*
- * Ilova ochilishida sessiyani jimgina tiklash. Muvaffaqiyatli
- * bo'lsa mijoz kirish ekranini umuman ko'rmaydi.
+ * Ilova oçilişida sessiyani jimgina tiklash. Muvaffaqiyatli
+ * bŏlsa mijoz kiriş ekranini umuman kŏrmaydi.
  */
 export async function restoreSession() {
   if (authToken) return true;
@@ -164,7 +164,7 @@ async function refreshAccessToken() {
         setRefreshToken(data.refreshToken);
         return true;
       } catch {
-        return false; // tarmoq xatosi — tokenlarni SAQLAB QOLAMIZ, keyingi urinishda qayta sinaladi
+        return false; // tarmoq xatosi — tokenlarni SAQLAB QOLAMIZ, keyiñi urinişda qayta sinaladi
       }
     })().finally(() => { refreshPromise = null; });
   }
@@ -172,38 +172,38 @@ async function refreshAccessToken() {
 }
 
 async function apiFetch(rawPath, opts = {}) {
-  // Katalog ro'yxatlariga tanlangan tuman (flaglar yoqilgan bo'lsa); aks holda path AYNAN o'zgarmaydi — lib/catalogDistrict.js
+  // Katalog rŏyxatlariga tanlañan tuman (flaglar yoqilgan bŏlsa); aks holda path AYNAN ŏzgarmaydi — lib/catalogDistrict.js
   const path = withCatalogDistrict(rawPath, opts.method);
   let res = await doFetch(path, opts);
 
   /*
-   * 401 kelsa — accessToken muddati tugagan bo'lishi mumkin.
-   * /auth/* so'rovlarining o'zini qayta urinmaymiz (cheksiz
-   * rekursiya: refresh so'rovi 401 qaytarsa, uni refresh
-   * qilishga urinish ma'nosiz).
+   * 401 kelsa — accessToken muddati tugagan bŏlişi mumkin.
+   * /auth/* sŏrovlariniñ ŏzini qayta urinmaymiz (cheksiz
+   * rekursiya: refresh sŏrovi 401 qaytarsa, uni refresh
+   * qilişga uriniş ma'nosiz).
    */
   if (res.status === 401 && !path.startsWith('/auth/') && refreshTokenValue) {
     const refreshed = await refreshAccessToken();
     if (refreshed) {
-      res = await doFetch(path, opts); // bir marta qayta urinish
+      res = await doFetch(path, opts); // bir marta qayta uriniş
     }
   }
 
   if (!res.ok) {
     /*
-     * Serverning haqiqiy sababi ({ error: '...' }) o'qib
-     * olinadi. Avval bu tashlab yuborilardi va foydalanuvchi
-     * har doim "Server xatosi (400)" kabi umumiy xabar ko'rardi
-     * — masalan "Telefon raqam noto'g'ri" o'rniga.
+     * Serverniñ haqiqiy sababi ({ error: '...' }) ŏqib
+     * olinadi. Avval bu taşlab yuborilardi va foydalanuvçi
+     * har doim "Server xatosi (400)" kabi umumiy xabar kŏrardi
+     * — masalan "Telefon raqam notŏğri" ŏrniga.
      */
     let serverMessage = '';
     let body = null;
     try {
       body = await res.clone().json();
       serverMessage = body?.error || '';
-    } catch { /* JSON emas yoki bo'sh — umumiy xabar qoladi */ }
+    } catch { /* JSON emas yoki bŏş — umumiy xabar qoladi */ }
 
-    // Admin bloklagan mijoz — butun ilova "Hisob bloklangan" oynasiga o'tadi (App.jsx)
+    // Admin bloklagan mijoz — butun ilova "Hisob bloklañan" oynasiga ŏtadi (App.jsx)
     if (body?.code === 'USER_BLOCKED') {
       useRestrictions.getState().setBlocked({ reason: body.reason || '', at: body.blockedAt || null });
     }
@@ -222,10 +222,10 @@ async function apiFetch(rawPath, opts = {}) {
 }
 
 /*
- * Xarita konfiguratsiyasi (mapsKey) sessiya davomida O'ZGARMAYDI —
- * har safar manzil oynasi ochilganda (yoki bron xaritasi ko'rsatilganda)
- * qayta so'ralishi shart emas. Bitta promise kesh qilinadi; xato
- * bo'lsa keshdan chiqariladi — keyingi chaqiruv qayta urinadi.
+ * Xarita konfiguratsiyasi (mapsKey) sessiya davomida ŎZGARMAYDI —
+ * har safar manzil oynasi oçilganda (yoki bron xaritasi kŏrsatilganda)
+ * qayta sŏralişi şart emas. Bitta promise keş qilinadi; xato
+ * bŏlsa keşdan çiqariladi — keyiñi çaqiruv qayta urinadi.
  */
 let mapsConfigPromise = null;
 function fetchMapsConfig(opts) {
@@ -249,14 +249,14 @@ export const api = {
 
   // ===== Katalog =====
   getBanners: (opts) => apiFetch('/banners', opts),
-  // LokmaGo sovg'a-bonusi: savatdagi har restoran uchun "sovg'a bor / yana X so'm"
+  // LokmaGo sovğa-bonusi: savatdagi har restoran uçun "sovğa bor / yana X sŏm"
   quoteGifts: (body) => apiFetch('/gift-bonus/quote', { method: 'POST', body: JSON.stringify(body) }),
-  // Reklama oynalari (admin boshqaradi): faol ro'yxat va ko'rildi/bosildi soni
+  // Reklama oynalari (admin boşqaradi): faol rŏyxat va kŏrildi/bosildi soni
   getPromoModals: () => apiFetch('/promo-modals/active'),
   trackPromoModal: (id, kind, btn) => apiFetch(`/promo-modals/${id}/track`, { method: 'POST', body: JSON.stringify(Number.isInteger(btn) ? { kind, btn } : { kind }) }),
   // Lokma Market sahifasi bannerlari (admin: Bannerlar → "Lokma Market")
   getMarketBanners: (opts) => apiFetch('/banners?placement=market', opts),
-  // Restoran/taom reklamalari — admin tasdiqlagan, bosh sahifa banneriga qo'shiladi
+  // Restoran/taom reklamalari — admin tasdiqlagan, boş sahifa banneriga qŏşiladi
   getBannerAds: (opts) => apiFetch('/ads/banner', opts),
   clickAd: (id) => apiFetch(`/ads/${id}/click`, { method: 'POST' }),
 
@@ -269,11 +269,11 @@ export const api = {
 
   getDishes: (restaurantId, opts) => apiFetch(`/restaurants/${restaurantId}/dishes`, opts),
 
-  // Katta do'kon menyusi: bo'limlar ro'yxati (yengil) va bo'lim bo'yicha kursor-sahifa
-  // preview=N — birinchi N bo'limning 1-sahifasi shu javobda (sekin internetda so'rovlar zanjiri qisqaradi)
-  // Ilova versiyasi va do'kon havolalari (majburiy/ixtiyoriy yangilanish, "ilovani yuklab olish")
+  // Katta dŏkon menyusi: bŏlimlar rŏyxati (yengil) va bŏlim bŏyiça kursor-sahifa
+  // preview=N — birinçi N bŏlimniñ 1-sahifasi şu javobda (sekin internetda sŏrovlar zanjiri qisqaradi)
+  // Ilova versiyasi va dŏkon havolalari (majburiy/ixtiyoriy yañilaniş, "ilovani yuklab oliş")
   getAppConfig: (opts) => apiFetch('/app/config', opts),
-  // Taom takliflari push'i (faqat ilova): token, rozilik/til/tuman, bildirishnoma bosildi
+  // Taom takliflari push'i (faqat ilova): token, rozilik/til/tuman, bildirişnoma bosildi
   registerPush: (body) => apiFetch('/app/push/register', { method: 'POST', body: JSON.stringify(body) }),
   pushPrefs: (body) => apiFetch('/app/push/prefs', { method: 'POST', body: JSON.stringify(body) }),
   pushOpened: (body) => apiFetch('/app/push/opened', { method: 'POST', body: JSON.stringify(body) }),
@@ -288,16 +288,16 @@ export const api = {
   },
 
   /**
-   * Bron oldindan buyurtma ekrani (PreOrderScreen) uchun menyu —
-   * restoranning o'z narxida (yetkazish ustamasi va mijoz xizmat
-   * haqisiz), chunki mehmon zalga kelib yeydi, yetkazish emas.
+   * Bron oldindan buyurtma ekrani (PreOrderScreen) uçun menyu —
+   * restoranniñ ŏz narxida (yetkazish ustamasi va mijoz xizmat
+   * haqisiz), çunki mehmon zalga kelib yeydi, yetkaziş emas.
    *
    * MUHIM: bu endpoint DineInConfig (QR/Kiosk zal buyurtmasi
-   * yoqilgan-yoqilmaganligi) bilan BOG'LIQ EMAS — bular ikkita
-   * mustaqil funksiya. Ilgari /dine-in/menu/:id ishlatilardi, u esa
+   * yoqilgan-yoqilmaganligi) bilan BOĞLIQ EMAS — bular ikkita
+   * mustaqil funksiya. Ilgari /dine-in/menu/:id işlatilardi, u esa
    * "Dine-in faol emas" deb rad etardi agar restoran QR/Kiosk
-   * funksiyasini yoqmagan bo'lsa — garchi bron oldindan
-   * buyurtmasining bunga hech qanday aloqasi yo'q edi.
+   * funksiyasini yoqmagan bŏlsa — garçi bron oldindan
+   * buyurtmasiniñ buña heç qanday aloqasi yŏq edi.
    */
   getReservationMenu: (restaurantId, opts) => apiFetch(`/reservations/menu/${restaurantId}`, opts),
 
@@ -307,22 +307,22 @@ export const api = {
 
   getDiscountedDishes: (opts) => apiFetch('/dishes/discounted', opts),
 
-  // Barcha restoranlar taomlarи aralash (bosh sahifа)
+  // Barça restoranlar taomlarи aralaş (bosh sahifа)
   getAllDishes: async (opts) => {
     const res = await apiFetch('/dishes/all?limit=50', opts);
     return Array.isArray(res) ? res : (res.items ?? []);
   },
 
   /*
-   * "Barchasi" sahifasi uchun — sahifalab (cursor) yuklaydigan
-   * to'liq ro'yxat. getAllDishes'dan FARQI: xom { items, nextCursor,
-   * hasMore } qaytaradi (massivga siqilmaydi), shunda "Yana
-   * ko'rsatish" tugmasi ishlay oladi. Mavjud getAllDishes'ga
-   * TEGILMADI — Splash va HomePage undan o'zgarishsiz foydalanadi.
+   * "Barçasi" sahifasi uçun — sahifalab (cursor) yuklaydigan
+   * tŏliq rŏyxat. getAllDishes'dan FARQI: xom { items, nextCursor,
+   * hasMore } qaytaradi (massivga siqilmaydi), şunda "Yana
+   * kŏrsatiş" tugmasi işlay oladi. Mavjud getAllDishes'ga
+   * TEGILMADI — Splash va HomePage undan ŏzgarişsiz foydalanadi.
    */
   /*
-   * fair=true — bosh sahifa: restoranlar navbatma-navbat (server).
-   * seed — sessiya urug'i: qayta so'rovda tartib bir xil qoladi.
+   * fair=true — boş sahifa: restoranlar navbatma-navbat (server).
+   * seed — sessiya uruği: qayta sŏrovda tartib bir xil qoladi.
    * Ikkalasi ixtiyoriy; berilmasa xatti-harakat avvalgidek.
    */
   getDishesFeed: async ({ discounted, category, cursor, limit = 24, fair, seed, signal } = {}) => {
@@ -336,14 +336,14 @@ export const api = {
     return apiFetch(`/dishes/all?${params.toString()}`, { signal });
   },
 
-  // ===== Lokma Market (do'konlar) va bo'lim ruxsatlari =====
-  // Qaysi bo'limlar shu mijozga ochiq — server .env: LOKMA_MARKET_ACCESS / LOKMA_WEDDING_ACCESS
+  // ===== Lokma Market (dŏkonlar) va bŏlim ruxsatlari =====
+  // Qaysi bŏlimlar şu mijozga oçiq — server .env: LOKMA_MARKET_ACCESS / LOKMA_WEDDING_ACCESS
   getFeatures: (opts) => apiFetch('/features', opts),
-  // Tumanlar ro'yxati (+ server yoqgan bo'lsa ixtiyoriy `boundaries` metama'lumoti) va koordinata → tuman
+  // Tumanlar rŏyxati (+ server yoqgan bŏlsa ixtiyoriy `boundaries` metama'lumoti) va koordinata → tuman
   getDistricts: (opts) => apiFetch('/districts', opts),
-  // acc (ixtiyoriy) — past aniqlikdagi nuqta: server butun doira bitta tumanda bo'lsagina matched qaytaradi
+  // acc (ixtiyoriy) — past aniqlikdagi nuqta: server butun doira bitta tumanda bŏlsagina matched qaytaradi
   resolveDistrict: (lat, lng, { lang, signal, acc } = {}) => apiFetch(`/location/resolve?lat=${Number(lat).toFixed(6)}&lng=${Number(lng).toFixed(6)}${lang ? `&lang=${lang}` : ''}${Number.isFinite(acc) && acc > 0 ? `&acc=${Math.min(Math.ceil(acc), 3000)}` : ''}`, { signal }),
-  // Mijozning o'z to'yxona bronlari (Lokma profilidagi telefon bo'yicha, server tekshiradi)
+  // Mijozniñ ŏz tŏyxona bronlari (Lokma profilidagi telefon bŏyiça, server tekşiradi)
   getWeddingBookings: () => apiFetch('/weddings/my-bookings'),
   cancelWeddingBooking: (id) => apiFetch(`/weddings/my-bookings/${id}/cancel`, { method: 'POST' }),
   getMarketCategories: (opts) => apiFetch('/market/categories', opts),
@@ -351,14 +351,14 @@ export const api = {
     const res = await apiFetch('/market/stores?limit=50', opts);
     return Array.isArray(res) ? res : (res.items ?? []);
   },
-  // Do'kon mahsulotlari — /dishes/all bilan bir xil format (cursor, fair, discounted)
+  // Dŏkon mahsulotlari — /dishes/all bilan bir xil format (cursor, fair, discounted)
   getMarketProducts: async ({ discounted, category, catalogCategory, cursor, limit = 24, fair, seed, q, signal } = {}) => {
     const params = new URLSearchParams({ limit: String(limit) });
-    if (q) params.set('q', q); // nom / brend / shtrix-kod bo'yicha qidiruv
+    if (q) params.set('q', q); // nom / brend / shtrix-kod bŏyiça qidiruv
     if (discounted === true) params.set('discounted', '1');
     else if (discounted === false) params.set('discounted', '0');
     if (category && category !== 'all') params.set('category', category);
-    // Market kategoriyasi (katalog kaliti: choy, konfetlar, sut_mahsulotlari...) — server `category` parametri bo'yicha qidiradi
+    // Market kategoriyasi (katalog kaliti: çoy, konfetlar, sut_mahsulotlari...) — server `category` parametri bŏyiça qidiradi
     if (catalogCategory && catalogCategory !== 'all') params.set('category', catalogCategory);
     if (cursor) params.set('cursor', cursor);
     if (fair) params.set('fair', '1');
@@ -369,18 +369,18 @@ export const api = {
   // ===== Auth =====
   // Eslatma: haqiqiy login oqimi src/lib/telegram.js da (Telegram
   // WebApp obyektidan initData olish alohida logika talab qiladi),
-  // shu funksiya hozircha ISHLATILMAYDI — kelajakda shu yerga
-  // ko'chirish mumkin bo'lishi uchun saqlanmoqda.
+  // şu funksiya hozirça IŞLATILMAYDI — kelajakda şu yerga
+  // kŏçiriş mumkin bŏlişi uçun saqlanmoqda.
   loginTelegram: (initData, startParam) =>
     apiFetch('/auth/telegram', {
       method: 'POST',
       body: JSON.stringify({ initData, startParam }),
     }),
 
-  // Access token muddati tugaganda apiFetch o'zi avtomatik
-  // chaqiradi (yuqoridagi refreshAccessToken) — bu funksiya
-  // qo'lda refresh qilish kerak bo'lgan kam uchraydigan holatlar
-  // uchun (masalan ilova fon-oldinga qaytganda tekshirish)
+  // Access token muddati tugaganda apiFetch ŏzi avtomatik
+  // çaqiradi (yuqoridagi refreshAccessToken) — bu funksiya
+  // qŏlda refresh qiliş kerak bŏlgan kam uçraydigan holatlar
+  // uçun (masalan ilova fon-oldinga qaytganda tekşiriş)
   refreshSession: () => apiFetch('/auth/refresh', {
     method: 'POST',
     body: JSON.stringify({ refreshToken: getRefreshToken() }),
@@ -395,11 +395,11 @@ export const api = {
   }),
 
   // GET/PATCH /users/me — Auth fundamenti profil API'si. Web
-  // login (Login Widget) oqimida token allaqachon mavjud bo'lgach
-  // profilni shu orqali olamiz (Mini App'dagi kabi Telegram.WebApp
-  // obyekti mavjud emas, undan lokal o'qib bo'lmaydi).
+  // login (Login Widget) oqimida token allaqaçon mavjud bŏlgaç
+  // profilni şu orqali olamiz (Mini App'dagi kabi Telegram.WebApp
+  // obyekti mavjud emas, undan lokal ŏqib bŏlmaydi).
   getMe: () => apiFetch('/users/me', { method: 'GET' }),
-  // Hisobni o'chirish (App Store 5.1.1(v)) — faqat server qo'llasa (capabilities.accountDeletion)
+  // Hisobni ŏçiriş (App Store 5.1.1(v)) — faqat server qŏllasa (capabilities.accountDeletion)
   deleteAccount: () => apiFetch('/users/me', { method: 'DELETE', body: JSON.stringify({ confirm: true }) }),
   updateMe: (patch) => apiFetch('/users/me', { method: 'PATCH', body: JSON.stringify(patch) }),
 
@@ -412,15 +412,15 @@ export const api = {
   cancelOrder: (id) => apiFetch(`/orders/${id}/cancel`, { method: 'PATCH' }),
 
   getActiveOrders: (opts) => apiFetch('/orders/active', { method: 'GET', ...opts }),
-  // Bitta buyurtma — karta to'lovi tasdiqlanganini tekshirish uchun
+  // Bitta buyurtma — karta tŏlovi tasdiqlañanini tekşiriş uçun
   getOrder: (id) => apiFetch(`/orders/${id}`, { method: 'GET' }),
-  // Kuzatuv sahifasi uchun HAQIQIY ma'lumot (vaqt chizig'i, ETA, kuryer, joylashuv) — server: services/orderTrack.js
+  // Kuzatuv sahifasi uçun HAQIQIY ma'lumot (vaqt çiziği, ETA, kuryer, joylaşuv) — server: services/orderTrack.js
   getOrderTrack: (id, opts) => apiFetch(`/orders/${id}/track`, { method: 'GET', ...opts }),
   // Restoran raqamini botdan Telegram kontakt kartasi sifatida yuboradi (server: services/restaurantContact.js)
   callRestaurant: (id) => apiFetch(`/orders/${id}/call-restaurant`, { method: 'POST' }),
-  // "Kutyapman" — tasdiqlash tugmalari 15 daqiqaga yashiriladi (server: POST /orders/:id/delivery-wait)
+  // "Kutyapman" — tasdiqlaş tugmalari 15 daqiqaga yaşiriladi (server: POST /orders/:id/delivery-wait)
   deliveryWait: (id) => apiFetch(`/orders/${id}/delivery-wait`, { method: 'POST' }),
-  // Xaritadagi yo'l chizig'i — haqiqiy ko'chalar bo'ylab (server: services/routeGeometry.js)
+  // Xaritadagi yŏl çiziği — haqiqiy kŏçalar bŏylab (server: services/routeGeometry.js)
   getOrderRoute: (id, opts) => apiFetch(`/orders/${id}/route`, { method: 'GET', ...opts }),
 
   getOrderGroup: (groupId) => apiFetch(`/orders/group/${groupId}`, { method: 'GET' }),
@@ -438,13 +438,13 @@ export const api = {
   deleteAddress: (id) => apiFetch(`/addresses/${id}`, { method: 'DELETE' }),
   setDefaultAddress: (id) => apiFetch(`/addresses/${id}/default`, { method: 'PATCH' }),
 
-  // ===== To'lov tizimlari =====
-  // Server vaqti — ish vaqtini to'g'ri hisoblash uchun
-  // Yetkazish masofasi va narxi
+  // ===== Tŏlov tizimlari =====
+  // Server vaqti — iş vaqtini tŏğri hisoblaş uçun
+  // Yetkaziş masofasi va narxi
   /*
-   * `subtotal` — bepul yetkazish chegarasi server tomonda
-   * qo'llanishi uchun. Usiz mijoz chegaradan oshgan buyurtmada
-   * ham to'liq yetkazish narxini ko'rardi.
+   * `subtotal` — bepul yetkaziş çegarasi server tomonda
+   * qŏllanişi uchun. Usiz mijoz çegaradan oşgan buyurtmada
+   * ham tŏliq yetkaziş narxini kŏrardi.
    */
   getDeliveryQuote: (restaurantId, lat, lng, subtotal = 0) =>
     apiFetch(`/maps/delivery-quote?restaurantId=${restaurantId}&lat=${lat}&lng=${lng}`
@@ -457,18 +457,18 @@ export const api = {
     apiFetch(`/payments/link/${orderId}?provider=${provider}`, { method: 'GET' }),
 
   /*
-   * ═══ "TO'LOV KARTALARI" API'SI OLIB TASHLANDI ═══
-   * Tekshirib chiqilganda: saqlangan kartani tanlash haqiqiy
-   * to'lovga (Click/Paynet) hech qanday ta'sir qilmasdi — mijoz
+   * ═══ "TŎLOV KARTALARI" API'SI OLIB TAŞLANDI ═══
+   * Tekşirib çiqilganda: saqlañan kartani tanlaş haqiqiy
+   * tŏlovga (Click/Paynet) heç qanday ta'sir qilmasdi — mijoz
    * baribir Click/Paynet sahifasida kartani qayta tanlardi.
    * Backend'dagi haqiqiy Click karta-token API'si
-   * (services/clickCardToken.js) tegilmadi — kerak bo'lsa
-   * kelajakda to'g'ri ulash mumkin.
+   * (services/clickCardToken.js) tegilmadi — kerak bŏlsa
+   * kelajakda tŏğri ulaş mumkin.
    */
 
-  // ===== Qo'llab-quvvatlash chati =====
+  // ===== Qŏllab-quvvatlash çati =====
   getSupportChat: () => apiFetch('/support/chat', { method: 'GET' }),
-  // Boshlang'ich "online/offline" holati — socket ulanishidan oldin
+  // Boşlanğiç "online/offline" holati — socket ulanişidan oldin
   getSupportPresence: () => apiFetch('/support/presence', { method: 'GET' }),
   sendSupportMessage: (text) => apiFetch('/support/message', { method: 'POST', body: JSON.stringify({ text }) }),
 
@@ -482,7 +482,7 @@ export const api = {
   createReservation: (payload) =>
     apiFetch('/reservations', { method: 'POST', body: JSON.stringify(payload) }),
 
-  // ===== To'lov =====
+  // ===== Tŏlov =====
   createPayment: (orderId, provider) =>
     apiFetch('/payments/create', {
       method: 'POST',

@@ -1,7 +1,7 @@
 import { Skeleton } from './Skeleton';
 import './ProductCardSkeleton.css';
 
-/* Mahsulot kartasi shaklidagi skeleton (DishGridCard bilan bir xil o'lcham — yuklangach sakramaydi) */
+/* Mahsulot kartasi şaklidagi skeleton (DishGridCard bilan bir xil ŏlçam — yuklañaç sakramaydi) */
 export function ProductCardSkeleton({ photoHeight = 88 }) {
   return (
     <div className="pcskel" aria-hidden="true">

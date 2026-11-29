@@ -39,19 +39,19 @@ import { DistrictChip, DistrictAddressHint, DistrictStatusHint } from '@/compone
 import './Home.css';
 import { placePinned } from '@/lib/restaurantPins';
 
-// Kategoriyalar markaziy ro'yxatdan (src/data/categories.js)
+// Kategoriyalar markaziy rŏyxatdan (src/data/categories.js)
 
 const ROW_LIMIT = 20;
 
 /*
- * Tasma javobi endi { items, nextCursor, hasMore }. Eski shakl (massiv)
- * ham qabul qilinadi — xavfsizlik uchun. Doimiy bo'sh massiv: har
- * renderda yangi [] yaratilib, useMemo'lar bekorga qayta hisoblanmasin.
+ * Tasma javobi endi { items, nextCursor, hasMore }. Eski şakl (massiv)
+ * ham qabul qilinadi — xavfsizlik uchun. Doimiy bŏş massiv: har
+ * renderda yañi [] yaratilib, useMemŏlar bekorga qayta hisoblanmasin.
  */
 const EMPTY_FEED = [];
 const feedItems = (data) => (Array.isArray(data) ? data : data?.items) ?? EMPTY_FEED;
 
-/** Barqaror aralashtirish: seed bir xil bo'lsa natija ham bir xil. */
+/** Barqaror aralaştiriş: seed bir xil bŏlsa natija ham bir xil. */
 function seededShuffle(arr, seed) {
   const a = [...arr];
   let s = Math.floor(seed * 10000);
@@ -64,7 +64,7 @@ function seededShuffle(arr, seed) {
 }
 
 /**
- * Bir kafedan to'planmasin — restoran bo'yicha guruhlab, har
+ * Bir kafedan tŏplanmasin — restoran bŏyiça guruhlab, har
  * biridan navbatma-navbat (round-robin) olamiz.
  */
 function pickMixed(pool, seed, limit = ROW_LIMIT) {
@@ -87,7 +87,7 @@ function pickMixed(pool, seed, limit = ROW_LIMIT) {
   return out;
 }
 
-/** Id bo'yicha takrorlarni olib tashlaydi (birinchisi qoladi). */
+/** Id bŏyiça takrorlarni olib taşlaydi (birinchisi qoladi). */
 function uniqueById(list) {
   const seen = new Set();
   return list.filter((d) => {
@@ -99,11 +99,11 @@ function uniqueById(list) {
 }
 
 /**
- * Qator uchun tanlov: avval OCHIQ restoranlar taomlari (aralash),
+ * Qator uçun tanlov: avval OÇIQ restoranlar taomlari (aralash),
  * joy qolsa — YOPIQ restoranlarniki (oxirida, «Hozir yopiq» belgisi
- * bilan). Shunday qilib kategoriyadagi bor taom hech qachon
- * «yo'qolib» qolmaydi, lekin buyurtma berib bo'ladiganlari doim
- * birinchi turadi.
+ * bilan). Şunday qilib kategoriyadagi bor taom heç qaçon
+ * «yŏqolib» qolmaydi, lekin buyurtma berib bŏladiganlari doim
+ * birinçi turadi.
  */
 function pickOpenFirst({ open, closed }, seed) {
   const first = pickMixed(open, seed, ROW_LIMIT);
@@ -111,19 +111,19 @@ function pickOpenFirst({ open, closed }, seed) {
 }
 
 /*
- * Bo'lim sarlavhasi — oddiy, toza matn. Avval oranjevа SVG
- * banner ("Super Chegirmalar") ishlatilgan edi, lekin
- * murakkabligi (o'lcham nomuvofiqligi, kartalar ustiga tushib
- * qolishi) va joylashuv muammolari tufayli olib tashlandi —
- * endi barcha bo'limlar (shu jumladan chegirmadagi taomlar)
+ * Bŏlim sarlavhasi — oddiy, toza matn. Avval oranjevа SVG
+ * banner ("Super Çegirmalar") işlatilgan edi, lekin
+ * murakkabligi (ŏlcham nomuvofiqligi, kartalar ustiga tuşib
+ * qolişi) va joylaşuv muammolari tufayli olib taşlandi —
+ * endi barça bŏlimlar (shu jumladan çegirmadagi taomlar)
  * bir xil, sodda sarlavha uslubida.
  */
 /*
  * `onAction` ixtiyoriy — berilmasa xulq ILGARIGIDEK (oddiy matn,
  * bosilmaydi). Faqat `onAction` berilganda tugmaga aylanadi.
- * Shu sababli "Trend taomlar" bo'limi (onAction bermaydi) hech
- * qanday o'zgarishsiz qoladi — faqat "Super Chegirmalar" va
- * "Tavsiya qilamiz" bosiladigan bo'ladi.
+ * Şu sababli "Trend taomlar" bŏlimi (onAction bermaydi) heç
+ * qanday ŏzgarişsiz qoladi — faqat "Super Çegirmalar" va
+ * "Tavsiya qilamiz" bosiladigan bŏladi.
  */
 const SectionHeader = memo(function SectionHeader({ icon, title, action, onAction }) {
   return (
@@ -154,20 +154,20 @@ export function HomePage() {
   const [category, setCategory] = useState('all');
 
   /*
-   * KATEGORIYALAR ARALASHTIRILADI — har kirganda boshqacha
+   * KATEGORIYALAR ARALAŞTIRILADI — har kirganda boşqaça
    * tartibda.
    *
    * `useMemo(() => ..., [])`: BIR MARTA hisoblanadi, komponent
-   * ekranga birinchi chiqqanda (ya'ni sahifa ochilganda/
-   * ilova qayta ishga tushganda). Keyingi qayta renderlarda
-   * (masalan foydalanuvchi bir kategoriyani bosganda,
-   * `category` holati o'zgarganda) QAYTA ARALASHMAYDI —
-   * aks holda foydalanuvchi bosgan tugma joyidan siljib,
-   * boshqasiga bosilib qolardi.
+   * ekraña birinçi çiqqanda (ya'ni sahifa ochilganda/
+   * ilova qayta işga tuşganda). Keyiñi qayta renderlarda
+   * (masalan foydalanuvçi bir kategoriyani bosganda,
+   * `category` holati ŏzgarganda) QAYTA ARALAŞMAYDI —
+   * aks holda foydalanuvçi bosgan tugma joyidan siljib,
+   * boşqasiga bosilib qolardi.
    *
-   * Asl CATEGORIES tartibi buzilmaydi: shuffled() yangi
+   * Asl CATEGORIES tartibi buzilmaydi: shuffled() yañi
    * massiv qaytaradi, qidiruv filtri esa hamon sobit
-   * tartibdagi ro'yxatdan foydalanadi.
+   * tartibdagi rŏyxatdan foydalanadi.
    */
   const categories = useMemo(() => shuffled(HOME_CATEGORIES), []);
   const [modalDish, setModalDish] = useState(null);
@@ -177,29 +177,29 @@ export function HomePage() {
   // Real data — TanStack Query (cache + background refetch)
   const { data: restaurants = [], isLoading: restLoading, isError: restError, error: restErrorObj, refetch: refetchRest } = useRestaurants();
   const { data: trending = [], isLoading: trendLoading, refetch: refetchTrending } = useTrendingDishes();
-  // Reklama bosilganda taomni to'liq ma'lumoti bilan topish uchun
-  // (Splash oldindan yuklagan kesh — qo'shimcha so'rov yo'q)
+  // Reklama bosilganda taomni tŏliq ma'lumoti bilan topiş uçun
+  // (Splash oldindan yuklagan keş — qŏşimça sŏrov yŏq)
   const { data: allDishes = [] } = useAllDishes();
   const { data: banners = [], refetch: refetchBanners } = useBannersQuery();
   const { data: bannerAds = [], refetch: refetchAds } = useBannerAds();
-  // Lokma Market / To'yxonalar tugmalari — server .env ruxsatiga qarab
+  // Lokma Market / Tŏyxonalar tugmalari — server .env ruxsatiga qarab
   const authStatus = useUser((s) => s.authStatus);
   /*
-   * Market rejimida "/" ga qaytilsa (buyurtmadan keyin "Bosh sahifaga",
-   * orqaga va h.k.) — Market bosh sahifasiga yo'naltiriladi. Lokma Go'ga
-   * faqat "Lokma Go" tugmasi qaytaradi (u bo'limni oldin 'go' qiladi).
+   * Market rejimida "/" ga qaytilsa (buyurtmadan keyin "Boş sahifaga",
+   * orqaga va h.k.) — Market boş sahifasiga yŏnaltiriladi. Lokma Gŏga
+   * faqat "Lokma Go" tugmasi qaytaradi (u bŏlimni oldin 'gŏ qiladi).
    */
   const inMarket = useSection((s) => s.section === 'market');
   useEffect(() => { if (inMarket) navigate('/market', { replace: true }); }, [inMarket, navigate]);
   const { data: features } = useFeatures(authStatus);
 
   /*
-   * ═══ «SUPER CHEGIRMALAR» VA «TAVSIYA QILAMIZ» — SERVERDAN ═══
+   * ═══ «SUPER ÇEGIRMALAR» VA «TAVSIYA QILAMIZ» — SERVERDAN ═══
    *
-   * Tanlangan kategoriya SERVERGA yuboriladi (/dishes/all?category=)
-   * — «Barchasi» sahifasi bilan aynan bir manba. Avval eng yangi
-   * 50 taom mijozda filtrlanardi va kategoriya taomlari o'sha
-   * 50 talikka tushmasa qatorlar butunlay yo'qolardi.
+   * Tanlañan kategoriya SERVERGA yuboriladi (/dishes/all?category=)
+   * — «Barçasi» sahifasi bilan aynan bir manba. Avval eñ yañi
+   * 50 taom mijozda filtrlanardi va kategoriya taomlari ŏşa
+   * 50 talikka tuşmasa qatorlar butunlay yŏqolardi.
    */
   const {
     data: discountFeedData, isLoading: discountLoading, refetch: refetchDiscount,
@@ -210,10 +210,10 @@ export function HomePage() {
   const discountFeed = feedItems(discountFeedData);
   const regularFeed = feedItems(regularFeedData);
 
-  // Bosh sahifani pastga tortib yangilash — barcha ma'lumotlarni
-  // qayta so'raydi (sahifa qayta yuklanmaydi, faqat ma'lumot
-  // yangilanadi — zamonaviy ilovalar shunday ishlaydi)
-  // «Tavsiya qilamiz» davomi ham boshidan boshlanadi (useRecommendedStream)
+  // Boş sahifani pastga tortib yañilaş — barça ma'lumotlarni
+  // qayta sŏraydi (sahifa qayta yuklanmaydi, faqat ma'lumot
+  // yañilanadi — zamonaviy ilovalar şunday işlaydi)
+  // «Tavsiya qilamiz» davomi ham boşidan boşlanadi (useRecommendedStream)
   const [recResetKey, setRecResetKey] = useState(0);
   const handlePullRefresh = useCallback(() => {
     setRecResetKey((n) => n + 1);
@@ -223,8 +223,8 @@ export function HomePage() {
   }, [refetchRest, refetchTrending, refetchDiscount, refetchRegular, refetchBanners, refetchAds]);
 
   // Reklamalar (restoran/taom) oddiy bannerlar bilan BITTA
-  // karuselda aralashadi — foydalanuvchi uchun farqi yo'q, faqat
-  // pastki-o'ng burchakda kichik "Reklama" belgisi bilan
+  // karuselda aralaşadi — foydalanuvçi uçun farqi yŏq, faqat
+  // pastki-ŏng burçakda kiçik "Reklama" belgisi bilan
   const [adModal, setAdModal] = useState(null);
   const slidesWithAds = useMemo(() => {
     const adSlides = bannerAds.map((a) => ({
@@ -239,24 +239,24 @@ export function HomePage() {
   }, []);
 
   /*
-   * ═══ KATEGORIYA BO'YICHA RESTORANLAR ═══
+   * ═══ KATEGORIYA BŎYIÇA RESTORANLAR ═══
    *
-   * MUAMMO: ilgari faqat `r.category === category` tekshirilardi,
-   * ya'ni restoranning O'Z turi. Natijada menyusida 19 ta issiq
-   * taom bor restoran "Issiq taomlar" filtrida CHIQMASDI —
-   * uning o'z turi boshqacha belgilangan edi.
+   * MUAMMO: ilgari faqat `r.category === category` tekşirilardi,
+   * ya'ni restoranniñ ŎZ turi. Natijada menyusida 19 ta issiq
+   * taom bor restoran "Issiq taomlar" filtrida ÇIQMASDI —
+   * uniñ ŏz turi boşqaça belgilañan edi.
    *
-   * `dishCategories` — server tayyorlab beradigan ro'yxat:
+   * `dishCategories` — server tayyorlab beradigan rŏyxat:
    * restoran menyusida qaysi kategoriyalarda taom bori.
    *
-   * NIMA UCHUN SERVERDAN: avval buni mijozda, /dishes/all
-   * asosida hisoblashga urinildi. Lekin u endpoint
-   * SAHIFALANGAN (20 ta) — restoranning taomlari o'sha
-   * ro'yxatga tushmasa filtr baribir ishlamasdi.
+   * NIMA UÇUN SERVERDAN: avval buni mijozda, /dishes/all
+   * asosida hisoblaşga urinildi. Lekin u endpoint
+   * SAHIFALAÑAN (20 ta) — restoranniñ taomlari ŏşa
+   * rŏyxatga tuşmasa filtr baribir ishlamasdi.
    *
    * Restoran turi ham hisobga olinadi: menyusi hali
-   * to'ldirilmagan yangi choyxona "Choyxona" filtrida
-   * ko'rinib turadi.
+   * tŏldirilmagan yañi çoyxona "Çoyxona" filtrida
+   * kŏrinib turadi.
    */
   const filtered = useMemo(
     () => filterByCategory(restaurants, category, restaurantMatchesCategory),
@@ -271,14 +271,14 @@ export function HomePage() {
   const { closedInfo, showClosed, hideClosed } = useClosedAlert();
 
   /*
-   * Ikkala tasma birlashtirilib, chegirma YAGONA qoida bo'yicha
+   * Ikkala tasma birlaştirilib, çegirma YAGONA qoida bŏyiça
    * (oldPrice > price — kartadagi «−N%» belgisi bilan bir xil)
    * qayta ajratiladi. Bu himoya qatlami:
-   *   • chegirmali taom HECH QACHON «Tavsiya qilamiz» ga tushmaydi;
-   *   • server hali yangilanmagan bo'lsa ham (eski isDiscounted
-   *     bayrog'i) bosh sahifa to'g'ri ishlaydi.
-   * Kategoriya ham mijozda qayta tekshiriladi — server kategoriya
-   * parametrini e'tiborsiz qoldirsa ham noto'g'ri taom chiqmaydi.
+   *   • çegirmali taom HEÇ QAÇON «Tavsiya qilamiz» ga tuşmaydi;
+   *   • server hali yañilanmagan bŏlsa ham (eski isDiscounted
+   *     bayroği) boş sahifa tŏğri ishlaydi.
+   * Kategoriya ham mijozda qayta tekşiriladi — server kategoriya
+   * parametrini e'tiborsiz qoldirsa ham notŏğri taom chiqmaydi.
    */
   const { discountPool, regularPool } = useMemo(() => {
     const merged = uniqueById([...discountFeed, ...regularFeed])
@@ -289,12 +289,12 @@ export function HomePage() {
     };
   }, [discountFeed, regularFeed, category]);
 
-  // Ochiq restoranlar taomlari oldinda, yopiqlari — oxirida
+  // Oçiq restoranlar taomlari oldinda, yopiqlari — oxirida
   const discountParts = useOpenPartition(discountPool);
   const regularParts = useOpenPartition(regularPool);
 
-  // Har ochilganda tartib o'zgaradi — sahifa qayta render bo'lganda
-  // emas, faqat ilova ochilganda (seed sessiyada saqlanadi)
+  // Har oçilganda tartib ŏzgaradi — sahifa qayta render bŏlganda
+  // emas, faqat ilova oçilganda (seed sessiyada saqlanadi)
   const shuffleSeed = useMemo(() => {
     const KEY = 'lokma_shuffle_seed';
     try {
@@ -305,7 +305,7 @@ export function HomePage() {
       }
       return Number(v) || 0.5;
     } catch {
-      return Math.random(); // sessionStorage bloklangan bo'lishi mumkin
+      return Math.random(); // sessionStorage bloklañan bŏlişi mumkin
     }
   }, []);
 
@@ -322,9 +322,9 @@ export function HomePage() {
   );
 
   /*
-   * «Tavsiya qilamiz» davomi — oxiriga yaqinlashganda qolgan barcha
-   * taomlar jimgina qo'shib boriladi. Yuqoridagi 20 taom (recommended)
-   * O'ZGARMAYDI. Tafsilot: hooks/useRecommendedStream.js
+   * «Tavsiya qilamiz» davomi — oxiriga yaqinlaşganda qolgan barça
+   * taomlar jimgina qŏşib boriladi. Yuqoridagi 20 taom (recommended)
+   * ŎZGARMAYDI. Tafsilot: hooks/useRecommendedStream.js
    */
   const recStream = useRecommendedStream({
     enabled: !regularLoading && recommended.length > 0,
@@ -338,13 +338,13 @@ export function HomePage() {
     seed: shuffleSeed + 13,
   });
 
-  // Ikkala qatordagi yopiq taomlar (kartada belgi uchun)
+  // Ikkala qatordagi yopiq taomlar (kartada belgi uçun)
   const closedIds = useMemo(
     () => new Set([...discountParts.closedIds, ...regularParts.closedIds]),
     [discountParts.closedIds, regularParts.closedIds],
   );
 
-  // «Barchasi» — tanlangan kategoriya bilan birga ochiladi
+  // «Barçasi» — tanlañan kategoriya bilan birga oçiladi
   const openDiscover = useCallback((type) => {
     const qs = category !== 'all' ? `?category=${encodeURIComponent(category)}` : '';
     navigate(`/discover/${type}${qs}`);
@@ -359,9 +359,9 @@ export function HomePage() {
   const closeModal = useCallback(() => setModalDish(null), []);
   
   /*
-   * "Barcha restoranlar": tasodifiy (seed bilan) tartib; admin pin qilgan
-   * restoranlar (1, 2, 3-o'rin, muddat bilan) o'z o'rniga chiqadi — lib/restaurantPins.js.
-   * Pin yo'q bo'lsa tartib avvalgidek (faqat seededShuffle).
+   * "Barça restoranlar": tasodifiy (seed bilan) tartib; admin pin qilgan
+   * restoranlar (1, 2, 3-ŏrin, muddat bilan) ŏz ŏrniga çiqadi — lib/restaurantPins.js.
+   * Pin yŏq bŏlsa tartib avvalgidek (faqat seededShuffle).
    */
   const shuffledRestaurants = useMemo(
     () => placePinned(seededShuffle(filtered, shuffleSeed + 1)),
@@ -369,7 +369,7 @@ export function HomePage() {
   );
 
 
-  // Market rejimi — yo'naltirish ketmoqda, Lokma Go sahifasini chizmaymiz
+  // Market rejimi — yŏnaltiriş ketmoqda, Lokma Go sahifasini çizmaymiz
   if (inMarket) return null;
 
   return (
@@ -381,19 +381,19 @@ export function HomePage() {
             <Icon name="pin" size={12} color="var(--brand)" /> {t('deliveryAddress')}
           </span>
           <span className="home-header__addr-value">
-            {/* Uzun manzil qo'lda kesilmaydi — CSS (text-overflow: ellipsis) ekran kengligiga qarab qisqartiradi */}
+            {/* Uzun manzil qŏlda kesilmaydi — CSS (text-overflow: ellipsis) ekran keñligiga qarab qisqartiradi */}
             <span className="home-header__addr-text">{defaultAddress ? `${defaultAddress.title}, ${defaultAddress.address}` : t('address')}</span>
             <Icon name="chevronDown" size={13} color="var(--muted)" />
           </span>
         </button>
-        {/* O'ng kapsula: tuman tanlagichi | 🌐 til. Tuman flag/server o'chiq bo'lsa chizilmaydi — kapsulada faqat 🌐 qoladi */}
+        {/* Ŏñ kapsula: tuman tanlagiçi | 🌐 til. Tuman flag/server ŏçiq bŏlsa çizilmaydi — kapsulada faqat 🌐 qoladi */}
         <div className="home-header__capsule">
           <DistrictChip />
           <LangSwitch compact iconOnly />
         </div>
       </header>
-      {/* GPS boshqa tumanni ko'rsatsa — saqlangan manzil O'ZGARMAYDI, faqat eslatma (bosilsa manzil tanlanadi) */}
-      {/* Avtomatik aniqlash tuman qo'ya olmadi (hudud tashqarisi / chegara) — jim qolmaydi, tanlashni taklif qiladi */}
+      {/* GPS boşqa tumanni kŏrsatsa — saqlañan manzil ŎZGARMAYDI, faqat eslatma (bosilsa manzil tanlanadi) */}
+      {/* Avtomatik aniqlaş tuman qŏya olmadi (hudud taşqarisi / çegara) — jim qolmaydi, tanlaşni taklif qiladi */}
       <DistrictStatusHint />
       <DistrictAddressHint
         address={defaultAddress}
@@ -434,7 +434,7 @@ export function HomePage() {
         </>
       )}
 
-      {/* Chegirmadagi taomlar — tanlangan kategoriya bo'yicha */}
+      {/* Çegirmadagi taomlar — tanlañan kategoriya bŏyiça */}
       {(discountLoading || discountedShown.length > 0) && (
         <>
           <SectionHeader
@@ -459,7 +459,7 @@ export function HomePage() {
         </>
       )}
 
-      {/* Tavsiya qilamiz — faqat chegirmasiz taomlar, kategoriya bo'yicha */}
+      {/* Tavsiya qilamiz — faqat çegirmasiz taomlar, kategoriya bŏyiça */}
       {(regularLoading || recommended.length > 0) && (
         <>
           <SectionHeader
@@ -479,7 +479,7 @@ export function HomePage() {
                     closed={closedIds.has(String(d.id || d._id))}
                   />
                 ))}
-            {/* Davomi — oxiriga qo'shib boriladi, mavjud kartalar joyidan qimirlamaydi */}
+            {/* Davomi — oxiriga qŏşib boriladi, mavjud kartalar joyidan qimirlamaydi */}
             {!regularLoading && recStream.extra.map((d) => (
               <HomeDishCard
                 variant="recommend"
@@ -491,10 +491,10 @@ export function HomePage() {
             ))}
             {recStream.loading && Array.from({ length: 2 }).map((_, i) => <HomeDishCardSkeleton key={`more-${i}`} />)}
             {/*
-              Kuzatuvchi nuqta DOIM chiziladi (hasMore'ga bog'lanmagan):
-              aks holda tasma tugab, keyin kategoriya almashsa u yangi
-              element bo'lib qaytadi va observer eskisini kuzatib qoladi.
-              Davomi yo'qligini loadMore o'zi biladi.
+              Kuzatuvçi nuqta DOIM çiziladi (hasMore'ga boğlanmagan):
+              aks holda tasma tugab, keyin kategoriya almaşsa u yañi
+              element bŏlib qaytadi va observer eskisini kuzatib qoladi.
+              Davomi yŏqligini loadMore ŏzi biladi.
             */}
             {!regularLoading && (
               <span ref={recStream.sentinelRef} className="home-dishes-row__sentinel" aria-hidden="true" />
@@ -503,7 +503,7 @@ export function HomePage() {
         </>
       )}
 
-      {/* Barcha restoranlar */}
+      {/* Barça restoranlar */}
       <h2 className="home-restaurants-title">{t('allRestaurants')}</h2>
       <div className="home-restaurants">
         {restLoading ? (
@@ -544,11 +544,11 @@ export function HomePage() {
       <div style={{ flex: 1 }} />
     </PullToRefresh>
 
-      {/* CartBar/BottomNav ATAYLAB PullToRefresh TASHQARISIDA —
-          pastga tortilganda faqat kontent (tepadagi) siljishi
-          kerak, pastki navigatsiya joyida qotib turishi kerak.
+      {/* CartBar/BottomNav ATAYLAB PullToRefresh TAŞQARISIDA —
+          pastga tortilganda faqat kontent (tepadagi) siljişi
+          kerak, pastki navigatsiya joyida qotib turişi kerak.
           Aks holda butun ekran (nav bilan birga) bir vaqtda
-          siljib, "hammasi qayta yuklanayotgandek" noxush
+          siljib, "hammasi qayta yuklanayotgandek" noxuş
           taassurot berardi. */}
       <CartBar />
       <BottomNav />
@@ -562,7 +562,7 @@ export function HomePage() {
       )}
       <ClosedAlert info={closedInfo} onClose={hideClosed} />
 
-      {/* Saqlangan manzillar ro'yxati (bor bo'lsa) */}
+      {/* Saqlañan manzillar rŏyxati (bor bŏlsa) */}
       {showAddressSheet && (
         <AddressSheet
           addresses={user.addresses}
@@ -573,7 +573,7 @@ export function HomePage() {
         />
       )}
 
-      {/* Yangi manzil qo'shish oqimi */}
+      {/* Yañi manzil qŏşiş oqimi */}
       {showAddressFlow && (
         <AddressFlow
           onSave={(addr) => addAddress(addr)}
@@ -581,8 +581,8 @@ export function HomePage() {
         />
       )}
 
-      {/* Restoran/taom reklamasi bosilganda — havola emas, shu
-          modal ochiladi (dastur ichida qoladi) */}
+      {/* Restoran/taom reklamasi bosilganda — havola emas, şu
+          modal oçiladi (dastur içida qoladi) */}
       {adModal && (
         <AdModal
           ad={adModal}

@@ -3,9 +3,9 @@ import { useT } from '@/i18n';
 import './MarketHero.css';
 
 /*
- * ═══ LOKMA MARKET — BOSH BANNER ═══
- * Yashil to'lqinli fon + skuterdagi kuryer CHAPDAN yumshoq kirib keladi (keyin yengil "yurish" tebranishi),
- * yozuvlar ketma-ket yumshoq paydo bo'ladi. "Harakatni kamaytirish" yoqilgan qurilmada animatsiyasiz.
+ * ═══ LOKMA MARKET — BOŞ BANNER ═══
+ * Yaşil tŏlqinli fon + skuterdagi kuryer ÇAPDAN yumşoq kirib keladi (keyin yeñil "yuriş" tebranişi),
+ * yozuvlar ketma-ket yumşoq paydo bŏladi. "Harakatni kamaytiriş" yoqilgan qurilmada animatsiyasiz.
  * Rasmlar: /sections/market-hero-bg.webp (fon), /sections/market-courier.webp (shaffof kuryer).
  */
 export function MarketHero() {

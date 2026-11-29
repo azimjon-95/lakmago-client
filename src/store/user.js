@@ -9,9 +9,9 @@ function initialsOf(first, last) {
   return (f + l).toUpperCase() || 'US';
 }
 
-// Sahifa ochilishidagi boshlang'ich holat (sinxron). Agar Telegram WebApp mavjud bo'lsa,
+// Sahifa oçilişidagi boşlanğiç holat (sinxron). Agar Telegram WebApp mavjud bŏlsa,
 // initDataUnsafe.user'dan ism/familiya/rasm darhol olinadi — bu hali server tomonidan
-// tasdiqlanmagan (mahalliy ko'rsatish uchun). Telefon/manzil Telegramda yo'q, bo'sh boshlanadi.
+// tasdiqlanmagan (mahalliy kŏrsatiş uçun). Telefon/manzil Telegramda yŏq, bŏş boshlanadi.
 function getInitialUser() {
   const tg = typeof window !== 'undefined' ? window.Telegram?.WebApp : undefined;
   const tgUser = tg?.initDataUnsafe?.user;
@@ -69,17 +69,17 @@ export const useUser = create(
   user: getInitialUser(),
   authStatus: 'pending',
   /*
-   * Oxirgi tanlangan to'lov usuli.
+   * Oxirgi tanlañan tŏlov usuli.
    *
    * Standart 'cash' — ILGARI 'payme' edi va bu XATOGA olib
-   * kelardi: qiymat localStorage'da saqlanadi, shuning uchun
-   * Payme umuman ulanmagan bo'lsa ham savat sahifasi uni
-   * boshlang'ich tanlov qilib olardi va buyurtma "payme hali
+   * kelardi: qiymat localStorage'da saqlanadi, şuniñ uçun
+   * Payme umuman ulanmagan bŏlsa ham savat sahifasi uni
+   * boşlanğiç tanlov qilib olardi va buyurtma "payme hali
    * ulanmagan" xatosi bilan qaytardi.
    *
-   * 'cash' har doim mavjud, shuning uchun xavfsiz standart.
-   * Haqiqiy tanlov baribir /payments/status ro'yxatiga qarab
-   * moslashtiriladi (CartPage'dagi useEffect).
+   * 'cash' har doim mavjud, şuniñ uçun xavfsiz standart.
+   * Haqiqiy tanlov baribir /payments/status rŏyxatiga qarab
+   * moslaştiriladi (CartPage'dagi useEffect).
    */
   lastPaymentMethod: 'cash',
 
@@ -87,7 +87,7 @@ export const useUser = create(
 
   updateUser: (patch) => set((state) => ({ user: { ...state.user, ...patch } })),
 
-  // Manzil qo'shish — avval lokal (tez ko'rinadi), keyin serverga saqlanadi
+  // Manzil qŏşiş — avval lokal (tez kŏrinadi), keyin serverga saqlanadi
   // ===== SEVIMLILAR =====
   // { restaurants: [id], dishes: [id] } — localStorage'da saqlanadi
   toggleFavorite: (kind, id) =>
@@ -120,7 +120,7 @@ export const useUser = create(
       },
     }));
 
-    // Serverga saqlaymiz — boshqa qurilmada ham ko'rinadi
+    // Serverga saqlaymiz — boşqa qurilmada ham kŏrinadi
     try {
       const res = await api.createAddress({
         title: address.title,
@@ -134,7 +134,7 @@ export const useUser = create(
         labelId: address.labelId || 'other',
         ...(address.lat ? { lat: address.lat, lng: address.lng } : {}),
       });
-      // Server javobini o'rnatamiz (haqiqiy _id bilan)
+      // Server javobini ŏrnatamiz (haqiqiy _id bilan)
       if (res?.addresses) {
         set((state) => ({
           user: {
@@ -145,11 +145,11 @@ export const useUser = create(
         }));
       }
     } catch {
-      // Server yo'q — lokal saqlanган holat qoladi (offline ishlaydi)
+      // Server yŏq — lokal saqlanган holat qoladi (offline işlaydi)
     }
   },
 
-  // Serverdan manzillarni yuklash (ilova ochilganda)
+  // Serverdan manzillarni yuklaş (ilova oçilganda)
   loadAddresses: async () => {
     try {
       const res = await api.getAddresses();
@@ -178,16 +178,16 @@ export const useUser = create(
   },
 
     /*
-   * Mavjud manzilni TAHRIRLASH (buyurtma tasdiqlash qadamidan).
+   * Mavjud manzilni TAHRIRLAŞ (buyurtma tasdiqlaş qadamidan).
    *
-   * Avval lokal yangilanadi (mijoz o'zgarishni DARHOL ko'radi), keyin
-   * serverga PATCH. Server javobi kelsa — u haqiqat manbai: ro'yxat
-   * server bilan almashtiriladi. Server yo'q/xato bo'lsa — lokal holat
+   * Avval lokal yañilanadi (mijoz ŏzgarişni DARHOL kŏradi), keyin
+   * serverga PATCH. Server javobi kelsa — u haqiqat manbai: rŏyxat
+   * server bilan almashtiriladi. Server yŏq/xato bŏlsa — lokal holat
    * qoladi (addAddress bilan bir xil offline qoidasi), lekin xato
-   * YUTILMAYDI: natija `{ ok, synced }` sifatida qaytadi, chaqiruvchi
+   * YUTILMAYDI: natija `{ ok, synced }` sifatida qaytadi, çaqiruvçi
    * "saqlanmadi" deb ogohlantira oladi.
    *
-   * `id` o'zgarmaydi va defaultAddressId ga tegilmaydi.
+   * `id` ŏzgarmaydi va defaultAddressId ga tegilmaydi.
    * Faqat ruxsat etilgan maydonlar yuboriladi (server zod sxemasi bilan
    * bir xil) — tasodifan `id`/`_id` serverga ketib qolmasin.
    */
@@ -216,14 +216,14 @@ export const useUser = create(
           user: {
             ...state.user,
             addresses: res.addresses.map((a) => ({ ...a, id: String(a._id) })),
-            // Tanlangan manzil o'zgarmasin: id server javobida ham bir xil
+            // Tanlañan manzil ŏzgarmasin: id server javobida ham bir xil
             defaultAddressId: state.user.defaultAddressId,
           },
         }));
       }
       return { ok: true, synced: true };
     } catch {
-      // Lokal saqlangan (yoki vaqtinchalik id — serverda hali yo'q)
+      // Lokal saqlañan (yoki vaqtinçalik id — serverda hali yŏq)
       return { ok: true, synced: false };
     }
   },
@@ -238,13 +238,13 @@ export const useUser = create(
   setAuthStatus: (authStatus) => set({ authStatus }),
 
   /*
-   * logout() — serverdagi Session'ni bekor qiladi (Session.revokedAt), mahalliy tokenlarni va foydalanuvchi holatini
-   * tozalaydi. Chiqishdan keyin holat 'failed' (MEHMON) — 'pending' emas: 'pending' kirish tekshirilayotganini bildirib,
-   * ilovani "kutish"da qoldirardi. Savat, kesh va boshqalarni tozalash — lib/session.js (signOut).
+   * logout() — serverdagi Session'ni bekor qiladi (Session.revokedAt), mahalliy tokenlarni va foydalanuvçi holatini
+   * tozalaydi. Çiqişdan keyin holat 'failed' (MEHMON) — 'pendinğ emas: 'pendinğ kiriş tekşirilayotganini bildirib,
+   * ilovani "kutiş"da qoldirardi. Savat, keş va boşqalarni tozalaş — lib/session.js (signOut).
    */
   logout: async () => {
     try {
-      await api.logoutSession().catch(() => {}); // server bilan bog'lanmasa ham lokal tozalash davom etadi
+      await api.logoutSession().catch(() => {}); // server bilan boğlanmasa ham lokal tozalaş davom etadi
       clearAuthTokens();
     } finally {
       set({ user: getInitialUser(), authStatus: 'failed' });
@@ -256,7 +256,7 @@ export const useUser = create(
       name: 'lokmago_user',
       storage: createJSONStorage(() => localStorage),
       // Faqat kerakli maydonlarni saqlaymiz.
-      // Manzillar va telefon — bir marta kiritilsa hamma joyda ko'rinadi.
+      // Manzillar va telefon — bir marta kiritilsa hamma joyda kŏrinadi.
       partialize: (state) => ({
         user: {
           addresses: state.user.addresses,
@@ -266,8 +266,8 @@ export const useUser = create(
         },
         lastPaymentMethod: state.lastPaymentMethod,
       }),
-      // Saqlangan ma'lumotni Telegram profili bilan birlashtiramiz:
-      // ism/rasm har safar Telegram'dan yangilanadi, manzil saqlanganidan olinadi.
+      // Saqlañan ma'lumotni Telegram profili bilan birlaştiramiz:
+      // ism/rasm har safar Telegram'dan yañilanadi, manzil saqlañanidan olinadi.
       merge: (persisted, current) => ({
         ...current,
         ...persisted,
@@ -282,10 +282,10 @@ export const useUser = create(
 
 /*
  * Auth fundamenti (2-bosqich) spetsifikatsiyasidagi nomlar bilan
- * — authStatus'dan hisoblangan, reaktiv selektor hook'lar.
- * Mavjud authStatus/setAuthStatus pattern ATAYLAB o'zgartirilmadi
- * (App.jsx va boshqa joylarda ishlatiladi) — bu FAQAT qulay
- * nomlangan qo'shimcha ustiga qurilgan qatlam.
+ * — authStatus'dan hisoblañan, reaktiv selektor hook'lar.
+ * Mavjud authStatus/setAuthStatus pattern ATAYLAB ŏzgartirilmadi
+ * (App.jsx va boşqa joylarda işlatiladi) — bu FAQAT qulay
+ * nomlañan qŏşimça ustiga qurilgan qatlam.
  */
 export const useIsAuthenticated = () => useUser((s) => s.authStatus === 'done');
 export const useIsAuthLoading = () => useUser((s) => s.authStatus === 'pending');

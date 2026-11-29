@@ -2,12 +2,12 @@ import { DISTRICT_SELECTOR_ENABLED } from './districtFlags';
 import { useDistrict, useDistrictMeta } from '@/store/district';
 
 /*
- * Katalog so'rovlariga `district` qo'shish — BITTA joyda (api/index.js → apiFetch), har chaqiruvchi alohida o'zgartirilmaydi.
- * Shartlar (hammasi bajarilsa): VITE_DISTRICT_SELECTOR_ENABLED, server katalog filtrini yoqgan (/districts boundaries),
- * faol tuman tanlangan va server uni qo'llab-quvvatlaydi. Aks holda URL AYNAN avvalgidek.
- * Faqat GET va faqat katalog ro'yxatlari (restoran sahifasi, menyu, buyurtma va boshqalarga tegmaydi).
+ * Katalog sŏrovlariga `district` qŏşiş — BITTA joyda (api/index.js → apiFetch), har çaqiruvçi alohida ŏzgartirilmaydi.
+ * Şartlar (hammasi bajarilsa): VITE_DISTRICT_SELECTOR_ENABLED, server katalog filtrini yoqgan (/districts boundaries),
+ * faol tuman tanlañan va server uni qŏllab-quvvatlaydi. Aks holda URL AYNAN avvalgidek.
+ * Faqat GET va faqat katalog rŏyxatlari (restoran sahifasi, menyu, buyurtma va boşqalarga tegmaydi).
  */
-// banners va ads/banner — bosh sahifa slayderi faqat tanlangan tumanniki (eski server parametrni e'tiborsiz qoldiradi)
+// banners va ads/banner — boş sahifa slayderi faqat tanlañan tumanniki (eski server parametrni e'tiborsiz qoldiradi)
 const CATALOG_PATHS = /^\/(restaurants|market\/stores|market\/products|dishes\/(trending|discounted|all)|promotions|banners|ads\/banner)(\?|$)/;
 
 export function activeCatalogDistrict() {
@@ -26,5 +26,5 @@ export function withCatalogDistrict(path, method) {
   return `${path}${path.includes('?') ? '&' : '?'}district=${encodeURIComponent(d)}`;
 }
 
-/** Tuman almashganda tozalanadigan (qayta yuklanadigan) katalog so'rovlari — kursor ham noldan boshlanadi. */
+/** Tuman almaşganda tozalanadigan (qayta yuklanadigan) katalog sŏrovlari — kursor ham noldan boshlanadi. */
 export const CATALOG_QUERY_PREFIXES = [['restaurants'], ['dishes', 'trending'], ['dishes', 'discounted'], ['dishes', 'all'], ['dishes', 'feed'], ['market', 'stores'], ['market', 'products'], ['promotions'], ['banners'], ['ads', 'banner']];

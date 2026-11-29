@@ -1,8 +1,8 @@
-/* ============ Bosh sahifa ============ */
+/* ============ Boş sahifa ============ */
 .home { padding-bottom: 0; }
 
 /* Header */
-/* Bitta qator: manzil (chap, qisqaradi) · tuman (o'rta, ixcham) · til (o'ng). Hech qachon o'ramaydi va gorizontal skroll bermaydi. */
+/* Bitta qator: manzil (chap, qisqaradi) · tuman (ŏrta, ixçam) · til (ŏng). Heç qaçon ŏramaydi va gorizontal skroll bermaydi. */
 .home-header {
   display: flex; align-items: center; flex-wrap: nowrap; gap: 8px;
   padding: 2px 16px 8px; min-width: 0;   /* tepasi 2 px: Telegram tugmalariga yaqin */
@@ -26,15 +26,15 @@
   height: 34px; padding: 0 2px; border-radius: 999px;
   background: #fff7f2; border: 0.5px solid rgba(255, 106, 0, 0.22);
 }
-/* Kapsula ichidagi tuman chipi — o'z ramkasiz */
+/* Kapsula içidagi tuman çipi — ŏz ramkasiz */
 .home-header__capsule .dsel-chip {
   flex: 1 1 auto; min-width: 0; max-width: none; height: 100%;
   background: transparent; border: 0; padding: 0 6px 0 9px; gap: 4px;
   font-size: 13px; font-weight: 600; letter-spacing: -0.1px;
 }
 .home-header__capsule .dsel-chip > svg:first-child { width: 13px; height: 13px; }
-.home-header__capsule .dsel-chip > svg:last-child { display: none; }  /* chip o'z ▼ ini yashiradi — bitta ▼ (globe yonida) */
-/* Ajratgich faqat tuman bor bo'lsa */
+.home-header__capsule .dsel-chip > svg:last-child { display: none; }  /* chip ŏz ▼ ini yaşiradi — bitta ▼ (globe yonida) */
+/* Ajratgiç faqat tuman bor bŏlsa */
 .home-header__capsule .dsel-chip + .lang-switch::before {
   content: ''; position: absolute; left: 0; top: 50%; width: 0.5px; height: 16px; transform: translateY(-50%);
   background: rgba(255, 106, 0, 0.3);
@@ -65,7 +65,7 @@
 /* Kategoriyalar */
 .home-categories {
   display: flex; gap: 14px;
-  /* Chap 12px: kategoriya 68px, doira 60px (markazda, 4px ichkarida) → doira chekkasi 16px'da,
+  /* Çap 12px: kategoriya 68px, doira 60px (markazda, 4px içkarida) → doira çekkasi 16px'da,
      sarlavha/manzil/kartalar bilan bitta ustunda */
   padding: 10px 16px 14px 12px;
   overflow-x: auto;
@@ -120,7 +120,7 @@
     0 2px 5px rgba(0, 0, 0, 0.08),
     inset 0 2px 5px rgba(0, 0, 0, 0.08);
 }
-/* Tanlangan — "+" savat tugmasi bilan bir xil ko'k urg'u */
+/* Tanlañan — "+" savat tugmasi bilan bir xil kŏk urğu */
 .home-cat.is-active .home-cat__art {
   border-color: var(--accent-2);
   border-width: 2px;
@@ -131,7 +131,7 @@
   font-weight: 700;
 }
 
-/* Bo'lim sarlavhalari */
+/* Bŏlim sarlavhalari */
 .home-section-header {
   display: flex; align-items: center; justify-content: space-between;
   padding: 6px 16px 8px;
@@ -143,13 +143,13 @@
 .home-section-header__action { font-size: 13px; color: var(--brand-600); }
 
 /*
- * ═══ BOSILADIGAN "BARCHASI" TUGMASI ═══
+ * ═══ BOSILADIGAN "BARÇASI" TUGMASI ═══
  *
  * `.home-section-header__action--btn` FAQAT onAction berilganda
- * qo'llanadi (HomePage.jsx dagi SectionHeader'ga qarang). Asosiy
+ * qŏllanadi (HomePage.jsx dagi SectionHeader'ga qarañ). Asosiy
  * `.home-section-header__action` qoidasi yuqorida — bu yerda
- * unga QO'SHIMCHA qilinadi (button-reset + bosilish holati),
- * mavjud matn ko'rinishiga tegilmagan.
+ * uña QŎŞIMÇA qilinadi (button-reset + bosiliş holati),
+ * mavjud matn kŏrinişiga tegilmagan.
  */
 .home-section-header__action--btn {
   display: flex; align-items: center; gap: 2px;
@@ -166,10 +166,10 @@
   padding: 14px 16px 16px;
   overflow-x: auto;
   scroll-snap-type: x proximity;
-  /* Snap nuqtasi padding'ni hisobga olsin: birinchi karta har doim 16px'da (sarlavha bilan bir ustunda), chetga yopishmaydi */
+  /* Snap nuqtasi paddinğni hisobga olsin: birinçi karta har doim 16px'da (sarlavha bilan bir ustunda), çetga yopişmaydi */
   scroll-padding-inline: 16px;
-  /* Yengil fon — kartalar shunchaki oq sahifada "yamalgan"dek
-     emas, yumshoq patnisda turgandek chiroyli ko'rinadi (soya
+  /* Yeñil fon — kartalar şunçaki oq sahifada "yamalgan"dek
+     emas, yumşoq patnisda turgandek çiroyli kŏrinadi (soya
      bilan birga professional taassurot beradi) */
   background: var(--surface-2);
 }
@@ -195,7 +195,7 @@
 }
 .home-empty { text-align: center; color: var(--muted); font-size: 14px; padding: 32px 0; }
 
-/* ===== Barcha taomlar grid ===== */
+/* ===== Barça taomlar grid ===== */
 /* Taomlar qatori — gorizontal scroll (Uzum uslubi) */
 .home-dishes-row {
   display: flex; gap: 10px;
@@ -203,10 +203,10 @@
   overflow-x: auto;
   /* margin-left: 13px; */
   scroll-snap-type: x proximity;
-  /* Snap nuqtasi padding'ni hisobga olsin: birinchi karta har doim 16px'da (sarlavha bilan bir ustunda), chetga yopishmaydi */
+  /* Snap nuqtasi paddinğni hisobga olsin: birinçi karta har doim 16px'da (sarlavha bilan bir ustunda), çetga yopişmaydi */
   scroll-padding-inline: 16px;
 }
-/* Taom kartasi — kichik (Uzum uslubi: ~148px) */
+/* Taom kartasi — kiçik (Uzum uslubi: ~148px) */
 .dgcard {
   flex: none;
   width: 148px;
@@ -242,7 +242,7 @@
   margin-bottom: 6px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-/* Narx va + tugmasi bir qatorda — ustma-ust tushmaydi */
+/* Narx va + tugmasi bir qatorda — ustma-ust tuşmaydi */
 .dgcard__price-row {
   display: flex; align-items: center; gap: 5px;
   margin-top: auto; padding-right: 34px;
@@ -258,7 +258,7 @@
   box-shadow: 0 2px 8px rgba(15, 75, 130, 0.25);
 }
 
-/* Restoran hozir yopiq — karta ko'rinadi, lekin xira va belgili */
+/* Restoran hozir yopiq — karta kŏrinadi, lekin xira va belgili */
 .dgcard__closed {
   position: absolute; left: 6px; bottom: 6px;
   background: rgba(17, 24, 39, 0.78); color: #fff;
@@ -312,17 +312,17 @@
 }
 .home-header__icon-btn:active { background: var(--line); }
 
-/* «Tavsiya qilamiz» — oxiriga yaqinlashishni kuzatuvchi nuqta.
-   Ko'rinmaydi, joy egallamaydi (1px), faqat IntersectionObserver uchun. */
+/* «Tavsiya qilamiz» — oxiriga yaqinlaşişni kuzatuvçi nuqta.
+   Kŏrinmaydi, joy egallamaydi (1px), faqat IntersectionObserver uchun. */
 .home-dishes-row__sentinel {
   flex: 0 0 1px;
   align-self: stretch;
   pointer-events: none;
 }
 
-/* Do'kon mahsuloti (Lokma Market): qadoq hajmi va narx birligi */
+/* Dŏkon mahsuloti (Lokma Market): qadoq hajmi va narx birligi */
 .dgcard__pack { font-size: 11px; color: var(--muted); margin-top: 1px; }
 .dgcard__unit { font-size: 11px; font-weight: 500; color: var(--muted); }
 
-/* Super Chegirmalar / Tavsiya qilamiz — yangi kartalar (HomeDishCard): soya kesilmasin, qator oralig'i */
-.home-dishes-row--cards { gap: 12px; padding-top: 4px; padding-bottom: 32px; margin-bottom: -14px; }  /* soya kesilmasin; keyingi sarlavha joyidan siljimaydi */
+/* Super Çegirmalar / Tavsiya qilamiz — yañi kartalar (HomeDishCard): soya kesilmasin, qator oraliği */
+.home-dishes-row--cards { gap: 12px; padding-top: 4px; padding-bottom: 32px; margin-bottom: -14px; }  /* soya kesilmasin; keyiñi sarlavha joyidan siljimaydi */

@@ -5,17 +5,17 @@ import { canOpenLocationSettings, openLocationSettings } from './location';
 import { isTelegramEnv } from './telegram';
 
 /*
- * ═══ JOYLASHUV SOZLAMALARIGA YO'L (platformalar bo'yicha) ═══
+ * ═══ JOYLAŞUV SOZLAMALARIGA YŎL (platformalar bŏyiça) ═══
  *
- *   android  — GPS o'chiq: tizimning «Joylashuv» sozlamasi; ilova ruxsati o'chiq: avval ruxsat qayta so'raladi
- *              (Android "boshqa so'ralmasin" bo'lmasa oyna chiqadi), bo'lmasa ilovaning «App info» sahifasi.
- *   ios      — Apple faqat ilovaning o'z sozlamalar sahifasini ochishga ruxsat beradi (Joylashuv xizmatlari
- *              sahifasini emas): ilova sozlamalari ochiladi + qisqa yo'riqnoma.
+ *   android  — GPS ŏçiq: tizimniñ «Joylaşuv» sozlamasi; ilova ruxsati ŏçiq: avval ruxsat qayta sŏraladi
+ *              (Android "boşqa sŏralmasin" bŏlmasa oyna çiqadi), bŏlmasa ilovaniñ «App info» sahifasi.
+ *   ios      — Apple faqat ilovaniñ ŏz sozlamalar sahifasini oçişga ruxsat beradi (Joylashuv xizmatlari
+ *              sahifasini emas): ilova sozlamalari oçiladi + qisqa yŏriqnoma.
  *   telegram — Telegram LocationManager.openSettings() (Bot API 8.0+).
- *   web      — brauzer sozlamalarini dasturdan ochib bo'lmaydi: yo'riqnoma + «Qayta urinish».
+ *   web      — brauzer sozlamalarini dasturdan oçib bŏlmaydi: yŏriqnoma + «Qayta uriniş».
  *
- * NativeSettings plagini (capacitor-native-settings) faqat YANGI native build'da bor. Eski ilova versiyalarida
- * plagin yo'q → iOS'da `app-settings:`, Android'da ruxsatni qayta so'rash / yo'riqnoma (ilova buzilmaydi).
+ * NativeSettings plagini (capacitor-native-settings) faqat YAÑI native build'da bor. Eski ilova versiyalarida
+ * plagin yŏq → iOS'da `app-settings:`, Android'da ruxsatni qayta sŏraş / yŏriqnoma (ilova buzilmaydi).
  */
 export function locationPlatform() {
   try {
@@ -38,9 +38,9 @@ async function openNative({ android, ios }) {
 }
 
 /**
- * Joylashuvni yoqishga yo'naltiradi.
- * @param {'services'|'permission'} what — GPS (qurilma joylashuv xizmati) o'chiqmi yoki ilova ruxsati
- * Qaytaradi: 'granted' (darhol ruxsat berildi) | 'opened' (sozlamalar ochildi — qaytgach qayta tekshiriladi) | 'manual'
+ * Joylaşuvni yoqişga yŏnaltiradi.
+ * @param {'services'|'permission'} what — GPS (qurilma joylaşuv xizmati) ŏçiqmi yoki ilova ruxsati
+ * Qaytaradi: 'granted' (darhol ruxsat berildi) | 'opened' (sozlamalar oçildi — qaytgaç qayta tekşiriladi) | 'manual'
  */
 export async function openAppLocationSettings(what = 'permission') {
   const p = locationPlatform();

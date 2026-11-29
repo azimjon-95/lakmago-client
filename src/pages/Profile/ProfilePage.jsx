@@ -16,7 +16,7 @@ import { useCapabilities } from '@/lib/capabilities';
 import { signOut } from '@/lib/session';
 import './Profile.css';
 
-// Hozircha yashirin (egasi qarori, 2026-11-27). Qaytarish uchun true qiling. Eslatma: App Store 5.1.1(v) hisob o'chirishni talab qiladi.
+// Hozirça yaşirin (egasi qarori, 2026-11-27). Qaytariş uçun true qiling. Eslatma: App Store 5.1.1(v) hisob ŏçirişni talab qiladi.
 const SHOW_ACCOUNT_DELETE = false;
 
 export function ProfilePage() {
@@ -32,9 +32,9 @@ export function ProfilePage() {
   const setDefaultAddress = useUser((s) => s.setDefaultAddress);
 
   /*
-   * MEHMON (hali ro'yxatdan o'tmagan): Profil'ga kirganda kirish oynasi O'ZI ochiladi (sessiyada BIR marta —
-   * yopib qo'ysa qayta bezovta qilinmaydi), sahifada esa "Profilingizni yarating" kartochkasi turadi.
-   * authStatus 'failed' = tokeni yo'q mehmon (App.jsx); Telegram ichida bu holat deyarli uchramaydi.
+   * MEHMON (hali rŏyxatdan ŏtmagan): Profil'ga kirganda kiriş oynasi ŎZI oçiladi (sessiyada BIR marta —
+   * yopib qŏysa qayta bezovta qilinmaydi), sahifada esa "Profiliñizni yaratiñ" kartoçkasi turadi.
+   * authStatus 'failed' = tokeni yŏq mehmon (App.jsx); Telegram içida bu holat deyarli uchramaydi.
    */
   const { ensureAuth, AuthGate } = useRequireAuth();
   const isGuest = useUser((s) => s.authStatus) === 'failed';
@@ -44,7 +44,7 @@ export function ProfilePage() {
     const id = setTimeout(() => {
       try { sessionStorage.setItem('lokma_profile_auth_prompt', '1'); } catch { /* */ }
       ensureAuth({ reason: 'profile' });
-    }, 500); // sahifa avval chizilsin
+    }, 500); // sahifa avval çizilsin
     return () => clearTimeout(id);
   }, [isGuest, ensureAuth]);
 
@@ -57,8 +57,8 @@ export function ProfilePage() {
   const [addrText, setAddrText] = useState('');
 
   /*
-   * HISOB: chiqish (HAMMA mijoz uchun) va hisobni o'chirish (App Store 5.1.1(v)). O'chirish tugmasi FAQAT server
-   * `capabilities.accountDeletion` desa ko'rinadi (eski serverda yashirin — haqiqiy mijozlarga ta'sir yo'q).
+   * HISOB: çiqiş (HAMMA mijoz uçun) va hisobni ŏçiriş (App Store 5.1.1(v)). Ŏçiriş tugmasi FAQAT server
+   * `capabilities.accountDeletion` desa kŏrinadi (eski serverda yaşirin — haqiqiy mijozlarga ta'sir yŏq).
    */
   const caps = useCapabilities();
   const isAuthed = useUser((s) => s.authStatus) === 'done';
@@ -84,7 +84,7 @@ export function ProfilePage() {
   }
 
   function saveName() { updateUser({ firstName, lastName }); syncNameToServer(firstName, lastName); setEditingField(null); }
-  // Apple ismni bermagan hisob "Mijoz" bo'lib qoladi — ismni kiritishga undaymiz
+  // Apple ismni bermagan hisob "Mijoz" bŏlib qoladi — ismni kiritişga undaymiz
   const needsName = !isGuest && user.firstName === 'Mijoz' && !user.lastName;
   function savePhone() { updateUser({ phone }); syncPhoneToServer(phone); setEditingField(null); }
   function handleAddAddress() {
@@ -134,12 +134,12 @@ export function ProfilePage() {
           </div>
         </div>
   
-        {/* Do'stlarni taklif qilish (referral) */}
+        {/* Dŏstlarni taklif qiliş (referral) */}
         <ReferralCard />
         </>
       )}
 
-      {/* Til tanlash */}
+      {/* Til tanlaş */}
       <div className="profile-section">
         <div className="profile-section__label">{t('language')}</div>
         <LangSwitch />
@@ -166,7 +166,7 @@ export function ProfilePage() {
             <Icon name="chevronRight" size={17} color="var(--muted)" />
           </button>
 
-          {/* Taom takliflari push'i — faqat iOS/Android ilovada ko'rinadi */}
+          {/* Taom takliflari push'i — faqat iOS/Android ilovada kŏrinadi */}
           <PushToggle />
 
           <button onClick={() => navigate('/help')} className="profile-row" data-testid="help-row">
@@ -252,10 +252,10 @@ export function ProfilePage() {
           <div className="profile-edit" style={{ marginTop: 10 }}>
             <div className="profile-addr-types">
               {['Uy', 'Ish', 'Boshqa'].map((tp) => (
-                <button key={tp} onClick={() => setAddrTitle(tp)} className={`profile-addr-type ${addrTitle === tp ? 'is-active' : ''}`}>{tp}</button>
+                <button key={tp} onClick={() => setAddrTitle(tp)} className={`profile-addr-type ${addrTitle === tp ? 'is-active' : ''}`}>{tp === 'Ish' ? 'Iş' : tp === 'Boshqa' ? 'Boşqa' : tp}</button>
               ))}
             </div>
-            <input value={addrText} onChange={(e) => setAddrText(e.target.value)} placeholder="Ko'cha, uy, xonadon" autoFocus className="input-field" style={{ marginBottom: 10 }} />
+            <input value={addrText} onChange={(e) => setAddrText(e.target.value)} placeholder="Kŏça, uy, xonadon" autoFocus className="input-field" style={{ marginBottom: 10 }} />
             <div className="profile-edit__actions">
               <button onClick={() => setShowAddAddress(false)} className="btn-secondary" style={{ flex: 1 }}>{t('cancel')}</button>
               <button onClick={handleAddAddress} disabled={addrText.trim().length < 5} className="btn-primary" style={{ flex: 1.5 }}>{t('add')}</button>
@@ -302,7 +302,7 @@ export function ProfilePage() {
 
       <div style={{ flex: 1 }} />
 
-      {/* Maxfiylik siyosati — kichik, sahifa oxirida (hamma uchun, mehmon ham) */}
+      {/* Maxfiylik siyosati — kiçik, sahifa oxirida (hamma uçun, mehmon ham) */}
       <button type="button" className="profile-legal" onClick={() => navigate('/privacy')} data-testid="privacy-row">
         <Icon name="shieldCheck" size={14} color="currentColor" /> {t('privacyRowTitle')}
       </button>
@@ -313,7 +313,7 @@ export function ProfilePage() {
   );
 }
 
-// Do'stlarni taklif qilish kartasi — havola, do'stlar soni, bonus balans
+// Dŏstlarni taklif qiliş kartasi — havola, dŏstlar soni, bonus balans
 function ReferralCard() {
   const t = useT();
   const [info, setInfo] = useState(null);
@@ -345,7 +345,7 @@ function ReferralCard() {
 
   const som = (n) => (n ?? 0).toLocaleString('ru-RU').replace(/,/g, ' ');
 
-  // Admin panelda o'chirilgan bo'lsa karta ko'rsatilmaydi
+  // Admin panelda ŏçirilgan bŏlsa karta kŏrsatilmaydi
   if (info && info.enabled === false) return null;
 
   return (
@@ -371,10 +371,10 @@ function ReferralCard() {
         </div>
         <div className="referral-stat">
           {/*
-            `referralPoints` — YANGI maydon, `bonusBalance` EMAS.
+            `referralPoints` — YAÑI maydon, `bonusBalance` EMAS.
             Taklif mukofoti endi ball (pul emas) va alohida
             maydonda saqlanadi — bonusBalance buyurtmada
-            ishlatiladigan HAQIQIY pul, ular aralashmasligi kerak
+            işlatiladigan HAQIQIY pul, ular aralaşmasligi kerak
             (server: models/User.js, services/referral.js).
           */}
           <div className="referral-stat__value">{som(info?.referralPoints)}</div>

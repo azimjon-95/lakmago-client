@@ -13,16 +13,16 @@ import './AddressFlow/AddressFlow.css';
 import './CurrentLocationStep.css';
 
 /*
- * ═══ "HOZIRGI JOYIMGA YETKAZISH" (bir martalik GPS manzil) ═══
+ * ═══ "HOZIRGI JOYIMGA YETKAZIŞ" (bir martalik GPS manzil) ═══
  *
- * OrderConfirmModal ichidagi qadam (shu sababli yuborish holati, orqaga tugmasi va yopilish mantig'i bitta joyda qoladi):
- *   1. GPS bir necha o'lchov bilan BARQAROR nuqtani aniqlaydi (loading ko'rsatiladi);
- *   2. xarita avtomatik shu nuqtaga markazlashadi (marshrut va masofa bilan);
- *   3. textarea "Manzil va mo'ljal" avtomatik to'ladi (reverse geocoding) — mijoz tahrirlashi mumkin;
- *   4. aniqlik yetarli bo'lmasa — QAYTA ANIQLASH yoki xaritadan nuqta belgilash; ruxsat berilmasa — xaritadan qo'lda tanlash;
- *   5. "Ha, shu manzilga" bosilgandagina bir martalik manzil buyurtmaga biriktiriladi (onConfirm).
+ * OrderConfirmModal içidagi qadam (shu sababli yuboriş holati, orqaga tugmasi va yopiliş mantiği bitta joyda qoladi):
+ *   1. GPS bir neça ŏlçov bilan BARQAROR nuqtani aniqlaydi (loading kŏrsatiladi);
+ *   2. xarita avtomatik şu nuqtaga markazlaşadi (marshrut va masofa bilan);
+ *   3. textarea "Manzil va mŏljal" avtomatik tŏladi (reverse geocoding) — mijoz tahrirlaşi mumkin;
+ *   4. aniqlik yetarli bŏlmasa — QAYTA ANIQLAŞ yoki xaritadan nuqta belgilaş; ruxsat berilmasa — xaritadan qŏlda tanlaş;
+ *   5. "Ha, şu manzilga" bosilgandagina bir martalik manzil buyurtmaga biriktiriladi (onConfirm).
  *
- * MUHIM: bu manzil user.addresses / serverdagi saqlangan manzillarga QO'SHILMAYDI (lib/oneTimeAddress.js).
+ * MUHIM: bu manzil user.addresses / serverdagi saqlañan manzillarga QŎŞILMAYDI (lib/oneTimeAddress.js).
  */
 export function CurrentLocationStep({ restaurants = [], initial = null, onBack, onClose, onConfirm }) {
   const t = useT();
@@ -38,7 +38,7 @@ export function CurrentLocationStep({ restaurants = [], initial = null, onBack, 
   const textOk = text.trim().length >= ONCE_TEXT_MIN;
   const canConfirm = ready && st.quality !== 'poor' && textOk;
 
-  // Matn maydoni — GPS tayyor bo'lgach birinchi marta ko'rinsa, ekranga olib chiqiladi
+  // Matn maydoni — GPS tayyor bŏlgaç birinçi marta kŏrinsa, ekraña olib çiqiladi
   const boxRef = useRef(null);
   useEffect(() => { if (ready) boxRef.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' }); }, [ready]);
 
@@ -84,7 +84,7 @@ export function CurrentLocationStep({ restaurants = [], initial = null, onBack, 
         </button>
       </div>
 
-      {/* Xarita: aniqlangan joyga avtomatik markazlashadi; GPS topilmaguncha — kutish holati */}
+      {/* Xarita: aniqlañan joyga avtomatik markazlaşadi; GPS topilmagunça — kutiş holati */}
       <div className="ocm-map">
         {hasPos ? (
           <DeliveryRouteMap
@@ -122,7 +122,7 @@ export function CurrentLocationStep({ restaurants = [], initial = null, onBack, 
           )}
         </div>
 
-        {/* Manzil va mo'ljal — GPS tayyor bo'lgach; reverse geocoding matnni avtomatik to'ldiradi, mijoz tahrirlaydi */}
+        {/* Manzil va mŏljal — GPS tayyor bŏlgaç; reverse geocoding matnni avtomatik tŏldiradi, mijoz tahrirlaydi */}
         {ready && (
           <div className="once-field" ref={boxRef}>
             <label className="once-field__label" htmlFor="once-text">
@@ -163,8 +163,8 @@ export function CurrentLocationStep({ restaurants = [], initial = null, onBack, 
         <span>{t('addrConfirmYes')}</span>
       </button>
 
-      {/* Qo'lda nuqta tanlash: GPS ruxsati yo'q / aniqlik past bo'lganda. Mavjud xarita tanlagich (igna qotib turadi, xarita suriladi) */}
-      {/* Portal: oyna ichidagi `transform`/`backdrop-filter` ota-elementlar `position: fixed` ni o'z ichiga qamrab olmasin */}
+      {/* Qŏlda nuqta tanlaş: GPS ruxsati yŏq / aniqlik past bŏlganda. Mavjud xarita tanlagiç (igna qotib turadi, xarita suriladi) */}
+      {/* Portal: oyna içidagi `transform`/`backdrop-filter` ota-elementlar `position: fixed` ni ŏz içiga qamrab olmasin */}
       {picking && createPortal(
         <div className="addrflow-overlay once-picker">
           <MapAddressPicker

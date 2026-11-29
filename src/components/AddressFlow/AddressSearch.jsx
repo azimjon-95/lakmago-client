@@ -5,7 +5,7 @@ import { quickPosition as getCurrentPosition } from '@/lib/quickFix';
 import { haptic } from '@/lib/telegram';
 import { useT } from '@/i18n';
 
-// 2-bosqich: manzil qidirish (debounce + AbortController)
+// 2-bosqich: manzil qidiriş (debounce + AbortController)
 export function AddressSearch({ onPick, onMap, onBack }) {
   const t = useT();
   const [query, setQuery] = useState('');
@@ -17,7 +17,7 @@ export function AddressSearch({ onPick, onMap, onBack }) {
 
   useEffect(() => { inputRef.current?.focus(); }, []);
 
-  // Debounce 400ms — har harfда so'rov ketmaydi
+  // Debounce 400ms — har harfда sŏrov ketmaydi
   useEffect(() => {
     if (query.trim().length < 3) { setResults([]); return; }
     const timer = setTimeout(async () => {
@@ -80,8 +80,8 @@ export function AddressSearch({ onPick, onMap, onBack }) {
         </button>
 
         {/*
-          Karta orqali tanlash — GPS ruxsat bermagan yoki noaniq
-          bo'lganda mijoz o'zi aniq nuqtani ko'rsatishi mumkin.
+          Karta orqali tanlaş — GPS ruxsat bermagan yoki noaniq
+          bŏlganda mijoz ŏzi aniq nuqtani kŏrsatişi mumkin.
         */}
         <button onClick={() => { haptic(); onMap(); }} className="addr-search__current">
           <div className="addr-search__current-icon addr-search__current-icon--map">

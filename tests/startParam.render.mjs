@@ -15,11 +15,11 @@ try {
   check('katta harfli ID kichikka keltiriladi', same(at(`rest_${ID.toUpperCase()}`), { type: 'section', to: `/restaurant/${ID}` }));
   check('yaroqsiz parametrlar rad etiladi (xavfsizlik)', ['rest_', 'rest_123', `rest_${ID}x`, 'rest_../../admin', `rest_${ID}/menu`, `restaurant_${ID}`].every((p) => at(p) === null));
   check('mavjud: taom havolasi', same(at(`food_${ID}`), { type: 'dish', id: ID }));
-  check('mavjud: bo\'lim va to\'yxona', same(at('weddings'), { type: 'section', to: '/weddings' }) && same(at('wedding_navruz-saroyi'), { type: 'section', to: '/weddings/venue/navruz-saroyi' }));
-  check('umumiy LokmaGo tugmasi (startapp bo\'sh) — bosh sahifa', at('') === null);
+  check('mavjud: bŏlim va tŏyxona', same(at('weddings'), { type: 'section', to: '/weddings' }) && same(at('wedding_navruz-saroyi'), { type: 'section', to: '/weddings/venue/navruz-saroyi' }));
+  check('umumiy LokmaGo tugmasi (startapp bŏş) — boş sahifa', at('') === null);
   // URL orqali (Telegram SDK kechiksa): tgWebAppStartParam
   globalThis.window = { Telegram: { WebApp: { initDataUnsafe: {} } }, location: { hash: `#tgWebAppStartParam=rest_${ID}`, search: '' } };
-  check('URL hash orqali ham ishlaydi', same(getStartParam(), { type: 'section', to: `/restaurant/${ID}` }));
+  check('URL hash orqali ham işlaydi', same(getStartParam(), { type: 'section', to: `/restaurant/${ID}` }));
 } finally { await server.close(); }
 if (failed) { console.log(`\n${failed} ta xato`); process.exit(1); }
-console.log('\nHammasi o‘tdi');
+console.log('\nHammasi ŏtdi');

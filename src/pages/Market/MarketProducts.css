@@ -1,5 +1,5 @@
-/* ═══ "BARCHASI" — barcha mahsulotlar sahifasi (/market/products) ═══
-   Yopishqoq sarlavha · 2 ustunli ixcham kartalar · scroll bilan avtomatik yuklash · pastda skeleton */
+/* ═══ "BARÇASI" — barça mahsulotlar sahifasi (/market/products) ═══
+   Yopişqoq sarlavha · 2 ustunli ixçam kartalar · scroll bilan avtomatik yuklaş · pastda skeleton */
 .market-products-page { background: #F5F8F6; }
 
 /* ── Sarlavha: yopishqoq, shaffof oq (blur) ── */
@@ -34,7 +34,7 @@
 }
 @media (min-width: 560px) { .mpp-grid { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 12px; padding-inline: 18px; } }
 
-/* Kartalar: faqat shu sahifada kichraytirilgan va toza (rasm kesilmaydi, og'ir soya yo'q) */
+/* Kartalar: faqat şu sahifada kiçraytirilgan va toza (rasm kesilmaydi, oğir soya yŏq) */
 .mpp-grid .dgcard {
   width: 100%; border-radius: 15px; border: 1px solid rgba(16, 40, 24, 0.07); background: #fff;
   box-shadow: 0 1px 2px rgba(16, 40, 24, 0.04), 0 5px 14px rgba(16, 40, 24, 0.06);
@@ -46,7 +46,7 @@
 .mpp-grid .dgcard__pack { font-size: 10px; }
 .mpp-grid .dgcard__rest { font-size: 9.5px; margin-bottom: 5px; }
 .mpp-grid .dgcard__price { font-size: 13px; letter-spacing: -0.1px; }
-.mpp-grid .dgcard__unit { font-size: 10px; white-space: nowrap; }   /* "/ dona" bo'linmaydi: sig'masa butunlay pastki qatorga tushadi */
+.mpp-grid .dgcard__unit { font-size: 10px; white-space: nowrap; }   /* "/ dona" bŏlinmaydi: siğmasa butunlay pastki qatorga tuşadi */
 .mpp-grid .dgcard__old { font-size: 10px; }
 .mpp-grid .dgcard__price-row { padding-right: 30px; }
 .mpp-grid .dgcard__add {
@@ -56,7 +56,7 @@
 .mpp-grid .dgcard__add svg { width: 16px; height: 16px; stroke: #fff; }
 .mpp-grid .dgcard__badge { top: 7px; left: 7px; font-size: 10.5px; padding: 3px 7px; }
 
-/* ── Yuklash qo'riqchisi va pastki qatorlar ── */
+/* ── Yuklaş qŏriqçisi va pastki qatorlar ── */
 .mpp-sentinel { height: 1px; }
 .mpp-foot { display: flex; justify-content: center; padding: 10px 16px 4px; }
 .mpp-retry {

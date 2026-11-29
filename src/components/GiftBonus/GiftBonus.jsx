@@ -4,26 +4,26 @@ import { useI18n } from '@/i18n';
 import './GiftBonus.css';
 
 /*
- * ═══ LOKMAGO SOVG'A-BONUSI (mijoz ilovasi) ═══
- * Buyurtma summasi shartdan oshsa taomga QO'SHIB bepul sovg'a (masalan 100 000 so'mdan 1 l Coca-Cola).
- *  • Savatda: sovg'a olingan bo'lsa yashil kartochka ("Bepul"), olinmagan bo'lsa — "yana X so'm" chizig'i.
- *  • Hisob serverda (POST /gift-bonus/quote): buyurtma yaratilishidagi bilan BIR XIL qoida. Bu yerdagi ko'rinish —
- *    va'da emas, tushuntirish: yakuniy qaror buyurtma yuborilganda serverda (limit/vaqt o'zgargan bo'lishi mumkin).
- *  • Server javob bermasa — blok ko'rinmaydi (savat va buyurtma bunga bog'liq emas).
+ * ═══ LOKMAGO SOVĞA-BONUSI (mijoz ilovasi) ═══
+ * Buyurtma summasi şartdan oşsa taomga QŎŞIB bepul sovğa (masalan 100 000 sŏmdan 1 l Coca-Cola).
+ *  • Savatda: sovğa oliñan bŏlsa yaşil kartoçka ("Bepul"), olinmagan bŏlsa — "yana X sŏm" chiziği.
+ *  • Hisob serverda (POST /gift-bonus/quote): buyurtma yaratilişidagi bilan BIR XIL qoida. Bu yerdagi kŏriniş —
+ *    va'da emas, tuşuntiriş: yakuniy qaror buyurtma yuborilganda serverda (limit/vaqt ŏzgargan bŏlişi mumkin).
+ *  • Server javob bermasa — blok kŏrinmaydi (savat va buyurtma buña boğliq emas).
  */
 const TXT = {
-  uz: { title: 'Sovg‘a sizga!', free: 'Bepul', add: 'Yana', addPost: 'so‘mlik taom qo‘shing — sovg‘a oling', paid: 'chegirmalardan keyin hisoblanadi', gift: 'Sovg‘a' },
+  uz: { title: 'Sovğa sizga!', free: 'Bepul', add: 'Yana', addPost: 'sŏmlik taom qŏşiñ — sovğa oliñ', paid: 'çegirmalardan keyin hisoblanadi', gift: 'Sovğa' },
   uzc: { title: 'Совға сизга!', free: 'Бепул', add: 'Яна', addPost: 'сўмлик таом қўшинг — совға олинг', paid: 'чегирмалардан кейин ҳисобланади', gift: 'Совға' },
   ru: { title: 'Подарок вам!', free: 'Бесплатно', add: 'Добавьте ещё', addPost: 'сум — и получите подарок', paid: 'считается после скидок', gift: 'Подарок' },
 };
 export const useGiftText = () => TXT[useI18n().lang] || TXT.uz;
 
 const PAY = ['cash', 'click', 'payme', 'paynet', 'uzum'];
-// Faqat raqam ("so'm" matnning o'zida bor): 24 000
+// Faqat raqam ("sŏm" matnniñ ŏzida bor): 24 000
 const amount = (n) => Math.round(Number(n) || 0).toLocaleString('ru-RU').replace(/\u00a0/g, ' ');
 
 /**
- * Savatdagi har restoran uchun sovg'a holati. Savat o'zgarganda (summa, usul) 350 ms kutib qayta so'raydi.
+ * Savatdagi har restoran uçun sovğa holati. Savat ŏzgarganda (summa, usul) 350 ms kutib qayta sŏraydi.
  * @returns { [restaurantId]: { gifts: [...], next: {...}|null } }
  */
 export function useGiftQuote(perRestaurant, isPickup, paymentMethod) {
@@ -54,7 +54,7 @@ function Thumb({ url }) {
     : <span className="gb__img gb__img--ph" aria-hidden="true">🎁</span>;
 }
 
-/** Savatdagi blok: restoranlar bo'yicha sovg'a yoki "yana X so'm" */
+/** Savatdagi blok: restoranlar bŏyiça sovğa yoki "yana X sŏm" */
 export function GiftBonusBanner({ perRestaurant, quote }) {
   const T = useGiftText();
   const multi = perRestaurant.length > 1;
@@ -95,7 +95,7 @@ export function GiftBonusBanner({ perRestaurant, quote }) {
   );
 }
 
-/** Hisob qatori / buyurtma ro'yxati uchun: "🎁 1× 1 l Coca-Cola — Bepul" */
+/** Hisob qatori / buyurtma rŏyxati uçun: "🎁 1× 1 l Coca-Cola — Bepul" */
 export function GiftLines({ items, className = '' }) {
   const T = useGiftText();
   if (!items?.length) return null;

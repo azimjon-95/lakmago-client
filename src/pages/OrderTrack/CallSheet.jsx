@@ -4,14 +4,14 @@ import { api } from '@/api';
 import { haptic } from '@/lib/telegram';
 
 /*
- * ═══ QO'NG'IROQ OYNASI (Telegram Mini App uchun) ═══
- * Mini App ichida tel: havolasi ko'pincha jim bloklanadi. Shuning uchun:
- *   1) bosilganda avval to'g'ridan-to'g'ri tel: urinib ko'riladi (ishlasa — telefon qo'ng'iroq oynasi);
- *   2) sahifa joyida qolsa (qo'ng'iroq ochilmadi) — shu oyna chiqadi:
- *        • katta raqam + "Qo'ng'iroq qilish" (haqiqiy havola — foydalanuvchi o'zi bosadi);
- *        • "Nusxalash" — raqam xotiraga;
- *        • "Telegramga yuborish" — raqam botdan KONTAKT kartasi bo'lib keladi, kartadagi raqam bosilsa qo'ng'iroq;
- *   3) raqam YO'Q bo'lsa — boshqa holat: qo'llab-quvvatlash orqali bog'lanish.
+ * ═══ QŎNĞIROQ OYNASI (Telegram Mini App uçun) ═══
+ * Mini App içida tel: havolasi kŏpinça jim bloklanadi. Şuniñ uçun:
+ *   1) bosilganda avval tŏğridan-tŏğri tel: urinib kŏriladi (ishlasa — telefon qŏnğiroq oynasi);
+ *   2) sahifa joyida qolsa (qŏnğiroq oçilmadi) — şu oyna çiqadi:
+ *        • katta raqam + "Qŏnğiroq qiliş" (haqiqiy havola — foydalanuvçi ŏzi bosadi);
+ *        • "Nusxalaş" — raqam xotiraga;
+ *        • "Telegramga yuboriş" — raqam botdan KONTAKT kartasi bŏlib keladi, kartadagi raqam bosilsa qŏnğiroq;
+ *   3) raqam YŎQ bŏlsa — boşqa holat: qŏllab-quvvatlash orqali boğlanish.
  */
 export const normPhone = (p) => {
   const d = String(p || '').replace(/[^\d+]/g, '');
@@ -21,7 +21,7 @@ export const normPhone = (p) => {
   if (digits.length === 12 && digits.startsWith('998')) return `+${digits}`;
   return digits.length >= 10 ? `+${digits}` : '';
 };
-/** +998 77 737 77 40 ko'rinishida */
+/** +998 77 737 77 40 kŏrinişida */
 export const prettyPhone = (p) => {
   const n = normPhone(p);
   const m = n.match(/^\+998(\d{2})(\d{3})(\d{2})(\d{2})$/);
@@ -29,8 +29,8 @@ export const prettyPhone = (p) => {
 };
 
 /**
- * To'g'ridan-to'g'ri qo'ng'iroqni urinib ko'radi. Qo'ng'iroq oynasi ochilsa sahifa fonga o'tadi
- * (visibilitychange/blur/pagehide) — shunda true. Aks holda (jim bloklandi) `onFail` chaqiriladi.
+ * Tŏğridan-tŏğri qŏnğiroqni urinib kŏradi. Qŏnğiroq oynasi oçilsa sahifa foña ŏtadi
+ * (visibilitychange/blur/pagehide) — şunda true. Aks holda (jim bloklandi) `onFail` chaqiriladi.
  */
 export function tryDial(phone, onFail) {
   const url = `tel:${normPhone(phone)}`;
@@ -52,7 +52,7 @@ export function tryDial(phone, onFail) {
     document.body.appendChild(a);
     a.click();
     a.remove();
-  } catch { /* quyida oyna ochiladi */ }
+  } catch { /* quyida oyna oçiladi */ }
   setTimeout(() => { cleanup(); if (!left) onFail(); }, 900);
 }
 

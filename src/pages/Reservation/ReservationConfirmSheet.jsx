@@ -9,12 +9,12 @@ import '@/components/OrderConfirmModal.css';
 export const NOTE_MAX = 300;
 
 /**
- * Bronni yuborishdan OLDINGI so'nggi tekshiruv ("Tasdiqlash" bosilganda serverga DARHOL ketmaydi).
+ * Bronni yuborişdan OLDIÑI sŏñgi tekşiruv ("Tasdiqlaş" bosilganda serverga DARHOL ketmaydi).
  *
- * Mijoz ko'radi: restoran, qachon, nechta mehmon, kim nomiga (ism + telefon), tanlangan taomlar.
- * Har qator "O'zgartirish" bilan formaga qaytaradi (kiritilgan narsalar saqlanadi). Pastda restoranga
- * ketadigan qo'shimcha tavsif (izoh) — u restoran paneli, restoran boti va admin guruhiga boradi.
- * Yuborish faqat shu oynadagi "Tasdiqlash va yuborish" bilan.
+ * Mijoz kŏradi: restoran, qaçon, neçta mehmon, kim nomiga (ism + telefon), tanlañan taomlar.
+ * Har qator "Ŏzgartiriş" bilan formaga qaytaradi (kiritilgan narsalar saqlanadi). Pastda restoraña
+ * ketadigan qŏşimça tavsif (izoh) — u restoran paneli, restoran boti va admin guruhiga boradi.
+ * Yuboriş faqat şu oynadagi "Tasdiqlaş va yuboriş" bilan.
  */
 export function ReservationConfirmSheet({
   restaurantName, dateLabel, time, guests, name, phone,
@@ -33,7 +33,7 @@ export function ReservationConfirmSheet({
     const next = base ? `${base}, ${text}` : text;
     onNoteChange(next.slice(0, NOTE_MAX));
   };
-  // Chip matni belgisiz (emoji'siz) qo'shiladi — restoran uchun toza matn
+  // Chip matni belgisiz (emoji'siz) qŏşiladi — restoran uçun toza matn
   const plain = (s) => s.replace(/^[^\p{L}]+/u, '').trim();
 
   return (

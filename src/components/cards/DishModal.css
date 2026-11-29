@@ -12,22 +12,22 @@
   background: var(--surface);
   border-radius: 22px 22px 0 0;
   overflow: hidden;
-  /* Yandex Eda uslubida — deyarli to'liq ekran, rasm to'liq ko'rinadi */
+  /* Yandex Eda uslubida — deyarli tŏliq ekran, rasm tŏliq kŏrinadi */
   max-height: 94vh;
   display: flex; flex-direction: column;
   animation: slide-up 0.28s var(--ease);
 }
-/* Tortish chizig'i (bottom sheet belgisi) */
+/* Tortiş çiziği (bottom sheet belgisi) */
 .dish-modal__grabber {
   width: 40px; height: 4px; border-radius: 2px;
   background: var(--line);
   margin: 8px auto 0;
   flex: none;
 }
-/* Rasm — to'liq ko'rinadi (kesilmaydi), qolgan joyni egallaydi */
+/* Rasm — tŏliq kŏrinadi (kesilmaydi), qolgan joyni egallaydi */
 .dish-modal__photo {
   position: relative;
-  /* Qat'iy nisbat — rasm balandligidan qat'i nazar bir xil ko'rinadi.
+  /* Qat'iy nisbat — rasm balandligidan qat'i nazar bir xil kŏrinadi.
      Avval flex: 1 1 auto edi: baland rasm butun oynani egallardi. */
   flex: none;
   width: 100%;
@@ -41,7 +41,7 @@
 .dish-modal__photo > div {
   width: 100%; height: 100%;
 }
-/* cover — bo'sh joy qolmaydi, rasm markazi ko'rinadi */
+/* cover — bŏş joy qolmaydi, rasm markazi kŏrinadi */
 .dish-modal__photo img { object-fit: cover; }
 .dish-modal__close {
   position: absolute; top: 12px; right: 12px;
@@ -59,14 +59,14 @@
 .dish-modal__body {
   padding: 16px;
   overflow-y: auto;
-  /* Qolgan joyni egallaydi — rasm o'lchamiga bog'liq emas */
+  /* Qolgan joyni egallaydi — rasm ŏlçamiga boğliq emas */
   flex: 1 1 auto;
   min-height: 0;
 }
 .dish-modal__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .dish-modal__name { font-size: 20px; font-weight: 600; color: var(--ink); }
 .dish-modal__price { font-size: 18px; font-weight: 600; color: var(--ink); white-space: nowrap; animation: dm-price-pulse 0.45s ease; transform-origin: 100% 50%; }
-/* Variant almashganda narx yengil "sakraydi" va bir lahza brend rangida bo'ladi */
+/* Variant almaşganda narx yeñil "sakraydi" va bir lahza brend rañida bŏladi */
 @keyframes dm-price-pulse { 0% { transform: scale(1); color: var(--ink); } 35% { transform: scale(1.08); color: var(--brand); } 100% { transform: scale(1); color: var(--ink); } }
 @media (prefers-reduced-motion: reduce) { .dish-modal__price { animation: none; } }
 .dish-modal__desc { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
@@ -100,18 +100,18 @@
 .dish-modal__radio.is-sel { border: 5px solid var(--brand); background: var(--surface); }
 
 /*
- * Majburiy qo'shimcha — tanlash allaqachon bajarilgan (checkmark
- * ko'rinadi) va bosib bo'lmaydi. Qora ekranda "o'chirilgan"
- * tugma bilan adashtirmaslik uchun opacity emas, orqa fon rangi
- * bilan ajratiladi — mijoz "bu nega ochilmayapti" deb o'ylamasin,
- * balki "bu allaqachon qo'shilgan" deb tushunsin.
+ * Majburiy qŏşimça — tanlaş allaqaçon bajarilgan (checkmark
+ * kŏrinadi) va bosib bŏlmaydi. Qora ekranda "ŏçirilgan"
+ * tugma bilan adaştirmaslik uçun opacity emas, orqa fon rañi
+ * bilan ajratiladi — mijoz "bu nega oçilmayapti" deb ŏylamasin,
+ * balki "bu allaqaçon qŏşilgan" deb tushunsin.
  */
 .dish-modal__option.is-mandatory {
   background: rgba(252, 130, 19, 0.04);
   cursor: default;
 }
 .dish-modal__mandatory-badge { color: var(--brand); font-size: 11px; font-weight: 500; }
-/* Pastda qotirilган (Yandex Eda uslubida) — doim ko'rinadi */
+/* Pastda qotirilган (Yandex Eda uslubida) — doim kŏrinadi */
 .dish-modal__footer {
   display: flex; align-items: center; gap: 12px;
   margin-top: 16px;
@@ -148,7 +148,7 @@
 }
 .dish-modal__fav:active { background: rgba(0, 0, 0, 0.6); }
 
-/* Ozuqaviy tarkib — oqsil / yog' / uglevod */
+/* Ozuqaviy tarkib — oqsil / yoğ / uglevod */
 .dish-nutri {
   display: flex; gap: 8px;
   margin-top: 12px;
@@ -163,7 +163,7 @@
 .dish-nutri__value { font-size: 14px; font-weight: 700; color: var(--ink); }
 .dish-nutri__label { font-size: 11px; color: var(--muted); }
 
-/* Yopiq restoran — tugma o'chiq ko'rinadi */
+/* Yopiq restoran — tugma ŏçiq kŏrinadi */
 .dish-modal__add.is-closed {
   background: var(--surface-2);
   color: var(--muted);
@@ -171,13 +171,13 @@
 }
 
 /*
- * Tanlangan hajm — ajralib tursin, chunki u taom narxini
- * belgilaydi (qo'shimchadan farqli o'laroq).
+ * Tanlañan hajm — ajralib tursin, çunki u taom narxini
+ * belgilaydi (qŏshimchadan farqli ŏlaroq).
  */
 .dish-modal__option.is-variant-sel {
   border-color: var(--brand);
   background: rgba(252, 130, 19, 0.06);
 }
 
-/* Do'kon mahsuloti: "/ kg" */
+/* Dŏkon mahsuloti: "/ kg" */
 .dish-modal__unit { font-size: 0.6em; font-weight: 500; color: var(--muted); }

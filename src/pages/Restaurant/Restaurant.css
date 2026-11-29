@@ -9,8 +9,8 @@
 
 /* Tablar */
 /* Kategoriya paneli — yopishqoq.
-   Fon to'liq shaffofmas bo'lishi shart: ostidan surilayotgan
-   taomlar ko'rinib qolmasin. */
+   Fon tŏliq şaffofmas bŏlişi şart: ostidan surilayotgan
+   taomlar kŏrinib qolmasin. */
 .rest-tabs {
   display: flex; gap: 8px;
   padding: 9px 16px;
@@ -21,7 +21,7 @@
   z-index: 10;
   scroll-padding-inline: 16px;
 }
-/* Faol kategoriya — to'ldirilgan tabletka (pastdagi chiziq
+/* Faol kategoriya — tŏldirilgan tabletka (pastdagi çiziq
    gorizontal surilganda deyarli bilinmasdi) */
 .rest-tab.is-active {
   background: var(--brand);
@@ -33,20 +33,20 @@
 /* Kontent */
 .rest-content { flex: 1; }
 .rest-section { scroll-margin-top: 52px; }
-/* Bo'lim sarlavhasi yopishqoq panel ostida qolib ketmasin:
-   kategoriya bosilganda aynan shu balandlikka to'xtaydi */
+/* Bŏlim sarlavhasi yopişqoq panel ostida qolib ketmasin:
+   kategoriya bosilganda aynan şu balandlikka tŏxtaydi */
 .rest-section { scroll-margin-top: 52px; }
 
 .rest-section__title {
   font-size: 17px; font-weight: 600; color: var(--ink);
   letter-spacing: -0.01em;
 }
-/* Sharhlar bo'limida sarlavha yolg'iz turadi */
+/* Şarhlar bŏlimida sarlavha yolğiz turadi */
 .rest-reviews .rest-section__title { padding: 0 0 10px; }
 /* ─── Kategoriya qatori: gorizontal slayd ───
-   Har kategoriya bitta qatorda, chapga suriladi. Kartalar
-   ekran chetigacha yetadi (to'liq kenglikdan foydalanish),
-   lekin birinchi va oxirgisi chetga yopishmaydi. */
+   Har kategoriya bitta qatorda, çapga suriladi. Kartalar
+   ekran çetigaça yetadi (tŏliq keñlikdan foydalaniş),
+   lekin birinçi va oxirgisi çetga yopishmaydi. */
 .rest-row {
   display: flex;
   gap: 12px;
@@ -59,26 +59,26 @@
 }
 .rest-row > * { scroll-snap-align: start; }
 
-/* Restoran sahifasida kartalar ixchamroq — bir ekranga
-   ko'proq taom sig'adi va keyingisining chekkasi ko'rinib
+/* Restoran sahifasida kartalar ixçamroq — bir ekraña
+   kŏproq taom siğadi va keyiñisiniñ çekkasi kŏrinib
    turadi (surish mumkinligi bilinadi) */
 .rest-row .dscard { width: 136px; }
 .rest-row .dscard__name { font-size: 12.5px; }
 .rest-row .dscard__price-main { font-size: 13.5px; }
 
 /*
- * ═══ TARMOQ KO'RINISHI ═══
+ * ═══ TARMOQ KŎRINIŞI ═══
  *
- * Kategoriya ikkita yoki undan kam bo'lganda ishlatiladi
- * (RestaurantPage.jsx dagi `gridLayout` izohiga qarang).
+ * Kategoriya ikkita yoki undan kam bŏlganda işlatiladi
+ * (RestaurantPage.jsx dagi `gridLayout` izohiga qarañ).
  *
- * Gorizontal surish o'rniga kartalar ustma-ust joylashadi va
- * sahifani to'ldiradi. Ikki ustun — telefonda karta juda
- * kichrayib ketmasligi va rasm ko'rinarli qolishi uchun.
+ * Gorizontal suriş ŏrniga kartalar ustma-ust joylaşadi va
+ * sahifani tŏldiradi. Ikki ustun — telefonda karta juda
+ * kiçrayib ketmasligi va rasm kŏrinarli qolişi uchun.
  *
  * DIQQAT: bu klasslar FAQAT restoran sahifasida ishlatiladi.
- * `.rest-row` va boshqa mavjud qoidalarga tegilmagan, shuning
- * uchun kategoriyasi ko'p restoranlarda hech narsa o'zgarmaydi.
+ * `.rest-row` va boşqa mavjud qoidalarga tegilmagan, şuniñ
+ * uçun kategoriyasi kŏp restoranlarda heç narsa ŏzgarmaydi.
  */
 .rest-grid {
   display: grid;
@@ -87,18 +87,18 @@
   padding: 0 16px 16px;
 }
 
-/* Tarmoqda karta ustunni to'liq egallaydi — qatordagidek
+/* Tarmoqda karta ustunni tŏliq egallaydi — qatordagidek
    qat'iy 136px emas */
 .rest-grid .dscard {
   width: 100%;
   min-width: 0;
 }
 
-/* Kengroq karta — matn ham kattaroq bo'lsin */
+/* Keñroq karta — matn ham kattaroq bŏlsin */
 .rest-grid .dscard__name { font-size: 13.5px; }
 .rest-grid .dscard__price-main { font-size: 15px; }
 
-/* Tarmoq uchun skelet */
+/* Tarmoq uçun skelet */
 .rest-grid__sk {
   width: 100%;
   aspect-ratio: 3 / 4;
@@ -107,13 +107,13 @@
   animation: sk-pulse 1.4s ease-in-out infinite;
 }
 
-/* Keng ekranda uch ustun — planshet va kompyuterda
-   ikki ustun juda cho'zilib ketardi */
+/* Keñ ekranda uç ustun — planşet va kompyuterda
+   ikki ustun juda çŏzilib ketardi */
 @media (min-width: 560px) {
   .rest-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-/* Yuklanayotgan holat — karta o'lchamida */
+/* Yuklanayotgan holat — karta ŏlçamida */
 .rest-row__sk {
   flex: none;
   width: 136px; height: 160px;
@@ -123,13 +123,13 @@
 }
 @keyframes sk-pulse { 50% { opacity: 0.55; } }
 
-/* Bo'lim sarlavhasi va taom soni */
+/* Bŏlim sarlavhasi va taom soni */
 .rest-section__head {
   display: flex; align-items: baseline; gap: 8px;
   padding: 16px 16px 10px;
 }
 
-/* Eski vertikal ro'yxat (boshqa joyda ishlatilsa) */
+/* Eski vertikal rŏyxat (boshqa joyda işlatilsa) */
 .rest-dishes {
   padding: 0 16px 14px;
   display: flex; flex-direction: column; gap: 14px;
@@ -161,17 +161,17 @@
 }
 
 /*
- * Yo'nalish tugmasi — brend fonda, boshqalardan ajralib tursin.
+ * Yŏnaliş tugmasi — brend fonda, boşqalardan ajralib tursin.
  *
- * Qolgan kartalar ma'lumot beradi, bu esa HARAKATGA chorlaydi
- * (xaritani ochadi). Bir xil kulrang fonda bo'lsa, uni bosish
+ * Qolgan kartalar ma'lumot beradi, bu esa HARAKATGA çorlaydi
+ * (xaritani oçadi). Bir xil kulrañ fonda bŏlsa, uni bosiş
  * mumkinligi bilinmasdi.
  */
 .rest-stat__icon--route {
   background: var(--brand-tint);
 }
 
-/* Yopiq restoran ogohlantirishi */
+/* Yopiq restoran ogohlantirişi */
 .rest-closed {
   display: flex; align-items: center; justify-content: center; gap: 8px;
   padding: 11px 16px;
@@ -180,7 +180,7 @@
   font-size: 13.5px; font-weight: 600;
 }
 
-/* Restoran ochilmaganda */
+/* Restoran oçilmaganda */
 .rest-error {
   align-items: center; justify-content: center;
   text-align: center; padding: 40px 28px;
@@ -254,7 +254,7 @@ img.review-card__avatar { object-fit: cover; }
 }
 
 
-/* ═══ Bo'lim sarlavhasi + karusel + karta (Responsive Restaurant Detail tizimi; tokenlar: RestaurantHeader.css) ═══ */
+/* ═══ Bŏlim sarlavhasi + karusel + karta (Responsive Restaurant Detail tizimi; tokenlar: RestaurantHeader.css) ═══ */
 .rp-sec__head { display: flex; align-items: center; gap: 8px; padding: clamp(12px, 3.8vw, 18px) var(--rp-pad) 8px; }
 .rp-sec__title { margin: 0; min-width: 0; font-size: clamp(17px, 4.8vw, 20px); font-weight: 800; letter-spacing: -0.3px; color: var(--ink, #14201A); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rp-sec__count {
@@ -268,7 +268,7 @@ img.review-card__avatar { object-fit: cover; }
 .rp-sec__all:active { opacity: 0.6; }
 .rp-sheet .rest-closed { margin-top: 10px; padding: 10px 12px; border-radius: 14px; justify-content: flex-start; text-align: left; font-size: clamp(11.5px, 3.1vw, 12.5px); line-height: 1.35; }
 
-/* Slayder: grid, touch + scroll-snap, o'z konteyneri ichida (sahifani yonga surmaydi) */
+/* Slayder: grid, touch + scroll-snap, ŏz konteyneri içida (sahifani yoña surmaydi) */
 .restaurant .rest-row {
   display: grid; grid-auto-flow: column; align-items: stretch;
   grid-auto-columns: calc((100% - var(--rp-gaps) * var(--rp-gap)) / var(--rp-cols));
@@ -298,7 +298,7 @@ img.review-card__avatar { object-fit: cover; }
   background: rgba(255, 255, 255, 0.92); color: #6F7F77; display: flex; align-items: center; justify-content: center;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14); -webkit-tap-highlight-color: transparent; transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms;
 }
-.restaurant .dscard__fav::before, .restaurant .dscard__add::before { content: ''; position: absolute; inset: -9px; }   /* ko'rinadigan 27–29 px, bosish maydoni ≥44 */
+.restaurant .dscard__fav::before, .restaurant .dscard__add::before { content: ''; position: absolute; inset: -9px; }   /* kŏrinadigan 27–29 px, bosiş maydoni ≥44 */
 .restaurant .dscard__fav:active { transform: scale(0.84); }
 .restaurant .dscard__fav.is-on { color: #D92D33; }
 .restaurant .dscard__add {
@@ -317,10 +317,10 @@ img.review-card__avatar { object-fit: cover; }
 .restaurant .dscard__cur { font-size: 10px; font-weight: 500; color: var(--rp-text-2); }
 .restaurant .dscard__price-old { font-size: 10px; line-height: 1.25; color: var(--rp-text-2); text-decoration: line-through; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-/* Bo'sh/yopiq/rasm holati: matn kontrasti */
+/* Bŏsh/yopiq/rasm holati: matn kontrasti */
 .restaurant .dscard.is-closed .dscard__photo, .restaurant .dscard.is-closed .dscard__name, .restaurant .dscard.is-closed .dscard__price { opacity: 0.5; }
 
-/* Katta do'kon: sahifalash — xato qatori va setka kuzatuvchisi */
+/* Katta dŏkon: sahifalaş — xato qatori va setka kuzatuvçisi */
 .restaurant .rest-more-error {
   display: flex; align-items: center; justify-content: center; gap: 10px;
   margin: 4px var(--rp-pad) 8px; padding: 9px 12px; border-radius: 12px;
@@ -334,13 +334,13 @@ img.review-card__avatar { object-fit: cover; }
 .restaurant .rest-more-sentinel { height: 1px; }
 .restaurant .rest-grid .rest-row__sk { aspect-ratio: 1 / 1.45; }
 
-/* Menyu yuklanayotgan bo'lim sarlavhasi (skeleton) */
+/* Menyu yuklanayotgan bŏlim sarlavhasi (skeleton) */
 .restaurant .rest-row__sk--title,
 .rest-row__sk--title { display: block; width: 140px; height: 22px; aspect-ratio: auto; border-radius: 8px; }
 
 /*
- * Skeleton ko'rinsin: avval rangi (--canvas) sahifa foni bilan bir xil edi va yuklanish paytida
- * bo'limlar butunlay BO'SH ko'rinardi (mijoz "hech narsa yo'q" deb o'ylardi).
+ * Skeleton kŏrinsin: avval rañi (--canvas) sahifa foni bilan bir xil edi va yuklaniş paytida
+ * bŏlimlar butunlay BŎŞ kŏrinardi (mijoz "heç narsa yŏq" deb ŏylardi).
  */
 .restaurant .rest-row__sk {
   background: linear-gradient(180deg, #EEF1EE 0%, #E6EAE7 100%);

@@ -1,4 +1,4 @@
-/* ═══ Tanlangan kategoriya — 2 qatorli slayder (och yashil panel) ═══ */
+/* ═══ Tanlañan kategoriya — 2 qatorli slayder (och yaşil panel) ═══ */
 .mcs {
   margin: 6px 10px 6px; padding: 13px 8px 11px; border-radius: 24px;
   background: linear-gradient(165deg, #EFF9F2 0%, #E3F3E8 100%);
@@ -6,9 +6,9 @@
 }
 
 /* ── Sarlavha ──
-   Bir qatorda: [belgi · nom + soni · tavsif] ........ [Barchasini ko'rish ›]
-   Joy yetmasa (tor ekran / uzun nom) tugma PASTKI qatorga o'tadi (flex-wrap) — nom 2-3 qatorga siqilib ketmaydi.
-   Soni nom bilan bir oqimda; nom 3 qatorgacha ko'rinadi, shuning uchun son hech qachon kesilmaydi. */
+   Bir qatorda: [belgi · nom + soni · tavsif] ........ [Barçasini kŏriş ›]
+   Joy yetmasa (tor ekran / uzun nom) tugma PASTKI qatorga ŏtadi (flex-wrap) — nom 2-3 qatorga siqilib ketmaydi.
+   Soni nom bilan bir oqimda; nom 3 qatorgaça kŏrinadi, şuniñ uçun son heç qaçon kesilmaydi. */
 .mcs__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 2px 10px 2px; }
 .mcs__main { flex: 1 1 178px; min-width: 0; display: flex; align-items: center; gap: 8px; }
 .mcs__ico { flex: none; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; }
@@ -30,7 +30,7 @@
 .mcs__all:active { transform: scale(0.96); }
 @media (max-width: 359px) { .mcs__title { font-size: 16.5px; } .mcs__all { font-size: 11px; padding: 0 6px 0 9px; } }
 
-/* ── Slayder: 2 qator, gorizontal; 3 ustun to'liq + 4-chisi ko'rinib turadi ── */
+/* ── Slayder: 2 qator, gorizontal; 3 ustun tŏliq + 4-chisi kŏrinib turadi ── */
 .mcs__track {
   display: grid; grid-template-rows: repeat(2, auto); grid-auto-flow: column;
   grid-auto-columns: calc((100% - 24px) / 3.25); gap: 9px 8px;
@@ -72,7 +72,7 @@
 .mcs-card__meta { max-width: 100%; display: flex; align-items: baseline; gap: 4px; line-height: 1; white-space: nowrap; overflow: hidden; }
 .mcs-card__old { font-size: 9px; color: #8D9A93; text-decoration: line-through; }
 .mcs-card__unit { font-size: 9px; font-weight: 700; color: #5C7266; }
-/* Narx nishoni: raqam + "so'm". Sig'masa "so'm" PASTKI qatorga tushadi va yashiriladi (yarim kesilmaydi): faqat raqam qoladi */
+/* Narx nişoni: raqam + "sŏm". Siğmasa "sŏm" PASTKI qatorga tuşadi va yaşiriladi (yarim kesilmaydi): faqat raqam qoladi */
 .mcs-card__price {
   display: flex; flex-wrap: wrap; align-content: flex-start; column-gap: 2px;
   height: 20px; max-width: 100%; width: fit-content; padding: 0 5px; border-radius: 999px; overflow: hidden;
@@ -116,7 +116,7 @@
 .mcs__dots i.is-on { width: 18px; background: #1F9D55; }
 .mcs__pagenum { font-size: 12px; font-weight: 800; color: #5C7266; font-variant-numeric: tabular-nums; }
 
-/* ── Bo'sh / xato ── */
+/* ── Bŏş / xato ── */
 .mcs__state { padding: 22px 12px 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; color: #5C7266; font-size: 13px; }
 .mcs__empty-art { font-size: 38px; line-height: 1; }
 .mcs__empty p { margin: 0; }

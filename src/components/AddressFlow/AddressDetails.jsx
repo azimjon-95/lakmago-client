@@ -16,29 +16,29 @@ export function AddressDetails({ location, onSave, onBack }) {
   const [labelId, setLabelId] = useState('home');
   const [title, setTitle] = useState(t('addrLabelHome'));
   /*
-   * ═══ UCHTA MAYDON O'RNIGA BITTA IZOH ═══
+   * ═══ UÇTA MAYDON ŎRNIGA BITTA IZOH ═══
    *
-   * Avval "Kirish", "Qavat", "Xonadon" alohida raqamli
-   * maydonlar edi. Amalda mijozlar ularni to'ldirmasdi yoki
-   * noto'g'ri to'ldirardi: ko'p uylarda kirish raqami yo'q,
-   * ba'zilari mo'ljal yozishni xohlaydi, domofon kodi esa
-   * hech qaysi maydonga sig'masdi.
+   * Avval "Kiriş", "Qavat", "Xonadon" alohida raqamli
+   * maydonlar edi. Amalda mijozlar ularni tŏldirmasdi yoki
+   * notŏğri tŏldirardi: kŏp uylarda kiriş raqami yŏq,
+   * ba'zilari mŏljal yozişni xohlaydi, domofon kodi esa
+   * heç qaysi maydoña siğmasdi.
    *
-   * Endi bitta erkin maydon — kuryer uchun eng kerakli narsa
-   * shu: mijoz o'z so'zlari bilan tushuntiradi.
+   * Endi bitta erkin maydon — kuryer uçun eñ kerakli narsa
+   * şu: mijoz ŏz sŏzlari bilan tushuntiradi.
    */
   const [note, setNote] = useState('');
 
   /*
-   * ═══ MANZILNI QO'LDA TO'G'RILASH ═══
+   * ═══ MANZILNI QŎLDA TŎĞRILAŞ ═══
    *
-   * Xarita manzilni TAXMINAN aniqlaydi: ko'cha nomi yoki uy
-   * raqami noto'g'ri chiqishi mumkin (ayniqsa yangi mahallalarda).
-   * Avval "O'zgartirish" faqat orqaga qaytarardi — mijoz nuqtani
-   * qayta tanlashi kerak edi, lekin matnni tuzata olmasdi.
+   * Xarita manzilni TAXMINAN aniqlaydi: kŏça nomi yoki uy
+   * raqami notŏğri çiqişi mumkin (ayniqsa yañi mahallalarda).
+   * Avval "Ŏzgartiriş" faqat orqaga qaytarardi — mijoz nuqtani
+   * qayta tanlaşi kerak edi, lekin matnni tuzata olmasdi.
    *
-   * Endi matn shu yerda tahrirlanadi. Koordinata O'ZGARMAYDI —
-   * kuryer baribir aniq nuqtaga boradi, matn esa unga qo'shimcha
+   * Endi matn şu yerda tahrirlanadi. Koordinata ŎZGARMAYDI —
+   * kuryer baribir aniq nuqtaga boradi, matn esa uña qŏşimça
    * yordam beradi.
    */
   const [street, setStreet] = useState(location.street || '');
@@ -65,7 +65,7 @@ export function AddressDetails({ location, onSave, onBack }) {
   const pickLabel = (l) => {
     haptic();
     setLabelId(l.id);
-    // "Boshqa" bo'lsa nomni foydalanuvchи yozadi
+    // "Boşqa" bŏlsa nomni foydalanuvçи yozadi
     if (l.id !== 'other') setTitle(t(l.labelKey));
     else setTitle('');
   };
@@ -74,11 +74,11 @@ export function AddressDetails({ location, onSave, onBack }) {
     haptic();
 
     /*
-     * `entrance/floor/flat` bo'sh qiymat bilan saqlanadi —
-     * maydonlar olib tashlandi, lekin savat va server ularni
-     * hali o'qiydi. Bo'sh bo'lgani uchun ular manzil matniga
+     * `entrance/floor/flat` bŏş qiymat bilan saqlanadi —
+     * maydonlar olib taşlandi, lekin savat va server ularni
+     * hali ŏqiydi. Bŏş bŏlgani uçun ular manzil matniga
      * ham, kuryerga ketadigan izohga ham ta'sir qilmaydi.
-     * Shunday qilib eski ma'lumot tuzilmasi buzilmaydi.
+     * Şunday qilib eski ma'lumot tuzilmasi buzilmaydi.
      */
     onSave({
       title: title.trim() || 'Manzil',
@@ -107,9 +107,9 @@ export function AddressDetails({ location, onSave, onBack }) {
 
       <div className="addr-details__scroll">
         {/*
-          Tanlangan manzil — xarita rasmi bilan.
-          "O'zgartirish" manzil MATNINI tahrirlash oynasini ochadi.
-          Koordinata o'zgarmaydi — xarita nuqtasi joyida qoladi.
+          Tanlañan manzil — xarita rasmi bilan.
+          "Ŏzgartiriş" manzil MATNINI tahrirlaş oynasini ochadi.
+          Koordinata ŏzgarmaydi — xarita nuqtasi joyida qoladi.
         */}
         <div className="addr-card">
           <div className="addr-card__body">
@@ -180,8 +180,8 @@ export function AddressDetails({ location, onSave, onBack }) {
       </div>
 
       {/*
-        Manzilni to'g'rilash oynasi. Koordinata o'zgarmaydi —
-        faqat kuryerga ko'rinadigan MATN tahrirlanadi.
+        Manzilni tŏğrilaş oynasi. Koordinata ŏzgarmaydi —
+        faqat kuryerga kŏrinadigan MATN tahrirlanadi.
       */}
       {editOpen && (
         <div className="addr-edit" onClick={() => setEditOpen(false)}>
@@ -204,7 +204,7 @@ export function AddressDetails({ location, onSave, onBack }) {
               className="addr-edit__input"
               value={draftCity}
               onChange={(e) => setDraftCity(e.target.value.slice(0, 80))}
-              placeholder="Toshkent"
+              placeholder="Toşkent"
             />
 
             <div className="addr-edit__actions">

@@ -6,17 +6,17 @@ import { viewerId } from './promoViewer';
  * MIJOZ QAYERDA — iOS ilova, Android ilova, Telegram, oddiy sayt
  * ═══════════════════════════════════════════════════════════
  *
- * Har API so'roviga header bo'lib qo'shiladi (api/index.js doFetch):
+ * Har API sŏroviga header bŏlib qŏşiladi (api/index.js doFetch):
  *   X-Lokma-Client       ios | android | telegram | web
  *   X-Lokma-App-Version  native ilova versiyasi (1.2.0)
  *   X-Lokma-Device       native qurilma ID (@capacitor/device)
  *
  * Server buni buyurtmaga yozadi (kanal statistikasi) va "ilovada buyurtma
- * qilsangiz — Cola tekin" kabi sovg'alarni shunga qarab beradi
+ * qilsañiz — Cola tekin" kabi sovğalarni şuña qarab beradi
  * (lakmago-server services/clientChannel.js). Narx/summaga ta'sir qilmaydi.
  *
- * Qurilma ID va versiya native plaginlardan asinxron keladi — birinchi
- * so'rovlar ularni ko'pi bilan READY_TIMEOUT_MS kutadi (ilova to'xtamaydi).
+ * Qurilma ID va versiya native plaginlardan asinxron keladi — birinçi
+ * sŏrovlar ularni kŏpi bilan READY_TIMEOUT_MS kutadi (ilova tŏxtamaydi).
  */
 const READY_TIMEOUT_MS = 800;
 
@@ -28,7 +28,7 @@ export function detectChannel() {
     }
   } catch { /* veb */ }
   try {
-    // telegram-web-app.js har sahifada yuklanadi; Telegram ichida bo'lsa initData to'la bo'ladi
+    // telegram-web-app.js har sahifada yuklanadi; Telegram içida bŏlsa initData tŏla bŏladi
     if (typeof window !== 'undefined' && window.Telegram?.WebApp?.initData) return 'telegram';
   } catch { /* */ }
   return 'web';
@@ -51,7 +51,7 @@ export const clientReady = isNativeApp()
   ? Promise.race([loadNative().catch(() => {}), new Promise((r) => setTimeout(r, READY_TIMEOUT_MS))])
   : Promise.resolve();
 
-/** Har so'rovga qo'shiladigan header'lar (faqat bor qiymatlar). */
+/** Har sŏrovga qŏşiladigan header'lar (faqat bor qiymatlar). */
 export function clientHeaders() {
   const h = { 'X-Lokma-Client': state.channel, 'X-Lokma-Viewer': viewerId() };
   if (state.appVersion) h['X-Lokma-App-Version'] = state.appVersion;
@@ -61,13 +61,13 @@ export function clientHeaders() {
 
 export const clientInfo = () => ({ ...state });
 
-/** Telegram ichida bo'lsa — kanal qayta aniqlanadi (SDK kech yuklansa) */
+/** Telegram içida bŏlsa — kanal qayta aniqlanadi (SDK keç yuklansa) */
 export function refreshChannel() {
   if (!isNativeApp()) state.channel = detectChannel();
   return state.channel;
 }
 
-/** Shu qurilma uchun do'kon havolasi (App Store / Google Play) */
+/** Şu qurilma uçun dŏkon havolasi (App Store / Google Play) */
 export function storeUrlFor(cfg, ua = typeof navigator !== 'undefined' ? navigator.userAgent : '') {
   const ios = cfg?.ios?.storeUrl || '';
   const android = cfg?.android?.storeUrl || '';

@@ -3,17 +3,17 @@ import { useCallback } from 'react';
 import { api } from '@/api';
 import { isStoreRestaurant } from '@/lib/storeKind';
 
-// Har query TanStack signal'ini API'ga uzatadi — eski so'rovlar bekor qilinadi (AbortController).
+// Har query TanStack signal'ini API'ga uzatadi — eski sŏrovlar bekor qilinadi (AbortController).
 
 export const useBannersQuery = () =>
   useQuery({
     queryKey: ['banners'],
     queryFn: ({ signal }) => api.getBanners({ signal }),
-    staleTime: 10 * 60_000, // bannerlar kam o'zgaradi
+    staleTime: 10 * 60_000, // bannerlar kam ŏzgaradi
   });
 
-// Restoran/taom reklamalari — admin tasdiqlagan, tez-tez o'zgarishi
-// mumkin (yangi tasdiqlanadi/muddati tugaydi), shuning uchun
+// Restoran/taom reklamalari — admin tasdiqlagan, tez-tez ŏzgarişi
+// mumkin (yangi tasdiqlanadi/muddati tugaydi), şuniñ uçun
 // bannerlarga qaraganda qisqaroq staleTime.
 export const useBannerAds = () =>
   useQuery({
@@ -29,9 +29,9 @@ export const useRestaurants = () =>
   });
 
 /*
- * preview — ro'yxat kartasidagi restoran (nomi, rasmi, ish vaqti, yetkazish...). Server javobi
- * kelguncha sahifa shu bilan DARHOL chiziladi (spinner yo'q) va menyu so'rovi kutmasdan
- * boshlanadi. Keshga YOZILMAYDI (placeholder) — to'liq javob kelgach almashadi.
+ * preview — rŏyxat kartasidagi restoran (nomi, rasmi, iş vaqti, yetkazish...). Server javobi
+ * kelgunça sahifa şu bilan DARHOL çiziladi (spinner yŏq) va menyu sŏrovi kutmasdan
+ * boshlanadi. Keşga YOZILMAYDI (placeholder) — tŏliq javob kelgaç almashadi.
  */
 export const useRestaurant = (id, preview = null) =>
   useQuery({
@@ -49,13 +49,13 @@ export const useDishes = (restaurantId) =>
   });
 
 /**
- * Restoranning o'z narxidagi menyu (yetkazish ustamasi va mijoz
- * xizmat haqisiz). Bron oldindan buyurtmasi shuni ishlatadi —
- * mehmon zalda o'tirib yeydi, kuryer kerak emas.
+ * Restoranniñ ŏz narxidagi menyu (yetkazish ustamasi va mijoz
+ * xizmat haqisiz). Bron oldindan buyurtmasi şuni işlatadi —
+ * mehmon zalda ŏtirib yeydi, kuryer kerak emas.
  *
- * DineInConfig (QR/Kiosk zal buyurtmasi)ga bog'liq emas — bron
- * har doim ishlashi kerak, restoran QR/Kiosk funksiyasini
- * yoqmagan bo'lsa ham.
+ * DineInConfig (QR/Kiosk zal buyurtmasi)ga boğliq emas — bron
+ * har doim işlaşi kerak, restoran QR/Kiosk funksiyasini
+ * yoqmagan bŏlsa ham.
  */
 export const usePreOrderMenu = (restaurantId) =>
   useQuery({
@@ -77,30 +77,30 @@ export const useDiscountedDishes = () =>
   });
 
 /*
- * ═══ BOSH SAHIFA QATORLARI — SERVER FILTRLI TASMA ═══
+ * ═══ BOŞ SAHIFA QATORLARI — SERVER FILTRLI TASMA ═══
  *
- * «Super Chegirmalar» va «Tavsiya qilamiz» qatorlari endi
- * /dishes/all?discounted=&category= dan to'g'ridan-to'g'ri
- * olinadi — «Barchasi» sahifasi bilan AYNAN bir manba.
+ * «Super Çegirmalar» va «Tavsiya qilamiz» qatorlari endi
+ * /dishes/all?discounted=&category= dan tŏğridan-tŏğri
+ * olinadi — «Barçasi» sahifasi bilan AYNAN bir manba.
  *
- * AVVALGI MUAMMO: bosh sahifa eng yangi 50 ta taomni olib,
- * kategoriyani mijozda filtrlardi. Tanlangan kategoriyadagi
- * taomlar o'sha 50 talikka tushmasa (yoki restoran yopiq
- * bo'lsa) qatorlar butunlay yo'qolardi — «Barchasi» sahifasida
- * esa o'sha taomlar bemalol ko'rinardi.
+ * AVVALGI MUAMMO: boş sahifa eñ yañi 50 ta taomni olib,
+ * kategoriyani mijozda filtrlardi. Tanlañan kategoriyadagi
+ * taomlar ŏşa 50 talikka tuşmasa (yoki restoran yopiq
+ * bŏlsa) qatorlar butunlay yŏqolardi — «Barçasi» sahifasida
+ * esa ŏşa taomlar bemalol kŏrinardi.
  *
- * Kalit kategoriya bo'yicha — har kategoriya alohida keshlanadi,
- * qaytib tanlanganda darhol chiqadi.
+ * Kalit kategoriya bŏyiça — har kategoriya alohida keşlanadi,
+ * qaytib tanlañanda darhol chiqadi.
  */
 export const HOME_FEED_LIMIT = 50;
 
 /*
- * Sessiya urug'i (butun son). Server adolatli tartibni shu bilan
- * aralashtiradi: oyna fokusidagi qayta so'rov (React Query) BIR XIL
+ * Sessiya uruği (butun son). Server adolatli tartibni şu bilan
+ * aralaştiradi: oyna fokusidagi qayta sŏrov (React Query) BIR XIL
  * tartibni oladi — aks holda mijoz ilovaga qaytgan zahoti ikkala
- * qator ham butunlay boshqacha bo'lib qolardi. Har yangi sessiyada —
- * yangi tartib. Splash va bosh sahifa bir xil urug'ni ishlatadi
- * (oldindan yuklangan kesh qayta ishlatiladi).
+ * qator ham butunlay boşqaça bŏlib qolardi. Har yañi sessiyada —
+ * yañi tartib. Splash va boş sahifa bir xil uruğni işlatadi
+ * (oldindan yuklañan keş qayta işlatiladi).
  */
 let feedSeedCache = null;
 function feedSeed() {
@@ -120,8 +120,8 @@ function feedSeed() {
 }
 
 /*
- * Bosh sahifa tasmasi. `fair` — restoranlar navbatma-navbat (server,
- * controllers/catalog.js). To'liq javob qaytariladi: «Tavsiya qilamiz»
+ * Boş sahifa tasmasi. `fair` — restoranlar navbatma-navbat (server,
+ * controllers/catalog.js). Tŏliq javob qaytariladi: «Tavsiya qilamiz»
  * davomi server nextCursor'i bilan yuklanadi.
  * Qaytaradi: { items, nextCursor, hasMore }
  */
@@ -147,18 +147,18 @@ export const useAllDishes = () =>
   });
 
 /*
- * Katta do'kon menyusi (2000+ mahsulot): bo'limlar ro'yxati alohida yengil so'rov, har bo'lim o'z sahifalari bilan
- * (useInfiniteQuery, kursor). Hammasi bir yo'la YUKLANMAYDI — bo'lim ekranga yaqinlashganda va karuselning oxiriga
- * borilganda keyingi sahifa olinadi.
+ * Katta dŏkon menyusi (2000+ mahsulot): bŏlimlar rŏyxati alohida yeñil sŏrov, har bŏlim ŏz sahifalari bilan
+ * (useInfiniteQuery, kursor). Hammasi bir yŏla YUKLANMAYDI — bŏlim ekraña yaqinlaşganda va karuselniñ oxiriga
+ * borilganda keyiñi sahifa olinadi.
  */
 export const STORE_MENU_PAGE = 24;
-// Indeks bilan birga keladigan bo'limlar soni (ekranga birinchi tushadiganlari)
+// Indeks bilan birga keladigan bŏlimlar soni (ekranga birinçi tuşadiganlari)
 export const STORE_MENU_PREVIEW = 3;
 
 /*
- * Indeks + birinchi bo'limlar BITTA so'rovda (server ?preview). Kelgan sahifalar o'sha
- * bo'limlarning infinite-query keshiga 1-sahifa sifatida yoziladi — bo'lim ekranga
- * chiqqanda alohida so'rov kutilmaydi. Eski server preview bermasa — avvalgidek ishlaydi.
+ * Indeks + birinçi bŏlimlar BITTA sŏrovda (server ?preview). Kelgan sahifalar ŏşa
+ * bŏlimlarniñ infinite-query keşiga 1-sahifa sifatida yoziladi — bŏlim ekraña
+ * çiqqanda alohida sŏrov kutilmaydi. Eski server preview bermasa — avvalgidek ishlaydi.
  */
 export function storeMenuIndexQuery(qc, restaurantId) {
   return {
@@ -169,7 +169,7 @@ export function storeMenuIndexQuery(qc, restaurantId) {
       if (preview && typeof preview === 'object' && (res.previewLimit ?? STORE_MENU_PAGE) === STORE_MENU_PAGE) {
         for (const [section, page] of Object.entries(preview)) {
           const key = ['store-menu', restaurantId, 'items', section];
-          // Bo'limda allaqachon (ko'proq) sahifa bo'lsa — tegilmaydi
+          // Bŏlimda allaqaçon (kŏproq) sahifa bŏlsa — tegilmaydi
           if (page && Array.isArray(page.items) && !qc.getQueryData(key)) {
             qc.setQueryData(key, { pages: [page], pageParams: [''] });
           }
@@ -204,10 +204,10 @@ export const useStoreMenuSection = (restaurantId, section, enabled) =>
   });
 
 // Prefetch — restoran kartasiga tegilганда menyuни oldindan yuklaydi (tezkorlik).
-// Do'kon bo'lsa to'liq ro'yxat EMAS, faqat bo'limlar ro'yxati olinadi (minglab mahsulot oldindan yuklanmasin).
+// Dŏkon bŏlsa tŏliq rŏyxat EMAS, faqat bŏlimlar rŏyxati olinadi (minglab mahsulot oldindan yuklanmasin).
 /*
- * hint — kartadagi restoran (do'konmi yoki yo'qmi ma'lum). Berilsa, restoran va menyu
- * PARALLEL so'raladi (ilgari: avval restoran, kelgach menyu — ikki marta kutish).
+ * hint — kartadagi restoran (dŏkonmi yoki yŏqmi ma'lum). Berilsa, restoran va menyu
+ * PARALLEL sŏraladi (ilgari: avval restoran, kelgaç menyu — ikki marta kutiş).
  */
 export function usePrefetchRestaurant() {
   const qc = useQueryClient();
@@ -231,9 +231,9 @@ export function usePrefetchRestaurant() {
 /* ═══ LOKMA MARKET ═══ */
 
 /*
- * Bo'lim ruxsatlari (Market / To'yxonalar tugmalari). Xato bo'lsa — hammasi
- * yopiq (tugma chiqmaydi): server eski bo'lsa ham bosh sahifa buziлmaydi.
- * Kirish (token) o'zgarsa qayta so'raladi — kalitda token borligi.
+ * Bŏlim ruxsatlari (Market / Tŏyxonalar tugmalari). Xato bŏlsa — hammasi
+ * yopiq (tugma çiqmaydi): server eski bŏlsa ham boş sahifa buziлmaydi.
+ * Kiriş (token) ŏzgarsa qayta sŏraladi — kalitda token borligi.
  */
 export const useFeatures = (authStatus) =>
   useQuery({
@@ -248,7 +248,7 @@ export const useMarketCategories = (enabled = true) =>
   useQuery({
     queryKey: ['market', 'categories'],
     queryFn: ({ signal }) => api.getMarketCategories({ signal }),
-    // Admin faol/nofaol qilgan kategoriya tez ko'rinsin (server ham 60 soniya keshlaydi)
+    // Admin faol/nofaol qilgan kategoriya tez kŏrinsin (server ham 60 soniya keşlaydi)
     staleTime: 60_000,
     enabled,
   });

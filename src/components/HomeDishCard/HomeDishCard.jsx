@@ -12,19 +12,19 @@ import { isDishOffToday } from '@/hooks/useOpenStatus';
 import './HomeDishCard.css';
 
 /*
- * Bosh sahifadagi «Super Chegirmalar» va «Tavsiya qilamiz» kartasi.
+ * Boş sahifadagi «Super Çegirmalar» va «Tavsiya qilamiz» kartasi.
  *
- *   variant="discount"  — qizil «−N%» belgisi, qizil narx + chizilgan eski narx
+ *   variant="discount"  — qizil «−N%» belgisi, qizil narx + çizilgan eski narx
  *   variant="recommend" — oltin «Tavsiya» (toj) belgisi, oddiy narx
  *
- * Ma'lumot mantig'i O'ZGARMAGAN: chegirma faqat lib/discount.js dagi
- * yagona qoida (oldPrice > price) bo'yicha; foiz haqiqiy narxlardan hisoblanadi.
- * Boshqa sahifalardagi DishGridCard'ga tegilmagan.
+ * Ma'lumot mantiği ŎZGARMAGAN: çegirma faqat lib/discount.js dagi
+ * yagona qoida (oldPrice > price) bŏyiça; foiz haqiqiy narxlardan hisoblanadi.
+ * Boşqa sahifalardagi DishGridCard'ga tegilmagan.
  *
  * Bosilganda — avvalgidek DishModal (onClick). «+» va ♥ kartani ochmaydi.
- * «+» : taomda variant/qo'shimchalar bo'lsa yoki restoran yopiq bo'lsa —
- * DishModal ochiladi (u tanlov va «yopiq» ogohlantirishini o'zi ko'rsatadi);
- * aks holda DishScrollCard'dagi tezkor qo'shish bilan bir xil addItem(dish, 1, []).
+ * «+» : taomda variant/qŏshimchalar bŏlsa yoki restoran yopiq bŏlsa —
+ * DishModal oçiladi (u tanlov va «yopiq» ogohlantirişini ŏzi kŏrsatadi);
+ * aks holda DishScrollCard'dagi tezkor qŏşiş bilan bir xil addItem(dish, 1, []).
  */
 
 function CrownIcon({ size = 12 }) {
@@ -44,7 +44,7 @@ function CardImage({ dish }) {
   const hasReal = typeof raw === 'string' && raw.startsWith('http') && !failed;
 
   if (!hasReal) {
-    // Rasm yo'q / yuklanmadi — mavjud zaxira ko'rinish (NoImage yoki gradient)
+    // Rasm yŏq / yuklanmadi — mavjud zaxira kŏriniş (NoImage yoki gradient)
     return <div className="hdc__img-fallback"><DishPhoto dish={{ ...dish, imageUrl: null, images: null }} fill height="100%" radius={0} iconSize={34} /></div>;
   }
   return (
@@ -69,7 +69,7 @@ export const HomeDishCard = memo(function HomeDishCard({ dish, onClick, closed =
   const toggleFavorite = useUser((st) => st.toggleFavorite);
 
   const unit = unitSuffix(dish.unit, lang);
-  // Chegirma belgisi/eski narx FAQAT «Super Chegirmalar» kartasida va faqat haqiqiy chegirmada
+  // Çegirma belgisi/eski narx FAQAT «Super Çegirmalar» kartasida va faqat haqiqiy çegirmada
   const hasDiscount = variant === 'discount' && isDiscountedDish(dish);
   const hasOptions = (dish.optionGroups?.length ?? 0) > 0;
 

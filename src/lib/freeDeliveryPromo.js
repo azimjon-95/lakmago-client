@@ -1,25 +1,25 @@
 import { deliveryTerms } from '@/lib/deliveryInfo';
 
 /*
- * "Bepul yetkazishgacha ..." paneli (Savatga o'tish tugmasi tepasida) uchun hisob.
+ * "Bepul yetkazişgaça ..." paneli (Savatga ŏtiş tugmasi tepasida) uçun hisob.
  *
- * AVVAL panel hamma restoran uchun QATTIQ KODLANGAN 100 000 so'mga qarab ishlardi: chegarasi
- * yo'q restoranda ham "Bepul yetkazish qo'lga kiritildi!" chiqardi. Endi har restoranning O'Z
- * chegarasi (admin: "Bepul yetkazish chegarasi") ishlatiladi:
- *   • 0 / belgilanmagan  → panel umuman KO'RINMAYDI (null) — standart holat;
- *   • chegara bor        → shu summaga qarab: qancha qoldi yoki "qo'lga kiritildi".
+ * AVVAL panel hamma restoran uçun QATTIQ KODLAÑAN 100 000 sŏmga qarab işlardi: çegarasi
+ * yŏq restoranda ham "Bepul yetkaziş qŏlga kiritildi!" chiqardi. Endi har restoranniñ ŎZ
+ * çegarasi (admin: "Bepul yetkaziş çegarasi") işlatiladi:
+ *   • 0 / belgilanmagan  → panel umuman KŎRINMAYDI (null) — standart holat;
+ *   • çegara bor        → şu summaga qarab: qança qoldi yoki "qŏlga kiritildi".
  *
  * Qoida savat sahifasi/serverdagi bilan bir xil (lib/deliveryInfo.js deliveryTerms):
- *   • yetkazish o'chirilgan restoranda chegara yo'q;
- *   • oddiy narxda chegara faqat yetkazish PULLIK bo'lsa mantiqli (bepul bo'lsa — yo'q);
- *   • kilometrli rejimda chegara har doim amal qiladi.
+ *   • yetkaziş ŏçirilgan restoranda çegara yŏq;
+ *   • oddiy narxda çegara faqat yetkaziş PULLIK bŏlsa mantiqli (bepul bŏlsa — yŏq);
+ *   • kilometrli rejimda çegara har doim amal qiladi.
  *
- * Bir nechta restoran: faqat chegarasi bor restoranlar hisobga olinadi; hali yetmaganlari
- * orasidan ENG YAQINI ko'rsatiladi (savatdagi gapToFree bilan bir xil); hammasi yetgan bo'lsa —
- * "qo'lga kiritildi".
+ * Bir neçta restoran: faqat çegarasi bor restoranlar hisobga olinadi; hali yetmaganlari
+ * orasidan EÑ YAQINI kŏrsatiladi (savatdagi gapToFree bilan bir xil); hammasi yetgan bŏlsa —
+ * "qŏlga kiritildi".
  *
  * @param groups  restaurantGroups(): [{ restaurant, subtotal, items }]
- * @param fresh   { [restaurantId]: jonli restoran } — savatdagi nusxadan USTUN (u eskirgan bo'lishi mumkin)
+ * @param fresh   { [restaurantId]: jonli restoran } — savatdagi nusxadan USTUN (u eskirgan bŏlişi mumkin)
  * @returns {null | { reached: boolean, remaining: number, progress: number, name: string|null }}
  */
 export function freeDeliveryPromo(groups, fresh = {}) {
@@ -42,7 +42,7 @@ export function freeDeliveryPromo(groups, fresh = {}) {
     reached: false,
     remaining: nearest.threshold - nearest.sub,
     progress: Math.max(0, Math.min(100, (nearest.sub / nearest.threshold) * 100)),
-    // Bir nechta restoran bo'lsa qaysi biriga tegishli ekani aytiladi
+    // Bir neçta restoran bŏlsa qaysi biriga tegişli ekani aytiladi
     name: list.length > 1 ? nearest.name : null,
   };
 }

@@ -1,13 +1,13 @@
 import { useEffect } from 'react';
 import { lockScroll, unlockScroll } from '@/lib/scrollLock';
 /**
- * Modal ochilganda orqa fon scroll bo'lmasligi uchun.
+ * Modal oçilganda orqa fon scroll bŏlmasligi uchun.
  *
  * iOS Safari'da `overflow: hidden` yetarli emas — sahifa baribir
- * suriladi. Shuning uchun `position: fixed` bilan joyini qotiramiz
- * va yopilganda o'sha joyga qaytaramiz.
+ * suriladi. Şuniñ uçun `position: fixed` bilan joyini qotiramiz
+ * va yopilganda ŏşa joyga qaytaramiz.
  *
- * Bir nechta modal birga ochilsa ham xavfsiz: hisoblagich
+ * Bir neçta modal birga oçilsa ham xavfsiz: hisoblagiç
  * (src/lib/scrollLock.js) faqat oxirgi unlock'da stilni tiklaydi.
  * Aks holda overflow: hidden qolib, sahifa scroll qotib qolardi.
  */

@@ -15,18 +15,18 @@ import './Orders.css';
 const FLOW = ['pending', 'accepted', 'preparing', 'ready', 'delivering', 'delivered'];
 
 const STATUS = {
-  awaiting_payment: { label: "To'lov kutilmoqda", icon: 'card', color: 'var(--info)' },
+  awaiting_payment: { label: "Tŏlov kutilmoqda", icon: 'card', color: 'var(--info)' },
   pending: { label: 'Tasdiq kutilmoqda', icon: 'clock', color: 'var(--info)' },
   accepted: { label: 'Qabul qilindi', icon: 'check', color: 'var(--success)' },
   preparing: { label: 'Tayyorlanmoqda', icon: 'flame', color: 'var(--brand)' },
   ready: { label: 'Tayyor', icon: 'bag', color: 'var(--success)' },
-  delivering: { label: "Yo'lda", icon: 'scooter', color: 'var(--brand)' },
+  delivering: { label: "Yŏlda", icon: 'scooter', color: 'var(--brand)' },
   delivered: { label: 'Yetkazildi', icon: 'check', color: 'var(--success)' },
   cancelled: { label: 'Bekor qilindi', icon: 'x', color: 'var(--danger)' },
 };
 
 // Faol = hali yetkazilmagan va bekor qilinmagan.
-// 'awaiting_payment' bu yerga UMUMAN kirmaydi — u ro'yxatga
+// 'awaiting_payment' bu yerga UMUMAN kirmaydi — u rŏyxatga
 // tushishdan oldin butunlay filtrlanadi (pastda, `visible`).
 const isActive = (s) => !['delivered', 'cancelled'].includes(s);
 
@@ -42,8 +42,8 @@ function fmtDate(d) {
 }
 
 /*
- * Oxirgi ro'yxat XOTIRADA (foydalanuvchi bo'yicha): menyudan qaytib kirilganda «Yuklanmoqda...» bo'sh ekrani o'rniga
- * ro'yxat DARHOL ko'rinadi (Telegram kabi), yangisi fonda olinadi. Diskka yozilmaydi; boshqa akkauntga ko'rinmaydi.
+ * Oxirgi rŏyxat XOTIRADA (foydalanuvchi bŏyiça): menyudan qaytib kirilganda «Yuklanmoqda...» bŏş ekrani ŏrniga
+ * rŏyxat DARHOL kŏrinadi (Telegram kabi), yañisi fonda olinadi. Diskka yozilmaydi; boşqa akkauntga kŏrinmaydi.
  */
 let ordersCache = { uid: null, list: null };
 
@@ -75,14 +75,14 @@ export function OrdersPage() {
   useEffect(() => { load(); }, [load]);
 
   /*
-   * ═══ JONLI YANGILANISH ═══
+   * ═══ JONLI YAÑILANIŞ ═══
    *
-   * Restoran buyurtmani qabul qilsa yoki holat o'zgarsa, ro'yxat
-   * o'zi yangilanadi va telefon yengil tebranadi — mijoz ekranga
-   * qaramayotgan bo'lishi mumkin.
+   * Restoran buyurtmani qabul qilsa yoki holat ŏzgarsa, rŏyxat
+   * ŏzi yañilanadi va telefon yeñil tebranadi — mijoz ekraña
+   * qaramayotgan bŏlişi mumkin.
    *
-   * Tebranish faqat HAQIQIY o'zgarishda bo'ladi: bir xil holat
-   * qayta kelsa (masalan qayta ulanishda) jim o'tadi.
+   * Tebraniş faqat HAQIQIY ŏzgarişda bŏladi: bir xil holat
+   * qayta kelsa (masalan qayta ulanişda) jim ŏtadi.
    */
   const lastStatus = useRef({});
 
@@ -107,30 +107,30 @@ export function OrdersPage() {
   /*
    * ═══ BU SAHIFA — FAQAT KUZATUV ═══
    *
-   * Buyurtmalar bo'limi endi sof TARIX/HOLAT ekrani: bekor
-   * qilish, o'chirish va to'lovni davom ettirish tugmalari
-   * YO'Q. Bu qaror ataylab:
+   * Buyurtmalar bŏlimi endi sof TARIX/HOLAT ekrani: bekor
+   * qiliş, ŏçiriş va tŏlovni davom ettiriş tugmalari
+   * YŎQ. Bu qaror ataylab:
    *
-   *   - To'lov FAQAT Savat sahifasida boshlanadi. Bu yerda
-   *     "to'lovni davom ettirish" tugmasi bo'lishi ikki xil
-   *     to'lov yo'lini yaratardi va aynan shu tugma orqali
-   *     noto'g'ri provayder (Payme) chaqirilib, "payme hali
-   *     ulanmagan" xatosi chiqardi — bu yerda umuman yo'q edi.
+   *   - Tŏlov FAQAT Savat sahifasida boshlanadi. Bu yerda
+   *     "tŏlovni davom ettiriş" tugmasi bŏlişi ikki xil
+   *     tŏlov yŏlini yaratardi va aynan şu tugma orqali
+   *     notŏğri provayder (Payme) çaqirilib, "payme hali
+   *     ulanmagan" xatosi çiqardi — bu yerda umuman yŏq edi.
    *
-   *   - Karta bilan to'lanadigan buyurtma pul YECHILMAGUNCHA
-   *     bu ro'yxatda UMUMAN ko'rinmaydi. `awaiting_payment`
-   *     holati aynan shuni bildiradi: karta tanlangan, lekin
-   *     pul hali yechilmagan. Bunday buyurtma restoranga ham
-   *     ko'rinmaydi (server: restaurantPanel.js). Pul yechilgach
-   *     server holatni 'pending' ga o'tkazadi va shu payt
-   *     buyurtma HAM shu yerda, HAM restoranda paydo bo'ladi —
-   *     ikkalasi bir vaqtda, bitta haqiqat manbaidan (to'lov
+   *   - Karta bilan tŏlanadigan buyurtma pul YEÇILMAGUNÇA
+   *     bu rŏyxatda UMUMAN kŏrinmaydi. `awaiting_payment`
+   *     holati aynan şuni bildiradi: karta tanlañan, lekin
+   *     pul hali yechilmagan. Bunday buyurtma restoraña ham
+   *     kŏrinmaydi (server: restaurantPanel.js). Pul yeçilgaç
+   *     server holatni 'pendinğ ga ŏtkazadi va şu payt
+   *     buyurtma HAM şu yerda, HAM restoranda paydo bŏladi —
+   *     ikkalasi bir vaqtda, bitta haqiqat manbaidan (tŏlov
    *     webhook'i).
    *
-   *   - Naqd buyurtma bu filtrga umuman tushmaydi: u
-   *     yaratilgandayoq 'pending' bilan boshlanadi (server:
-   *     misc.js), ya'ni darhol ko'rinadi va darhol restoranga
-   *     boradi — kartaga xos kutish bosqichi yo'q.
+   *   - Naqd buyurtma bu filtrga umuman tuşmaydi: u
+   *     yaratilgandayoq 'pendinğ bilan boşlanadi (server:
+   *     misc.js), ya'ni darhol kŏrinadi va darhol restoraña
+   *     boradi — kartaga xos kutiş bosqiçi yŏq.
    */
   const visible = orders.filter((o) => o.status !== 'awaiting_payment');
   const active = visible.filter((o) => isActive(o.status));
@@ -184,7 +184,7 @@ export function OrdersPage() {
                 key={o._id}
                 order={o}
                 open={false}
-                // Faol buyurtma bosilsa — shu buyurtmaning kuzatuv sahifasi (xarita, kuryer, vaqt)
+                // Faol buyurtma bosilsa — şu buyurtmaniñ kuzatuv sahifasi (xarita, kuryer, vaqt)
                 onToggle={() => navigate(`/order/track/${o._id}`)}
                 highlight
               />
@@ -216,18 +216,18 @@ export function OrdersPage() {
   );
 }
 
-// Bitta buyurtma kartasi — bosilsa tafsilot ochiladi
+// Bitta buyurtma kartasi — bosilsa tafsilot oçiladi
 function OrderCard({ order: o, open, onToggle, onRepeat, highlight }) {
   /*
    * XATO TUZATILDI: bu komponent `t('dishes')` kabi tarjimalarni
-   * ishlatardi, lekin `t` ni hech qayerdan olmasdi. U faqat karta
-   * OCHILGANDA (narxlar tafsiloti) render bo'lgani uchun xato
-   * darhol emas, mijoz buyurtma ustiga bosganda chiqardi:
+   * işlatardi, lekin `t` ni heç qayerdan olmasdi. U faqat karta
+   * OÇILGANDA (narxlar tafsiloti) render bŏlgani uçun xato
+   * darhol emas, mijoz buyurtma ustiga bosganda çiqardi:
    * "ReferenceError: Can't find variable: t" — butun sahifa qulardi.
    *
-   * `t` ni prop qilib uzatish ham mumkin edi, lekin hook to'g'ridan
-   * ishlatilgani ma'qul: chaqiruvchi joylarda unutib qoldirish
-   * xavfi yo'qoladi.
+   * `t` ni prop qilib uzatiş ham mumkin edi, lekin hook tŏğridan
+   * işlatilgani ma'qul: çaqiruvçi joylarda unutib qoldiriş
+   * xavfi yŏqoladi.
    */
   const t = useT();
   const st = STATUS[o.status] || STATUS.pending;
@@ -254,7 +254,7 @@ function OrderCard({ order: o, open, onToggle, onRepeat, highlight }) {
         </div>
       </button>
 
-      {/* Bosqich chizig'i — faqat faol buyurtmada */}
+      {/* Bosqiç çiziği — faqat faol buyurtmada */}
       {highlight && stepIndex >= 0 && (
         <div className="ord-steps">
           {FLOW.slice(0, 5).map((s, i) => (
@@ -277,7 +277,7 @@ function OrderCard({ order: o, open, onToggle, onRepeat, highlight }) {
                 <span className="ord-item__price">{formatSom(it.unitPrice * it.quantity)}</span>
               </div>
             ))}
-            {/* LokmaGo sovg'a-bonusi: mijozga bepul */}
+            {/* LokmaGo sovğa-bonusi: mijozga bepul */}
             <GiftLines items={o.bonusItems} className="ord-gift" />
           </div>
 
@@ -312,17 +312,17 @@ function OrderCard({ order: o, open, onToggle, onRepeat, highlight }) {
           )}
           {o.fulfillment === 'pickup' && (
             <div className="ord-card__addr">
-              <Icon name="bag" size={14} color="var(--muted)" /> O'zim olib ketaman
+              <Icon name="bag" size={14} color="var(--muted)" /> Ŏzim olib ketaman
             </div>
           )}
 
           {/*
-            Bekor qilish va to'lov tugmalari ATAYLAB YO'Q.
-            Sabab yuqorida, sahifa boshidagi izohda ("BU SAHIFA
-            — FAQAT KUZATUV"). Bekor qilish kerak bo'lsa mijoz
-            restoran/qo'llab-quvvatlash bilan bog'lanadi —
-            buyurtma allaqachon oshxonaga ketgan bo'lishi
-            mumkin va bir tugma bosish bilan bekor qilinishi
+            Bekor qiliş va tŏlov tugmalari ATAYLAB YŎQ.
+            Sabab yuqorida, sahifa boşidagi izohda ("BU SAHIFA
+            — FAQAT KUZATUV"). Bekor qiliş kerak bŏlsa mijoz
+            restoran/qŏllab-quvvatlash bilan boğlanadi —
+            buyurtma allaqaçon oşxonaga ketgan bŏlişi
+            mumkin va bir tugma bosiş bilan bekor qilinişi
             xavfli.
           */}
 

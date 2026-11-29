@@ -6,12 +6,12 @@ import { Capacitor } from '@capacitor/core';
 const isIosNativeApp = () => { try { return Capacitor.getPlatform() === 'ios' && Capacitor.isNativePlatform(); } catch { return false; } };
 
 /**
- * Order/booking submit vaqtida "kanal obunasi kerakmi" tekshiruvini
- * va kerak bo'lsa SubscriptionGateModal'ni boshqaradigan hook.
+ * Order/booking submit vaqtida "kanal obunasi kerakmi" tekşiruvini
+ * va kerak bŏlsa SubscriptionGateModal'ni boşqaradigan hook.
  *
- * MUHIM: bu hook /referral/subscription orqali tekshiradi — bu
- * endpoint AUTH TALAB QILADI. Shuning uchun chaqiruvchi (CartPage/
- * ReservationPage) buni ensureAuth()DAN KEYIN chaqirishi kerak:
+ * MUHIM: bu hook /referral/subscription orqali tekşiradi — bu
+ * endpoint AUTH TALAB QILADI. Şuniñ uçun çaqiruvçi (CartPage/
+ * ReservationPage) buni ensureAuth()DAN KEYIN çaqirişi kerak:
  *
  *   const authed = await ensureAuth();
  *   if (!authed) return;
@@ -28,21 +28,21 @@ export function useRequireSubscription() {
 
   const ensureSubscription = useCallback(() => {
     /*
-     * iOS ilovasida (App Store) Telegram kanaliga obuna TALAB QILINMAYDI: Apple orqali kirgan mijozning Telegram'i yo'q,
-     * Telegram orqali kirganlarni ham kanalga majburlash ilova ichida kerak emas — buyurtma to'xtamaydi.
-     * Veb/Telegram Mini App/Android'da xulq o'zgarmagan.
+     * iOS ilovasida (App Store) Telegram kanaliga obuna TALAB QILINMAYDI: Apple orqali kirgan mijozniñ Telegram'i yŏq,
+     * Telegram orqali kirganlarni ham kanalga majburlaş ilova içida kerak emas — buyurtma tŏxtamaydi.
+     * Veb/Telegram Mini App/Android'da xulq ŏzgarmagan.
      */
     if (isIosNativeApp()) return Promise.resolve(true);
     if (sharedPromiseRef.current) return sharedPromiseRef.current;
 
     /*
-     * Modal o'zi ochilgandan keyin api.getSubscription()ni
-     * tekshiradi — agar obuna talab qilinmasa yoki allaqachon
-     * obuna bo'lsa, modal HECH NARSA ko'rsatmasdan darhol
-     * onSuccess() chaqiradi (SubscriptionGateModal.jsx'dagi
-     * useEffect). Shuning uchun bu yerda oldindan tekshirish
-     * shart emas — har doim "so'raymiz", ko'pchilik holatda
-     * (obuna kerak bo'lmasa) modal ko'zga ko'rinmaydi ham.
+     * Modal ŏzi oçilgandan keyin api.getSubscription()ni
+     * tekşiradi — agar obuna talab qilinmasa yoki allaqaçon
+     * obuna bŏlsa, modal HEÇ NARSA kŏrsatmasdan darhol
+     * onSuccess() çaqiradi (SubscriptionGateModal.jsx'dagi
+     * useEffect). Şuniñ uçun bu yerda oldindan tekşiriş
+     * şart emas — har doim "sŏraymiz", kŏpçilik holatda
+     * (obuna kerak bŏlmasa) modal kŏzga kŏrinmaydi ham.
      */
     const promise = new Promise((resolve) => {
       resolverRef.current = resolve;

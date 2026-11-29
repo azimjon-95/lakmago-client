@@ -6,19 +6,19 @@ import { locationPermissionState } from './locationPermission';
 import { collectFix, recentFix, rememberFix, FIX } from './fixCollector.js';
 
 /*
- * ═══ MANZIL UCHUN TEZ JOYLASHUV (Web / Telegram / iOS / Android) ═══
+ * ═══ MANZIL UÇUN TEZ JOYLAŞUV (Web / Telegram / iOS / Android) ═══
  *
- *   quickPosition()  — «Joylashuvni avtomatik aniqlash», xaritadagi «Mening joyim», Market.
- *                      1) Oxirgi 45 s ichidagi aniq (≤ 80 m) nuqta bo'lsa — DARHOL (masalan tuman aniqlash hozirgina oldi).
- *                      2) Oldindan isitilgan (warmPosition) so'rov ketayotgan bo'lsa — o'shani kutadi (ikkinchi marta emas).
+ *   quickPosition()  — «Joylaşuvni avtomatik aniqlaş», xaritadagi «Meniñ joyim», Market.
+ *                      1) Oxirgi 45 s içidagi aniq (≤ 80 m) nuqta bŏlsa — DARHOL (masalan tuman aniqlaş hozirgina oldi).
+ *                      2) Oldindan isitilgan (warmPosition) sŏrov ketayotgan bŏlsa — ŏşani kutadi (ikkinchi marta emas).
  *                      3) Aks holda: aniq GPS + tarmoq (Wi-Fi/uyali) PARALLEL (lib/fixCollector.js qoidalari).
- *   warmPosition()   — manzil oynasi ochilishi bilan: ruxsat ALLAQACHON berilgan bo'lsa (oyna ko'rsatilmaydi) joyni
- *                      fonda olishni boshlaydi. Mijoz tugmani bosguncha joy ko'pincha tayyor bo'ladi.
- *                      Ruxsat berilmagan bo'lsa — HECH NARSA qilmaydi (guest-first: so'rov faqat tugma bosilganda).
- *   lastKnownFix()   — xaritani darhol ochish uchun boshlang'ich nuqta (oxirgi 10 daqiqa, aniqligidan qat'i nazar).
+ *   warmPosition()   — manzil oynasi oçilişi bilan: ruxsat ALLAQAÇON berilgan bŏlsa (oyna kŏrsatilmaydi) joyni
+ *                      fonda olişni boshlaydi. Mijoz tugmani bosgunça joy kŏpinça tayyor bŏladi.
+ *                      Ruxsat berilmagan bŏlsa — HEÇ NARSA qilmaydi (guest-first: sŏrov faqat tugma bosilganda).
+ *   lastKnownFix()   — xaritani darhol oçiş uçun boşlanğiç nuqta (oxirgi 10 daqiqa, aniqligidan qat'i nazar).
  *
- * Natija: { lat, lng, accuracy }. Aniqlik > 80 m (bino ichi, tarmoq bo'yicha) bo'lsa — chaqiruvchi mijozni XARITAGA
- * yuboradi (igna o'sha joyda, mijoz uyiga suradi). Xato: LocationError code 'denied' | 'timeout' | 'unavailable' | 'unsupported'.
+ * Natija: { lat, lng, accuracy }. Aniqlik > 80 m (bino içi, tarmoq bŏyiça) bŏlsa — çaqiruvçi mijozni XARITAGA
+ * yuboradi (igna ŏşa joyda, mijoz uyiga suradi). Xato: LocationError code 'denied' | 'timeout' | 'unavailable' | 'unsupported'.
  * Koordinatalar log qilinmaydi va diskka yozilmaydi.
  */
 const RECENT_PRECISE_MS = 45_000;
@@ -82,7 +82,7 @@ async function ensureNativePermission() {
     p = await Geolocation.checkPermissions();
     if (p.location !== 'granted' && p.coarseLocation !== 'granted') p = await Geolocation.requestPermissions();
   } catch (e) {
-    // Qurilmada joylashuv xizmati (GPS) o'chiq bo'lsa ham shu yerga tushadi
+    // Qurilmada joylaşuv xizmati (GPS) ŏçiq bŏlsa ham şu yerga tuşadi
     throw new LocationError(/disabled|not enabled|services/i.test(String(e?.message || e)) ? 'unavailable' : 'denied', 'permission');
   }
   if (p.location !== 'granted' && p.coarseLocation !== 'granted') throw new LocationError('denied', 'denied');
@@ -101,7 +101,7 @@ async function acquire({ signal } = {}) {
     const lm = getTelegram()?.LocationManager;
     if (lm) {
       if (lm.isInited && lm.isAccessGranted) {
-        // Ruxsat bor — Telegram ham boshqa manbalar bilan PARALLEL (navbat kutmaydi)
+        // Ruxsat bor — Telegram ham boşqa manbalar bilan PARALLEL (navbat kutmaydi)
         const tg = (onFix, onErr) => {
           let off = false;
           telegramPosition().then(({ pos, denied }) => {
@@ -112,7 +112,7 @@ async function acquire({ signal } = {}) {
         };
         return await collectFix([tg, ...webSources()], { signal });
       }
-      // Hali so'ralmagan: Telegram o'z oynasini ko'rsatadi — ikkita oyna chiqmasin, avval faqat Telegram
+      // Hali sŏralmagan: Telegram ŏz oynasini kŏrsatadi — ikkita oyna çiqmasin, avval faqat Telegram
       const { pos, denied } = await telegramPosition();
       if (pos && Number.isFinite(pos.accuracy) && pos.accuracy <= FIX.PRECISE_M) return pos;
       try {

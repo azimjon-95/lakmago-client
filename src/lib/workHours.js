@@ -1,17 +1,17 @@
 /**
- * Restoran ish vaqti.
+ * Restoran iş vaqti.
  *
- * openTime/closeTime "HH:MM" ko'rinishida saqlanadi — bu doim
- * O'ZBEKISTON (Toshkent) mahalliy vaqti. Shuning uchun "hozir
- * necha soat" ni ham DOIM Toshkent vaqtida hisoblash kerak —
- * foydalanuvchining o'z qurilmasi qaysi mamlakatda/vaqt
- * mintaqasida bo'lishidan qat'i nazar (lib/tashkentTime.js).
- * Yarim tundan oshadigan vaqt ham to'g'ri hisoblanadi
+ * openTime/closeTime "HH:MM" kŏrinişida saqlanadi — bu doim
+ * ŎZBEKISTON (Toshkent) mahalliy vaqti. Şuniñ uçun "hozir
+ * neça soat" ni ham DOIM Toşkent vaqtida hisoblaş kerak —
+ * foydalanuvçiniñ ŏz qurilmasi qaysi mamlakatda/vaqt
+ * mintaqasida bŏlişidan qat'i nazar (lib/tashkentTime.js).
+ * Yarim tundan oşadigan vaqt ham tŏğri hisoblanadi
  * (masalan 10:00–02:00).
  */
 import { tashkentMinutesOfDay } from './tashkentTime';
 
-/** "HH:MM" → daqiqalarda. Noto'g'ri bo'lsa null. */
+/** "HH:MM" → daqiqalarda. Notŏğri bŏlsa null. */
 function toMinutes(hhmm) {
   if (typeof hhmm !== 'string') return null;
   const m = hhmm.trim().match(/^(\d{1,2}):(\d{2})$/);
@@ -22,17 +22,17 @@ function toMinutes(hhmm) {
   return h * 60 + min;
 }
 
-/* ═══ ISH KUNLARI (workingDays) ═══
- * Server bilan bir xil kalitlar: 'mon'..'sun'. Bo'sh / yo'q — HAR KUNI
- * ishlaydi (restoran panelidagi "Tanlanmasa har kuni ishlaydi").
- * Hafta kuni ham DOIM Toshkent bo'yicha (qurilma vaqtidan mustaqil).
+/* ═══ IŞ KUNLARI (workingDays) ═══
+ * Server bilan bir xil kalitlar: 'mon'..'sun'. Bŏş / yŏq — HAR KUNI
+ * işlaydi (restoran panelidagi "Tanlanmasa har kuni işlaydi").
+ * Hafta kuni ham DOIM Toşkent bŏyiça (qurilma vaqtidan mustaqil).
  */
 const DAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 const WEEK_ORDER = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
-const DAY_SHORT = { mon: 'Du', tue: 'Se', wed: 'Ch', thu: 'Pa', fri: 'Ju', sat: 'Sh', sun: 'Ya' };
+const DAY_SHORT = { mon: 'Du', tue: 'Se', wed: 'Ç', thu: 'Pa', fri: 'Ju', sat: 'Ş', sun: 'Ya' };
 const DAY_FULL = {
-  mon: 'Dushanba', tue: 'Seshanba', wed: 'Chorshanba', thu: 'Payshanba',
-  fri: 'Juma', sat: 'Shanba', sun: 'Yakshanba',
+  mon: 'Duşanba', tue: 'Seşanba', wed: 'Çorşanba', thu: 'Payşanba',
+  fri: 'Juma', sat: 'Şanba', sun: 'Yakşanba',
 };
 
 const weekdayFmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tashkent', weekday: 'short' });
@@ -43,7 +43,7 @@ export function tashkentDayKey(now = new Date()) {
   return DAY_KEYS.includes(k) ? k : DAY_KEYS[now.getDay()];
 }
 
-/** Restoranning ish kunlari (to'g'ri kalitlar). Cheklov yo'q bo'lsa null. */
+/** Restoranniñ iş kunlari (tŏğri kalitlar). Çeklov yŏq bŏlsa null. */
 export function workingDaysOf(r) {
   const raw = r?.workingDays ?? r?.restaurantWorkingDays;
   if (!Array.isArray(raw)) return null;
@@ -86,8 +86,8 @@ export function offDaysLabel(r) {
 
 /**
  * Restoran hozir ochiqmi.
- * Ish vaqti ko'rsatilmagan bo'lsa — vaqt bo'yicha cheklov yo'q.
- * Ish kunlari belgilangan bo'lsa — dam olish kunida YOPIQ
+ * Iş vaqti kŏrsatilmagan bŏlsa — vaqt bŏyiça çeklov yŏq.
+ * Iş kunlari belgilañan bŏlsa — dam oliş kunida YOPIQ
  * (server: services/restaurantTime.js isRestaurantOpen bilan bir xil).
  */
 export function isOpenNow(restaurant, now = new Date()) {
@@ -107,9 +107,9 @@ export function isOpenNow(restaurant, now = new Date()) {
     }
   }
 
-  // Vaqt belgilanmagan — cheklov yo'q
+  // Vaqt belgilanmagan — çeklov yŏq
   if (open === null || close === null) return true;
-  // Bir xil bo'lsa 24 soat ishlaydi
+  // Bir xil bŏlsa 24 soat işlaydi
   if (open === close) return true;
 
   // Odatiy holat: 09:00–23:00
@@ -119,7 +119,7 @@ export function isOpenNow(restaurant, now = new Date()) {
   return cur >= open || cur < close;
 }
 
-/** Ish vaqti matni: "09:00 – 23:00". Yo'q bo'lsa null. */
+/** Iş vaqti matni: "09:00 – 23:00". Yŏq bŏlsa null. */
 export function workHoursLabel(restaurant) {
   const open = toMinutes(restaurant?.openTime);
   const close = toMinutes(restaurant?.closeTime);
@@ -129,9 +129,9 @@ export function workHoursLabel(restaurant) {
 }
 
 /**
- * Yopiq bo'lsa qachon ochilishini aytadi.
- * Ochiq bo'lsa null. Ish kunlari hisobga olinadi:
- * "10:00 da ochiladi", "Ertaga 10:00 da ochiladi", "Dushanba 10:00 da ochiladi".
+ * Yopiq bŏlsa qaçon oçilişini aytadi.
+ * Oçiq bŏlsa null. Iş kunlari hisobga olinadi:
+ * "10:00 da oçiladi", "Ertaga 10:00 da oçiladi", "Duşanba 10:00 da oçiladi".
  */
 export function nextOpenLabel(restaurant, now = new Date()) {
   if (isOpenNow(restaurant, now)) return null;
@@ -142,7 +142,7 @@ export function nextOpenLabel(restaurant, now = new Date()) {
 
   if (!days) {
     if (open === null) return null;
-    return cur < open ? `${restaurant.openTime} da ochiladi` : `Ertaga ${restaurant.openTime}`;
+    return cur < open ? `${restaurant.openTime} da oçiladi` : `Ertaga ${restaurant.openTime}`;
   }
 
   const today = tashkentDayKey(now);

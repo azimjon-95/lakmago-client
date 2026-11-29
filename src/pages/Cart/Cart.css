@@ -2,14 +2,14 @@
 
 .cart {
   padding-bottom: 0;
-  /* Element chetdan chiqib ketsa ham sahifa yonga surilmaydi */
+  /* Element çetdan çiqib ketsa ham sahifa yoña surilmaydi */
   overflow-x: hidden;
   box-sizing: border-box;
   margin: 0;
 }
 
-/* Safe-area zonasi ham berk bo'lsin — scroll qilganda
-   header ustidan kontent ko'rinib qolmaydi */
+/* Safe-area zonasi ham berk bŏlsin — scroll qilganda
+   header ustidan kontent kŏrinib qolmaydi */
 .cart::before {
   content: '';
   position: fixed;
@@ -22,7 +22,7 @@
   pointer-events: none;
 }
 
-/* Bo'sh savat */
+/* Bŏş savat */
 .cart-empty {
   align-items: center;
   justify-content: center;
@@ -32,7 +32,7 @@
 .cart-empty__title { font-size: 18px; font-weight: 600; color: var(--ink); margin-top: 16px; }
 .cart-empty__hint { font-size: 14px; color: var(--muted); margin: 6px 0 24px; }
 
-/* Ko'p restoran ogohlantirishi */
+/* Kŏp restoran ogohlantirişi */
 .cart-multi-hint {
   margin: 12px 16px 0;
   background: var(--brand-tint);
@@ -106,7 +106,7 @@
   color: var(--ink);
   line-height: 1.35;
   letter-spacing: -0.15px;
-  /* Uzun manzil o'ralib ketadi, qutini cho'zmaydi */
+  /* Uzun manzil ŏralib ketadi, qutini çŏzmaydi */
   overflow-wrap: anywhere;
 }
 .cart-field__value--accent { color: var(--brand); }
@@ -116,7 +116,7 @@
   letter-spacing: -0.05px;
 }
 
-/* To'lov */
+/* Tŏlov */
 .cart-payment {
   margin: 12px 16px 0;
   background: var(--surface);
@@ -166,7 +166,7 @@
   padding: 16px;
 }
 
-/* ===== Bonus bilan to'lash ===== */
+/* ===== Bonus bilan tŏlaş ===== */
 .cart-bonus {
   width: calc(100% - 32px);
   margin: 0 16px 12px;
@@ -196,18 +196,18 @@
 .cart-summary__row--bonus span { color: var(--success); }
 
 /* ===== Savat sarlavhasi (Yandex Eda uslubi) ===== */
-/* Header — tepada qotib turadi, kontent ostidan o'tadi */
+/* Header — tepada qotib turadi, kontent ostidan ŏtadi */
 .cart-header {
   position: sticky;
-  /* app-shell allaqachon safe-area padding beradi — bu yerda
-     0 yetarli. Aks holda chekinish IKKI MARTA hisoblanib,
-     header pastga tushib qolardi. */
+  /* app-shell allaqaçon safe-area paddiñ beradi — bu yerda
+     0 yetarli. Aks holda çekiniş IKKI MARTA hisoblanib,
+     header pastga tuşib qolardi. */
   top: 0;
   z-index: 30;
   display: flex; align-items: center; gap: 8px;
   padding: 2px 12px 10px;
-  /* Oq shisha effekti — eski to'q fon (28,24,21) yorug'
-     mavzuga mos emas edi, orqasidagi kontent qora ko'rinardi */
+  /* Oq şişa effekti — eski tŏq fon (28,24,21) yoruğ
+     mavzuga mos emas edi, orqasidagi kontent qora kŏrinardi */
   background: rgba(255, 255, 255, 0.82);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
@@ -234,7 +234,7 @@
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 
-/* ===== "Hech narsani unutmadingizmi?" (upsell) ===== */
+/* ===== "Heç narsani unutmadiñizmi?" (upsell) ===== */
 .cart-upsell {
   margin: 22px 0 10px;
   padding-top: 18px;
@@ -313,7 +313,7 @@
   transform: scale(0.93);
 }
 
-/* ===== Pastdagi to'lov paneli (sticky) ===== */
+/* ===== Pastdagi tŏlov paneli (sticky) ===== */
 .cart-footer {
   position: sticky; bottom: 0;
   background: var(--surface);
@@ -336,14 +336,14 @@
   font-weight: 700;
 }
 /*
- * Bosilish sezilarli bo'lishi kerak. scale(0.99) juda ozgina
- * edi — barmoq ostida deyarli bilinmasdi. Bosilishda kechikish
- * 0ms, qaytishda 160ms: javob "shu zahoti" his qilinadi.
+ * Bosiliş sezilarli bŏlişi kerak. scale(0.99) juda ozgina
+ * edi — barmoq ostida deyarli bilinmasdi. Bosilişda keçikiş
+ * 0ms, qaytişda 160ms: javob "şu zahoti" his qilinadi.
  */
 .cart-paybtn {
   transition: transform 160ms ease, filter 160ms ease;
   -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation; /* iOS'dagi 300ms kechikish yo'q bo'ladi */
+  touch-action: manipulation; /* iOS'dagi 300ms keçikiş yŏq bŏladi */
 }
 .cart-paybtn:active:not(:disabled) {
   transform: scale(0.97);
@@ -352,7 +352,7 @@
 }
 
 /*
- * Yuklanayotgan holat "o'chgan tugma" kabi ko'rinmasin —
+ * Yuklanayotgan holat "ŏçgan tugma" kabi kŏrinmasin —
  * jarayon davom etayotgani bilinib tursin.
  */
 .cart-paybtn:disabled { opacity: 0.65; }
@@ -379,7 +379,7 @@
 .cart-paybtn__label { font-size: 15.5px; }
 .cart-paybtn__sum { margin-left: auto; font-size: 15.5px; }
 
-/* ===== Yetkazish turi (kuryer / olib ketish) ===== */
+/* ===== Yetkaziş turi (kuryer / olib ketiş) ===== */
 .cart-fulfillment {
   display: flex; gap: 10px;
   margin: 0 16px 12px;
@@ -399,7 +399,7 @@
 .cart-ftab__sub { font-size: 11.5px; color: var(--muted); }
 .cart-ftab__sub--free { color: var(--success); font-weight: 600; }
 
-/* ===== Vaqt tanlash ===== */
+/* ===== Vaqt tanlaş ===== */
 .cart-timing { margin: 0 16px 12px; }
 .cart-timing__tabs {
   display: flex; gap: 6px;
@@ -451,7 +451,7 @@
 }
 .cart-pickup-info__row + .cart-pickup-info__row { margin-top: 5px; }
 
-/* Savatda karta tanlash */
+/* Savatda karta tanlaş */
 .cart-cards {
   display: flex; flex-direction: column; gap: 8px;
   margin-top: 10px; padding-top: 10px;
@@ -487,13 +487,13 @@
   line-height: 1.45;
 }
 
-/* To'lov tizimi tanlash — Payme / Click */
+/* Tŏlov tizimi tanlaş — Payme / Click */
 .cart-providers {
   /*
-   * flex-wrap: 2 ta provayder bitta qatorda teng bo'ladi
+   * flex-wrap: 2 ta provayder bitta qatorda teñ bŏladi
    * (flex:1), lekin 3+ (masalan Payme + Click + Paynet)
-   * qo'shilganda tugmalar torayib, "Paynet" kabi nom
-   * kesilib qolmasin deb ikkinchi qatorga tushadi.
+   * qŏşilganda tugmalar torayib, "Paynet" kabi nom
+   * kesilib qolmasin deb ikkinçi qatorga tushadi.
    */
   display: flex; flex-wrap: wrap; gap: 8px;
   margin-top: 10px;
@@ -518,7 +518,7 @@
   pointer-events: none;
 }
 
-/* Bepul yetkazishgacha qolgan summa */
+/* Bepul yetkazişgaça qolgan summa */
 .cart-footer__gap {
   font-size: 12.5px;
   color: var(--muted);
@@ -551,10 +551,10 @@
 }
 
 /* ═══════════════════════════════════════════
-   SAVAT — premium ko'rinish (iOS uslubi)
+   SAVAT — premium kŏriniş (iOS uslubi)
    ═══════════════════════════════════════════ */
 
-/* Sarlavha — shaffof va yopishqoq */
+/* Sarlavha — şaffof va yopişqoq */
 .cart-header {
   position: sticky;
   top: 0;
@@ -684,7 +684,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ───── Yetkazish / olib ketish ───── */
+/* ───── Yetkaziş / olib ketiş ───── */
 .cart-ftabs {
   display: flex; gap: 9px;
   margin: 4px 0 14px;
@@ -715,7 +715,7 @@
 .cart-ftab__sub { font-size: 12px; color: var(--muted); }
 .cart-ftab__sub--free { color: var(--success); font-weight: 600; }
 
-/* ───── Vaqt tanlash ───── */
+/* ───── Vaqt tanlaş ───── */
 .cart-timing__tabs {
   display: flex;
   background: var(--surface-2);
@@ -827,7 +827,7 @@
   box-shadow: none;
 }
 
-/* ───── Bo'sh savat ───── */
+/* ───── Bŏş savat ───── */
 .cart-empty {
   flex: 1;
   display: flex; flex-direction: column;
@@ -845,7 +845,7 @@
   line-height: 1.5; max-width: 240px;
 }
 
-/* ───── Bo'lim sarlavhalari ───── */
+/* ───── Bŏlim sarlavhalari ───── */
 .cart-section-label {
   font-size: 12.5px; font-weight: 600;
   color: var(--muted);
@@ -926,7 +926,7 @@ margin-left: 16px;
   font-size: 14px; font-weight: 600; color: var(--ink);
 }
 
-/* To'lov usullari */
+/* Tŏlov usullari */
 .cart-payment__options { display: flex; gap: 9px; }
 .pay-opt {
   flex: 1;
@@ -970,13 +970,13 @@ margin-left: 16px;
   line-height: 1.45;
 }
 
-/* Yetkazish o'chirilgan tugma — bosib bo'lmasligi aniq ko'rinsin */
+/* Yetkaziş ŏçirilgan tugma — bosib bŏlmasligi aniq kŏrinsin */
 .cart-ftab.is-disabled {
   opacity: 0.45;
   pointer-events: none;
 }
 
-/* Yetkazish mavjud emasligi haqida ogohlantirish */
+/* Yetkaziş mavjud emasligi haqida ogohlantiriş */
 .cart-delivery-off {
   display: flex; align-items: flex-start; gap: 8px;
   margin: -6px 0 14px;
@@ -988,7 +988,7 @@ margin-left: 16px;
 }
 .cart-delivery-off svg { flex: none; margin-top: 1px; }
 
-/* ═══ Kutilayotgan to'lov eslatmasi ═══ */
+/* ═══ Kutilayotgan tŏlov eslatmasi ═══ */
 .cart-pending {
   display: flex; align-items: flex-start; gap: 10px;
   margin: 12px 16px 0;
@@ -1029,7 +1029,7 @@ margin-left: 16px;
   border: 1px solid var(--line);
 }
 
-/* Savat bo'sh ekranida ham eslatma joyi bo'lsin */
+/* Savat bŏş ekranida ham eslatma joyi bŏlsin */
 .cart-empty .cart-pending {
   margin-top: 20px;
   max-width: 340px;
@@ -1037,9 +1037,9 @@ margin-left: 16px;
 
 
 /*
- * "Davom ettirish" tugmasi — bosilish va yuklanish holati.
- * Ilgari hech qanday javob yo'q edi: mijoz bosardi, tugma
- * qimir etmasdi va havola olinguncha jim turardi.
+ * "Davom ettiriş" tugmasi — bosiliş va yuklaniş holati.
+ * Ilgari heç qanday javob yŏq edi: mijoz bosardi, tugma
+ * qimir etmasdi va havola oliñunça jim turardi.
  */
 .cart-pending__btn {
   transition: transform 160ms ease, filter 160ms ease;
@@ -1063,9 +1063,9 @@ margin-left: 16px;
 }
 
 /*
- * Tanlangan manzilda xarita nuqtasi (lat/lng) yo'q — yetkazishda
- * buyurtma berib bo'lmaydi. Sariq ogohlantirish: `required` (brand,
- * manzil umuman yo'q) dan farqli — manzil BOR, faqat nuqta yetishmaydi.
+ * Tanlañan manzilda xarita nuqtasi (lat/lng) yŏq — yetkazişda
+ * buyurtma berib bŏlmaydi. Sariq ogohlantiriş: `required` (brand,
+ * manzil umuman yŏq) dan farqli — manzil BOR, faqat nuqta yetishmaydi.
  */
 .cart-field--warn {
   border: 1.5px solid #e0a100;

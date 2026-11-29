@@ -1,4 +1,4 @@
-// Joylashuv olish va manzilга aylantirish (reverse geocoding).
+// Joylaşuv oliş va manzilга aylantiriş (reverse geocoding).
 // Telegram Mini App'да LocationManager, aks holда brauzer geolocation.
 import { getTelegram } from './telegram';
 import { api } from '@/api';
@@ -7,56 +7,56 @@ import { Geolocation } from '@capacitor/geolocation';
 import { rememberFix } from './fixCollector.js';
 
 // 1) Joriy koordinatani olish
-// Qaytaradi: { lat, lng } yoki xato tashlaydi
+// Qaytaradi: { lat, lng } yoki xato taşlaydi
 /*
  * ═══════════════════════════════════════════════════════════
- * JORIY JOYLASHUV — ANIQLIK BILAN
+ * JORIY JOYLAŞUV — ANIQLIK BILAN
  * ═══════════════════════════════════════════════════════════
  *
  * Qaytaradi: { lat, lng, accuracy } — `accuracy` metrda
- * (kichik = aniqroq). Chaqiruvchi shunga qarab mijozdan
- * tasdiq so'raydi yoki to'g'ridan-to'g'ri qabul qiladi.
+ * (kichik = aniqroq). Çaqiruvçi şuña qarab mijozdan
+ * tasdiq sŏraydi yoki tŏğridan-tŏğri qabul qiladi.
  *
- * AVVALGI KAMCHILIKLAR (tuzatildi):
- *  1) Telegram LocationManager birinchi natijani ANIQLIKNI
- *     TEKSHIRMASDAN qaytarardi — Wi-Fi/tarmoq bo'yicha 1–2 km
- *     xatoli joy ham "aniq" deb o'tib ketardi.
- *  2) Brauzerda vaqtincha xato (masalan GPS signal yo'qolishi)
- *     kelsa, allaqachon olingan YAXSHI natija tashlab yuborilib,
+ * AVVALGI KAMÇILIKLAR (tuzatildi):
+ *  1) Telegram LocationManager birinçi natijani ANIQLIKNI
+ *     TEKŞIRMASDAN qaytarardi — Wi-Fi/tarmoq bŏyiça 1–2 km
+ *     xatoli joy ham "aniq" deb ŏtib ketardi.
+ *  2) Brauzerda vaqtinça xato (masalan GPS signal yŏqolişi)
+ *     kelsa, allaqaçon oliñan YAXŞI natija taşlab yuborilib,
  *     butun jarayon xato bilan tugardi.
  *  3) (0, 0) kabi buzuq koordinata tekshirilmasdi.
  */
 
-// Shu aniqlikka yetganda kutish to'xtatiladi (metr)
+// Şu aniqlikka yetganda kutiş tŏxtatiladi (metr)
 const GOOD_ENOUGH_M = 20;
-// Telegram natijasi shundan yomon bo'lsa — brauzer bilan aniqlashtiramiz
+// Telegram natijasi şundan yomon bŏlsa — brauzer bilan aniqlaştiramiz
 const TG_REFINE_ABOVE_M = 60;
 
 /*
  * ═══════════════════════════════════════════════════════════
- * KUTISH CHEGARALARI — "Aniqlanmoqda..." abadiy qotib qolmasin
+ * KUTIŞ ÇEGARALARI — "Aniqlanmoqda..." abadiy qotib qolmasin
  * ═══════════════════════════════════════════════════════════
- * AVVAL: Telegram LocationManager (`init`, `getLocation`) va geokoder `fetch` HECH QANDAY
- * chegarasiz kutilardi. Qishloqdagi sust/uzilib turadigan internetda yoki Telegram ruxsat
- * oynasiga javob bermaganda callback umuman chaqirilmasdi — `await` abadiy turib, tugma
- * "Aniqlanmoqda..." bo'lib qolardi va mijoz hech narsa qila olmasdi.
+ * AVVAL: Telegram LocationManager (`init`, `getLocation`) va geokoder `fetch` HEÇ QANDAY
+ * çegarasiz kutilardi. Qişloqdagi sust/uzilib turadigan internetda yoki Telegram ruxsat
+ * oynasiga javob bermaganda callback umuman çaqirilmasdi — `await` abadiy turib, tugma
+ * "Aniqlanmoqda..." bŏlib qolardi va mijoz heç narsa qila olmasdi.
  *
- * Endi har bosqichning o'z chegarasi bor; chegara tugasa keyingi usulga o'tiladi yoki aniq
- * sabab bilan xato beriladi (LocationError.code). Testda kichik qiymat qo'yish mumkin.
+ * Endi har bosqiçniñ ŏz çegarasi bor; çegara tugasa keyiñi usulga ŏtiladi yoki aniq
+ * sabab bilan xato beriladi (LocationError.code). Testda kiçik qiymat qŏyiş mumkin.
  */
 export const LOC = {
-  telegramMs: 8000,        // Telegram init / getLocation (ruxsat so'ralgan bo'lsa)
-  telegramPromptMs: 30000, // birinchi marta: Telegram ruxsat oynasi — o'qib, bosishga vaqt kerak
-  browserMs: 15000,        // brauzer GPS (sovuq GPS qishloqda 10–40 s olishi mumkin)
-  geocodeMs: 6000,         // koordinata → manzil (har bir xizmat uchun)
+  telegramMs: 8000,        // Telegram init / getLocation (ruxsat sŏralgan bŏlsa)
+  telegramPromptMs: 30000, // birinçi marta: Telegram ruxsat oynasi — ŏqib, bosişga vaqt kerak
+  browserMs: 15000,        // brauzer GPS (sovuq GPS qişloqda 10–40 s olişi mumkin)
+  geocodeMs: 6000,         // koordinata → manzil (har bir xizmat uçun)
 };
 
 /**
- * Joylashuv xatosi. `code`:
- *   unsupported — qurilma/brauzer joylashuvni bilmaydi;
- *   denied      — ruxsat berilmagan (Telegram yoki telefon sozlamasida o'chiq);
- *   timeout     — vaqt ichida signal topilmadi (GPS sovuq, yopiq joy, qishloqda tarmoq yo'q);
- *   unavailable — qurilma joylashuvni bera olmadi (joylashuv xizmati/GPS o'chiq).
+ * Joylaşuv xatosi. `code`:
+ *   unsupported — qurilma/brauzer joylaşuvni bilmaydi;
+ *   denied      — ruxsat berilmagan (Telegram yoki telefon sozlamasida ŏçiq);
+ *   timeout     — vaqt içida signal topilmadi (GPS sovuq, yopiq joy, qişloqda tarmoq yŏq);
+ *   unavailable — qurilma joylaşuvni bera olmadi (joylashuv xizmati/GPS ŏçiq).
  */
 export class LocationError extends Error {
   constructor(code, message) {
@@ -73,7 +73,7 @@ export function withTimeout(promise, ms, fallback = null) {
   return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
 }
 
-/** Koordinata haqiqiymi (0,0 va chegaradan tashqari qiymatlar rad). */
+/** Koordinata haqiqiymi (0,0 va çegaradan taşqari qiymatlar rad). */
 function validCoords(lat, lng) {
   return Number.isFinite(lat) && Number.isFinite(lng)
     && Math.abs(lat) <= 90 && Math.abs(lng) <= 180
@@ -83,19 +83,19 @@ function validCoords(lat, lng) {
 /**
  * Telegram LocationManager (Bot API 8.0+) orqali.
  * @returns {{ pos: {lat,lng,accuracy}|null, denied: boolean }}
- *   denied — ruxsat so'ralgan, lekin berilmagan (foydalanuvchi sozlamadan yoqishi kerak).
+ *   denied — ruxsat sŏralgan, lekin berilmagan (foydalanuvchi sozlamadan yoqişi kerak).
  */
 export async function telegramPosition() {
   const lm = getTelegram()?.LocationManager;
   if (!lm) return { pos: null, denied: false };
   try {
     if (!lm.isInited) {
-      // init javob bermasa Telegram LocationManager ishlamayapti — darhol brauzerga o'tamiz (ikki marta kutmaymiz)
+      // init javob bermasa Telegram LocationManager işlamayapti — darhol brauzerga ŏtamiz (ikki marta kutmaymiz)
       const inited = await withTimeout(new Promise((resolve) => lm.init(() => resolve(true))), LOC.telegramMs, false);
       if (!inited) return { pos: null, denied: false };
     }
     if (!lm.isLocationAvailable) return { pos: null, denied: false };
-    // Hali so'ralmagan bo'lsa Telegram ruxsat oynasini ko'rsatadi — foydalanuvchiga vaqt beramiz
+    // Hali sŏralmagan bŏlsa Telegram ruxsat oynasini kŏrsatadi — foydalanuvçiga vaqt beramiz
     const budget = lm.isAccessRequested ? LOC.telegramMs : LOC.telegramPromptMs;
     const d = await withTimeout(new Promise((resolve) => lm.getLocation(resolve)), budget, null);
     if (!d || !validCoords(d.latitude, d.longitude)) {
@@ -115,7 +115,7 @@ export async function telegramPosition() {
   }
 }
 
-/** Telegram'ning joylashuv sozlamalarini ochadi (ruxsat rad etilgan bo'lsa). */
+/** Telegram'niñ joylaşuv sozlamalarini oçadi (ruxsat rad etilgan bŏlsa). */
 export function canOpenLocationSettings() {
   return typeof getTelegram()?.LocationManager?.openSettings === 'function';
 }
@@ -125,8 +125,8 @@ export function openLocationSettings() {
 }
 
 /**
- * Capacitor orqali Android/iOS qurilmasining joylashuvini olish.
- * Runtime permission so'raladi va ruxsat berilmasa aniq xato qaytariladi.
+ * Capacitor orqali Android/iOS qurilmasiniñ joylaşuvini olish.
+ * Runtime permission sŏraladi va ruxsat berilmasa aniq xato qaytariladi.
  */
 async function nativePosition() {
   let permissions;
@@ -143,7 +143,7 @@ async function nativePosition() {
   } catch (error) {
     throw new LocationError(
       'denied',
-      'Joylashuv ruxsatini olish muvaffaqiyatsiz tugadi'
+      'Joylaşuv ruxsatini oliş muvaffaqiyatsiz tugadi'
     );
   }
 
@@ -172,7 +172,7 @@ async function nativePosition() {
           reject(
             new LocationError(
               'timeout',
-              'GPS joylashuvini aniqlash uchun vaqt tugadi'
+              'GPS joylaşuvini aniqlaş uçun vaqt tugadi'
             )
           );
         }, LOC.browserMs + 2000);
@@ -186,7 +186,7 @@ async function nativePosition() {
     if (!validCoords(lat, lng)) {
       throw new LocationError(
         'unavailable',
-        'Qurilma noto‘g‘ri koordinatalarni qaytardi'
+        'Qurilma notŏğri koordinatalarni qaytardi'
       );
     }
 
@@ -204,7 +204,7 @@ async function nativePosition() {
     ) {
       throw new LocationError(
         'denied',
-        'Joylashuvga ruxsat berilmadi'
+        'Joylaşuvga ruxsat berilmadi'
       );
     }
 
@@ -214,13 +214,13 @@ async function nativePosition() {
     ) {
       throw new LocationError(
         'timeout',
-        'GPS joylashuvini aniqlash uchun vaqt tugadi'
+        'GPS joylaşuvini aniqlaş uçun vaqt tugadi'
       );
     }
 
     throw new LocationError(
       'unavailable',
-      'Qurilma joylashuvini aniqlab bo‘lmadi'
+      'Qurilma joylaşuvini aniqlab bŏlmadi'
     );
   } finally {
     clearTimeout(timer);
@@ -228,14 +228,14 @@ async function nativePosition() {
 }
 
 /**
- * Brauzer geolokatsiyasi — bir necha o'lchovdan ENG ANIQINI tanlaydi.
+ * Brauzer geolokatsiyasi — bir neça ŏlçovdan EÑ ANIQINI tanlaydi.
  *
- * watchPosition ishlatiladi, getCurrentPosition emas: u birinchi
- * (odatda tarmoq bo'yicha, noaniq) natijada to'xtamaydi va GPS
- * qulflanishini kutadi.
+ * watchPosition işlatiladi, getCurrentPosition emas: u birinçi
+ * (odatda tarmoq bŏyiça, noaniq) natijada tŏxtamaydi va GPS
+ * qulflanişini kutadi.
  *
- * Vaqt tugaganda ENG YAXSHI olingan natija qaytadi (noaniq bo'lsa ham — chaqiruvchi xaritada
- * tasdiqlatadi); hech narsa bo'lmasa — sababi bilan LocationError.
+ * Vaqt tugaganda EÑ YAXŞI oliñan natija qaytadi (noaniq bŏlsa ham — çaqiruvçi xaritada
+ * tasdiqlatadi); heç narsa bŏlmasa — sababi bilan LocationError.
  */
 function browserPosition(signal) {
   // Android/iOS ilovasida Capacitor geolokatsiyasidan foydalanamiz.
@@ -248,7 +248,7 @@ function browserPosition(signal) {
     return Promise.reject(
       new LocationError(
         'unsupported',
-        'Qurilma joylashuvni qo‘llab-quvvatlamaydi'
+        'Qurilma joylaşuvni qŏllab-quvvatlamaydi'
       )
     );
   }
@@ -272,11 +272,11 @@ function browserPosition(signal) {
           accuracy: best.coords.accuracy,
         });
       } else {
-        reject(error || new LocationError('timeout', 'Joylashuv aniqlanmadi (vaqt tugadi)'));
+        reject(error || new LocationError('timeout', 'Joylaşuv aniqlanmadi (vaqt tugadi)'));
       }
     };
 
-    // Ixtiyoriy bekor qilish (lib/gpsSource.js): oyna yopilganda GPS kuzatuvi 15 s davom etmasin (batareya)
+    // Ixtiyoriy bekor qiliş (lib/gpsSource.js): oyna yopilganda GPS kuzatuvi 15 s davom etmasin (batareya)
     if (signal) {
       if (signal.aborted) { finish(new LocationError('timeout', 'Bekor qilindi')); return; }
       signal.addEventListener('abort', () => finish(new LocationError('timeout', 'Bekor qilindi')), { once: true });
@@ -290,22 +290,22 @@ function browserPosition(signal) {
       },
       (err) => {
         /*
-         * Yaxshi natija allaqachon bo'lsa — XATONI e'tiborsiz
-         * qoldirib, o'shani qaytaramiz. Faqat ruxsat berilmagan
-         * holatda darhol to'xtaymiz.
+         * Yaxşi natija allaqaçon bŏlsa — XATONI e'tiborsiz
+         * qoldirib, ŏşani qaytaramiz. Faqat ruxsat berilmagan
+         * holatda darhol tŏxtaymiz.
          */
         if (err.code === 1) {
-          finish(new LocationError('denied', 'Joylashuvga ruxsat berilmadi'));
+          finish(new LocationError('denied', 'Joylaşuvga ruxsat berilmadi'));
           return;
         }
         if (best) { finish(); return; }
-        if (err.code === 3) finish(new LocationError('timeout', 'Joylashuv aniqlanmadi (vaqt tugadi)'));
-        else finish(new LocationError('unavailable', 'Joylashuvni olishda xato'));
+        if (err.code === 3) finish(new LocationError('timeout', 'Joylaşuv aniqlanmadi (vaqt tugadi)'));
+        else finish(new LocationError('unavailable', 'Joylaşuvni olişda xato'));
       },
       /*
-       * maximumAge 30 s: yaqinda (masalan xarita ilovasi) olingan joy qabul qilinadi — qishloqda
-       * sovuq GPS 10–40 s olishi mumkin, tayyor joy bo'lsa kutib o'tirmaymiz. Aniqligi baribir
-       * tekshiriladi (isPrecise); noaniq bo'lsa mijoz xaritada tasdiqlaydi.
+       * maximumAge 30 s: yaqinda (masalan xarita ilovasi) oliñan joy qabul qilinadi — qişloqda
+       * sovuq GPS 10–40 s olişi mumkin, tayyor joy bŏlsa kutib ŏtirmaymiz. Aniqligi baribir
+       * tekşiriladi (isPrecise); noaniq bŏlsa mijoz xaritada tasdiqlaydi.
        */
       { enableHighAccuracy: true, timeout: LOC.browserMs + 5000, maximumAge: 30000 },
     );
@@ -328,9 +328,9 @@ async function getCurrentPositionRaw({ signal } = {}) {
 
   /*
    * Telegram natijasi taxminiy yoki aniqligi noma'lum —
-   * brauzer GPS'i bilan aniqlashtiramiz va ikkisidan
-   * ANIQROG'INI olamiz. Brauzer ishlamasa Telegram natijasi
-   * baribir qaytadi (hech bo'lmasa taxminiy joy).
+   * brauzer GPS'i bilan aniqlaştiramiz va ikkisidan
+   * ANIQROĞINI olamiz. Brauzer işlamasa Telegram natijasi
+   * baribir qaytadi (hech bŏlmasa taxminiy joy).
    */
   try {
     const br = await browserPosition(signal);
@@ -340,11 +340,11 @@ async function getCurrentPositionRaw({ signal } = {}) {
   } catch (e) {
     if (tg) return tg;
     /*
-     * Telegram ruxsat so'ralgan-u berilmagan bo'lsa, brauzerdagi "vaqt tugadi" / "xato" ning
-     * haqiqiy sababi ham shu — foydalanuvchiga to'g'ri yo'l-yo'riq ko'rsatamiz.
+     * Telegram ruxsat sŏralgan-u berilmagan bŏlsa, brauzerdagi "vaqt tugadi" / "xato" niñ
+     * haqiqiy sababi ham şu — foydalanuvçiga tŏğri yŏl-yŏriq kŏrsatamiz.
      */
     if (denied && (e.code === 'timeout' || e.code === 'unavailable')) {
-      throw new LocationError('denied', 'Joylashuvga ruxsat berilmadi');
+      throw new LocationError('denied', 'Joylaşuvga ruxsat berilmadi');
     }
     throw e;
   }
@@ -352,13 +352,13 @@ async function getCurrentPositionRaw({ signal } = {}) {
 
 /**
  * Natija aniq deb hisoblanadimi.
- * Undan yomon bo'lsa mijozdan xaritada tasdiqlash so'raladi.
+ * Undan yomon bŏlsa mijozdan xaritada tasdiqlaş sŏraladi.
  */
 /**
- * YANGI (har bir) o'lchovlar OQIMI — takroriy o'lchov va barqarorlashni kutish uchun (lib/gpsSource.js).
- * `getCurrentPosition()` maximumAge: 30000 bilan ESKI (keshdagi) nuqtani qaytarishi mumkin, shuning uchun uni
- * takror chaqirish mustaqil o'lchov bermaydi. Bu yerda maximumAge: 0 — har bir javob haqiqatan yangi.
- * Qaytaradi: to'xtatish funksiyasi yoki null (qurilma oqimni qo'llamaydi). Mavjud kodga TEGMAYDI.
+ * YAÑI (har bir) ŏlçovlar OQIMI — takroriy ŏlçov va barqarorlaşni kutiş uçun (lib/gpsSource.js).
+ * `getCurrentPosition()` maximumAge: 30000 bilan ESKI (keshdagi) nuqtani qaytarişi mumkin, şuniñ uçun uni
+ * takror çaqiriş mustaqil ŏlçov bermaydi. Bu yerda maximumAge: 0 — har bir javob haqiqatan yangi.
+ * Qaytaradi: tŏxtatiş funksiyasi yoki null (qurilma oqimni qŏllamaydi). Mavjud kodga TEGMAYDI.
  */
 export function watchFixes(onFix, onError) {
   const emit = (coords, ts) => {
@@ -395,9 +395,9 @@ export function isPrecise(pos) {
 }
 
 /**
- * fetch + kutish chegarasi. Chaqiruvchining `signal` i (masalan yangi qidiruv eskisini bekor
- * qilganda) bilan birlashtiriladi: u bekor qilsa AbortError tashlanadi, chegara tugasa — oddiy
- * xato (chaqiruvchi zaxira yo'liga o'tadi).
+ * fetch + kutiş chegarasi. Çaqiruvçiniñ `signal` i (masalan yañi qidiruv eskisini bekor
+ * qilganda) bilan birlaştiriladi: u bekor qilsa AbortError taşlanadi, çegara tugasa — oddiy
+ * xato (chaqiruvchi zaxira yŏliga ŏtadi).
  */
 async function fetchJson(url, signal) {
   const ctrl = new AbortController();
@@ -412,7 +412,7 @@ async function fetchJson(url, signal) {
     if (!res.ok) throw new Error('geocode');
     return await res.json();
   } catch (e) {
-    // Faqat CHAQIRUVCHI bekor qilgan bo'lsagina AbortError; o'z chegaramiz tugagani — oddiy xato
+    // Faqat ÇAQIRUVÇI bekor qilgan bŏlsagina AbortError; ŏz çegaramiz tugagani — oddiy xato
     if (e.name === 'AbortError' && !signal?.aborted) throw new Error('geocode-timeout');
     throw e;
   } finally {
@@ -429,15 +429,15 @@ export async function reverseGeocode(lat, lng, signal) {
     return formatAddress(await fetchJson(url, signal));
   } catch (e) {
     if (e.name === 'AbortError') throw e;
-    // Xato / chegara tugasa koordinata ko'rsatamiz (mijoz qotib qolmaydi)
+    // Xato / çegara tugasa koordinata kŏrsatamiz (mijoz qotib qolmaydi)
     return { street: `${lat.toFixed(5)}, ${lng.toFixed(5)}`, city: '', full: `${lat.toFixed(5)}, ${lng.toFixed(5)}` };
   }
 }
 
-// 3) Manzil qidirish (matn bo'yicha)
+// 3) Manzil qidiriş (matn bŏyiça)
 export async function searchAddress(query, signal) {
   if (!query || query.trim().length < 3) return [];
-  // O'zbekiston bilan cheklaymiz (aniqroq natija)
+  // Ŏzbekiston bilan çeklaymiz (aniqroq natija)
   const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&q=${encodeURIComponent(query)}&countrycodes=uz&limit=8&accept-language=uz`;
   try {
     const list = await fetchJson(url, signal);
@@ -455,27 +455,27 @@ export async function searchAddress(query, signal) {
 /**
  * Koordinatadan manzil — Yandex Geocoder orqali (server proksi).
  *
- * Nominatim'дан farqi: O'zbekiston manzillarini ancha aniqroq
- * biladi (ko'cha-uy darajasida). Karta orqali tanlashda shu
- * ishlatiladi. Xato bo'lsa Nominatim'ga o'tiladi — xarita
- * baribir ishlashda davom etadi.
+ * Nominatim'дан farqi: Ŏzbekiston manzillarini ança aniqroq
+ * biladi (kŏcha-uy darajasida). Karta orqali tanlaşda şu
+ * ishlatiladi. Xato bŏlsa Nominatim'ga ŏtiladi — xarita
+ * baribir işlaşda davom etadi.
  */
 export async function reverseGeocodeViaYandex(lat, lng) {
   try {
-    // Server proksi ham sust tarmoqda osilib qolmasin — chegara tugasa Nominatim'ga o'tamiz
+    // Server proksi ham sust tarmoqda osilib qolmasin — çegara tugasa Nominatim'ga ŏtamiz
     const res = await withTimeout(api.reverseGeocodeYandex(lat, lng), LOC.geocodeMs, null);
     if (res?.address) return formatYandexAddress(res.address);
-  } catch { /* Nominatim'ga o'tamiz */ }
+  } catch { /* Nominatim'ga ŏtamiz */ }
   return reverseGeocode(lat, lng);
 }
 
 /**
- * Yandex "Toshkent shahri, Chilonzor tumani, ko'cha, 5" kabi
- * bitta qatorni bizning { street, city, full } shakliga bo'ladi.
+ * Yandex "Toşkent şahri, Çilonzor tumani, kŏça, 5" kabi
+ * bitta qatorni bizniñ { street, city, full } şakliga bŏladi.
  */
 function formatYandexAddress(text) {
   const parts = text.split(',').map((p) => p.trim()).filter(Boolean);
-  // Odatda oxirgi bo'lak eng aniq (ko'cha/uy), birinchisi shahar
+  // Odatda oxirgi bŏlak eñ aniq (kŏcha/uy), birinçisi şahar
   const street = parts.length > 1 ? parts[parts.length - 1] : text;
   const city = parts.find((p) => /shahri|shahar|tuman|viloyat/i.test(p)) || parts[0] || '';
   return { street, city: city === street ? '' : city, full: text };

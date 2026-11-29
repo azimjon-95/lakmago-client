@@ -1,28 +1,28 @@
 KATEGORIYA RASMLARI
 
-Bu papkaga rasm tashlang — kategoriyalar avtomatik ularni oladi.
-Rasm bo'lmasa chizma ikonka ko'rsatiladi (hech qachon bo'sh qolmaydi).
+Bu papkaga rasm taşlañ — kategoriyalar avtomatik ularni oladi.
+Rasm bŏlmasa çizma ikonka kŏrsatiladi (hech qaçon bŏş qolmaydi).
 
-FAYL NOMLARI (aynan shunday bo'lsin):
+FAYL NOMLARI (aynan şunday bŏlsin):
 
-  all.png            — Barchasi
+  all.png            — Barçasi
   milliy.png         — Milliy taom
-  choyxona.png       — Choyxona
+  choyxona.png       — Çoyxona
   fastfood.png       — Fast food
-  lavash.png         — Lavash
+  lavash.png         — Lavaş
   burger.png         — Burger
   pitsa.png          — Pitsa
   sushi.png          — Sushi
-  shashlik.png       — Shashlik
+  shashlik.png       — Şaşlik
   salatlar.png       — Salatlar
   tovuq.png          — Tovuq
-  shirinlik.png      — Shirinlik
-  salqin.png         — Ichimlik
-  magazin_oziq.png   — Do'konlar
+  shirinlik.png      — Şirinlik
+  salqin.png         — Içimlik
+  magazin_oziq.png   — Dŏkonlar
 
 TALABLAR:
   • Format: PNG (shaffof fon tavsiya etiladi) yoki JPG
-  • O'lcham: 200x200 px yoki kattaroq, kvadrat
-  • Taom markazda, chetlarida biroz bo'shliq
+  • Ŏlçam: 200x200 px yoki kattaroq, kvadrat
+  • Taom markazda, çetlarida biroz bŏşliq
 
-Rasm qo'shgandan keyin deploy qiling — o'zi ko'rinadi.
+Rasm qŏşgandan keyin deploy qiliñ — ŏzi kŏrinadi.

@@ -13,17 +13,17 @@ import { PinBadge } from '@/components/PinBadge';
 import { activePin } from '@/lib/restaurantPins';
 
 export const RestaurantCard = memo(function RestaurantCard({ restaurant: r, showPin = false }) {
-  // Ish vaqti — har render'da hisoblanadi (vaqt o'zgaradi)
-  // Lokma admini qo'lda yopgan — jadvalga bog'liq emas: "Yopiq" + qisqa sabab
+  // Iş vaqti — har render'da hisoblanadi (vaqt ŏzgaradi)
+  // Lokma admini qŏlda yopgan — jadvalga boğliq emas: "Yopiq" + qisqa sabab
   const manual = r.manualClosed === true;
   const reason = manual ? String(r.closedReason || '').trim() : '';
   const hours = manual ? '' : workHoursLabel(r);
-  // Server /restaurants javobida ish kunlarini (workingDays) ham
+  // Server /restaurants javobida iş kunlarini (workingDays) ham
   // hisobga olgan tayyor isOpen keladi — aniq "yopiq" desa unga
-  // ishonamiz, aks holda mijozning o'z (Toshkent vaqtiga mos)
+  // işonamiz, aks holda mijozniñ ŏz (Toshkent vaqtiga mos)
   // jonli hisobiga tayanamiz.
   const open = manual ? false : r.isOpen === false ? false : isOpenNow(r);
-  // Ish kunlari: bugun dam olish kunimi va qaysi kunlari ishlaydi
+  // Iş kunlari: bugun dam oliş kunimi va qaysi kunlari işlaydi
   const offToday = manual ? false : isOffToday(r);
   const days = manual ? null : workDaysLabel(r);
 
@@ -35,9 +35,9 @@ export const RestaurantCard = memo(function RestaurantCard({ restaurant: r, show
   const photoKey = hasPhoto ? r.images[0] : null;
   const style = photoKey ? PHOTO_STYLES[photoKey] : null;
   /*
-   * Yetkazish yozuvi restoranning FAOL rejimiga qarab (lib/deliveryInfo.js).
-   * Avval `deliveryFee === 0` "Bepul yetkazish" deb yozardi — kilometrli
-   * restoranda esa bu faqat zaxira narx: mijoz aslida har km uchun to'laydi.
+   * Yetkaziş yozuvi restoranniñ FAOL rejimiga qarab (lib/deliveryInfo.js).
+   * Avval `deliveryFee === 0` "Bepul yetkaziş" deb yozardi — kilometrli
+   * restoranda esa bu faqat zaxira narx: mijoz aslida har km uçun tŏlaydi.
    */
   const delivery = cardDeliveryLabel(r);
   const freeDelivery = delivery?.kind === 'free';
@@ -47,24 +47,24 @@ export const RestaurantCard = memo(function RestaurantCard({ restaurant: r, show
     : realImg;
 
   /*
-   * ═══ RASM YUKLANMAGUNCHA / UMUMAN BO'LMAGANDA ═══
+   * ═══ RASM YUKLANMAGUNÇA / UMUMAN BŎLMAGANDA ═══
    *
-   * Ikkala holatda ham (rasm yo'q, YOKI bor-u hali yuklanmagan)
-   * bir xil RestaurantBannerFallback ko'rsatiladi — qog'oz fon,
-   * diagonal nom, yulduzchalar. Rasm kelgach ustiga yumshoq
+   * Ikkala holatda ham (rasm yŏq, YOKI bor-u hali yuklanmagan)
+   * bir xil RestaurantBannerFallback kŏrsatiladi — qoğoz fon,
+   * diagonal nom, yulduzchalar. Rasm kelgaç ustiga yumşoq
    * eriydi (fade-in), fallback esa DOM'dan olib tashlanadi.
    *
-   * `imgLoaded` faqat HAQIQIY <img> yuklangandan keyin true
-   * bo'ladi — brauzer keshidan darhol kelsa ham onLoad baribir
-   * ishlaydi, shuning uchun keshlangan rasmlarda fallback
-   * "yopishib qolmaydi".
+   * `imgLoaded` faqat HAQIQIY <img> yuklañandan keyin true
+   * bŏladi — brauzer keşidan darhol kelsa ham onLoad baribir
+   * işlaydi, şuniñ uçun keşlañan rasmlarda fallback
+   * "yopişib qolmaydi".
    */
   const [imgLoaded, setImgLoaded] = useState(false);
   const showFallback = !imgLoaded;
 
   return (
     <button
-      // preview: sahifa server javobini kutmasdan shu ma'lumot bilan darhol chiziladi (hooks/queries.js useRestaurant)
+      // preview: sahifa server javobini kutmasdan şu ma'lumot bilan darhol çiziladi (hooks/queries.js useRestaurant)
       onClick={() => navigate(`/restaurant/${rid}`, { state: { preview: r } })}
       onMouseEnter={() => prefetch(rid, r)}
       onTouchStart={() => prefetch(rid, r)}
@@ -82,19 +82,19 @@ export const RestaurantCard = memo(function RestaurantCard({ restaurant: r, show
           />
         )}
 
-        {/* Rasm yo'q yoki hali yuklanmagan — umumiy zaxira ko'rinish */}
+        {/* Rasm yŏq yoki hali yuklanmagan — umumiy zaxira kŏriniş */}
         {showFallback && <RestaurantBannerFallback name={r.name} />}
-        {/* Admin pin qilgan (faol) restoran — burchakda kichik pin; faqat bosh sahifada (showPin) */}
+        {/* Admin pin qilgan (faol) restoran — burçakda kiçik pin; faqat boş sahifada (showPin) */}
         {showPin && activePin(r) && <PinBadge label={t('pinned')} />}
         {r.discount && <div className="rcard__tag rcard__tag--discount">−{r.discount}%</div>}
         {r.isFresh && !r.discount && <div className="rcard__tag rcard__tag--new">{t('fresh')}</div>}
-        {/* Yetkazish vaqti — banner burchagida (Uzum uslubi) */}
+        {/* Yetkaziş vaqti — banner burçagida (Uzum uslubi) */}
         {(r.deliveryMin > 0 || r.deliveryMax > 0) && (
           <div className="rcard__eta">{r.deliveryMin}–{r.deliveryMax} {t('min')}</div>
         )}
       </div>
       <div className="rcard__body">
-        {/* Nom va reyting bir qatorda */}
+        {/* Nom va reytiñ bir qatorda */}
         <div className="rcard__head">
           <div className="rcard__name">{r.name}</div>
           {r.rating > 0 && (
@@ -105,14 +105,14 @@ export const RestaurantCard = memo(function RestaurantCard({ restaurant: r, show
         </div>
         {r.cuisine && <div className="rcard__cuisine">{r.cuisine}</div>}
 
-        {/* Ish vaqti va hozirgi holat */}
+        {/* Iş vaqti va hozirgi holat */}
         {(hours || days || manual) && (
           <div className="rcard__hours">
             <Icon name="clock" size={12} color={open ? 'var(--success)' : 'var(--danger)'} />
             {hours && <span>{hours}</span>}
             {days && <span className="rcard__days">· {days}</span>}
             <span className={`rcard__status ${open ? 'is-open' : 'is-closed'}`}>
-              {open ? 'Ochiq' : (offToday ? 'Bugun ishlamaydi' : 'Yopiq')}
+              {open ? 'Oçiq' : (offToday ? 'Bugun işlamaydi' : 'Yopiq')}
             </span>
             {manual && reason && <span className="rcard__reason">{reason}</span>}
           </div>
@@ -121,7 +121,7 @@ export const RestaurantCard = memo(function RestaurantCard({ restaurant: r, show
           {r.discount > 0 && (
             <>
               <span className="rcard__promo">
-                <Icon name="discount" size={13} color="var(--appetite)" /> Chegirma −{r.discount}%
+                <Icon name="discount" size={13} color="var(--appetite)" /> Çegirma −{r.discount}%
               </span>
               <span className="rcard__sep" />
             </>

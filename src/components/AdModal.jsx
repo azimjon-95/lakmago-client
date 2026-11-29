@@ -5,28 +5,28 @@ import { useModalBackClose } from '@/hooks/useModalBackClose';
 import './AdModal.css';
 
 /**
- * Reklama bosilganda ochiladigan modal.
+ * Reklama bosilganda oçiladigan modal.
  *
- * Uch holat:
- *   1) Taom reklamasi, HAQIQIY taomga bog'langan (ad.dish bor) —
- *      taomning o'z nomi/narxi ko'rsatiladi, tugma taom
- *      kartochkasiga (buyurtma modaliga) o'tkazadi.
- *   2) Taom reklamasi, lekin taomga bog'lanmagan (restoran o'zi
- *      rasm yuklab, o'zi sarlavha/tavsif yozgan — masalan hali
- *      menyuda yo'q maxsus taklif) — customTitle/customDescription
- *      ko'rsatiladi, narx yo'q, tugma restoran sahifasiga
- *      o'tkazadi (aniq taom kartochkasi yo'q, eng mantiqiy joy).
- *   3) Restoran reklamasi — restoran o'zi yozgan sarlavha bo'lsa
- *      o'sha, bo'lmasa oddiy restoran nomi ko'rsatiladi, tugma
- *      restoran sahifasiga o'tkazadi.
+ * Uç holat:
+ *   1) Taom reklamasi, HAQIQIY taomga boğlañan (ad.dish bor) —
+ *      taomniñ ŏz nomi/narxi kŏrsatiladi, tugma taom
+ *      kartoçkasiga (buyurtma modaliga) ŏtkazadi.
+ *   2) Taom reklamasi, lekin taomga boğlanmagan (restoran ŏzi
+ *      rasm yuklab, ŏzi sarlavha/tavsif yozgan — masalan hali
+ *      menyuda yŏq maxsus taklif) — customTitle/customDescription
+ *      kŏrsatiladi, narx yŏq, tugma restoran sahifasiga
+ *      ŏtkazadi (aniq taom kartoçkasi yŏq, eñ mantiqiy joy).
+ *   3) Restoran reklamasi — restoran ŏzi yozgan sarlavha bŏlsa
+ *      ŏşa, bŏlmasa oddiy restoran nomi kŏrsatiladi, tugma
+ *      restoran sahifasiga ŏtkazadi.
  *
- * Tashqi havola OCHILMAYDI — hammasi dastur ichida qoladi, xuddi
- * foydalanuvchi o'zi qidirib topgandek tabiiy o'tish.
+ * Taşqi havola OÇILMAYDI — hammasi dastur içida qoladi, xuddi
+ * foydalanuvçi ŏzi qidirib topgandek tabiiy ŏtish.
  */
 export function AdModal({ ad, onClose, onOpenDish, onOpenRestaurant }) {
   const t = useT();
-  // Ota-komponent shart bo'lgandagina mount qiladi — shuning
-  // uchun "ochiqmi" har doim true (Android/Telegram orqaga tugmasi).
+  // Ota-komponent şart bŏlgandagina mount qiladi — şuniñ
+  // uçun "oçiqmi" har doim true (Android/Telegram orqaga tugmasi).
   useModalBackClose(true, onClose);
   const linkedDish = ad.targetType === 'dish' && ad.dish;
   const customDish = ad.targetType === 'dish' && !ad.dish;

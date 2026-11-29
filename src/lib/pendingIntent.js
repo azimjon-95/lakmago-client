@@ -1,5 +1,5 @@
 /*
- * pendingIntent.js — AUTH PAYTIDA SAHIFA RELOAD BO'LIB QOLSA ZAXIRA
+ * pendingIntent.js — AUTH PAYTIDA SAHIFA RELOAD BŎLIB QOLSA ZAXIRA
  * (fallback) MEXANIZMI.
  *
  * BU ASOSIY AUTH OQIMI EMAS:
@@ -7,34 +7,34 @@
  *   Submit → ensureAuth() → AuthGateModal → Auth success →
  *   original submit() davom etadi
  *
- * Odatda AuthGateModal JOYIDA (in-place) ochiladi — CartPage/
- * ReservationPage unmount bo'lmaydi, local state (selectedAddress,
- * paymentMethod va h.k.) tabiiy ravishda saqlanadi. Bu holatda bu
- * fayl UMUMAN ishlatilmasligi ham mumkin.
+ * Odatda AuthGateModal JOYIDA (in-place) oçiladi — CartPage/
+ * ReservationPage unmount bŏlmaydi, local state (selectedAddress,
+ * paymentMethod va h.k.) tabiiy ravişda saqlanadi. Bu holatda bu
+ * fayl UMUMAN işlatilmasligi ham mumkin.
  *
- * Faqat KUTILMAGAN holatlar uchun zaxira: Telegram WebApp fon
- * rejimiga o'tib qayta yuklansa, yoki browser/WebApp lifecycle
- * sahifani kutilmagan tarzda qayta mount qilsa — shunda
- * "foydalanuvchi NIMA boshlagan edi" degan signalni beradi.
+ * Faqat KUTILMAGAN holatlar uçun zaxira: Telegram WebApp fon
+ * rejimiga ŏtib qayta yuklansa, yoki browser/WebApp lifecycle
+ * sahifani kutilmagan tarzda qayta mount qilsa — şunda
+ * "foydalanuvçi NIMA boşlagan edi" degan signalni beradi.
  *
  * QAT'IY QOIDALAR:
- *   - order/booking'ning TO'LIQ ma'lumotini SAQLAMAYDI (cart,
- *     manzil, to'lov — bularning har biri O'Z JOYIDA — store/cart.js,
- *     server, store/user.js — allaqachon saqlanadi)
+ *   - order/bookinğning TŎLIQ ma'lumotini SAQLAMAYDI (cart,
+ *     manzil, tŏlov — bularniñ har biri ŎZ JOYIDA — store/cart.js,
+ *     server, store/user.js — allaqaçon saqlanadi)
  *   - token/parol/Telegram initData/telefon SAQLAMAYDI
- *   - O'ZI HECH QACHON navigate() yoki window.location
- *     o'zgartirmaydi — faqat "data layer". Navigatsiya qarorini
+ *   - ŎZI HEÇ QAÇON navigate() yoki window.location
+ *     ŏzgartirmaydi — faqat "data layer". Navigatsiya qarorini
  *     ilova/feature qatlami qabul qiladi (sabab: reload paytida
- *     order allaqachon yaratilgan, to'lov holati o'zgargan yoki
- *     savat o'zgargan bo'lishi mumkin — bu faqat recovery SIGNALI,
- *     "albatta shu yerga yubor" degan buyruq emas).
- *   - order/booking yaratish uchun AUTORITET EMAS — takroriy
- *     buyurtma/bron yaratish uchun ISHLATILMAYDI (mavjud backend
- *     idempotency mexanizmiga tayaniladi, bu fayl bunga aloqasi yo'q).
+ *     order allaqaçon yaratilgan, tŏlov holati ŏzgargan yoki
+ *     savat ŏzgargan bŏlişi mumkin — bu faqat recovery SIGNALI,
+ *     "albatta şu yerga yubor" degan buyruq emas).
+ *   - order/booking yaratiş uçun AUTORITET EMAS — takroriy
+ *     buyurtma/bron yaratiş uçun IŞLATILMAYDI (mavjud backend
+ *     idempotency mexanizmiga tayaniladi, bu fayl buña aloqasi yŏq).
  *
- * Uslub pendingPayment.js namunasiga moslashtirilgan (localStorage,
- * TTL, xatoga chidamli parsing, tozalash) — LEKIN bu fayl MUSTAQIL
- * modul, pendingPayment.js O'ZGARTIRILMAGAN.
+ * Uslub pendingPayment.js namunasiga moslaştirilgan (localStorage,
+ * TTL, xatoga çidamli parsiñ, tozalaş) — LEKIN bu fayl MUSTAQIL
+ * modul, pendingPayment.js ŎZGARTIRILMAGAN.
  */
 
 const PENDING_INTENT_KEY = 'lokmago_pending_intent';
@@ -43,11 +43,11 @@ const PENDING_INTENT_TTL = 10 * 60 * 1000; // 10 daqiqa
 const VALID_TYPES = new Set(['order', 'booking']);
 
 /*
- * returnPath FAQAT ilova ichki yo'li bo'lishi mumkin — aks holda
- * open redirect bo'lardi (masalan https://evil.com saqlanib,
- * keyinchalik recovery paytida shu yerga yo'naltirilsa).
+ * returnPath FAQAT ilova içki yŏli bŏlişi mumkin — aks holda
+ * open redirect bŏlardi (masalan https://evil.com saqlanib,
+ * keyinçalik recovery paytida şu yerga yŏnaltirilsa).
  *
- * Ruxsat etiladi:   '/cart', '/restaurant/123', '/restaurant/123/booking'
+ * Ruxsat etiladi:   '/cart', '/restaurant/123', '/restaurant/123/bookinğ
  * Rad etiladi:      'https://evil.com', 'http://evil.com', '//evil.com',
  *                   'javascript:...', '/\evil.com' (backslash-trik —
  *                   ba'zi brauzerlar '\' ni '/' kabi talqin qiladi)
@@ -56,12 +56,12 @@ function isSafeReturnPath(path) {
   if (typeof path !== 'string') return false;
   const p = path.trim();
   if (!p) return false;
-  // Bitta "/" bilan boshlanishi, undan KEYINGI belgi "/" yoki "\"
-  // bo'lmasligi kerak — "//evil.com" va "/\evil.com" ni bloklaydi
+  // Bitta "/" bilan boşlanişi, undan KEYIÑI belgi "/" yoki "\"
+  // bŏlmasligi kerak — "//evil.com" va "/\evil.com" ni bloklaydi
   if (!/^\/(?!\/|\\)/.test(p)) return false;
-  // Qo'shimcha himoya: "schema:" bilan boshlanuvchi har qanday qator
+  // Qŏşimça himoya: "schema:" bilan boşlanuvçi har qanday qator
   // (masalan "javascript:...") — yuqoridagi tekshiruv buni allaqachon
-  // ushlaydi ("/" bilan boshlanmagani uchun), lekin aniqlik uchun qoldi
+  // uşlaydi ("/" bilan boşlanmagani uçun), lekin aniqlik uçun qoldi
   if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(p)) return false;
   return true;
 }
@@ -76,8 +76,8 @@ function safeStorage() {
 }
 
 /**
- * Transactional action (order/booking submit) BOSHLANISHIDAN OLDIN
- * chaqiriladi. `ts` FUNKSIYANING O'ZI qo'shadi — chaqiruvchi buni
+ * Transactional action (order/booking submit) BOŞLANIŞIDAN OLDIN
+ * chaqiriladi. `ts` FUNKSIYANIÑ ŎZI qŏşadi — çaqiruvçi buni
  * yubormasligi kerak.
  *
  * @param {{ type: 'order'|'booking', returnPath: string }} intent
@@ -97,13 +97,13 @@ export function setPendingIntent(intent) {
   try {
     storage.setItem(PENDING_INTENT_KEY, JSON.stringify(payload));
   } catch {
-    /* storage to'liq yoki bloklangan — sessiya davomida yo'qoladi, zarari kam */
+    /* storage tŏliq yoki bloklañan — sessiya davomida yŏqoladi, zarari kam */
   }
 }
 
 /**
- * Saqlangan intent'ni o'qiydi. JSON buzuq, maydonlar noto'g'ri,
- * turi noma'lum, returnPath xavfli yoki muddati o'tgan bo'lsa —
+ * Saqlañan intent'ni ŏqiydi. JSON buzuq, maydonlar notŏğri,
+ * turi noma'lum, returnPath xavfli yoki muddati ŏtgan bŏlsa —
  * AVTOMATIK tozalab, null qaytaradi.
  *
  * @returns {{ type: 'order'|'booking', returnPath: string, ts: number } | null}
@@ -149,8 +149,8 @@ export function getPendingIntent() {
 }
 
 /**
- * Saqlangan intent'ni o'chiradi. Storage xatosi (masalan
- * localStorage bloklangan) ilovani BUZMASLIGI kerak.
+ * Saqlañan intent'ni ŏchiradi. Storage xatosi (masalan
+ * localStorage bloklañan) ilovani BUZMASLIGI kerak.
  */
 export function clearPendingIntent() {
   const storage = safeStorage();
@@ -163,9 +163,9 @@ export function clearPendingIntent() {
 }
 
 /**
- * Intent'ni BIR MARTA o'qiydi va DARHOL o'chiradi — bir xil intent
- * ikki marta "ishlatilib" ketmasligi uchun (masalan bir nechta
- * komponent bir vaqtda tekshirsa, faqat biri uni oladi).
+ * Intent'ni BIR MARTA ŏqiydi va DARHOL ŏçiradi — bir xil intent
+ * ikki marta "işlatilib" ketmasligi uçun (masalan bir neçta
+ * komponent bir vaqtda tekşirsa, faqat biri uni oladi).
  *
  * @returns {{ type: 'order'|'booking', returnPath: string, ts: number } | null}
  */

@@ -6,13 +6,13 @@ import './MarketCategories.css';
 
 /*
  * ═══ MARKET: KATEGORIYALAR (dizayn maketi 1:1) ═══
- *   [■ Barchasi] (●)(●)(●)(●)(●) [› Boshqa kategoriyalar]
- * Qatorda "Barchasi" + `visible` ta kategoriya (avval MAHSULOTI BORLARI, keyin ro'yxat tartibi) + "Boshqa kategoriyalar".
- * "Boshqa kategoriyalar" — pastdan chiqadigan oynada BARCHA kategoriyalar (4 ustunli setka).
- * Tanlangan kategoriya qatorda doim ko'rinadi (yashirinlar orasida bo'lsa — birinchi o'ringa chiqadi).
- * `available` (Set | null): mahsuloti bor kalitlar; yo'qlari xira (bosish mumkin).
+ *   [■ Barçasi] (●)(●)(●)(●)(●) [› Boşqa kategoriyalar]
+ * Qatorda "Barçasi" + `visible` ta kategoriya (avval MAHSULOTI BORLARI, keyin rŏyxat tartibi) + "Boşqa kategoriyalar".
+ * "Boşqa kategoriyalar" — pastdan çiqadigan oynada BARÇA kategoriyalar (4 ustunli setka).
+ * Tanlañan kategoriya qatorda doim kŏrinadi (yashirinlar orasida bŏlsa — birinçi ŏriña çiqadi).
+ * `available` (Set | null): mahsuloti bor kalitlar; yŏqlari xira (bosish mumkin).
  */
-/* Tasodifiy tartib (Fisher–Yates): har kirishda boshqacha; bo'sh kategoriyalar oxirida */
+/* Tasodifiy tartib (Fisher–Yates): har kirişda boşqaça; bŏş kategoriyalar oxirida */
 function shuffled(list) {
   const a = [...list];
   for (let i = a.length - 1; i > 0; i--) {
@@ -24,9 +24,9 @@ function shuffled(list) {
 
 export function MarketCategories({
   items = MARKET_HOME_CATEGORIES, value, onChange, available = null, lang = 'uz',
-  allLabel = 'Barchasi', ariaLabel = '',
+  allLabel = 'Barçasi', ariaLabel = '',
 }) {
-  // Tartib sahifa ochilganda aralashadi (items o'zgarganda qayta); "Barchasi" doim birinchi
+  // Tartib sahifa oçilganda aralaşadi (items ŏzgarganda qayta); "Barçasi" doim birinçi
   const row = useMemo(() => {
     const has = (c) => (available ? available.has(c.key) : true);
     const mix = shuffled(items);
@@ -36,7 +36,7 @@ export function MarketCategories({
   const pick = (key) => onChange(key);
   const dim = (key) => Boolean(available) && !available.has(key);
 
-  // Tanlangan kategoriya qatorda ko'rinib tursin: yumshoq siljib markazga keladi
+  // Tanlañan kategoriya qatorda kŏrinib tursin: yumşoq siljib markazga keladi
   const trackRef = useRef(null);
   useEffect(() => {
     const tr = trackRef.current;
@@ -49,7 +49,7 @@ export function MarketCategories({
 
   return (
     <div className="mcats" role="group" aria-label={ariaLabel} data-testid="market-cats">
-      {/* "Barchasi" — qotirilgan (surilmaydi); faqat kategoriyalar slayderda */}
+      {/* "Barçasi" — qotirilgan (surilmaydi); faqat kategoriyalar slayderda */}
       <button type="button" className={`mcat mcat--all ${value === 'all' ? 'is-active' : ''}`} aria-pressed={value === 'all'} onClick={() => pick('all')} data-testid="mcat-all">
         <span className="mcat__art"><Icon name="layoutGrid" size={22} strokeWidth={2.2} /></span>
         <span className="mcat__label">{allLabel}</span>
@@ -64,7 +64,7 @@ export function MarketCategories({
 }
 
 function CatTile({ c, lang, active, dim, large = false, onClick }) {
-  // Rasm: server (admin yuklagan https havola) ustun; bo'lmasa bo'lim papkasidagi rasm (kalit bo'yicha); bo'lmasa emoji
+  // Rasm: server (admin yuklagan https havola) ustun; bŏlmasa bŏlim papkasidagi rasm (kalit bŏyiça); bŏlmasa emoji
   const img = c.imageUrl || catImage(c.key);
   return (
     <button type="button" aria-pressed={active} data-testid={`mcat-${c.key}`} onClick={onClick}
@@ -79,7 +79,7 @@ function CatTile({ c, lang, active, dim, large = false, onClick }) {
   );
 }
 
-/** Pastdan chiqadigan oyna: barcha kategoriyalar. Esc / fon / X yopadi; orqa sahifa skrolli qulflanadi. */
+/** Pastdan çiqadigan oyna: barça kategoriyalar. Esc / fon / X yopadi; orqa sahifa skrolli qulflanadi. */
 function CategorySheet({ title, closeLabel, onClose, children }) {
   useEffect(() => {
     const prev = document.body.style.overflow;

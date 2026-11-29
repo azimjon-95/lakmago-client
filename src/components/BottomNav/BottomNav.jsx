@@ -20,18 +20,18 @@ const tabs = [
 /*
  * ═══ PASTKI MENYU: ILOVADA BITTA, DOIMIY (NavHost) ═══
  *
- * MUAMMO (video, 2026-11-17): menyu har sahifaning ICHIDA chizilardi. Sahifa almashganda u o'chib-yonardi:
- *   • lazy sahifa yuklanguncha Suspense oq ekran ko'rsatardi — menyu 100–300 ms butunlay yo'qolardi;
- *   • yangi sahifadagi menyu noldan yaratilib, kapsula/linza animatsiyalari har safar qaytadan boshlanardi
- *     (iOS'da eski prujinali kapsula + linza — ikki shakl bir vaqtda).
+ * MUAMMO (video, 2026-11-17): menyu har sahifaniñ IÇIDA chizilardi. Sahifa almaşganda u ŏchib-yonardi:
+ *   • lazy sahifa yuklañunça Suspense oq ekran kŏrsatardi — menyu 100–300 ms butunlay yŏqolardi;
+ *   • yañi sahifadagi menyu noldan yaratilib, kapsula/linza animatsiyalari har safar qaytadan boşlanardi
+ *     (iOS'da eski prujinali kapsula + linza — ikki şakl bir vaqtda).
  *
- * YECHIM:
- *   • <NavHost/> App'da Suspense'DAN TASHQARIDA bitta marta chiziladi va hech qachon qayta yaratilmaydi
- *     (position: fixed). Sahifalardagi <BottomNav/> endi faqat JOY EGALLOVCHI (spacer) — u kontent menyu ostida
- *     qolmasligini ta'minlaydi va "bu sahifada menyu bor" deb xabar beradi. Sahifa kodi o'zgarmadi.
- *   • Router startTransition rejimida (App.jsx) — yangi sahifa tayyor bo'lguncha eski sahifa ko'rinib turadi.
- *   • Platformaga qarab: iOS — Liquid Glass tomchi (linza) BITTA shakl bilan suriladi; Android/boshqalar —
- *     avvalgi ko'rinish (prujinali kapsula + Chromium sinishi), linzasiz.
+ * YEÇIM:
+ *   • <NavHost/> App'da Suspense'DAN TAŞQARIDA bitta marta çiziladi va heç qaçon qayta yaratilmaydi
+ *     (position: fixed). Sahifalardagi <BottomNav/> endi faqat JOY EGALLOVÇI (spacer) — u kontent menyu ostida
+ *     qolmasligini ta'minlaydi va "bu sahifada menyu bor" deb xabar beradi. Sahifa kodi ŏzgarmadi.
+ *   • Router startTransition rejimida (App.jsx) — yañi sahifa tayyor bŏlgunça eski sahifa kŏrinib turadi.
+ *   • Platformaga qarab: iOS — Liquid Glass tomçi (linza) BITTA şakl bilan suriladi; Android/boshqalar —
+ *     avvalgi kŏriniş (prujinali kapsula + Chromium sinişi), linzasiz.
  */
 
 /* ── Sahifalarda menyu bormi (spacer'lar soni) ── */
@@ -42,17 +42,17 @@ const subscribe = (f) => { subs.add(f); return () => subs.delete(f); };
 const getSlots = () => slots;
 
 /*
- * --bottom-nav-h = menyu egallagan balandlik XAVFSIZ ZONASIZ (iste'molchilar unga `+ var(--tg-bottom-offset)` qo'shadi):
+ * --bottom-nav-h = menyu egallagan balandlik XAVFSIZ ZONASIZ (iste'molçilar uña `+ var(--tg-bottom-offset)` qŏşadi):
  * Pastki oraliq: 10px + zona × 0.35. Balandlik (6 + 58 + oraliq) − zona → 74px − zona × 0.65.
  */
 export const BOTTOM_NAV_H = 'calc(74px - var(--tg-bottom-offset, 0px) * 0.65)';
 
 /**
- * Sahifadagi menyu o'rni (spacer). Sahifalar avvalgidek <BottomNav/> yozadi — haqiqiy menyuni NavHost chizadi.
+ * Sahifadagi menyu ŏrni (spacer). Sahifalar avvalgidek <BottomNav/> yozadi — haqiqiy menyuni NavHost chizadi.
  */
 export function BottomNav() {
   useEffect(() => { installScrollCompact(); }, []);
-  // Menyu bor sahifada savat/operator kapsula ustida turadi; menyusiz sahifada (savat) pastga tushadi
+  // Menyu bor sahifada savat/operator kapsula ustida turadi; menyusiz sahifada (savat) pastga tuşadi
   useEffect(() => {
     const root = document.documentElement;
     slots += 1; emit();
@@ -69,13 +69,13 @@ export function BottomNav() {
   return <div className="bottom-nav bottom-nav--slot" aria-hidden="true" />;
 }
 
-/* Tanlov tebranishi (iOS linzasi tab ustidan o'tganda) */
+/* Tanlov tebranişi (iOS linzasi tab ustidan ŏtganda) */
 const selectionHaptic = () => tapHaptic('select');
 
 const IOS = isIOSDevice();
 const reducedMotion = () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-/** iOS: matn kiritilayotganda menyu klaviatura ortida qoladi (iOS'ning o'z tab bar'i kabi) — ustiga chiqib qolmaydi. */
+/** iOS: matn kiritilayotganda menyu klaviatura ortida qoladi (iOS'niñ ŏz tab bar'i kabi) — ustiga çiqib qolmaydi. */
 function useIOSKeyboardOpen() {
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -94,7 +94,7 @@ function useIOSKeyboardOpen() {
 
 export function NavHost() {
   const count = useSyncExternalStore(subscribe, getSlots, getSlots);
-  // Sahifalar almashayotgan bir lahzada (eski spacer ketdi, yangisi hali kelmadi) menyu o'chib-yonmasin
+  // Sahifalar almaşayotgan bir lahzada (eski spacer ketdi, yañisi hali kelmadi) menyu ŏchib-yonmasin
   const [visible, setVisible] = useState(count > 0);
   useEffect(() => {
     if (count > 0) { setVisible(true); return undefined; }
@@ -108,15 +108,15 @@ export function NavHost() {
   const t = useT();
   const cartCount = useCart((s) => s.totalCount());
   const photoUrl = useUser((st) => st.user.photoUrl);
-  // Market'da "Bosh" — Market bosh sahifasi (Lokma Go'ga tashlab yubormaydi)
+  // Market'da "Boş" — Market boş sahifasi (Lokma Gŏga taşlab yubormaydi)
   const market = useSection((s) => s.section === 'market');
   const homePath = market ? '/market' : '/';
   const targetOf = (tab) => (tab.path === '/' ? homePath : tab.path);
   const routeIndex = tabs.findIndex((tab) => pathname === targetOf(tab));
   /*
-   * DARHOL JAVOB (Telegram kabi): tab bosilgan zahoti tanlov siljiydi — yangi sahifa yuklanishini kutmaydi
-   * (router startTransition rejimida manzil sahifa tayyor bo'lgandagina o'zgaradi; avval menyu ~330 ms "qotib" turardi).
-   * Sahifa ochilgach (yoki 4 s ichida ochilmasa) yana manzilga tayanadi.
+   * DARHOL JAVOB (Telegram kabi): tab bosilgan zahoti tanlov siljiydi — yañi sahifa yuklanişini kutmaydi
+   * (router startTransition rejimida manzil sahifa tayyor bŏlgandagina ŏzgaradi; avval menyu ~330 ms "qotib" turardi).
+   * Sahifa oçilgaç (yoki 4 s içida oçilmasa) yana manzilga tayanadi.
    */
   const [pending, setPending] = useState(-1);
   useEffect(() => { setPending(-1); }, [routeIndex, pathname]);
@@ -128,7 +128,7 @@ export function NavHost() {
   const activeIndex = pending >= 0 ? pending : routeIndex;
   const activeRef = useRef(activeIndex);
   activeRef.current = activeIndex;
-  // Ikonka animatsiyasi: har yangi tanlovda bir marta (key orqali boshidan)
+  // Ikonka animatsiyasi: har yañi tanlovda bir marta (key orqali boşidan)
   const [pop, setPop] = useState({ i: -1, n: 0 });
   const prevPop = useRef(activeIndex);
   useEffect(() => {
@@ -142,7 +142,7 @@ export function NavHost() {
   const go = (i) => {
     const tab = tabs[i];
     if (!tab) return;
-    // Aktiv tab qayta bosilsa — sahifa yumshoq tepaga ko'tariladi (boshqa ilovalar kabi)
+    // Aktiv tab qayta bosilsa — sahifa yumşoq tepaga kŏtariladi (boshqa ilovalar kabi)
     if (i === activeRef.current) { tapHaptic(); scrollToTopSmooth(); return; }
     tapHaptic();
     setPending(i);
@@ -174,7 +174,7 @@ export function NavHost() {
     return () => { glass.current?.dispose(); glass.current = null; };
   }, []);
 
-  // iOS: tab almashishi — kapsula darhol yangi joyga (yashirin), tomchi esa eskisidan yangisiga suriladi. Bo'yashdan OLDIN.
+  // iOS: tab almaşişi — kapsula darhol yañi joyga (yashirin), tomçi esa eskisidan yañisiga suriladi. Bŏyaşdan OLDIN.
   useLayoutEffect(() => {
     if (!IOS) return;
     const from = prevActive.current;
@@ -184,7 +184,7 @@ export function NavHost() {
     setShown(activeIndex);
   }, [activeIndex]);
 
-  // Android: avvalgi prujinali kapsula (WAAPI) + yorug' chiziq + shisha egilishi
+  // Android: avvalgi prujinali kapsula (WAAPI) + yoruğ çiziq + şişa egilişi
   useEffect(() => {
     if (IOS || activeIndex < 0) return undefined;
     if (shown === activeIndex) return undefined;

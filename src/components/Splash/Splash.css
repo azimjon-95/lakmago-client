@@ -13,21 +13,21 @@
   overflow: hidden;
 
   /*
-   * FON = GIF'ning o'z foni.
+   * FON = GIF'niñ ŏz foni.
    *
-   * Telefon ekrani GIF'dan uzunroq, shuning uchun tepa va pastda
-   * bo'sh joy qoladi. U joy GIF foni bilan bir xil bo'lsa,
-   * chegara umuman sezilmaydi va rasm butun ekranga yoyilgandek
-   * ko'rinadi.
+   * Telefon ekrani GIF'dan uzunroq, şuniñ uçun tepa va pastda
+   * bŏş joy qoladi. U joy GIF foni bilan bir xil bŏlsa,
+   * çegara umuman sezilmaydi va rasm butun ekraña yoyilgandek
+   * kŏrinadi.
    *
-   * Ranglar GIF'ning o'zidan olingan: tepasi #022935, pasti
-   * #073846 (yengil gradient). Shuning uchun bu yerda ham
-   * gradient — bir tekis rang qo'yilsa chegara chizig'i bilinardi.
+   * Rañlar GIF'niñ ŏzidan oliñan: tepasi #022935, pasti
+   * #073846 (yengil gradient). Şuniñ uçun bu yerda ham
+   * gradient — bir tekis rañ qŏyilsa çegara çiziği bilinardi.
    *
-   * MUHIM: bu yerga rasm (background-image) QO'YILMAYDI.
-   * Avval splash-poster.jpg fon qilingandi, lekin u butunlay
-   * boshqa rasm (eski splash: qopqoqli laganda) — ekranning
-   * tepasi va pastida begona surat ko'rinib qolgandi.
+   * MUHIM: bu yerga rasm (background-image) QŎYILMAYDI.
+   * Avval splash-poster.jpg fon qiliñandi, lekin u butunlay
+   * boşqa rasm (eski splash: qopqoqli laganda) — ekranniñ
+   * tepasi va pastida begona surat kŏrinib qolgandi.
    */
   background-color: #032a37;
   background-image: linear-gradient(180deg, #022935 0%, #04303d 50%, #073846 100%);
@@ -46,7 +46,7 @@
 
   object-fit: contain;
 
-  /* FAQAT GIFning ko'rinadigan chetlariga */
+  /* FAQAT GIFning kŏrinadigan çetlariga */
   border-radius: 15px;
 
   margin: 0;
@@ -55,7 +55,7 @@
 
   outline: none;
 
-  /* GIF animatsiyasini yengilroq render qilish */
+  /* GIF animatsiyasini yeñilroq render qiliş */
   transform: translateZ(0);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
@@ -81,9 +81,9 @@
 }
 
 /*
- * ═══ NATIVE → VEB O'TISH (faqat iOS/Android) ═══
- * Native ishga tushirish ekrani va index.html #boot — faqat FON (gradient, logosiz). Veb-Splash shu fonda boshlanadi,
- * kuryer animatsiyasi undan yumshoq paydo bo'ladi. Veb-saytda #boot yo'q, logo ham yo'q.
+ * ═══ NATIVE → VEB ŎTIŞ (faqat iOS/Android) ═══
+ * Native işga tuşiriş ekrani va index.html #boot — faqat FON (gradient, logosiz). Veb-Splash şu fonda boşlanadi,
+ * kuryer animatsiyasi undan yumşoq paydo bŏladi. Veb-saytda #boot yŏq, logo ham yŏq.
  */
 .splash__media { animation: splash-media-in 600ms ease both; }
 @keyframes splash-media-in { from { opacity: 0; transform: scale(1.025); } to { opacity: 1; transform: none; } }

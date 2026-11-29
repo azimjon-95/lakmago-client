@@ -1,23 +1,23 @@
 /*
- * ═══ "ORQAGA" QOIDASI — yagona manba (sof funksiyalar, hech narsaga bog'liq emas) ═══
- * Telegram "Назад" tugmasi va sahifalardagi orqaga o'qlari SHU qoidadan foydalanadi (hooks/useBack.js).
+ * ═══ "ORQAGA" QOIDASI — yagona manba (sof funksiyalar, heç narsaga boğliq emas) ═══
+ * Telegram "Назад" tugmasi va sahifalardagi orqaga ŏqlari ŞU qoidadan foydalanadi (hooks/useBack.js).
  *
- * Nega brauzer tarixiga (navigate(-1)) bir o'zi ishonib bo'lmaydi:
- *   • havola orqali kirilganda (startapp=rest_…) sahifa `replace` bilan ochiladi — tarixda qaytadigan joy YO'Q;
- *   • Market / To'yxonalar bo'limi birinchi ochilgan sahifa bo'lishi mumkin;
- *   • bo'lim `market` bo'lib qolsa, `/` ga qaytilganda bosh sahifa qaytib `/market` ga sakraydi.
+ * Nega brauzer tarixiga (navigate(-1)) bir ŏzi işonib bŏlmaydi:
+ *   • havola orqali kirilganda (startapp=rest_…) sahifa `replace` bilan oçiladi — tarixda qaytadigan joy YŎQ;
+ *   • Market / Tŏyxonalar bŏlimi birinçi oçilgan sahifa bŏlişi mumkin;
+ *   • bŏlim `market` bŏlib qolsa, `/` ga qaytilganda boş sahifa qaytib `/market` ga sakraydi.
  *
  * Qoida:
- *   /market, /weddings*            → Lokma Go (`/`), bo'lim `go` ga o'tadi
+ *   /market, /weddings*            → Lokma Go (`/`), bŏlim `go` ga ŏtadi
  *   /market/products               → /market
- *   /restaurant/:id/reserve        → shu restoran sahifasi
- *   /restaurant/:id (restoran/do'kon) → ro'yxat sahifasidan kelingan bo'lsa orqaga; aks holda O'Z BO'LIMINING bosh sahifasi
- *   boshqa sahifalar               → tarix bo'lsa orqaga; aks holda bo'lim bosh sahifasi
- *   /                              → yopish (Telegram yoki tizim)
+ *   /restaurant/:id/reserve        → şu restoran sahifasi
+ *   /restaurant/:id (restoran/dŏkon) → rŏyxat sahifasidan keliñan bŏlsa orqaga; aks holda ŎZ BŎLIMINIÑ boş sahifasi
+ *   boşqa sahifalar               → tarix bŏlsa orqaga; aks holda bŏlim boş sahifasi
+ *   /                              → yopiş (Telegram yoki tizim)
  */
 export const homeOf = (section) => (section === 'market' ? '/market' : '/');
 
-// Restoran/do'kon sahifasidan orqaga "tabiiy" qaytiladigan ro'yxat sahifalari
+// Restoran/dŏkon sahifasidan orqaga "tabiiy" qaytiladigan rŏyxat sahifalari
 const LIST_PAGE = /^\/($|market$|market\/products$|search$|favorites$|orders$|profile$|discover\/)/;
 
 function explicitParent(pathname) {
@@ -31,7 +31,7 @@ function explicitParent(pathname) {
 
 /**
  * @param {{pathname:string, prev:string|null, section:'go'|'market'}} p
- *   prev — tarixdagi oldingi ILOVA ichidagi sahifa (yo'q bo'lsa null: havola/yangi ochilish)
+ *   prev — tarixdagi oldiñi ILOVA içidagi sahifa (yŏq bŏlsa null: havola/yangi oçiliş)
  * @returns {{action:'close'} | {action:'history', section?:string} | {action:'replace', to:string, section?:string}}
  */
 export function resolveBack({ pathname, prev, section }) {
@@ -44,7 +44,7 @@ export function resolveBack({ pathname, prev, section }) {
       : { action: 'replace', to: ex.to, section: ex.section };
   }
 
-  // Restoran / do'kon: faqat ro'yxat sahifasidan kelingan bo'lsa orqaga (bron/taom/savat tarixi chalkashmasin)
+  // Restoran / dŏkon: faqat rŏyxat sahifasidan keliñan bŏlsa orqaga (bron/taom/savat tarixi çalkaşmasin)
   if (/^\/restaurant\/[^/]+$/.test(pathname)) {
     return prev && LIST_PAGE.test(prev)
       ? { action: 'history' }

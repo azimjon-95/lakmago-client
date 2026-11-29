@@ -3,15 +3,15 @@ import { useI18n } from '@/i18n';
 import { Icon } from '@/components/Icon';
 import './LangSwitch.css';
 
-// Til tanlash — profil sahifasida yoki bosh sahifa headerida ishlatiladi.
-// iconOnly — header kapsulasi uchun: til nomi (UZ/RU) ko'rsatilmaydi, faqat 🌐 + ▼ (nomi aria-label'da).
+// Til tanlaş — profil sahifasida yoki boş sahifa headerida ishlatiladi.
+// iconOnly — header kapsulasi uçun: til nomi (UZ/RU) kŏrsatilmaydi, faqat 🌐 + ▼ (nomi aria-label'da).
 export function LangSwitch({ compact = false, iconOnly = false }) {
   const { lang, setLang, languages, t } = useI18n();
   const [open, setOpen] = useState(false);
   const current = languages.find((l) => l.code === lang);
 
   if (compact) {
-    // Kichik varianti (header uchun)
+    // Kiçik varianti (header uçun)
     return (
       <div className={`lang-switch lang-switch--compact${iconOnly ? ' lang-switch--icon' : ''}`}>
         {iconOnly ? (
@@ -49,7 +49,7 @@ export function LangSwitch({ compact = false, iconOnly = false }) {
     );
   }
 
-  // To'liq variant (profil sozlamalari)
+  // Tŏliq variant (profil sozlamalari)
   return (
     <div className="lang-switch lang-switch--full">
       {languages.map((l) => (

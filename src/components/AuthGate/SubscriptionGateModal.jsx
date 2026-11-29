@@ -9,17 +9,17 @@ import '@/components/SubscriptionGate/SubscriptionGate.css';
 import './SubscriptionGateModal.css';
 
 /*
- * Order/booking submit vaqtida (checkout/booking bosqichida)
- * ochiladigan obuna-talab modal — useRequireSubscription() orqali
+ * Order/booking submit vaqtida (checkout/booking bosqiçida)
+ * oçiladigan obuna-talab modal — useRequireSubscription() orqali
  * boshqariladi.
  *
  * MUHIM: bu komponent components/SubscriptionGate/SubscriptionGate.jsx
- * dagi check()/onCheck()/openChannel()/autoChecking MANTIG'INING
+ * dagi check()/onCheck()/openChannel()/autoChecking MANTIĞINIÑ
  * NUSXASI (bir xil CSS sinflari — SubscriptionGate.css qayta
- * import qilinadi, bir xil api.getSubscription() chaqiruvi).
- * SubscriptionGate.jsx ATAYLAB o'zgartirilmadi — u App.jsx'dan
- * bu integratsiya doirasida olib tashlanadi (endi App-open'da
- * bloklamaydi), lekin fayl o'zi mavjud qoladi.
+ * import qilinadi, bir xil api.getSubscription() çaqiruvi).
+ * SubscriptionGate.jsx ATAYLAB ŏzgartirilmadi — u App.jsx'dan
+ * bu integratsiya doirasida olib taşlanadi (endi App-open'da
+ * bloklamaydi), lekin fayl ŏzi mavjud qoladi.
  */
 export function SubscriptionGateModal({ open, onSuccess, onClose }) {
   const t = useT();
@@ -27,12 +27,12 @@ export function SubscriptionGateModal({ open, onSuccess, onClose }) {
 
   const [state, setState] = useState({ loading: true, required: false, subscribed: true, channelUrl: '' });
   /*
-   * Orqaga tugmasi faqat MODAL HAQIQATAN ko'rinayotganda ro'yxatga
-   * olinishi kerak — `open` o'zi yetarli emas, chunki pastdagi
-   * shart (loading/required/subscribed) hali hech narsa
-   * chizmasligi mumkin. Farqli bo'lib qolsa (masalan `open=true`,
-   * lekin hali tekshirilmoqda), orqaga tugmasi bu modalni
-   * "yopishga" urinib, aslida hech narsa qilmas edi.
+   * Orqaga tugmasi faqat MODAL HAQIQATAN kŏrinayotganda rŏyxatga
+   * olinişi kerak — `open` ŏzi yetarli emas, çunki pastdagi
+   * şart (loading/required/subscribed) hali heç narsa
+   * çizmasligi mumkin. Farqli bŏlib qolsa (masalan `open=true`,
+   * lekin hali tekşirilmoqda), orqaga tugmasi bu modalni
+   * "yopişga" urinib, aslida heç narsa qilmas edi.
    */
   const visible = open && !state.loading && state.required && !state.subscribed;
   useModalBackClose(visible, onClose);
@@ -57,10 +57,10 @@ export function SubscriptionGateModal({ open, onSuccess, onClose }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
-  // Tekshiruv tugagach: obuna kerak emas yoki allaqachon obuna
-  // bo'lsa — modal DARHOL o'zi yopiladi va davom etadi (mijoz
-  // hech narsa ko'rmaydi — bu odatiy holat: obuna talab
-  // qilinmasa yoki mijoz allaqachon obuna bo'lsa).
+  // Tekşiruv tugagaç: obuna kerak emas yoki allaqaçon obuna
+  // bŏlsa — modal DARHOL ŏzi yopiladi va davom etadi (mijoz
+  // heç narsa kŏrmaydi — bu odatiy holat: obuna talab
+  // qilinmasa yoki mijoz allaqaçon obuna bŏlsa).
   useEffect(() => {
     if (!open || state.loading) return;
     if (!state.required || state.subscribed) onSuccess?.();
@@ -100,8 +100,8 @@ export function SubscriptionGateModal({ open, onSuccess, onClose }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoChecking]);
 
-  // Tekshiruv davomida yoki obuna kerak bo'lmaganda — hech narsa
-  // ko'rsatmaydi (yuqoridagi useEffect onSuccess()ni chaqiradi)
+  // Tekşiruv davomida yoki obuna kerak bŏlmaganda — heç narsa
+  // kŏrsatmaydi (yuqoridagi useEffect onSuccess()ni çaqiradi)
   if (!open || state.loading || !state.required || state.subscribed) return null;
 
   return (

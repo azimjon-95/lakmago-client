@@ -5,8 +5,8 @@ import { signInWithApple, useAppleLoginAvailable } from '@/lib/appleAuth';
 import './AppleSignInButton.css';
 
 /*
- * "Apple bilan davom etish" — faqat iOS ilovada va server yoqqanda ko'rinadi (aks holda hech narsa chizilmaydi).
- * Telegram tugmasidan MUSTAQIL: bekor qilish jim, xato faqat shu tugma ostida matn; Telegram va mehmon rejimi ishlashda davom etadi.
+ * "Apple bilan davom etiş" — faqat iOS ilovada va server yoqqanda kŏrinadi (aks holda heç narsa çizilmaydi).
+ * Telegram tugmasidan MUSTAQIL: bekor qiliş jim, xato faqat şu tugma ostida matn; Telegram va mehmon rejimi işlaşda davom etadi.
  * Apple HIG: qora tugma, Apple belgisi, "Continue with Apple"; balandligi ≥ 44 pt.
  */
 const AppleLogo = () => (
@@ -20,7 +20,7 @@ export function AppleSignInButton({ onSuccess }) {
   const available = useAppleLoginAvailable();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const [code, setCode] = useState('');   // server/native xato kodi (masalan USER_CREATE_DUPLICATE) — qo'llab-quvvatlash uchun
+  const [code, setCode] = useState('');   // server/native xato kodi (masalan USER_CREATE_DUPLICATE) — qŏllab-quvvatlash uçun
   const busyRef = useRef(false);
   if (!available) return null;
 
@@ -32,7 +32,7 @@ export function AppleSignInButton({ onSuccess }) {
       const data = await signInWithApple();
       onSuccess?.(data);
     } catch (e) {
-      if (e?.kind === 'cancelled') { /* foydalanuvchi oynani yopdi — jim; Telegram va mehmon rejimi ishlayveradi */ }
+      if (e?.kind === 'cancelled') { /* foydalanuvçi oynani yopdi — jim; Telegram va mehmon rejimi işlayveradi */ }
       else { setError(t(e?.kind === 'blocked' ? 'apple_err_blocked' : 'apple_err')); setCode(String(e?.detail || e?.kind || '').slice(0, 40)); }
     } finally { busyRef.current = false; setBusy(false); }
   };

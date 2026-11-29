@@ -1,17 +1,17 @@
 /*
- * ═══ TUMANNI AVTOMATIK ALMASHTIRISH QAROR MANTIG'I (toza, test qilinadi) ═══
+ * ═══ TUMANNI AVTOMATIK ALMAŞTIRIŞ QAROR MANTIĞI (toza, test qilinadi) ═══
  *
- * Kirish: GPS o'lchovi { lat, lng, accuracy, at } va server javobi { districtId, matched, reason }.
+ * Kiriş: GPS ŏlçovi { lat, lng, accuracy, at } va server javobi { districtId, matched, reason }.
  * Qoidalar (TZ 10–11):
- *   • aniqlik `minAccuracyMeters` dan yomon (yoki noma'lum) — e'tiborsiz (holat o'zgarmaydi);
- *   • eskirgan o'lchov (staleMs dan eski) — e'tiborsiz;
- *   • BOUNDARY_UNCERTAIN / OUTSIDE_COVERAGE / UNAVAILABLE — oxirgi ishonchli tuman SAQLANADI, nomzod tozalanadi;
- *   • yangi tuman `confirmations` (≥2) ta KETMA-KET ishonchli o'lchov bilan tasdiqlangandagina almashadi;
- *   • tasdiqlash o'lchovlari bir-biridan kamida `minGapMs` farq qilishi kerak (bitta GPS javobi ikki marta sanalmasin).
- * Server chegaradan 50 m ichida BOUNDARY_UNCERTAIN beradi — bu gisterezis: chegarada Pop/Chust tez-tez almashmaydi.
+ *   • aniqlik `minAccuracyMeters` dan yomon (yoki noma'lum) — e'tiborsiz (holat ŏzgarmaydi);
+ *   • eskirgan ŏlçov (staleMs dan eski) — e'tiborsiz;
+ *   • BOUNDARY_UNCERTAIN / OUTSIDE_COVERAGE / UNAVAILABLE — oxirgi işonçli tuman SAQLANADI, nomzod tozalanadi;
+ *   • yañi tuman `confirmations` (≥2) ta KETMA-KET işonçli ŏlçov bilan tasdiqlañandagina almaşadi;
+ *   • tasdiqlaş ŏlçovlari bir-biridan kamida `minGapMs` farq qilişi kerak (bitta GPS javobi ikki marta sanalmasin).
+ * Server çegaradan 50 m içida BOUNDARY_UNCERTAIN beradi — bu gisterezis: çegarada Pop/Chust tez-tez almashmaydi.
  *
- * Tarmoq tejash: shouldResolve() — oldingi so'ralgan nuqtadan `minMoveMeters` (standart 150 m) uzoqlashmagan va
- * tasdiqlanmagan nomzod yo'q bo'lsa — serverga so'rov yuborilmaydi (30–50 m GPS tebranishi umuman so'rov chiqarmaydi).
+ * Tarmoq tejaş: shouldResolve() — oldiñi sŏralgan nuqtadan `minMoveMeters` (standart 150 m) uzoqlaşmagan va
+ * tasdiqlanmagan nomzod yŏq bŏlsa — serverga sŏrov yuborilmaydi (30–50 m GPS tebranişi umuman sŏrov çiqarmaydi).
  */
 export const DEFAULTS = { minAccuracyMeters: 50, confirmations: 2, staleMs: 2 * 60_000, minGapMs: 1500, minMoveMeters: 150, refreshMs: 10 * 60_000 };
 
@@ -24,7 +24,7 @@ export function metersBetween(a, b) {
   return 2 * R * Math.asin(Math.sqrt(s));
 }
 
-/** Aniqlik va yangilik tekshiruvi: null — yaroqli; aks holda sabab. */
+/** Aniqlik va yañilik tekşiruvi: null — yaroqli; aks holda sabab. */
 export function fixProblem(fix, { minAccuracyMeters = DEFAULTS.minAccuracyMeters, staleMs = DEFAULTS.staleMs, now = Date.now() } = {}) {
   if (!fix || !Number.isFinite(fix.lat) || !Number.isFinite(fix.lng)) return 'NO_FIX';
   if (!Number.isFinite(fix.accuracy) || fix.accuracy > minAccuracyMeters) return 'LOW_ACCURACY';
@@ -33,9 +33,9 @@ export function fixProblem(fix, { minAccuracyMeters = DEFAULTS.minAccuracyMeters
 }
 
 /**
- * PAST ANIQLIKDAGI (tarmoq bo'yicha, 50–3000 m) nuqtani qabul qilish — faqat server BUTUN aniqlik doirasi bitta tuman
- * ichida deb tasdiqlasa: so'rovda `acc` yuborilgan va javobdagi `bufferMeters` ≥ aniqlik. Eski server `bufferMeters`
- * bermaydi → qabul qilinmaydi (noto'g'ri tuman tanlanmaydi). Qaytaradi: districtId | null.
+ * PAST ANIQLIKDAGI (tarmoq bŏyiça, 50–3000 m) nuqtani qabul qiliş — faqat server BUTUN aniqlik doirasi bitta tuman
+ * içida deb tasdiqlasa: sŏrovda `acc` yuborilgan va javobdagi `bufferMeters` ≥ aniqlik. Eski server `bufferMeters`
+ * bermaydi → qabul qilinmaydi (notŏğri tuman tanlanmaydi). Qaytaradi: districtId | null.
  */
 export function coarseAccept(fix, result, { maxCoarseMeters = 3000 } = {}) {
   if (!fix || !Number.isFinite(fix.lat) || !Number.isFinite(fix.lng)) return null;
@@ -58,17 +58,17 @@ export function createDistrictTracker(opts = {}) {
     get current() { return current; },
     get candidate() { return cand ? { ...cand } : null; },
     setCurrent(id) { current = id ?? null; cand = null; },
-    /** Bu o'lchov uchun serverdan so'rash kerakmi (tarmoq tejash). */
+    /** Bu ŏlçov uçun serverdan sŏraş kerakmi (tarmoq tejaş). */
     shouldResolve(fix, now = Date.now()) {
       if (fixProblem(fix, { ...o, now })) return false;
-      if (cand) return true;                                  // nomzodni tasdiqlash kerak
+      if (cand) return true;                                  // nomzodni tasdiqlaş kerak
       if (!lastResolvedPoint) return true;
       if (now - lastResolvedAt >= o.refreshMs) return true;
       return metersBetween(lastResolvedPoint, fix) >= o.minMoveMeters;
     },
     /**
-     * O'lchov + server javobi → { switched, districtId, status }.
-     * status: 'confirmed' | 'pending' | 'same' | 'kept:<reason>' | 'ignored:<reason>'
+     * Ŏlçov + server javobi → { switched, districtId, status }.
+     * status: 'confirmed' | 'pendinğ | 'same' | 'kept:<reason>' | 'ignored:<reason>'
      */
     step(fix, result, now = Date.now()) {
       const bad = fixProblem(fix, { ...o, now });
@@ -82,7 +82,7 @@ export function createDistrictTracker(opts = {}) {
       if (id === current) { cand = null; return { switched: false, districtId: current, status: 'same' }; }
       const at = Number.isFinite(fix.at) ? fix.at : now;
       if (cand && cand.id === id) {
-        if (at - cand.lastAt < o.minGapMs) return { switched: false, districtId: current, status: 'pending' };   // o'sha javob takrori
+        if (at - cand.lastAt < o.minGapMs) return { switched: false, districtId: current, status: 'pending' };   // ŏşa javob takrori
         cand = { id, count: cand.count + 1, lastAt: at };
       } else {
         cand = { id, count: 1, lastAt: at };

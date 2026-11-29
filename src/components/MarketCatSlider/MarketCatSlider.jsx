@@ -9,15 +9,15 @@ import { useUser } from '@/store/user';
 import './MarketCatSlider.css';
 
 /*
- * TANLANGAN KATEGORIYA — 2 qatorli gorizontal slayder (och yashil panel).
- *   Sarlavha: barg/rasm · nom · soni · tavsif · "Barchasini ko'rish ›"
- *   Kartalar: yurakcha, chegirma belgisi, rasm (kesilmaydi), nom, narx nishoni, yashil "+"
- *   Past: ‹ nuqtalar › — sahifalar tarjima qilingan geometriyadan (scrollLeft/clientWidth) hisoblanadi
- *   Oxiriga yaqinlashganda keyingi sahifa AVTOMATIK so'raladi (onNeedMore), yuklanayotganda skeleton ustunlar.
+ * TANLAÑAN KATEGORIYA — 2 qatorli gorizontal slayder (och yaşil panel).
+ *   Sarlavha: barg/rasm · nom · soni · tavsif · "Barçasini kŏriş ›"
+ *   Kartalar: yurakça, çegirma belgisi, rasm (kesilmaydi), nom, narx nişoni, yaşil "+"
+ *   Past: ‹ nuqtalar › — sahifalar tarjima qiliñan geometriyadan (scrollLeft/clientWidth) hisoblanadi
+ *   Oxiriga yaqinlaşganda keyiñi sahifa AVTOMATIK sŏraladi (onNeedMore), yuklanayotganda skeleton ustunlar.
  */
-const COLS_PER_PAGE = 3;        // bir "sahifada" ko'rinadigan to'liq ustunlar
-const NEAR_END_PAGES = 1.2;     // oxirigacha shuncha sahifa qolganda keyingi so'rovni boshlaymiz
-const MAX_DOTS = 6;             // undan ko'p bo'lsa — "3 / 9" matni
+const COLS_PER_PAGE = 3;        // bir "sahifada" kŏrinadigan tŏliq ustunlar
+const NEAR_END_PAGES = 1.2;     // oxirigaça şunça sahifa qolganda keyiñi sŏrovni boşlaymiz
+const MAX_DOTS = 6;             // undan kŏp bŏlsa — "3 / 9" matni
 
 const Svg = ({ children, size = 16, ...p }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...p}>{children}</svg>
@@ -45,7 +45,7 @@ const SliderCard = memo(function SliderCard({ dish, lang, closed, fav, onOpen, o
   const showUnit = dish.unit && dish.unit !== 'dona';          // "dona" odatiy — yozilmaydi; kg/l kabilar muhim
   const real = dish.imageUrl || dish.images?.[0];
   const priceText = formatSomShort(dish.price);
-  const long = priceText.replace(/\s/g, '').length >= 6;       // 100 000+ — nishon sig'ishi uchun kichikroq
+  const long = priceText.replace(/\s/g, '').length >= 6;       // 100 000+ — nişon siğişi uçun kiçikroq
   const name = dish.packSize && !String(dish.name).includes(dish.packSize) ? `${dish.name} ${dish.packSize}` : dish.name;
   const open = () => onOpen(dish);
   return (
@@ -70,12 +70,12 @@ const SliderCard = memo(function SliderCard({ dish, lang, closed, fav, onOpen, o
         <div className="mcs-card__prices">
           {(discount || showUnit) && (
             <span className="mcs-card__meta">
-              {discount && <s className="mcs-card__old">{formatSomShort(dish.oldPrice)} so'm</s>}
+              {discount && <s className="mcs-card__old">{formatSomShort(dish.oldPrice)} sŏm</s>}
               {showUnit && <span className="mcs-card__unit">{unit}</span>}
             </span>
           )}
           <span className={`mcs-card__price${discount ? ' is-sale' : ''}${long ? ' is-long' : ''}`}>
-            <b>{priceText}</b><small>so'm</small>
+            <b>{priceText}</b><small>sŏm</small>
           </span>
         </div>
         <button type="button" className="mcs-card__add" aria-label="+" onClick={(e) => { e.stopPropagation(); open(); }}>
@@ -86,7 +86,7 @@ const SliderCard = memo(function SliderCard({ dish, lang, closed, fav, onOpen, o
   );
 });
 
-/* Skeleton karta (slayder o'lchamida) */
+/* Skeleton karta (slayder ŏlçamida) */
 function SkelCard() {
   return (
     <div className="mcs-card mcs-card--skel" aria-hidden="true">
@@ -101,7 +101,7 @@ function SkelCard() {
 export function MarketCatSlider({
   category, title, description, imageUrl, items, closedIds, lang = 'uz',
   loading = false, error = false, onRetry, hasNext = false, fetchingNext = false, onNeedMore,
-  onOpen, onViewAll, viewAllLabel = 'Barchasini ko\'rish', emptyText = '', emptyEmoji = '🛒', retryLabel = 'Qayta urinish',
+  onOpen, onViewAll, viewAllLabel = 'Barçasini kŏriş', emptyText = '', emptyEmoji = '🛒', retryLabel = 'Qayta uriniş',
 }) {
   const trackRef = useRef(null);
   const [nav, setNav] = useState({ atStart: true, atEnd: true, page: 0, pages: 1 });
@@ -110,7 +110,7 @@ export function MarketCatSlider({
   const favSet = useMemo(() => new Set((favDishes || []).map(String)), [favDishes]);
   const onToggleFav = useCallback((d) => { haptic(); toggleFavorite('dish', idOf(d)); }, [toggleFavorite]);
 
-  // Geometriya bo'yicha holat: boshida/oxirida, joriy sahifa, sahifalar soni
+  // Geometriya bŏyiça holat: boshida/oxirida, joriy sahifa, sahifalar soni
   const measure = useCallback(() => {
     const el = trackRef.current;
     if (!el) return;
@@ -123,7 +123,7 @@ export function MarketCatSlider({
     const atEnd = el.scrollLeft >= max - 2;
     const page = atEnd ? pages - 1 : Math.min(pages - 1, Math.round(el.scrollLeft / Math.max(1, step)));
     setNav((n) => (n.atStart === atStart && n.atEnd === atEnd && n.page === page && n.pages === pages ? n : { atStart, atEnd, page, pages }));
-    // Oxiriga yaqinlashdik — keyingi sahifani so'raymiz
+    // Oxiriga yaqinlaşdik — keyiñi sahifani sŏraymiz
     if (hasNext && !fetchingNext && el.scrollWidth - (el.scrollLeft + el.clientWidth) < el.clientWidth * NEAR_END_PAGES) onNeedMore?.();
   }, [hasNext, fetchingNext, onNeedMore]);
 
@@ -138,7 +138,7 @@ export function MarketCatSlider({
     measure();
     return () => { cancelAnimationFrame(raf); el.removeEventListener('scroll', onScroll); ro?.disconnect(); };
   }, [measure]);
-  // Mahsulotlar soni o'zgarganda (yangi sahifa) qayta o'lchaymiz
+  // Mahsulotlar soni ŏzgarganda (yangi sahifa) qayta ŏlçaymiz
   useEffect(() => { measure(); }, [items.length, fetchingNext, loading, measure]);
 
   const go = (dir) => {

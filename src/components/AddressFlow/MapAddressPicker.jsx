@@ -14,15 +14,15 @@ import { useT } from '@/i18n';
  * 2-bosqichdan kirilgan karta orqali manzil tanlash.
  *
  * Mijoz kartani surib, markazdagi ignani xohlagan nuqtaga
- * to'g'rilaydi (Yandex Taxi/Uber uslubi — igna qotib turadi,
- * karta suriladi). Markaz o'zgarganda manzil server orqali
+ * tŏğrilaydi (Yandex Taxi/Uber uslubi — igna qotib turadi,
+ * karta suriladi). Markaz ŏzgarganda manzil server orqali
  * (Yandex Geocoder, kalit serverda qoladi) aniqlanadi.
  */
 /*
- * Tashqi xarita havolalari — tanlangan nuqtani ko'rish uchun.
+ * Taşqi xarita havolalari — tanlañan nuqtani kŏriş uchun.
  * DIQQAT: bu ilovalar nuqtani BIZGA qaytara olmaydi (platforma
- * cheklovi), shuning uchun tanlash shu sahifada, ular faqat
- * ko'rish/tekshirish uchun.
+ * çeklovi), şuniñ uçun tanlaş şu sahifada, ular faqat
+ * kŏrish/tekshirish uchun.
  */
 const MAP_APPS = [
   { id: 'google', label: 'Google', url: (la, ln) => `https://www.google.com/maps/search/?api=1&query=${la},${ln}` },
@@ -37,7 +37,7 @@ export function MapAddressPicker({ start = null, onPick, onBack }) {
   const mapRef = useRef(null);
   const debounceRef = useRef(null);
   const reqIdRef = useRef(0);
-  // Mijoz xaritaga tegdimi — tekkan bo'lsa fonda kelgan GPS xaritani uning qo'lidan "tortib olmaydi"
+  // Mijoz xaritaga tegdimi — tekkan bŏlsa fonda kelgan GPS xaritani uniñ qŏlidan "tortib olmaydi"
   const touchedRef = useRef(false);
 
   const [status, setStatus] = useState('loading');   // loading | ready | error
@@ -56,7 +56,7 @@ export function MapAddressPicker({ start = null, onPick, onBack }) {
     setResolving(true);
     try {
       const addr = await reverseGeocodeViaYandex(lat, lng);
-      // Foydalanuvchi kartani yana surgan bo'lsa eski javob e'tiborsiz
+      // Foydalanuvçi kartani yana surgan bŏlsa eski javob e'tiborsiz
       if (myReq !== reqIdRef.current) return;
       setAddress(addr);
     } catch {
@@ -66,11 +66,11 @@ export function MapAddressPicker({ start = null, onPick, onBack }) {
     }
   }, []);
 
-  // Karta markazi o'zgarganda — 350ms kutib manzilni so'raymiz
+  // Karta markazi ŏzgarganda — 350ms kutib manzilni sŏraymiz
   const onBoundsChange = useCallback(() => {
     if (!mapRef.current) return;
     if (debounceRef.current) clearTimeout(debounceRef.current);
-    // Mijoz kartani O'ZI surdi — ogohlantirish vazifasini bajardi (dastur surgani hisobga olinmaydi)
+    // Mijoz kartani ŎZI surdi — ogohlantiriş vazifasini bajardi (dastur surgani hisobga olinmaydi)
     if (touchedRef.current) setApproxM(null);
     debounceRef.current = setTimeout(() => {
       const [lat, lng] = mapRef.current.getCenter();
@@ -79,17 +79,17 @@ export function MapAddressPicker({ start = null, onPick, onBack }) {
   }, [resolveAddress]);
 
   /*
-   * ═══ XARITA DARHOL OCHILADI (GPS kutilmaydi) ═══
+   * ═══ XARITA DARHOL OÇILADI (GPS kutilmaydi) ═══
    *
-   * AVVAL: "Kartadan tanlang" bosilganda xarita GPS natijasini KUTIB, keyingina chizilardi (15–25 s bo'sh
-   * aylanuvchi belgi — mijozlar shikoyati). Bundan tashqari standart markaz Toshkent edi.
+   * AVVAL: "Kartadan tanlañ" bosilganda xarita GPS natijasini KUTIB, keyiñina çizilardi (15–25 s bŏş
+   * aylanuvçi belgi — mijozlar şikoyati). Bundan taşqari standart markaz Toşkent edi.
    *
-   * ENDI: xarita Yandex skripti tayyor bo'lishi bilan chiziladi; boshlang'ich ko'rinish (kutmasdan):
-   *   1) chaqiruvchi bergan nuqta (taxminiy joy yoki tahrirlash);
-   *   2) oxirgi 10 daqiqada olingan joy (tuman aniqlash/oldingi urinish) — faqat xotirada;
-   *   3) tanlangan tuman markazi (zoom 14) yoki Namangan.
-   * Aniq joy FONDA olinadi (xarita bilan PARALLEL) va kelganda — agar mijoz xaritaga hali tegmagan bo'lsa —
-   * igna o'sha joyga silliq suriladi. Tegib ulgurgan bo'lsa joyidan qo'zg'atilmaydi ("Mening joyim" tugmasi bor).
+   * ENDI: xarita Yandex skripti tayyor bŏlişi bilan çiziladi; boşlanğiç kŏriniş (kutmasdan):
+   *   1) çaqiruvçi bergan nuqta (taxminiy joy yoki tahrirlaş);
+   *   2) oxirgi 10 daqiqada oliñan joy (tuman aniqlash/oldingi uriniş) — faqat xotirada;
+   *   3) tanlañan tuman markazi (zoom 14) yoki Namangan.
+   * Aniq joy FONDA olinadi (xarita bilan PARALLEL) va kelganda — agar mijoz xaritaga hali tegmagan bŏlsa —
+   * igna ŏşa joyga silliq suriladi. Tegib ulgurgan bŏlsa joyidan qŏzğatilmaydi ("Meniñ joyim" tugmasi bor).
    */
   useEffect(() => {
     let dead = false;
@@ -101,7 +101,7 @@ export function MapAddressPicker({ start = null, onPick, onBack }) {
 
     let center = null;
     let zoom = 17;
-    let exact = false;       // boshlang'ich nuqta haqiqiy joymi (manzilini so'rash mantiqli)
+    let exact = false;       // boşlanğiç nuqta haqiqiy joymi (manzilini sŏraş mantiqli)
     if (start && Number.isFinite(start.lat) && Number.isFinite(start.lng)) {
       center = [start.lat, start.lng];
       exact = true;
@@ -117,7 +117,7 @@ export function MapAddressPicker({ start = null, onPick, onBack }) {
       }
     }
 
-    // Fonda aniq joy (chaqiruvchi nuqta bergan bo'lsa — qayta so'ralmaydi, mijoz ikkinchi marta kutmasin)
+    // Fonda aniq joy (chaqiruvchi nuqta bergan bŏlsa — qayta sŏralmaydi, mijoz ikkinçi marta kutmasin)
     let fix = null;
     const applyFix = (pos) => {
       const map = mapRef.current;
@@ -130,7 +130,7 @@ export function MapAddressPicker({ start = null, onPick, onBack }) {
       setLocating(true);
       quickPosition({ signal: ctl.signal })
         .then((pos) => { if (dead) return; fix = pos; applyFix(pos); })
-        .catch(() => { /* ruxsat yo'q / signal yo'q — mijoz xaritani o'zi suradi */ })
+        .catch(() => { /* ruxsat yŏq / signal yŏq — mijoz xaritani ŏzi suradi */ })
         .finally(() => { if (!dead) setLocating(false); });
     }
 
@@ -140,14 +140,14 @@ export function MapAddressPicker({ start = null, onPick, onBack }) {
         if (dead) return;
         if (!cfg.enabled || !cfg.mapsKey) {
           setStatus('error');
-          setError('Xarita hozircha sozlanmagan');
+          setError('Xarita hozirça sozlanmagan');
           return;
         }
 
         const ymaps = await loadYmaps(cfg.mapsKey);
         if (dead || !boxRef.current) return;
 
-        // GPS xaritadan oldin kelgan bo'lsa — to'g'ridan-to'g'ri o'sha joydan ochamiz
+        // GPS xaritadan oldin kelgan bŏlsa — tŏğridan-tŏğri ŏşa joydan oçamiz
         if (fix) {
           center = [fix.lat, fix.lng]; zoom = 17; exact = true;
           setApproxM(Number.isFinite(fix.accuracy) && fix.accuracy > PRECISE_LOCATION_M ? Math.round(fix.accuracy) : null);
@@ -159,8 +159,8 @@ export function MapAddressPicker({ start = null, onPick, onBack }) {
           controls: ['zoomControl'],
         }, {
           /*
-           * Yandex'ning o'z "Yandex Xaritada ochish" bloki
-           * yashiriladi — o'rniga uchta xarita tanlovi bor.
+           * Yandex'niñ ŏz "Yandex Xaritada oçiş" bloki
+           * yaşiriladi — ŏrniga uçta xarita tanlovi bor.
            */
           suppressMapOpenBlock: true,
         });
@@ -169,7 +169,7 @@ export function MapAddressPicker({ start = null, onPick, onBack }) {
         map.events.add('boundschange', onBoundsChange);
 
         setStatus('ready');
-        // Tuman markazi — taxminiy ko'rinish, "manzil" emas: mijozga "Kartani suring" ko'rinadi
+        // Tuman markazi — taxminiy kŏriniş, "manzil" emas: mijozga "Kartani suriñ" kŏrinadi
         if (exact) resolveAddress(center[0], center[1]);
       } catch (e) {
         if (!dead) { setStatus('error'); setError(e.message || 'Xarita yuklanmadi'); }
@@ -193,7 +193,7 @@ export function MapAddressPicker({ start = null, onPick, onBack }) {
     setLocating(true);
     try {
       const { lat, lng, accuracy } = await quickPosition();
-      touchedRef.current = false;   // dastur suradi — "taxminiy" ogohlantirishi o'chib ketmasin
+      touchedRef.current = false;   // dastur suradi — "taxminiy" ogohlantirişi ŏçib ketmasin
       mapRef.current?.setCenter([lat, lng], 17, { duration: 300 });
       resolveAddress(lat, lng);
       setApproxM(Number.isFinite(accuracy) && accuracy > PRECISE_LOCATION_M ? Math.round(accuracy) : null);
@@ -241,7 +241,7 @@ export function MapAddressPicker({ start = null, onPick, onBack }) {
               <span className="map-picker__pin-shadow" />
             </div>
 
-            {/* Taxminiy joy — mijozga nima qilish kerakligini aytamiz */}
+            {/* Taxminiy joy — mijozga nima qiliş kerakligini aytamiz */}
             {approxM && (
               <div className="map-picker__approx">
                 <Icon name="info" size={16} color="var(--brand)" />
@@ -249,7 +249,7 @@ export function MapAddressPicker({ start = null, onPick, onBack }) {
               </div>
             )}
 
-            {/* Tashqi xaritada ko'rish — uchta tanlov */}
+            {/* Taşqi xaritada kŏriş — uçta tanlov */}
             <div className="map-picker__apps">
               <button type="button" className="map-picker__apps-toggle"
                 onClick={() => { haptic(); setAppsOpen((v) => !v); }}>

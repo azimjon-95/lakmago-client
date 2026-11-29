@@ -6,13 +6,13 @@ import { ICONS } from '@/components/icons-data';
 
 /*
  * ═══ KUZATUV XARITASI (Yandex Go uslubida) ═══
- * • Haqiqiy Yandex xaritasi (kalit sozlangan bo'lsa) — ma'lumot kelishini kutmasdan yaratiladi
- *   (avval nuqtalar hali kelmagan paytda xato bilan sxematik rejimga o'tib qolardi).
- * • Yo'l chizig'i — HAQIQIY KO'CHALAR bo'ylab: server GET /orders/:id/route
- *   (Yandex Router → OSRM → to'g'ri chiziq). Kuryer bo'lsa kuryerdan, aks holda restorandan mijozgacha.
- * • Markerlar: restoran (to'q sariq), kuryer (skuter, pulsatsiya, "Kuryer yo'lda · N daqiqa"),
- *   mijoz (ko'k nuqta, aniqlik doirasi, "Sizning joylashuvingiz").
- * • Yandex yo'q bo'lsa — xuddi shu ma'lumot va xuddi shu yo'l nuqtalaridan sxematik xarita.
+ * • Haqiqiy Yandex xaritasi (kalit sozlañan bŏlsa) — ma'lumot kelişini kutmasdan yaratiladi
+ *   (avval nuqtalar hali kelmagan paytda xato bilan sxematik rejimga ŏtib qolardi).
+ * • Yŏl çiziği — HAQIQIY KŎÇALAR bŏylab: server GET /orders/:id/route
+ *   (Yandex Router → OSRM → tŏğri çiziq). Kuryer bŏlsa kuryerdan, aks holda restorandan mijozgacha.
+ * • Markerlar: restoran (tŏq sariq), kuryer (skuter, pulsatsiya, "Kuryer yŏlda · N daqiqa"),
+ *   mijoz (kŏk nuqta, aniqlik doirasi, "Sizniñ joylaşuviñiz").
+ * • Yandex yŏq bŏlsa — xuddi şu ma'lumot va xuddi şu yŏl nuqtalaridan sxematik xarita.
  */
 const DEFAULT_CENTER = [41.311081, 69.240562];
 const ORANGE = '#FF6A13';
@@ -25,7 +25,7 @@ const meters = (a, b) => {
 };
 const esc = (s = '') => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-/** Icon ma'lumotidan SVG satr (Yandex marker shablonlari uchun) */
+/** Icon ma'lumotidan SVG satr (Yandex marker şablonlari uçun) */
 function svg(name, size, color, sw = 2) {
   const parts = (ICONS[name] || []).map(([tag, attrs]) => `<${tag} ${Object.entries(attrs).map(([k, v]) => `${k}="${v}"`).join(' ')}/>`).join('');
   return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${parts}</svg>`;
@@ -38,11 +38,11 @@ const markup = {
 };
 
 /*
- * Yo'l chizig'i — HAQIQIY AVTOMOBIL YO'LLARI bo'ylab:
- *   1) Yandex JS API (ymaps.route, routingMode 'auto') — xaritani chizayotgan kalitning o'zi;
+ * Yŏl çiziği — HAQIQIY AVTOMOBIL YŎLLARI bŏylab:
+ *   1) Yandex JS API (ymaps.route, routingMode 'autŏ) — xaritani çizayotgan kalitniñ ŏzi;
  *   2) server GET /orders/:id/route (Yandex Router → OSRM);
- *   3) hech biri bo'lmasa — to'g'ri nuqtali chiziq (source 'straight').
- * Kuryer 40 m dan ko'p siljigandagina qayta quriladi (kvota).
+ *   3) heç biri bŏlmasa — tŏğri nuqtali çiziq (source 'straight').
+ * Kuryer 40 m dan kŏp siljigandagina qayta quriladi (kvota).
  */
 async function yandexRoute(ymaps, from, to) {
   const r = await ymaps.route([from, to], { routingMode: 'auto', multiRoute: false, mapStateAutoApply: false });
@@ -59,8 +59,8 @@ function useRoute(orderId, from, to, status, ymapsRef) {
   const ymaps = ymapsRef?.current;
   useEffect(() => {
     if (!orderId || !from || !to || ['delivered', 'cancelled'].includes(status)) { setRoute(null); lastFrom.current = null; return undefined; }
-    // Qayta qurish shart emas: nuqta 40 m dan kam siljigan VA yo'l allaqachon eng yaxshi manbadan
-    // (Yandex JS) yoki Yandex yo'q bo'lsa — serverning haqiqiy yo'li bor
+    // Qayta quriş şart emas: nuqta 40 m dan kam siljigan VA yŏl allaqaçon eñ yaxşi manbadan
+    // (Yandex JS) yoki Yandex yŏq bŏlsa — serverniñ haqiqiy yŏli bor
     const best = route && (route.source === 'yandex-js' || (!ymaps?.route && route.source !== 'straight'));
     if (lastFrom.current && best && meters(lastFrom.current, from) < 40) return undefined;
     let dead = false;
@@ -79,7 +79,7 @@ function useRoute(orderId, from, to, status, ymapsRef) {
 
 /*
  * insets — xaritani yopib turgan qatlamlar (px): top — yuqoridagi kartalar, bottom — pastki varaq.
- * Ko'rinish chegarasi, sxematik zona va tugmalar shunga qarab joylashadi (hech narsa ostida qolmaydi).
+ * Kŏriniş çegarasi, sxematik zona va tugmalar şuña qarab joylaşadi (hech narsa ostida qolmaydi).
  */
 export function TrackMap({ orderId, status, restaurant, customer, courier, restaurantLabel = '', etaMinutes = null, labels = {}, cityLabel = '', insets = { top: 260, bottom: 320 } }) {
   const boxRef = useRef(null);
@@ -127,13 +127,13 @@ export function TrackMap({ orderId, status, restaurant, customer, courier, resta
     if (!map || !pts.length) return;
     if (pts.length === 1) { map.setCenter(pts[0], 15, { duration: 250 }); return; }
     const lats = pts.map((p) => p[0]); const lngs = pts.map((p) => p[1]);
-    // Zaxira: tepada kartalar + restoran markeri (~90 px yuqoriga chiqadi), pastda varaq,
-    // o'ngda yozuvlar ("Kuryer yo'lda", "Sizning joylashuvingiz") sig'ishi uchun
+    // Zaxira: tepada kartalar + restoran markeri (~90 px yuqoriga çiqadi), pastda varaq,
+    // ŏñda yozuvlar ("Kuryer yŏlda", "Sizniñ joylaşuviñiz") siğişi uçun
     map.setBounds([[Math.min(...lats), Math.min(...lngs)], [Math.max(...lats), Math.max(...lngs)]],
       { checkZoomRange: true, zoomMargin: [insets.top + 96, 150, insets.bottom + 36, 48], duration: 300 });
   }, [rPoint, cPoint, kPoint, route, insets.top, insets.bottom]);
 
-  /* Markerlar va yo'l chizig'i */
+  /* Markerlar va yŏl çiziği */
   useEffect(() => {
     if (mode !== 'yandex' || !st.current) return;
     const { ymaps, markers } = st.current; const map = mapRef.current;
@@ -146,7 +146,7 @@ export function TrackMap({ orderId, status, restaurant, customer, courier, resta
         map.geoObjects.add(markers[key]);
       }
     };
-    // Yo'l: haqiqiy ko'chalar (server) — bo'lmasa to'g'ri nuqtali chiziq
+    // Yŏl: haqiqiy kŏçalar (server) — bŏlmasa tŏğri nuqtali çiziq
     const from = kPoint || rPoint;
     const pts = route?.points?.length > 1 ? route.points : (from && cPoint ? [from, cPoint] : null);
     if (st.current.line) { map.geoObjects.remove(st.current.line); st.current.line = null; }
@@ -156,8 +156,8 @@ export function TrackMap({ orderId, status, restaurant, customer, courier, resta
     }
     put('customer', cPoint, markup.customer(L.you || 'Siz'), 20);
     put('restaurant', rPoint, markup.restaurant(restaurantLabel), 25);
-    put('courier', kPoint, markup.courier(L.courierOnWay || "Kuryer yo'lda", etaText), 30);
-    // Birinchi marta — yo'l kelgach (yoki nuqtalar bitta bo'lsa) hammasi ko'rinadigan qilib
+    put('courier', kPoint, markup.courier(L.courierOnWay || "Kuryer yŏlda", etaText), 30);
+    // Birinçi marta — yŏl kelgaç (yoki nuqtalar bitta bŏlsa) hammasi kŏrinadigan qilib
     if (!st.current.fitted && (rPoint || cPoint)) { fit(); st.current.fitted = Boolean(route || !(rPoint && cPoint)); }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode, rPoint?.[0], rPoint?.[1], cPoint?.[0], cPoint?.[1], kPoint?.[0], kPoint?.[1], etaText, restaurantLabel, route]);
@@ -190,7 +190,7 @@ export function TrackMap({ orderId, status, restaurant, customer, courier, resta
   );
 }
 
-/* ───────── Sxematik xarita (Yandex yo'q bo'lganda) — xuddi shu yo'l nuqtalari bilan ───────── */
+/* ───────── Sxematik xarita (Yandex yŏq bŏlganda) — xuddi şu yŏl nuqtalari bilan ───────── */
 function SchematicMap({ rPoint, cPoint, kPoint, route, restaurantLabel, etaText, L, insets }) {
   const ref = useRef(null);
   const [size, setSize] = useState({ w: 390, h: 844 });
@@ -211,8 +211,8 @@ function SchematicMap({ rPoint, cPoint, kPoint, route, restaurantLabel, etaText,
     const minLng = Math.min(...lngs); const maxLng = Math.max(...lngs);
     const cosLat = Math.cos(((minLat + maxLat) / 2) * Math.PI / 180);
     const spanX = Math.max((maxLng - minLng) * cosLat, 1e-4); const spanY = Math.max(maxLat - minLat, 1e-4);
-    const x0 = Math.max(48, W * 0.12); const x1 = W - Math.max(150, W * 0.38); // o'ngda yozuvlarga joy
-    // Ko'rinadigan oraliq: yuqori kartalar + restoran markeri ostidan, pastki varaqdan yuqorigacha
+    const x0 = Math.max(48, W * 0.12); const x1 = W - Math.max(150, W * 0.38); // ŏñda yozuvlarga joy
+    // Kŏrinadigan oraliq: yuqori kartalar + restoran markeri ostidan, pastki varaqdan yuqorigaça
     const y0 = Math.min(H * 0.6, insets.top + 96); const y1 = Math.max(y0 + 40, H - insets.bottom - 56);
     const scale = Math.min((x1 - x0) / spanX, (y1 - y0) / spanY);
     const offX = x0 + ((x1 - x0) - spanX * scale) / 2; const offY = y0 + ((y1 - y0) - spanY * scale) / 2;
@@ -225,7 +225,7 @@ function SchematicMap({ rPoint, cPoint, kPoint, route, restaurantLabel, etaText,
   const items = [
     ['restaurant', rPoint && proj(rPoint), markup.restaurant(restaurantLabel)],
     ['customer', cPoint && proj(cPoint), markup.customer(L.you || 'Siz')],
-    ['courier', kPoint && proj(kPoint), markup.courier(L.courierOnWay || "Kuryer yo'lda", etaText)],
+    ['courier', kPoint && proj(kPoint), markup.courier(L.courierOnWay || "Kuryer yŏlda", etaText)],
   ];
   return (
     <div className="tm__schema" ref={ref}>
@@ -237,7 +237,7 @@ function SchematicMap({ rPoint, cPoint, kPoint, route, restaurantLabel, etaText,
       {items.map(([k, p, html]) => p && (
         <div key={k} className={`tm__abs tm__abs--${k}`} style={{ left: p[0], top: p[1] }} dangerouslySetInnerHTML={{ __html: html }} />
       ))}
-      {!all.length && <div className="tm__empty">{L.noMap || 'Xarita ma’lumoti yo‘q'}</div>}
+      {!all.length && <div className="tm__empty">{L.noMap || 'Xarita ma’lumoti yŏq'}</div>}
     </div>
   );
 }

@@ -1,10 +1,10 @@
-/* To'yxonalar — butun ekran, Lokma ichida (iframe) */
+/* Tŏyxonalar — butun ekran, Lokma içida (iframe) */
 /*
- * Butun ekran, lekin Telegram'ning yuqoridagi "Назад / ⋯" tugmalari va
- * pastki tizim paneli OSTIGA tushmaydi: iframe ichida env(safe-area-*) 0 bo'ladi,
- * shuning uchun bo'shliqni shu yerda — Lokma'ning yagona o'zgaruvchilari
+ * Butun ekran, lekin Telegram'niñ yuqoridagi "Назад / ⋯" tugmalari va
+ * pastki tizim paneli OSTIGA tuşmaydi: iframe içida env(safe-area-*) 0 bŏladi,
+ * şuniñ uçun bŏşliqni şu yerda — Lokma'niñ yagona ŏzgaruvçilari
  * bilan (styles/theme.css: --tg-top-offset, --tg-bottom-offset) beramiz.
- * Kompyuterda Lokma ilovasi kengligida markazda.
+ * Kompyuterda Lokma ilovasi keñligida markazda.
  */
 .weddings {
   position: fixed;
@@ -13,22 +13,22 @@
   left: 50%;
   transform: translateX(-50%);
   width: 100%;
-  /* Lokma ilovasi kengligi bilan bir xil (theme.css: --app-width — telefonda to'liq ekran) */
+  /* Lokma ilovasi keñligi bilan bir xil (theme.css: --app-width — telefonda tŏliq ekran) */
   max-width: var(--app-width, 100%);
   background: #fff;
   display: flex;
   flex-direction: column;
-  z-index: 90;                 /* Lokma menyusi va savat tugmasi ustida (ko'rinib turganda) */
+  z-index: 90;                 /* Lokma menyusi va savat tugmasi ustida (kŏrinib turganda) */
   padding-top: var(--tg-top-offset, 0px);
-  /* Pastki bo'shliqni to'yxonalar menyusi o'zi oladi (insets.bottom) — Lokma menyusi kabi oq fonda */
+  /* Pastki bŏşliqni tŏyxonalar menyusi ŏzi oladi (insets.bottom) — Lokma menyusi kabi oq fonda */
   padding-left: env(safe-area-inset-left, 0px);
   padding-right: env(safe-area-inset-right, 0px);
   box-sizing: border-box;
 }
 /*
  * Edge-to-edge (sayt 'edge-to-edge' qobiliyatini bildirganda): iframe ekran
- * TEPASIDAN boshlanadi, to'yxonalar rasmi status bar va Telegram tugmalari
- * ortiga chiqadi. Tepa bo'shliqni sayt o'zi hisobga oladi (insets.top).
+ * TEPASIDAN boşlanadi, tŏyxonalar rasmi status bar va Telegram tugmalari
+ * ortiga chiqadi. Tepa bŏşliqni sayt ŏzi hisobga oladi (insets.top).
  */
 .weddings.is-edge { padding-top: 0; }
 .weddings__frame {
@@ -54,7 +54,7 @@
   width: 28px; height: 28px;
   border-radius: 50%;
   border: 3px solid rgba(166, 30, 77, 0.18);
-  border-top-color: #A61E4D; /* To'yxonalar rangi (vino) */
+  border-top-color: #A61E4D; /* Tŏyxonalar rañi (vino) */
   animation: weddings-spin 0.8s linear infinite;
 }
 @keyframes weddings-spin { to { transform: rotate(360deg); } }
@@ -78,7 +78,7 @@
 }
 .weddings--msg button.is-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
 
-/* Fonda isitilayotganda: ko'rinmaydi, bosilmaydi, lekin to'liq o'lchamda (sayt to'g'ri hisoblaydi) */
+/* Fonda isitilayotganda: kŏrinmaydi, bosilmaydi, lekin tŏliq ŏlçamda (sayt tŏğri hisoblaydi) */
 .weddings.is-hidden {
   visibility: hidden;
   opacity: 0;

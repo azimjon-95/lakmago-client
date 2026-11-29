@@ -1,11 +1,11 @@
 @import './floating-nav.css';
 
 /*
- * Lokma Go va Market pastki menyusi (Instagram uslubidagi suzuvchi kapsula, ./floating-nav.css).
- * Menyu .app-shell oxirida: margin-top: auto — kontent QISQA bo'lsa ham ekran tagida turadi; sticky — uzun kontentda
- * kontent shisha kapsula ortidan o'tadi. Atrofi shaffof va bosilmaydi (faqat kapsulaning o'zi bosiladi).
- * Pastdan: max(10, xavfsiz zona + 2) px — Instagramdagidek (iPhone'da kapsula home-chiziqdan ~12 px yuqorida, ekran chetidan ≈22 px).
- * Balandlik: 6 + 58 + pastki oraliq (BottomNav.jsx --bottom-nav-h shuni xavfsiz zonasiz beradi; savat paneli va tugmalar tayanadi).
+ * Lokma Go va Market pastki menyusi (Instagram uslubidagi suzuvçi kapsula, ./floating-nav.css).
+ * Menyu .app-shell oxirida: margin-top: auto — kontent QISQA bŏlsa ham ekran tagida turadi; sticky — uzun kontentda
+ * kontent şişa kapsula ortidan ŏtadi. Atrofi şaffof va bosilmaydi (faqat kapsulaniñ ŏzi bosiladi).
+ * Pastdan: max(10, xavfsiz zona + 2) px — Instagramdagidek (iPhone'da kapsula home-chiziqdan ~12 px yuqorida, ekran çetidan ≈22 px).
+ * Balandlik: 6 + 58 + pastki oraliq (BottomNav.jsx --bottom-nav-h şuni xavfsiz zonasiz beradi; savat paneli va tugmalar tayanadi).
  */
 /* Kapsula balandligi (oddiy 58, pastga scroll → 46) — <html class="is-compact"> boshqaradi.
    --nav-gap: pastki oraliq (10px + zona × 0.35) · --nav-top: kapsulaning ekran pastidan tepagacha masofasi */
@@ -26,7 +26,7 @@ html.is-compact { --cap-h: 46px; --cart-h: 40px; --bar-max: 300px; }
 }
 .bottom-nav .fnav {
   pointer-events: auto;
-  /* O'lcham DOIM bir xil (layout o'zgarmaydi); ixchamlash faqat transform — GPU, iOS'da tutilmaydi va "o'ynamaydi" */
+  /* Ŏlçam DOIM bir xil (layout ŏzgarmaydi); ixçamlaş faqat transform — GPU, iOS'da tutilmaydi va "ŏynamaydi" */
   height: 58px;
   max-width: 420px;
   transform-origin: 50% 100%;
@@ -35,9 +35,9 @@ html.is-compact { --cap-h: 46px; --cart-h: 40px; --bar-max: 300px; }
   will-change: transform;
 }
 /*
- * ═══ DOIMIY MENYU (NavHost, App'da bitta) va SAHIFADAGI O'RNI (spacer) ═══
- * Sahifadagi .bottom-nav--slot — bo'sh, faqat joy egallaydi (kontent menyu ostida qolmasin). Haqiqiy menyu —
- * .bottom-nav--host: ekran pastiga qotirilgan (fixed), ilova kengligida markazda, sahifa almashganda o'chmaydi.
+ * ═══ DOIMIY MENYU (NavHost, App'da bitta) va SAHIFADAGI ŎRNI (spacer) ═══
+ * Sahifadagi .bottom-nav--slot — bŏş, faqat joy egallaydi (kontent menyu ostida qolmasin). Haqiqiy menyu —
+ * .bottom-nav--host: ekran pastiga qotirilgan (fixed), ilova keñligida markazda, sahifa almaşganda ŏchmaydi.
  */
 .bottom-nav--slot { position: relative; z-index: auto; visibility: hidden; }
 .bottom-nav--host {
@@ -47,18 +47,18 @@ html.is-compact { --cap-h: 46px; --cart-h: 40px; --bar-max: 300px; }
   max-width: var(--app-width);
   transition: opacity 180ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-/* Menyusiz sahifa (savat, taom) yoki iOS'da klaviatura ochiq — pastga yashirinadi */
+/* Menyusiz sahifa (savat, taom) yoki iOS'da klaviatura oçiq — pastga yaşirinadi */
 .bottom-nav--host.is-hidden { opacity: 0; transform: translateY(28px); pointer-events: none; }
 .bottom-nav--host.is-hidden .fnav { pointer-events: none; }
 
-/* Pastga scroll: kapsula pastda (Instagram kabi) 0.8 ga kichrayadi: 58 → 46.4 px = --cap-h (savat/operator tayanadi). Yuqoriga — qaytadi */
+/* Pastga scroll: kapsula pastda (Instagram kabi) 0.8 ga kiçrayadi: 58 → 46.4 px = --cap-h (savat/operator tayanadi). Yuqoriga — qaytadi */
 html.is-compact .bottom-nav .fnav { transform: translateZ(0) scale(0.8); }
 
 @media (prefers-reduced-motion: reduce) {
   .bottom-nav .fnav, .bottom-nav--host { transition: none; }
 }
 
-/* Bo'lim ranglari: Lokma Go (to'q sariq) — standart; Market — yashil */
+/* Bŏlim rañlari: Lokma Go (tŏq sariq) — standart; Market — yaşil */
 :root[data-section='market'] .bottom-nav .fnav {
   --fn-accent: #148A43;
   --fn-soft: rgba(20, 138, 67, 0.14);

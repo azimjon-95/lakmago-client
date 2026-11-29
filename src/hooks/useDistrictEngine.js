@@ -15,13 +15,13 @@ import { quickPosition } from '@/lib/quickFix';
 
 /*
  * ═══ TUMAN DVIGATELI (App'da BIR MARTA) ═══
- *  1) /districts metama'lumoti (server flaglari) — yo'q bo'lsa hech narsa qilinmaydi (eski xatti-harakat).
- *  2) Faol tuman (katalog uchun) o'zgarsa — katalog so'rovlari bekor qilinib, qayta yuklanadi (kursor ham noldan).
- *  3) AUTO rejim: ruxsat ALLAQACHON berilgan bo'lsa — ilova ochilganda / qaytganda (resume) / 10 daqiqada bir
- *     2–3 ta o'lchov olinadi va server orqali tekshiriladi (lib/districtSwitch.js: 2 ta ishonchli o'lchov, gisterezis).
- *     Boshqa oqimlar (manzil GPS tekshiruvi, "Hozirgi joyim") olgan nuqtalar ham ishlatiladi — qo'shimcha GPS yo'q.
- *     MANUAL rejimda GPS umuman ishlatilmaydi. Doimiy (yuqori chastotali) kuzatuv yo'q; fon rejimida ishlash va'da qilinmaydi.
- *  Eski javob yangisini bosib ketmaydi (seq), xato bo'lsa qayta urinish bo'roni yo'q (keyingi trigger kutiladi).
+ *  1) /districts metama'lumoti (server flaglari) — yŏq bŏlsa heç narsa qilinmaydi (eski xatti-harakat).
+ *  2) Faol tuman (katalog uçun) ŏzgarsa — katalog sŏrovlari bekor qilinib, qayta yuklanadi (kursor ham noldan).
+ *  3) AUTO rejim: ruxsat ALLAQAÇON berilgan bŏlsa — ilova oçilganda / qaytganda (resume) / 10 daqiqada bir
+ *     2–3 ta ŏlçov olinadi va server orqali tekşiriladi (lib/districtSwitch.js: 2 ta işonçli ŏlçov, gisterezis).
+ *     Boşqa oqimlar (manzil GPS tekşiruvi, "Hozirgi joyim") olgan nuqtalar ham işlatiladi — qŏşimça GPS yŏq.
+ *     MANUAL rejimda GPS umuman ishlatilmaydi. Doimiy (yuqori çastotali) kuzatuv yŏq; fon rejimida işlaş va'da qilinmaydi.
+ *  Eski javob yañisini bosib ketmaydi (seq), xato bŏlsa qayta uriniş bŏroni yŏq (keyingi trigger kutiladi).
  */
 const MIN_CHECK_GAP_MS = 60_000;
 const READ_GAP_MS = 4000;
@@ -48,11 +48,11 @@ export function useDistrictEngine() {
       const m = r?.boundaries && Array.isArray(r.boundaries.supported) ? r.boundaries : null;
       useDistrictMeta.getState().setMeta(m, Array.isArray(r?.districts) ? r.districts : []);
       if (m) useDistrict.getState().dropUnsupported(m.supported);
-    }).catch(() => { /* server eski/o'chiq — tanlagich ko'rinmaydi */ });
+    }).catch(() => { /* server eski/ŏchiq — tanlagiç kŏrinmaydi */ });
     return () => { alive = false; };
   }, []);
 
-  // 2) Katalog tumani o'zgarsa — katalog keshlari tozalanib qayta yuklanadi (Pop keshi Chust'ga chiqmaydi)
+  // 2) Katalog tumani ŏzgarsa — katalog keşlari tozalanib qayta yuklanadi (Pop keşi Çust'ga çiqmaydi)
   const effective = DISTRICT_SELECTOR_ENABLED && meta?.catalogFilterEnabled && activeId && meta.supported?.includes(activeId) ? activeId : null;
   const prevEffective = useRef(effective);
   useEffect(() => {
@@ -72,12 +72,12 @@ export function useDistrictEngine() {
     });
   }
 
-  /** Bitta o'lchovni qayta ishlash (server → tracker). */
+  /** Bitta ŏlçovni qayta işlaş (server → tracker). */
   const processFix = useCallback(async (fix) => {
     const tr = tracker.current;
     if (!tr) return null;
     const problem = fixProblem(fix, { minAccuracyMeters: meta?.autoDetect?.minAccuracyMeters ?? DEFAULTS.minAccuracyMeters });
-    // Past aniqlik (sovuq GPS'da birinchi o'lchov ko'pincha 100 m+): tekshiruv TO'XTAMAYDI — aniqroq o'lchov kutiladi
+    // Past aniqlik (sovuq GPS'da birinçi ŏlçov kŏpinça 100 m+): tekşiruv TŎXTAMAYDI — aniqroq ŏlçov kutiladi
     if (problem) { useDistrict.getState().setStatus(problem === 'LOW_ACCURACY' ? 'low_accuracy' : 'idle', true); return { status: 'ignored' }; }
     if (!tr.shouldResolve(fix)) return { status: 'skipped' };
     const my = ++seq.current;
@@ -96,9 +96,9 @@ export function useDistrictEngine() {
   }, [lang, meta]);
 
   /**
-   * 2–3 ta o'lchov oladi (interactive — mijoz tugmani bosgan: ruxsat so'ralishi mumkin).
-   * Mijoz bosganda fonda ketayotgan tekshiruv TO'XTATILADI (GPS oqimi yopiladi) va yangisi boshlanadi —
-   * tugma "kutib qolmaydi" va eski tekshiruv natijasi yangisini bosib ketmaydi.
+   * 2–3 ta ŏlçov oladi (interactive — mijoz tugmani bosgan: ruxsat sŏralişi mumkin).
+   * Mijoz bosganda fonda ketayotgan tekşiruv TŎXTATILADI (GPS oqimi yopiladi) va yañisi boşlanadi —
+   * tugma "kutib qolmaydi" va eski tekşiruv natijasi yañisini bosib ketmaydi.
    */
   const checkNow = useCallback(async ({ interactive = false } = {}) => {
     if (!tracker.current) return;
@@ -121,8 +121,8 @@ export function useDistrictEngine() {
     try {
       let fix = await source.first();
       let lastStatus = null; let freshUsed = 0; let lastAt = null;
-      // Mijoz bosganda: qurilma keshidagi ESKI nuqta (maximumAge) emas, faqat bosilgandan keyingi yangi o'lchovlar
-      // Aniq GPS bosqichi vaqt bilan cheklangan: past aniqlik davom etsa — zaxira (tarmoq) bosqichiga o'tamiz
+      // Mijoz bosganda: qurilma keşidagi ESKI nuqta (maximumAge) emas, faqat bosilgandan keyiñi yañi ŏlçovlar
+      // Aniq GPS bosqiçi vaqt bilan çeklañan: past aniqlik davom etsa — zaxira (tarmoq) bosqiçiga ŏtamiz
       for (let i = 0; i < 7 && fix && alive() && Date.now() - startedAt < HIGH_ACCURACY_BUDGET_MS; i += 1) {
         const f = { lat: fix.lat, lng: fix.lng, accuracy: fix.accuracy, at: fix.ts ?? Date.now() };
         const cachedOld = interactive && Number.isFinite(f.at) && f.at < startedAt - 1000;
@@ -131,18 +131,18 @@ export function useDistrictEngine() {
           const out = await processFix(f);
           if (!alive() || !out) break;
           lastStatus = out.status; lastAt = f.at;
-          // tasdiqlandi / o'sha / noaniq — yetarli; 'pending' — ikkinchi o'lchov kerak; 'skipped' (siljimagan) — fonda to'xtaymiz
+          // tasdiqlandi / ŏşa / noaniq — yetarli; 'pendinğ — ikkinçi ŏlçov kerak; 'skipped' (siljimagan) — fonda tŏxtaymiz
           if (out.status !== 'pending' && out.status !== 'ignored' && !(interactive && out.status === 'skipped')) break;
         }
-        // Nomzod kutilayotgan bo'lsa ko'p kutmaymiz (ikkinchi o'lchov ≥1,5 s keyin yetarli) — birinchi aniqlash tez bo'lsin
-        fix = await source.next(lastStatus === 'pending' ? 50 : READ_GAP_MS + 2000);   // navbatda tayyor nuqta bo'lsa — darhol
+        // Nomzod kutilayotgan bŏlsa kŏp kutmaymiz (ikkinchi ŏlçov ≥1,5 s keyin yetarli) — birinçi aniqlaş tez bŏlsin
+        fix = await source.next(lastStatus === 'pending' ? 50 : READ_GAP_MS + 2000);   // navbatda tayyor nuqta bŏlsa — darhol
         /*
-         * Qimirlamay turgan telefonda GPS oqimi yangi nuqta bermasligi mumkin — 1 ta o'lchov bilan tuman hech qachon
-         * tasdiqlanmay qolardi. Nomzod kutilayotgan bo'lsa: BIR MARTA yangi (keshsiz) o'lchov so'raymiz.
+         * Qimirlamay turgan telefonda GPS oqimi yañi nuqta bermasligi mumkin — 1 ta ŏlçov bilan tuman heç qaçon
+         * tasdiqlanmay qolardi. Nomzod kutilayotgan bŏlsa: BIR MARTA yañi (keshsiz) ŏlçov sŏraymiz.
          */
         if (!fix && freshUsed < 2 && (lastStatus === 'pending' || lastStatus === 'ignored') && alive()) { freshUsed += 1; fix = await freshFix(READ_GAP_MS + 4000, lastAt); }
       }
-      // Hech bitta o'lchov kelmagan bo'lsa — bu muvaffaqiyat EMAS ('idle' emas): oyna/zaxira urinish uchun 'error'
+      // Heç bitta ŏlçov kelmagan bŏlsa — bu muvaffaqiyat EMAS ('idle' emas): oyna/zaxira uriniş uçun 'error'
       if (alive() && useDistrict.getState().autoStatus === 'checking') useDistrict.getState().setStatus(lastStatus === null ? 'error' : lastStatus === 'ignored' ? 'low_accuracy' : 'idle');
     } catch (e) {
       const st = await classifyError(e);   // denied | services_off | error
@@ -158,8 +158,8 @@ export function useDistrictEngine() {
   }, [processFix]);
 
   /**
-   * ZAXIRA: pastroq aniqlik (tarmoq bo'yicha joy). Server `acc` bilan butun doirani tekshiradi; faqat doira bitta
-   * tuman ichida bo'lsa qo'llanadi (coarseAccept). Aks holda 'low_accuracy' — noto'g'ri tuman tanlanmaydi.
+   * ZAXIRA: pastroq aniqlik (tarmoq bŏyiça joy). Server `acc` bilan butun doirani tekşiradi; faqat doira bitta
+   * tuman içida bŏlsa qŏllanadi (coarseAccept). Aks holda 'low_accuracy' — notŏğri tuman tanlanmaydi.
    */
   const coarseCheck = useCallback(async () => {
     const tr = tracker.current;
@@ -190,9 +190,9 @@ export function useDistrictEngine() {
   }, [lang]);
 
   /**
-   * TEZ ANIQLASH (bitta qadam): aniq GPS + tarmoq (Wi-Fi/uyali) PARALLEL (lib/quickFix → fixCollector) → server `acc`
-   * bilan tekshiradi: butun aniqlik doirasi bitta tuman ichida bo'lsa — DARHOL qo'llanadi (2–5 s; avval 9–25 s edi).
-   * Qaytaradi: 'applied' | 'outside' | 'refine' (chegara/eski server — aniq GPS bilan aniqlashtirish kerak) | holat ('denied'...).
+   * TEZ ANIQLAŞ (bitta qadam): aniq GPS + tarmoq (Wi-Fi/uyali) PARALLEL (lib/quickFix → fixCollector) → server `acc`
+   * bilan tekşiradi: butun aniqlik doirasi bitta tuman içida bŏlsa — DARHOL qŏllanadi (2–5 s; avval 9–25 s edi).
+   * Qaytaradi: 'applied' | 'outside' | 'refine' (chegara/eski server — aniq GPS bilan aniqlaştiriş kerak) | holat ('denied'...).
    * Koordinatalar log qilinmaydi.
    */
   const quickDetect = useCallback(async ({ alive }) => {
@@ -218,7 +218,7 @@ export function useDistrictEngine() {
       useDistrict.getState().applyAuto(id, data?.boundaryVersion);
       return 'applied';
     }
-    // Aniq tashqarida: doira butunlay qamrovdan tashqarida (yoki aniq GPS bilan o'lchangan)
+    // Aniq taşqarida: doira butunlay qamrovdan taşqarida (yoki aniq GPS bilan ŏlçañan)
     const buf = Number(data?.bufferMeters);
     if (data?.reason === 'OUTSIDE_COVERAGE' && ((Number.isFinite(buf) && buf >= f.accuracy) || f.accuracy <= DEFAULTS.minAccuracyMeters)) return 'outside';
     if (data?.reason === 'BOUNDARY_UNCERTAIN' && f.accuracy <= DEFAULTS.minAccuracyMeters) return 'uncertain';
@@ -226,16 +226,16 @@ export function useDistrictEngine() {
   }, [lang]);
 
   /**
-   * TO'LIQ AVTOMATIK KETMA-KETLIK (ochilishda — splash bilan parallel, «Men turgan joyni aniqlash», oynadagi tugma,
+   * TŎLIQ AVTOMATIK KETMA-KETLIK (ochilishda — splash bilan parallel, «Men turgan joyni aniqlaş», oynadagi tugma,
    * sozlamalardan qaytganda):
-   *   1) GPS o'chiq bo'lsa — darhol 'services_off' (ogohlantirish oynasi → sozlamalar);
-   *   2) TEZ: GPS + tarmoq parallel, server doirani tasdiqlasa darhol qo'llanadi;
-   *   3) chegaraga yaqin / eski server: aniq GPS (2 o'lchov bilan tasdiq, ≤9 s) → bo'lmasa yana bir marta → tarmoq zaxirasi.
-   * Ruxsat rad etilsa — qayta urinishlar YO'Q. Har bir natija holatda aks etadi (jim tugash yo'q):
-   *   'idle' (tuman qo'yildi) | 'outside' | 'uncertain' | 'denied' | 'no_permission' | 'services_off' | 'low_accuracy' | 'error'.
+   *   1) GPS ŏçiq bŏlsa — darhol 'services_off' (ogohlantirish oynasi → sozlamalar);
+   *   2) TEZ: GPS + tarmoq parallel, server doirani tasdiqlasa darhol qŏllanadi;
+   *   3) çegaraga yaqin / eski server: aniq GPS (2 ŏlçov bilan tasdiq, ≤9 s) → bŏlmasa yana bir marta → tarmoq zaxirasi.
+   * Ruxsat rad etilsa — qayta urinişlar YŎQ. Har bir natija holatda aks etadi (jim tugaş yŏq):
+   *   'idle' (tuman qŏyildi) | 'outside' | 'uncertain' | 'denied' | 'no_permission' | 'services_off' | 'low_accuracy' | 'error'.
    */
   const fullCheck = useCallback(async ({ interactive = true, stopped = () => false } = {}) => {
-    // `stopped` — chaqiruvchi bekor qilingan bo'lsa (effekt tozalandi) ketma-ketlik davom etmaydi va yangi tekshiruvni buzmaydi
+    // `stopped` — çaqiruvçi bekor qiliñan bŏlsa (effekt tozalandi) ketma-ketlik davom etmaydi va yañi tekşiruvni buzmaydi
     const off = () => stopped() || useDistrict.getState().selectionMode !== 'auto';
     if (!tracker.current || off()) return;
     const myRun = ++runGen.current;
@@ -250,7 +250,7 @@ export function useDistrictEngine() {
     if (q === 'applied') { useDistrict.getState().setStatus('idle', false); return; }
     if (q !== 'refine') { useDistrict.getState().setStatus(q, false); return; }
 
-    // Aniqlashtirish: aniq GPS bilan (eski, qat'iy yo'l)
+    // Aniqlaştiriş: aniq GPS bilan (eski, qat'iy yŏl)
     const st = () => useDistrict.getState().autoStatus;
     await checkNow({ interactive: true });
     if (off()) return;
@@ -264,16 +264,16 @@ export function useDistrictEngine() {
     if (st() === 'error' || st() === 'low_accuracy') await coarseCheck();
   }, [checkNow, coarseCheck, quickDetect]);
 
-  // 3) Triggerlar: ochilish, resume, 10 daqiqalik yangilash (faqat ko'rinib turganda), boshqa oqimlardan kelgan nuqtalar
+  // 3) Triggerlar: oçiliş, resume, 10 daqiqalik yañilaş (faqat kŏrinib turganda), boşqa oqimlardan kelgan nuqtalar
   useEffect(() => {
     if (!autoOn || mode !== 'auto') return undefined;
     /*
-     * OCHILISH (splash bilan parallel — dvigatel splash ostida chiziladi, splash'ni KUTTIRMAYDI):
-     *   ruxsat bor        → jim tekshiruv;
-     *   ruxsat so'ralmagan → tizim oynasi DARHOL ko'rsatiladi (egasi qarori, 2026-11; CLAUDE.md 2/6-qoida istisnosi),
-     *                        lekin 24 soatda ko'pi bilan BIR MARTA (iOS "bir marta ruxsat" keyingi kunlari qayta so'raydi);
-     *   rad etilgan       → so'ralmaydi; oxirgi saqlangan tuman / qo'lda tanlash ishlaydi.
-     * Qo'lda tanlangan rejimda (mode !== 'auto') bu effekt umuman ishlamaydi — qo'lda tanlov doim ustun.
+     * OÇILIŞ (splash bilan parallel — dvigatel splash ostida çiziladi, splash'ni KUTTIRMAYDI):
+     *   ruxsat bor        → jim tekşiruv;
+     *   ruxsat sŏralmagan → tizim oynasi DARHOL kŏrsatiladi (egasi qarori, 2026-11; CLAUDE.md 2/6-qoida istisnosi),
+     *                        lekin 24 soatda kŏpi bilan BIR MARTA (iOS "bir marta ruxsat" keyiñi kunlari qayta sŏraydi);
+     *   rad etilgan       → sŏralmaydi; oxirgi saqlañan tuman / qŏlda tanlaş ishlaydi.
+     * Qŏlda tanlañan rejimda (mode !== 'autŏ) bu effekt umuman işlamaydi — qŏlda tanlov doim ustun.
      */
     let cancelled = false;
     (async () => {
@@ -283,7 +283,7 @@ export function useDistrictEngine() {
       if (perm === 'granted') { await fullCheck({ stopped }); return; }
       if ((perm === 'prompt' || perm === 'unknown') && startupAskAllowed()) { markStartupAsk(); await fullCheck({ stopped }); return; }
       if (perm === 'denied') { useDistrict.getState().setStatus('denied'); return; }
-      // So'rash vaqti emas (24 soat) — lekin GPS o'chiq bo'lsa shuni bildiramiz (oyna to'g'ri sababni ko'rsatsin)
+      // Sŏraş vaqti emas (24 soat) — lekin GPS ŏçiq bŏlsa şuni bildiramiz (oyna tŏğri sababni kŏrsatsin)
       const pr = await probeAccess();
       if (!cancelled) useDistrict.getState().setStatus(pr.services === 'off' ? 'services_off' : 'no_permission');
     })();
@@ -304,8 +304,8 @@ export function useDistrictEngine() {
 }
 
 /**
- * Bitta YANGI o'lchov (avvalgisidan kamida minGapMs keyin): yangi kuzatuv (maximumAge 0) VA getCurrentPosition PARALLEL;
- * vaqt belgisi avvalgi o'lchovdan keyingi BIRINCHI natija olinadi (keshdagi eski nuqta ikkinchi tasdiq bo'lmaydi).
+ * Bitta YAÑI ŏlçov (avvalgisidan kamida minGapMs keyin): yañi kuzatuv (maximumAge 0) VA getCurrentPosition PARALLEL;
+ * vaqt belgisi avvalgi ŏlçovdan keyiñi BIRINÇI natija olinadi (keshdagi eski nuqta ikkinçi tasdiq bŏlmaydi).
  * Qaytaradi: fix | null. Kuzatuv albatta yopiladi (batareya).
  */
 async function freshFix(timeoutMs, prevAt) {
@@ -332,7 +332,7 @@ async function freshFix(timeoutMs, prevAt) {
 
 const HIGH_ACCURACY_BUDGET_MS = 9000;
 
-/** Ochilishdagi GPS so'rovi: 24 soatda ko'pi bilan bir marta (localStorage bo'lmasa — sessiyada bir marta). */
+/** Oçilişdagi GPS sŏrovi: 24 soatda kŏpi bilan bir marta (localStorage bŏlmasa — sessiyada bir marta). */
 const ASK_KEY = 'lokma-district-gps-asked-at';
 const ASK_GAP_MS = 24 * 60 * 60 * 1000;
 let askedThisSession = false;
@@ -345,14 +345,14 @@ export function startupAskAllowed(now = Date.now()) {
 }
 function markStartupAsk(now = Date.now()) {
   askedThisSession = true;
-  try { localStorage.setItem(ASK_KEY, String(now)); } catch { /* xususiy rejim — sessiya bayrog'i yetarli */ }
+  try { localStorage.setItem(ASK_KEY, String(now)); } catch { /* xususiy rejim — sessiya bayroği yetarli */ }
 }
 
-/** Header komponentlari uchun: dvigatelning "hozir tekshir" funksiyasiga kirish (App'dagi yagona nusxa). */
+/** Header komponentlari uçun: dvigatelniñ "hozir tekşir" funksiyasiga kiriş (App'dagi yagona nusxa). */
 let engineCheck = null;
 export const requestDistrictCheck = (opts) => engineCheck?.(opts);
 
-/** App ichida BIR MARTA chiziladi (hech narsa ko'rsatmaydi). Flag o'chiq bo'lsa — hook ichida hech narsa qilinmaydi. */
+/** App içida BIR MARTA çiziladi (hech narsa kŏrsatmaydi). Flag ŏçiq bŏlsa — hook içida heç narsa qilinmaydi. */
 export function DistrictEngine() {
   const { fullCheck } = useDistrictEngine();
   useEffect(() => { engineCheck = fullCheck; return () => { if (engineCheck === fullCheck) engineCheck = null; }; }, [fullCheck]);

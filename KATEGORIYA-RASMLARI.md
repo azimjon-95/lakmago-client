@@ -1,19 +1,19 @@
-# Kategoriya rasmlarini qo'shish
+# Kategoriya rasmlarini qŏşiş
 
-Hozir kategoriyalar chizma (SVG) bilan ko'rsatiladi. Uzum'dagi kabi
-**haqiqiy taom fotolari** qo'yish uchun quyidagi qadamlarni bajaring.
+Hozir kategoriyalar çizma (SVG) bilan kŏrsatiladi. Uzum'dagi kabi
+**haqiqiy taom fotolari** qŏyiş uçun quyidagi qadamlarni bajaring.
 
 ---
 
-## 1. Rasmlarni tayyorlash
+## 1. Rasmlarni tayyorlaş
 
-Har kategoriya uchun bitta foto kerak. Talablar:
+Har kategoriya uçun bitta foto kerak. Talablar:
 
-- **Oq fon** (Uzum'dagi kabi) — PNG shaffof fon ham bo'ladi
-- Kamida **200×200 px** (400×400 yaxshiroq)
-- Taom markazda, chetlarida biroz bo'shliq
+- **Oq fon** (Uzum'dagi kabi) — PNG şaffof fon ham bŏladi
+- Kamida **200×200 px** (400×400 yaxşiroq)
+- Taom markazda, çetlarida biroz bŏşliq
 
-Fayl nomlari **aynan** shunday bo'lsin:
+Fayl nomlari **aynan** şunday bŏlsin:
 
 ```
 milliy.png        choyxona.png     fastfood.png
@@ -22,13 +22,13 @@ sushi.png         shashlik.png     tovuq.png
 shirinlik.png     salqin.png       magazin_oziq.png
 ```
 
-**Rasm qayerdan olish:**
-- Restoranlaringizdan haqiqiy taom fotolari (eng yaxshisi — o'z brendingiz)
-- Yoki bepul stok: unsplash.com, pexels.com (tijorat uchun ruxsat berilgan)
+**Rasm qayerdan oliş:**
+- Restoranlariñizdan haqiqiy taom fotolari (eng yaxşisi — ŏz brendiñiz)
+- Yoki bepul stok: unsplash.com, pexels.com (tijorat uçun ruxsat berilgan)
 
 ---
 
-## 2. Cloudinary'ga yuklash
+## 2. Cloudinary'ga yuklaş
 
 Serverda (rasmlar papkasi bilan birga):
 
@@ -37,7 +37,7 @@ cd ~/projects/lakmago-server
 node scripts/upload-categories.js ./rasmlar
 ```
 
-Skript har rasmni yuklab, oxirida tayyor kod chiqaradi:
+Skript har rasmni yuklab, oxirida tayyor kod çiqaradi:
 
 ```
 milliy: 'https://res.cloudinary.com/dnq8oy7l8/image/upload/v1/lokmago/categories/milliy.png',
@@ -47,9 +47,9 @@ choyxona: 'https://res.cloudinary.com/.../choyxona.png',
 
 ---
 
-## 3. Havolalarni qo'yish
+## 3. Havolalarni qŏyiş
 
-`src/data/categories.js` faylini oching va `img` maydonlarini to'ldiring:
+`src/data/categories.js` faylini oçiñ va `img` maydonlarini tŏldiriñ:
 
 ```js
 export const CATEGORIES = [
@@ -63,17 +63,17 @@ export const CATEGORIES = [
 ];
 ```
 
-Keyin Vercel'ga deploy qiling (`git push`).
+Keyin Vercel'ga deploy qiliñ (`git push`).
 
 ---
 
 ## Muhim jihatlar
 
-**Zaxira (fallback)** — agar `img` bo'sh bo'lsa yoki rasm yuklanmasa,
-avtomatik chizma ko'rsatiladi. Ilova hech qachon bo'sh kvadrat ko'rsatmaydi.
+**Zaxira (fallback)** — agar `img` bŏş bŏlsa yoki rasm yuklanmasa,
+avtomatik çizma kŏrsatiladi. Ilova heç qaçon bŏş kvadrat kŏrsatmaydi.
 
 **Optimizatsiya** — rasmlar Cloudinary orqali avtomatik WebP/AVIF formatiga
-o'giriladi va kerakli o'lchamda beriladi (`f_auto,q_auto,c_fit`). Trafik tejaladi.
+ŏgiriladi va kerakli ŏlçamda beriladi (`f_auto,q_auto,c_fit`). Trafik tejaladi.
 
-**Bir joyda boshqariladi** — `categories.js` faylini o'zgartirsangiz,
-bosh sahifa ham, qidiruv filtri ham avtomatik yangilanadi.
+**Bir joyda boşqariladi** — `categories.js` faylini ŏzgartirsañiz,
+boş sahifa ham, qidiruv filtri ham avtomatik yangilanadi.

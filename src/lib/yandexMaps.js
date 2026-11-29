@@ -3,8 +3,8 @@
  *
  * Xususiyatlar:
  * - Skriptni faqat bir marta yuklaydi.
- * - Skript javob bermasa, cheksiz kutmaydi.
- * - Xato bo'lsa, qayta urinishga imkon beradi.
+ * - Skript javob bermasa, çeksiz kutmaydi.
+ * - Xato bŏlsa, qayta urinişga imkon beradi.
  */
 
 let ymapsPromise = null;
@@ -59,7 +59,7 @@ export function loadYmaps(apiKey) {
       if (settled) return;
 
       if (!window.ymaps?.Map) {
-        fail('Yandex Maps API ishga tushmadi');
+        fail('Yandex Maps API işga tuşmadi');
         return;
       }
 
@@ -77,7 +77,7 @@ export function loadYmaps(apiKey) {
       try {
         window.ymaps.ready(succeed);
       } catch {
-        fail('Yandex xaritasini ishga tushirib bo‘lmadi');
+        fail('Yandex xaritasini işga tuşirib bŏlmadi');
       }
     };
 
@@ -86,10 +86,10 @@ export function loadYmaps(apiKey) {
     };
 
     timer = setTimeout(() => {
-      fail('Xarita yuklanishi uchun ajratilgan vaqt tugadi');
+      fail('Xarita yuklanişi uçun ajratilgan vaqt tugadi');
     }, MAPS_LOAD_TIMEOUT_MS);
 
-    // Avvalgi skript mavjud bo'lsa, undan foydalanamiz.
+    // Avvalgi skript mavjud bŏlsa, undan foydalanamiz.
     const existingScript = document.querySelector(
       'script[data-yandex-maps-loader="true"]'
     );
@@ -101,7 +101,7 @@ export function loadYmaps(apiKey) {
         return;
       }
 
-      // Oldingi skript osilib qolgan bo'lsa, qayta urinish imkonini yaratamiz.
+      // Oldiñi skript osilib qolgan bŏlsa, qayta uriniş imkonini yaratamiz.
       existingScript.remove();
     }
 

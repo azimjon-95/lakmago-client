@@ -6,8 +6,8 @@ import '@/components/MarketCategories/MarketCategories.css';
 import './MarketStoreSort.css';
 
 /*
- * "Sizga yaqin do'konlar ⌄" tugmasi (dizayn maketi) + saralash oynasi: yaqin / reyting / tez yetkazish.
- * Joylashuv faqat foydalanuvchi "Sizga yaqin" ni TANLAGANDA so'raladi (ilova ochilishida hech narsa so'ralmaydi).
+ * "Sizga yaqin dŏkonlar ⌄" tugmasi (dizayn maketi) + saralaş oynasi: yaqin / reytiñ / tez yetkazish.
+ * Joylaşuv faqat foydalanuvçi "Sizga yaqin" ni TANLAGANDA sŏraladi (ilova oçilişida heç narsa sŏralmaydi).
  */
 const OPTIONS = [
   { id: 'near', icon: 'pin', label: 'storeSortNear' },

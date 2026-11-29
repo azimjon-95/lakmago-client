@@ -1,113 +1,113 @@
 /*
  * MAXFIYLIK SIYOSATI — «Lokma Go» MChJ. Ilova (iOS, Android, Telegram Mini App, veb) va lokma.uz.
- * Asos: O'zbekiston Respublikasining «Shaxsga doir ma'lumotlar to'g'risida»gi Qonuni (O'RQ-547, 02.07.2019),
- * App Store / Google Play talablari. Matn ilovaning HAQIQIY ishlashiga mos (kod bilan tekshirilgan).
- * ⚠️ Nashr oldidan yurist ko'rib chiqishi tavsiya etiladi (rekvizitlar, saqlash muddatlari, server joylashuvi).
- * Blok turlari: { p } abzas · { ul: [] } ro'yxat. uzc — kirill (avtomatik), ru — qo'lda.
+ * Asos: Ŏzbekiston Respublikasiniñ «Şaxsga doir ma'lumotlar tŏğrisida»gi Qonuni (ŎRQ-547, 02.07.2019),
+ * App Store / Google Play talablari. Matn ilovaniñ HAQIQIY işlaşiga mos (kod bilan tekşirilgan).
+ * ⚠️ Naşr oldidan yurist kŏrib çiqişi tavsiya etiladi (rekvizitlar, saqlaş muddatlari, server joylaşuvi).
+ * Blok turlari: { p } abzas · { ul: [] } rŏyxat. uzc — kirill (avtomatik), ru — qŏlda.
  */
 const UZ = {
   ui: {
     title: 'Maxfiylik siyosati',
-    subtitle: 'Ma‘lumotlaringiz sizniki. Qaysi ma‘lumot nega kerakligini ochiq tushuntiramiz.',
-    effective: 'Amal qilish sanasi',
+    subtitle: 'Ma‘lumotlariñiz sizniki. Qaysi ma‘lumot nega kerakligini oçiq tushuntiramiz.',
+    effective: 'Amal qiliş sanasi',
     version: 'Tahrir',
     operator: 'Operator',
     contents: 'Mundarija',
-    summaryTitle: 'Qisqacha',
-    rightsTitle: 'Sizning nazoratingiz',
+    summaryTitle: 'Qisqaça',
+    rightsTitle: 'Sizniñ nazoratiñiz',
     legalTitle: 'Operator rekvizitlari',
     stir: 'STIR', address: 'Manzil', email: 'E-pochta', site: 'Sayt',
-    contact: 'Savolingiz bormi? Yordam chatiga yozing',
-    contactBtn: 'Yordam chati',
+    contact: 'Savoliñiz bormi? Yordam çatiga yoziñ',
+    contactBtn: 'Yordam çati',
     back: 'Orqaga',
-    lastLine: 'Ushbu siyosat ilovadan foydalanishni davom ettirsangiz, o‘qilgan deb hisoblanadi. Rozilik talab qilinadigan joylarda (joylashuv, bildirishnoma) alohida rozilik so‘raymiz.',
+    lastLine: 'Uşbu siyosat ilovadan foydalanişni davom ettirsañiz, ŏqilgan deb hisoblanadi. Rozilik talab qilinadigan joylarda (joylashuv, bildirişnoma) alohida rozilik sŏraymiz.',
   },
   summary: [
-    ['Nimani olamiz', 'Faqat xizmat ishlashi uchun kerakligini: kim buyurtma berayotganini, qayerga yetkazishni va nima buyurtma qilinganini.'],
-    ['Nega', 'Buyurtma va bronni bajarish, yetkazish, to‘lovni tekshirish, yordam ko‘rsatish va firibgarlikdan himoya.'],
-    ['Kimga beramiz', 'Faqat buyurtmani bajarish uchun zarur tomonlarga: restoran/do‘kon, kuryer, to‘lov xizmati. Sotmaymiz.'],
-    ['Karta', 'Karta raqami va CVV bizda saqlanmaydi — to‘lov xizmatining himoyalangan sahifasida kiritiladi.'],
+    ['Nimani olamiz', 'Faqat xizmat işlaşi uçun kerakligini: kim buyurtma berayotganini, qayerga yetkazişni va nima buyurtma qilinganini.'],
+    ['Nega', 'Buyurtma va bronni bajariş, yetkaziş, tŏlovni tekşiriş, yordam kŏrsatiş va firibgarlikdan himoya.'],
+    ['Kimga beramiz', 'Faqat buyurtmani bajariş uçun zarur tomonlarga: restoran/dŏkon, kuryer, tŏlov xizmati. Sotmaymiz.'],
+    ['Karta', 'Karta raqami va CVV bizda saqlanmaydi — tŏlov xizmatiniñ himoyalañan sahifasida kiritiladi.'],
   ],
   rights: [
-    ['Ko‘rish va tuzatish', 'Profil bo‘limida ism, telefon va manzillaringizni o‘zingiz ko‘rasiz va tahrirlaysiz.'],
-    ['O‘chirish', 'Yordam chatiga yozing — so‘rovingiz bo‘yicha shaxsiy ma‘lumotlaringiz o‘chiriladi.'],
-    ['Rozilikni qaytarish', 'Taom takliflari — Profilda bir bosishda o‘chadi. Joylashuv — telefon sozlamalaridan.'],
-    ['Savol va e‘tiroz', 'Yordam chatiga yozing — Lokma Go xodimlari qonunda belgilangan muddatda javob beradi.'],
+    ['Kŏriş va tuzatiş', 'Profil bŏlimida ism, telefon va manzillariñizni ŏziñiz kŏrasiz va tahrirlaysiz.'],
+    ['Ŏçiriş', 'Yordam çatiga yoziñ — sŏroviñiz bŏyiça şaxsiy ma‘lumotlariñiz ŏchiriladi.'],
+    ['Rozilikni qaytariş', 'Taom takliflari — Profilda bir bosişda ŏchadi. Joylaşuv — telefon sozlamalaridan.'],
+    ['Savol va e‘tiroz', 'Yordam çatiga yoziñ — Lokma Go xodimlari qonunda belgilañan muddatda javob beradi.'],
   ],
   sections: [
-    { id: 'operator', title: '1. Kim ma‘lumotlaringizni qayta ishlaydi', blocks: [
-      { p: 'Ushbu siyosat «Lokma Go» mas‘uliyati cheklangan jamiyati («Lokma Go», «biz») tomonidan taqdim etiladigan Lokma Go va Lokma Market xizmatlariga — iOS va Android ilovalari, Telegram Mini App hamda lokma.uz veb-saytiga — tegishli.' },
-      { p: 'Biz shaxsga doir ma‘lumotlar operatori (egasi) sifatida O‘zbekiston Respublikasining «Shaxsga doir ma‘lumotlar to‘g‘risida»gi Qonuni (O‘RQ-547) talablariga muvofiq ish yuritamiz.' },
+    { id: 'operator', title: '1. Kim ma‘lumotlariñizni qayta işlaydi', blocks: [
+      { p: 'Uşbu siyosat «Lokma Go» mas‘uliyati çeklañan jamiyati («Lokma Go», «biz») tomonidan taqdim etiladigan Lokma Go va Lokma Market xizmatlariga — iOS va Android ilovalari, Telegram Mini App hamda lokma.uz veb-saytiga — tegishli.' },
+      { p: 'Biz şaxsga doir ma‘lumotlar operatori (egasi) sifatida Ŏzbekiston Respublikasiniñ «Şaxsga doir ma‘lumotlar tŏğrisida»gi Qonuni (ŎRQ-547) talablariga muvofiq iş yuritamiz.' },
     ] },
     { id: 'data', title: '2. Qanday ma‘lumotlar olinadi', blocks: [
       { ul: [
-        '<b>Hisob:</b> Telegram orqali kirsangiz — Telegram identifikatori, ism, foydalanuvchi nomi, profil rasmi, til. Apple orqali kirsangiz — Apple bergan identifikator va (agar ruxsat bersangiz) ism. Telefon raqami — o‘zingiz kiritganda yoki buyurtma/bron uchun taqdim etganda.',
-        '<b>Manzil va joylashuv:</b> kiritgan yetkazish manzillaringiz va izohlar. Qurilma joylashuvi (GPS) faqat siz tizim oynasida ruxsat berganingizda va faqat tumanni aniqlash yoki «Hozirgi joyimga yetkazish» uchun ishlatiladi. Bir martalik joylashuv saqlangan manzillaringizga o‘zi qo‘shilmaydi.',
-        '<b>Buyurtma va bron:</b> taomlar/mahsulotlar, restoran yoki do‘kon, summa, yetkazish holati, to‘lov usuli va holati; bronda — sana, vaqt, mehmonlar soni, tanlangan taomlar va restoranga yozgan izohingiz.',
-        '<b>To‘lov:</b> karta raqami, amal qilish muddati va CVV bizning serverlarimizda saqlanmaydi va bizga ko‘rinmaydi: ular to‘lov xizmatining (Click, Payme va boshqalar) sahifasida kiritiladi. Biz faqat to‘lov holati, summasi va xizmat bergan texnik identifikatorni olamiz.',
-        '<b>Qurilma va ilova:</b> qurilmaning shaxsni aniqlamaydigan texnik identifikatori (xesh), platforma (iOS/Android/veb), ilova versiyasi, til, tuman. Bu xizmat ishlashi, yangilanishlar va xavfsizlik uchun kerak.',
-        '<b>Bildirishnomalar:</b> rozilik bersangiz — qurilmaning push-tokeni (Apple yoki Google tomonidan beriladi) va bildirishnoma sozlamalaringiz.',
-        '<b>Aloqa:</b> Yordam chatidagi xabarlaringiz.',
-        '<b>Bonus va takliflar:</b> to‘plangan ballar, taklif havolasi orqali kelgan do‘stlar soni.',
+        '<b>Hisob:</b> Telegram orqali kirsañiz — Telegram identifikatori, ism, foydalanuvçi nomi, profil rasmi, til. Apple orqali kirsañiz — Apple bergan identifikator va (agar ruxsat bersañiz) ism. Telefon raqami — ŏziñiz kiritganda yoki buyurtma/bron uçun taqdim etganda.',
+        '<b>Manzil va joylaşuv:</b> kiritgan yetkaziş manzillariñiz va izohlar. Qurilma joylaşuvi (GPS) faqat siz tizim oynasida ruxsat berganiñizda va faqat tumanni aniqlaş yoki «Hozirgi joyimga yetkaziş» uçun ishlatiladi. Bir martalik joylaşuv saqlañan manzillariñizga ŏzi qŏshilmaydi.',
+        '<b>Buyurtma va bron:</b> taomlar/mahsulotlar, restoran yoki dŏkon, summa, yetkaziş holati, tŏlov usuli va holati; bronda — sana, vaqt, mehmonlar soni, tanlañan taomlar va restoraña yozgan izohingiz.',
+        '<b>Tŏlov:</b> karta raqami, amal qiliş muddati va CVV bizniñ serverlarimizda saqlanmaydi va bizga kŏrinmaydi: ular tŏlov xizmatiniñ (Click, Payme va boşqalar) sahifasida kiritiladi. Biz faqat tŏlov holati, summasi va xizmat bergan texnik identifikatorni olamiz.',
+        '<b>Qurilma va ilova:</b> qurilmaniñ şaxsni aniqlamaydigan texnik identifikatori (xesh), platforma (iOS/Android/veb), ilova versiyasi, til, tuman. Bu xizmat işlaşi, yañilanişlar va xavfsizlik uçun kerak.',
+        '<b>Bildirişnomalar:</b> rozilik bersañiz — qurilmaniñ push-tokeni (Apple yoki Google tomonidan beriladi) va bildirişnoma sozlamalaringiz.',
+        '<b>Aloqa:</b> Yordam çatidagi xabarlaringiz.',
+        '<b>Bonus va takliflar:</b> tŏplañan ballar, taklif havolasi orqali kelgan dŏstlar soni.',
       ] },
     ] },
-    { id: 'purposes', title: '3. Nima uchun va qanday asosda foydalanamiz', blocks: [
+    { id: 'purposes', title: '3. Nima uçun va qanday asosda foydalanamiz', blocks: [
       { ul: [
-        '<b>Shartnomani bajarish:</b> buyurtma va bronni qabul qilish, restoranga/do‘konga yetkazish, yetkazib berish, to‘lovni tekshirish, holatni ko‘rsatish.',
-        '<b>Sizning roziligingiz:</b> joylashuv, taom takliflari bildirishnomalari. Rozilikni istalgan vaqt qaytarib olish mumkin — bu xizmatdan foydalanishga to‘sqinlik qilmaydi.',
-        '<b>Qonuniy majburiyat:</b> buxgalteriya va soliq hujjatlarini yuritish, vakolatli organlarning qonuniy so‘rovlariga javob.',
-        '<b>Qonuniy manfaat:</b> firibgarlik va suiiste‘molning oldini olish, xizmat xavfsizligi, ishlashini yaxshilash.',
+        '<b>Şartnomani bajariş:</b> buyurtma va bronni qabul qiliş, restoranga/dŏkonga yetkaziş, yetkazib beriş, tŏlovni tekşiriş, holatni kŏrsatish.',
+        '<b>Sizniñ roziligiñiz:</b> joylaşuv, taom takliflari bildirishnomalari. Rozilikni istalgan vaqt qaytarib oliş mumkin — bu xizmatdan foydalanişga tŏsqinlik qilmaydi.',
+        '<b>Qonuniy majburiyat:</b> buxgalteriya va soliq hujjatlarini yuritiş, vakolatli organlarniñ qonuniy sŏrovlariga javob.',
+        '<b>Qonuniy manfaat:</b> firibgarlik va suiiste‘molniñ oldini oliş, xizmat xavfsizligi, işlaşini yaxshilash.',
       ] },
-      { p: 'Ma‘lumotlaringizni reklama maqsadida uchinchi shaxslarga sotmaymiz va ular bilan almashmaymiz.' },
+      { p: 'Ma‘lumotlariñizni reklama maqsadida uçinçi şaxslarga sotmaymiz va ular bilan almashmaymiz.' },
     ] },
     { id: 'fraud', title: '4. Firibgarlikdan himoya (bron va buyurtma)', blocks: [
-      { p: 'Restoranlar soxta bronlardan zarar ko‘rmasligi uchun bron yuborilganda mijozning ishonchlilik belgilari tekshiriladi: telefon raqami haqiqiyligi, sana va vaqt mantiqiyligi, takroriy va haddan ortiq bronlar, avvalgi bronlar va yetkazilgan buyurtmalar soni, Telegram foydalanuvchi nomi. Bu belgilar restoranga mijozni tanishda yordam sifatida ko‘rsatiladi.' },
-      { p: 'Aniq soxta ma‘lumotlar yoki haddan ortiq urinishlar tizim tomonidan avtomatik rad etilishi mumkin. Agar noto‘g‘ri rad etilgan deb hisoblasangiz, Yordam chatiga yozing — Lokma Go xodimlari holatni ko‘rib chiqadi.' },
+      { p: 'Restoranlar soxta bronlardan zarar kŏrmasligi uçun bron yuborilganda mijozniñ işonçlilik belgilari tekşiriladi: telefon raqami haqiqiyligi, sana va vaqt mantiqiyligi, takroriy va haddan ortiq bronlar, avvalgi bronlar va yetkazilgan buyurtmalar soni, Telegram foydalanuvçi nomi. Bu belgilar restoraña mijozni tanişda yordam sifatida kŏrsatiladi.' },
+      { p: 'Aniq soxta ma‘lumotlar yoki haddan ortiq urinişlar tizim tomonidan avtomatik rad etilişi mumkin. Agar notŏğri rad etilgan deb hisoblasañiz, Yordam çatiga yoziñ — Lokma Go xodimlari holatni kŏrib chiqadi.' },
     ] },
     { id: 'sharing', title: '5. Ma‘lumotlar kimlarga uzatiladi', blocks: [
       { ul: [
-        '<b>Restoran yoki do‘kon:</b> buyurtmani bajarish uchun ismingiz, telefon, manzil, buyurtma tarkibi, izohlar.',
-        '<b>Kuryer:</b> yetkazish uchun ism, telefon, manzil va buyurtma raqami.',
-        '<b>To‘lov xizmatlari:</b> to‘lovni amalga oshirish uchun zarur ma‘lumotlar; ular o‘z maxfiylik qoidalariga ko‘ra ishlaydi.',
-        '<b>Kirish va infratuzilma:</b> Telegram va Apple (kirish uchun), Apple va Google (push-bildirishnomalarni yetkazish uchun), xarita va manzilni aniqlash xizmatlari, hosting va texnik xizmat ko‘rsatuvchilar. Ularga faqat vazifasi uchun zarur minimal ma‘lumot beriladi.',
-        '<b>Davlat organlari:</b> faqat qonunda belgilangan asosda va hajmda.',
+        '<b>Restoran yoki dŏkon:</b> buyurtmani bajariş uçun ismiñiz, telefon, manzil, buyurtma tarkibi, izohlar.',
+        '<b>Kuryer:</b> yetkaziş uçun ism, telefon, manzil va buyurtma raqami.',
+        '<b>Tŏlov xizmatlari:</b> tŏlovni amalga oşiriş uçun zarur ma‘lumotlar; ular ŏz maxfiylik qoidalariga kŏra ishlaydi.',
+        '<b>Kiriş va infratuzilma:</b> Telegram va Apple (kirish uçun), Apple va Google (push-bildirishnomalarni yetkaziş uçun), xarita va manzilni aniqlaş xizmatlari, hosting va texnik xizmat kŏrsatuvchilar. Ularga faqat vazifasi uçun zarur minimal ma‘lumot beriladi.',
+        '<b>Davlat organlari:</b> faqat qonunda belgilañan asosda va hajmda.',
       ] },
     ] },
-    { id: 'transfer', title: '6. Ma‘lumotlarni chet elga uzatish', blocks: [
-      { p: 'Telegram, Apple va Google kabi xizmatlar ma‘lumotlarni O‘zbekiston tashqarisida qayta ishlashi mumkin. Bunday uzatish faqat xizmat ishlashi uchun zarur hajmda va qonun talablariga muvofiq amalga oshiriladi.' },
+    { id: 'transfer', title: '6. Ma‘lumotlarni çet elga uzatiş', blocks: [
+      { p: 'Telegram, Apple va Google kabi xizmatlar ma‘lumotlarni Ŏzbekiston taşqarisida qayta işlaşi mumkin. Bunday uzatiş faqat xizmat işlaşi uçun zarur hajmda va qonun talablariga muvofiq amalga oshiriladi.' },
     ] },
-    { id: 'location', title: '7. Joylashuv', blocks: [
-      { p: 'Joylashuv so‘rovi ilova ochilganda bloklovchi emas: rad etsangiz ham ilova to‘liq ishlaydi va manzilni qo‘lda kiritishingiz mumkin. Aniqlangan koordinata faqat tumanni belgilash yoki sizning buyurtmangizni yetkazish uchun ishlatiladi va avtomatik ravishda saqlangan manzilga yozilmaydi. Ruxsatni telefon sozlamalaridan istalgan payt o‘zgartirishingiz mumkin.' },
+    { id: 'location', title: '7. Joylaşuv', blocks: [
+      { p: 'Joylaşuv sŏrovi ilova oçilganda bloklovçi emas: rad etsañiz ham ilova tŏliq işlaydi va manzilni qŏlda kiritişiñiz mumkin. Aniqlañan koordinata faqat tumanni belgilaş yoki sizniñ buyurtmañizni yetkaziş uçun işlatiladi va avtomatik ravişda saqlañan manzilga yozilmaydi. Ruxsatni telefon sozlamalaridan istalgan payt ŏzgartirişiñiz mumkin.' },
     ] },
-    { id: 'push', title: '8. Bildirishnomalar', blocks: [
-      { p: 'Buyurtma holati haqidagi xabarlar xizmat xabarlari hisoblanadi. Taom takliflari (reklama xarakteridagi bildirishnomalar) faqat ilovada aniq rozilik bersangiz yuboriladi — kuniga ko‘pi bilan 2 ta. Ularni Profil → «Taom takliflari» orqali yoki telefon sozlamalaridan istalgan payt o‘chirishingiz mumkin.' },
+    { id: 'push', title: '8. Bildirişnomalar', blocks: [
+      { p: 'Buyurtma holati haqidagi xabarlar xizmat xabarlari hisoblanadi. Taom takliflari (reklama xarakteridagi bildirişnomalar) faqat ilovada aniq rozilik bersañiz yuboriladi — kuniga kŏpi bilan 2 ta. Ularni Profil → «Taom takliflari» orqali yoki telefon sozlamalaridan istalgan payt ŏçirişiñiz mumkin.' },
     ] },
-    { id: 'retention', title: '9. Saqlash muddati va o‘chirish', blocks: [
-      { p: 'Ma‘lumotlar maqsad uchun zarur muddat davomida saqlanadi. Akkauntni o‘chirishni so‘rasangiz (Yordam chatiga yozing), ismingiz, telefon raqamingiz, manzillaringiz va bonuslaringiz o‘chiriladi. Buyurtmalar tarixi hisob-kitob va qonuniy majburiyatlar uchun shaxsingizga bog‘lanmagan holda saqlanishi mumkin. Qonun talab qilgan muddat tugagach, ma‘lumotlar o‘chiriladi yoki shaxsni aniqlab bo‘lmaydigan shaklga keltiriladi.' },
+    { id: 'retention', title: '9. Saqlaş muddati va ŏçiriş', blocks: [
+      { p: 'Ma‘lumotlar maqsad uçun zarur muddat davomida saqlanadi. Akkauntni ŏçirişni sŏrasañiz (Yordam çatiga yoziñ), ismiñiz, telefon raqamiñiz, manzillariñiz va bonuslariñiz ŏchiriladi. Buyurtmalar tarixi hisob-kitob va qonuniy majburiyatlar uçun şaxsiñizga boğlanmagan holda saqlanişi mumkin. Qonun talab qilgan muddat tugagaç, ma‘lumotlar ŏçiriladi yoki şaxsni aniqlab bŏlmaydigan şaklga keltiriladi.' },
     ] },
     { id: 'security', title: '10. Xavfsizlik', blocks: [
-      { p: 'Ma‘lumotlar himoyalangan (HTTPS) ulanish orqali uzatiladi; tizimga kirish huquqi cheklangan; kirish tokenlari va maxfiy kalitlar jurnallarga yozilmaydi. Hech bir tizim mutlaq xavfsiz bo‘lmaydi, ammo biz zamonaviy texnik va tashkiliy choralarni ko‘ramiz va xavfsizlikni muntazam yaxshilab boramiz.' },
+      { p: 'Ma‘lumotlar himoyalañan (HTTPS) ulaniş orqali uzatiladi; tizimga kiriş huquqi çeklañan; kiriş tokenlari va maxfiy kalitlar jurnallarga yozilmaydi. Heç bir tizim mutlaq xavfsiz bŏlmaydi, ammo biz zamonaviy texnik va taşkiliy çoralarni kŏramiz va xavfsizlikni muntazam yaxşilab boramiz.' },
     ] },
-    { id: 'rights', title: '11. Sizning huquqlaringiz', blocks: [
-      { p: 'Qonunga muvofiq siz quyidagi huquqlarga egasiz:' },
+    { id: 'rights', title: '11. Sizniñ huquqlariñiz', blocks: [
+      { p: 'Qonuña muvofiq siz quyidagi huquqlarga egasiz:' },
       { ul: [
-        'o‘z ma‘lumotlaringiz va ularning qanday qayta ishlanayotgani haqida bilib olish;',
-        'noto‘g‘ri yoki eskirgan ma‘lumotlarni tuzatishni talab qilish;',
-        'ma‘lumotlaringizni o‘chirishni yoki qayta ishlashni cheklashni so‘rash;',
-        'rozilikni istalgan vaqt qaytarib olish;',
-        'qayta ishlashga e‘tiroz bildirish;',
-        'huquqlaringiz buzilgan deb hisoblasangiz, vakolatli davlat organiga yoki sudga murojaat qilish.',
+        'ŏz ma‘lumotlariñiz va ularniñ qanday qayta işlanayotgani haqida bilib oliş;',
+        'notŏğri yoki eskirgan ma‘lumotlarni tuzatişni talab qiliş;',
+        'ma‘lumotlariñizni ŏçirişni yoki qayta işlaşni çeklaşni sŏraş;',
+        'rozilikni istalgan vaqt qaytarib oliş;',
+        'qayta işlaşga e‘tiroz bildiriş;',
+        'huquqlariñiz buzilgan deb hisoblasañiz, vakolatli davlat organiga yoki sudga murojaat qilish.',
       ] },
-      { p: 'So‘rovingizni Yordam chati orqali yuboring. Shaxsingizni tasdiqlash uchun qo‘shimcha ma‘lumot so‘rashimiz mumkin.' },
+      { p: 'Sŏroviñizni Yordam çati orqali yuboring. Şaxsiñizni tasdiqlaş uçun qŏşimça ma‘lumot sŏraşimiz mumkin.' },
     ] },
     { id: 'children', title: '12. Bolalar', blocks: [
-      { p: 'Xizmat 18 yoshga to‘lmaganlar uchun mo‘ljallanmagan. Voyaga yetmaganlar ilovadan ota-ona yoki qonuniy vakil nazorati ostida foydalanishi kerak. Bola ma‘lumotlari bizga ruxsatsiz berilganini bilsangiz, Yordam chatiga yozing — ularni o‘chiramiz.' },
+      { p: 'Xizmat 18 yoşga tŏlmaganlar uçun mŏljallanmagan. Voyaga yetmaganlar ilovadan ota-ona yoki qonuniy vakil nazorati ostida foydalanişi kerak. Bola ma‘lumotlari bizga ruxsatsiz berilganini bilsañiz, Yordam çatiga yoziñ — ularni ŏchiramiz.' },
     ] },
-    { id: 'changes', title: '13. Siyosatdagi o‘zgarishlar', blocks: [
-      { p: 'Siyosat yangilansa, yangi tahriri shu sahifada e‘lon qilinadi va amal qilish sanasi o‘zgaradi. Muhim o‘zgarishlar haqida ilova orqali xabar beramiz.' },
+    { id: 'changes', title: '13. Siyosatdagi ŏzgarişlar', blocks: [
+      { p: 'Siyosat yañilansa, yañi tahriri şu sahifada e‘lon qilinadi va amal qiliş sanasi ŏzgaradi. Muhim ŏzgarişlar haqida ilova orqali xabar beramiz.' },
     ] },
     { id: 'contact', title: '14. Aloqa', blocks: [
-      { p: 'Maxfiylik bo‘yicha savol, so‘rov yoki shikoyat uchun ilovadagi Yordam chatiga yozing. Operator rekvizitlari quyida keltirilgan.' },
+      { p: 'Maxfiylik bŏyiça savol, sŏrov yoki şikoyat uçun ilovadagi Yordam çatiga yozing. Operator rekvizitlari quyida keltirilgan.' },
     ] },
   ],
 };

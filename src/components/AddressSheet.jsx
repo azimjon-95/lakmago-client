@@ -15,7 +15,7 @@ export function AddressSheet({ addresses, selectedId, onSelect, onAdd, onClose, 
     setAdding(false); setTitle('Uy'); setText('');
   }
 
-  // Pastga tortib yopish — telefon ilovalaridagi odatiy xulq
+  // Pastga tortib yopiş — telefon ilovalaridagi odatiy xulq
   const { dragProps, overlayStyle } = useSheetDrag(onClose);
 
   return (
@@ -32,7 +32,7 @@ export function AddressSheet({ addresses, selectedId, onSelect, onAdd, onClose, 
 
         {!adding ? (
           <div className="addr-sheet__body">
-            {/* Bir martalik GPS manzil (faqat savatda beriladi): saqlanmaydi, faqat shu buyurtma uchun */}
+            {/* Bir martalik GPS manzil (faqat savatda beriladi): saqlanmaydi, faqat şu buyurtma uçun */}
             {onCurrent && (
               <button type="button" onClick={onCurrent} className="addr-sheet__current" data-testid="addr-sheet-current">
                 <span className="addr-sheet__current-ic"><Icon name="navigation" size={20} color="#2563EB" /></span>
@@ -61,10 +61,10 @@ export function AddressSheet({ addresses, selectedId, onSelect, onAdd, onClose, 
             <div className="addr-sheet__label">{t('myAddresses')}</div>
             <div className="addr-sheet__types">
               {['Uy', 'Ish', 'Boshqa'].map((tp) => (
-                <button key={tp} onClick={() => setTitle(tp)} className={`addr-sheet__type ${title === tp ? 'is-active' : ''}`}>{tp}</button>
+                <button key={tp} onClick={() => setTitle(tp)} className={`addr-sheet__type ${title === tp ? 'is-active' : ''}`}>{tp === 'Ish' ? 'Iş' : tp === 'Boshqa' ? 'Boşqa' : tp}</button>
               ))}
             </div>
-            <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Ko'cha, uy, xonadon" autoFocus className="input-field" style={{ marginBottom: 16 }} />
+            <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Kŏça, uy, xonadon" autoFocus className="input-field" style={{ marginBottom: 16 }} />
             <div className="addr-sheet__actions">
               <button onClick={() => setAdding(false)} className="btn-secondary" style={{ flex: 1 }}>{t('cancel')}</button>
               <button onClick={handleAdd} disabled={text.trim().length < 5} className="btn-primary" style={{ flex: 1.5 }}>{t('add')}</button>

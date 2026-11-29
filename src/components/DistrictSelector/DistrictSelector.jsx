@@ -9,22 +9,22 @@ import { api } from '@/api';
 import './DistrictSelector.css';
 
 /*
- * ═══ HEADER: TUMAN/SHAHAR TANLAGICHI ═══
- * Mavjud manzil tanlagichini ALMASHTIRMAYDI (u yetkazish manzili; bu — katalog hududi). Flag (VITE_DISTRICT_SELECTOR_ENABLED)
- * va server metama'lumoti bo'lmasa umuman chizilmaydi. Ro'yxat serverdan (/districts), faqat poligoni bor tumanlar.
+ * ═══ HEADER: TUMAN/SHAHAR TANLAGIÇI ═══
+ * Mavjud manzil tanlagiçini ALMAŞTIRMAYDI (u yetkaziş manzili; bu — katalog hududi). Flag (VITE_DISTRICT_SELECTOR_ENABLED)
+ * va server metama'lumoti bŏlmasa umuman chizilmaydi. Rŏyxat serverdan (/districts), faqat poligoni bor tumanlar.
  */
 const STATUS_KEY = {
   denied: 'districtStatusDenied', no_permission: 'districtStatusNoPerm', low_accuracy: 'districtStatusLowAcc',
   outside: 'districtStatusOutside', uncertain: 'districtStatusUncertain', error: 'districtStatusError',
 };
 
-// Hali hech qaysi tuman tanlanmagan bo'lsa "oxirgi hudud saqlandi" noto'g'ri — "tanlang" deymiz
+// Hali heç qaysi tuman tanlanmagan bŏlsa "oxirgi hudud saqlandi" notŏğri — "tanlañ" deymiz
 const NONE_KEY = { outside: 'districtNoneOutside', uncertain: 'districtNoneUncertain', low_accuracy: 'districtNoneLowAcc' };
 
 const nameOf = (d, lang) => (d ? (d[lang] || d.uz || d.id) : '');
 /*
- * Header uchun QISQA nom: "Pop tumani" → "Pop", "Чустский район" → "Чустский". Ro'yxatda to'liq nom qoladi.
- * Qisqartma boshqa hudud nomi bilan adashsa (Namangan tumani ↔ Namangan shahri) — to'liq nom qoldiriladi.
+ * Header uçun QISQA nom: "Pop tumani" → "Pop", "Чустский район" → "Чустский". Rŏyxatda tŏliq nom qoladi.
+ * Qisqartma boşqa hudud nomi bilan adaşsa (Namangan tumani ↔ Namañan şahri) — tŏliq nom qoldiriladi.
  */
 const SHORT_SUFFIX = /\s+(tumani|тумани|район)$/i;
 export function shortNameOf(d, lang, all = []) {
@@ -49,7 +49,7 @@ export function DistrictChip() {
   const active = meta.supported.includes(activeId) ? districts.find((d) => d.id === activeId) : null;
   return (
     <>
-      {/* Ixcham: faqat "Pop tumani ▼". Rejim (Avtomatik/Qo'lda) matni ko'rsatilmaydi — ekran o'qigichlar uchun aria-label'da */}
+      {/* Ixçam: faqat "Pop tumani ▼". Rejim (Avtomatik/Qŏlda) matni kŏrsatilmaydi — ekran ŏqigiçlar uçun aria-label'da */}
       <button
         type="button"
         className={`dsel-chip${resolving ? ' is-resolving' : ''}`}
@@ -134,9 +134,9 @@ export function DistrictSheet({ onClose }) {
 
 /*
  * ═══ MANZIL ↔ TUMAN ESLATMASI ═══
- * Saqlangan yetkazish manzili O'ZGARTIRILMAYDI (CLAUDE.md 6-qoida). Faqat: GPS (avto rejim) mijozni bir tumanda aniqlagan,
- * tanlangan saqlangan manzil esa boshqa tumanda bo'lsa — kichik eslatma; bosilsa manzil tanlash oynasi ochiladi.
- * Manzil tumani serverdan bir marta aniqlanadi (xotirada kesh; koordinata hech qayerga yozilmaydi/log qilinmaydi).
+ * Saqlañan yetkaziş manzili ŎZGARTIRILMAYDI (CLAUDE.md 6-qoida). Faqat: GPS (avto rejim) mijozni bir tumanda aniqlagan,
+ * tanlañan saqlañan manzil esa boşqa tumanda bŏlsa — kiçik eslatma; bosilsa manzil tanlaş oynasi ochiladi.
+ * Manzil tumani serverdan bir marta aniqlanadi (xotirada keş; koordinata heç qayerga yozilmaydi/log qilinmaydi).
  */
 const addrDistrictCache = new Map();   // "lat,lng" (5 xona) → districtId | null
 const HINT_DISMISS_KEY = 'lokma-district-hint-dismissed';
@@ -160,10 +160,10 @@ export function DistrictAddressHint({ address, onOpenAddresses }) {
     if (addrDistrictCache.has(key)) { setAddrDistrict(addrDistrictCache.get(key)); return undefined; }
     let alive = true;
     api.resolveDistrict(lat, lng, { lang }).then((r) => {
-      const id = r?.data?.matched ? r.data.districtId : null;   // noaniq/tashqarida — eslatma yo'q
+      const id = r?.data?.matched ? r.data.districtId : null;   // noaniq/tashqarida — eslatma yŏq
       addrDistrictCache.set(key, id);
       if (alive) setAddrDistrict(id);
-    }).catch(() => { /* jim — eslatma ko'rsatilmaydi */ });
+    }).catch(() => { /* jim — eslatma kŏrsatilmaydi */ });
     return () => { alive = false; };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [enabled, key]);
@@ -186,11 +186,11 @@ export function DistrictAddressHint({ address, onOpenAddresses }) {
 }
 
 /*
- * ═══ ANIQLASH NATIJASI ESLATMASI (header ostida) ═══
- * Avtomatik aniqlash tuman qo'ya olmagan holatlar JIM qolmasin (mijoz "Tuman" yozuviga qarab nima bo'lganini bilmasdi):
- *   outside   — joylashuv xizmat hududidan tashqarida;
- *   uncertain — ikki tuman chegarasida (aniq bitta tumanni aytib bo'lmaydi).
- * Bosilsa — tumanlar ro'yxati ochiladi. X — shu sessiyada yopiladi. Ruxsat/GPS muammolari — LocationPrompt oynasida.
+ * ═══ ANIQLAŞ NATIJASI ESLATMASI (header ostida) ═══
+ * Avtomatik aniqlaş tuman qŏya olmagan holatlar JIM qolmasin (mijoz "Tuman" yozuviga qarab nima bŏlganini bilmasdi):
+ *   outside   — joylaşuv xizmat hududidan taşqarida;
+ *   uncertain — ikki tuman çegarasida (aniq bitta tumanni aytib bŏlmaydi).
+ * Bosilsa — tumanlar rŏyxati ochiladi. X — şu sessiyada yopiladi. Ruxsat/GPS muammolari — LocationPrompt oynasida.
  */
 const STATUS_HINT_DISMISS = 'lokma-district-status-dismissed';
 export function DistrictStatusHint() {
