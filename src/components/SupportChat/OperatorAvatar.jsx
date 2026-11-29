@@ -1,7 +1,7 @@
 /*
- * Yordam xizmati operatori avatari — brend rasmi (public/support/avatar.webp, 256×256, şaffof fon, doira).
- * Retina uçun yetarli (56 px tugma × 3 = 168 px). WebP bŏlmagan eski brauzerlar PNG oladi.
- * `online` — FAQAT haqiqiy holatda (operator onlayn bŏlsa) yaşil nuqta kŏrsatiladi; avval u doim yonib turardi.
+ * Yordam xizmati operatori avatari — brend rasmi (public/support/avatar.webp, 256×256, shaffof fon, doira).
+ * Retina uchun yetarli (56 px tugma × 3 = 168 px). WebP bo'lmagan eski brauzerlar PNG oladi.
+ * `online` — FAQAT haqiqiy holatda (operator onlayn bo'lsa) yashil nuqta ko'rsatiladi; avval u doim yonib turardi.
  */
 export function OperatorAvatar({ size = 56, online = false, market = false }) {
   const base = market ? '/support/market/avatar' : '/support/avatar';

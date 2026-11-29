@@ -15,31 +15,31 @@ import './Discover.css';
 
 /*
  * ═══════════════════════════════════════════════════════════
- * "BARÇASI" SAHIFASI — Super Çegirmalar / Tavsiya qilamiz
+ * "BARCHASI" SAHIFASI — Super Chegirmalar / Tavsiya qilamiz
  * ═══════════════════════════════════════════════════════════
  *
- * Boş sahifadagi ikkita qator (Super Çegirmalar, Tavsiya
- * qilamiz) 20 taom bilan çeklañan — aralaştirib, restoran
- * bŏyiça tekis taqsimlab kŏrsatiladi. Mijoz "Barçasi"
- * bossa, bu yerda çeklovsiz TŎLIQ rŏyxat ochiladi.
+ * Bosh sahifadagi ikkita qator (Super Chegirmalar, Tavsiya
+ * qilamiz) 20 taom bilan cheklangan — aralashtirib, restoran
+ * bo'yicha tekis taqsimlab ko'rsatiladi. Mijoz "Barchasi"
+ * bossa, bu yerda cheklovsiz TO'LIQ ro'yxat ochiladi.
  *
- * Marşrut: /discover/:type — type = 'discount' | 'recommended'
+ * Marshrut: /discover/:type — type = 'discount' | 'recommended'
  *
- * KATEGORIYA FILTRI SERVERDA qŏllanadi (/dishes/all?category=),
+ * KATEGORIYA FILTRI SERVERDA qo'llanadi (/dishes/all?category=),
  * client tomonda faqat himoya sifatida qayta tekshiriladi. "Yana
- * kŏrsatiş" istalgan kategoriyada ham tŏğri işlaydi —
- * server har doim TANLAÑAN kategoriyaga mos keyiñi sahifani
+ * ko'rsatish" istalgan kategoriyada ham to'g'ri ishlaydi —
+ * server har doim TANLANGAN kategoriyaga mos keyingi sahifani
  * qaytaradi.
  *
- * ÇEGIRMA QOIDASI: oldPrice > price (src/lib/discount.js) — server
- * ham aynan şu şartni ishlatadi. «Tavsiya qilamiz» da çegirmali
- * taom çiqmaydi, «Super Çegirmalar» da faqat ular chiqadi.
+ * CHEGIRMA QOIDASI: oldPrice > price (src/lib/discount.js) — server
+ * ham aynan shu shartni ishlatadi. «Tavsiya qilamiz» da chegirmali
+ * taom chiqmaydi, «Super Chegirmalar» da faqat ular chiqadi.
  *
- * Kategoriya URL'da (?category=) — boş sahifadan tanlañan
+ * Kategoriya URL'da (?category=) — bosh sahifadan tanlangan
  * kategoriya bilan ochiladi. Yopiq restoran taomlari «Hozir yopiq»
- * belgisi bilan kŏrinadi, buyurtmaga urinilsa ClosedAlert chiqadi.
+ * belgisi bilan ko'rinadi, buyurtmaga urinilsa ClosedAlert chiqadi.
  *
- * Barça klasslar `discover-` prefiksi bilan (Discover.css).
+ * Barcha klasslar `discover-` prefiksi bilan (Discover.css).
  */
 
 const PAGE_SIZE = 24;
@@ -53,9 +53,9 @@ export function DiscoverDishesPage() {
   const title = isDiscount ? t('discountedDishes') : t('recommended');
 
   /*
-   * Kategoriya URL'da saqlanadi (?category=oş):
-   *   • boş sahifada tanlañan kategoriya bilan tŏğridan-tŏğri
-   *     oçiladi («Barçasi» şu parametr bilan keladi);
+   * Kategoriya URL'da saqlanadi (?category=osh):
+   *   • bosh sahifada tanlangan kategoriya bilan to'g'ridan-to'g'ri
+   *     ochiladi («Barchasi» shu parametr bilan keladi);
    *   • taom modalidan/savatdan orqaga qaytilganda tanlov saqlanadi.
    * Noma'lum qiymat kelsa — «Hammasi».
    */
@@ -78,19 +78,19 @@ export function DiscoverDishesPage() {
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState(false);
-  // «Yana kŏrsatiş» xato bersa avto-yuklash tŏxtaydi (cheksiz sikl bŏlmasin)
+  // «Yana ko'rsatish» xato bersa avto-yuklash to'xtaydi (cheksiz sikl bo'lmasin)
   const [moreFailed, setMoreFailed] = useState(false);
 
   /*
-   * ═══ SŎROVLAR BOŞQARUVI ═══
+   * ═══ SO'ROVLAR BOSHQARUVI ═══
    *
-   * Har yañi rŏyxat (tur/kategoriya ŏzgarişi) ŏz «avlodi»
+   * Har yangi ro'yxat (tur/kategoriya o'zgarishi) o'z «avlodi»
    * (generation) va AbortController'iga ega:
-   *   • kategoriya tez-tez almaştirilsa eski sŏrov BEKOR qilinadi,
-   *     keçikkan javob ekraña notŏğri natija çiqarmaydi;
-   *   • eski «Yana kŏrsatiş» javobi keçiksa ham tugma
-   *     «Yuklanmoqda» holatida qotib qolmaydi (avval şunday edi);
-   *   • sahifadan çiqilganda oçiq sŏrovlar bekor qilinadi.
+   *   • kategoriya tez-tez almashtirilsa eski so'rov BEKOR qilinadi,
+   *     kechikkan javob ekranga noto'g'ri natija chiqarmaydi;
+   *   • eski «Yana ko'rsatish» javobi kechiksa ham tugma
+   *     «Yuklanmoqda» holatida qotib qolmaydi (avval shunday edi);
+   *   • sahifadan chiqilganda ochiq so'rovlar bekor qilinadi.
    */
   const genRef = useRef(0);
   const abortRef = useRef(null);
@@ -130,7 +130,7 @@ export function DiscoverDishesPage() {
       .finally(() => { if (gen === genRef.current) setLoading(false); });
   }, [isDiscount, category, startGeneration]);
 
-  // Tur yoki kategoriya ŏzgarganda rŏyxat noldan yuklanadi
+  // Tur yoki kategoriya o'zgarganda ro'yxat noldan yuklanadi
   useEffect(() => { loadFirstPage(); }, [loadFirstPage]);
 
   const loadMore = useCallback(() => {
@@ -144,7 +144,7 @@ export function DiscoverDishesPage() {
       .then((res) => {
         if (gen !== genRef.current) return;
         const next = Array.isArray(res?.items) ? res.items : [];
-        // Takror taom ikki marta çiqmasin (eski server cursor'i bilan ham)
+        // Takror taom ikki marta chiqmasin (eski server cursor'i bilan ham)
         setItems((prev) => {
           const seen = new Set(prev.map((d) => String(d.id || d._id)));
           return prev.concat(next.filter((d) => !seen.has(String(d.id || d._id))));
@@ -153,7 +153,7 @@ export function DiscoverDishesPage() {
         setHasMore(Boolean(res?.hasMore && res?.nextCursor));
       })
       .catch((e) => {
-        // Tugma qayta bosilişi mumkin; avto-yuklash esa tŏxtaydi
+        // Tugma qayta bosilishi mumkin; avto-yuklash esa to'xtaydi
         if (gen === genRef.current && e?.name !== 'AbortError') setMoreFailed(true);
       })
       .finally(() => {
@@ -163,15 +163,15 @@ export function DiscoverDishesPage() {
       });
   }, [cursor, isDiscount, category]);
 
-  // Orqaga — tarix bŏlmasa (havola orqali tŏğridan-tŏğri
-  // oçilgan) boş sahifaga, aks holda ilovadan çiqib ketardi
+  // Orqaga — tarix bo'lmasa (havola orqali to'g'ridan-to'g'ri
+  // ochilgan) bosh sahifaga, aks holda ilovadan chiqib ketardi
   const goBack = useCallback(() => {
     if ((window.history.state?.idx ?? 0) > 0) navigate(-1);
     else navigate('/', { replace: true });
   }, [navigate]);
 
-  // Tanlañan chip kŏrinadigan joyga suriladi (bosh sahifadan
-  // rŏyxat oxiridagi kategoriya bilan keliñanda ham kŏrinsin)
+  // Tanlangan chip ko'rinadigan joyga suriladi (bosh sahifadan
+  // ro'yxat oxiridagi kategoriya bilan kelinganda ham ko'rinsin)
   const chipsRef = useRef(null);
   useEffect(() => {
     const box = chipsRef.current;
@@ -186,11 +186,11 @@ export function DiscoverDishesPage() {
   const closeModal = useCallback(() => setModalDish(null), []);
 
   /*
-   * Himoya filtri — server allaqaçon filtrlaydi, bu faqat
-   * kafolat: çegirma YAGONA qoida bŏyiça (oldPrice > price,
+   * Himoya filtri — server allaqachon filtrlaydi, bu faqat
+   * kafolat: chegirma YAGONA qoida bo'yicha (oldPrice > price,
    * kartadagi «−N%» bilan bir xil).
-   *   • «Super Çegirmalar» — faqat çegirmalilar;
-   *   • «Tavsiya qilamiz» — çegirmalilar UMUMAN chiqmaydi.
+   *   • «Super Chegirmalar» — faqat chegirmalilar;
+   *   • «Tavsiya qilamiz» — chegirmalilar UMUMAN chiqmaydi.
    */
   const visibleItems = useMemo(
     () => items.filter((d) =>
@@ -199,12 +199,12 @@ export function DiscoverDishesPage() {
     [items, isDiscount, category],
   );
 
-  // Yopiq restoran taomlari kŏrinadi, lekin «Hozir yopiq» belgisi bilan
+  // Yopiq restoran taomlari ko'rinadi, lekin «Hozir yopiq» belgisi bilan
   const { closedIds } = useOpenPartition(visibleItems);
 
-  // Sahifadagi hamma taom himoya filtridan ŏtmasa (masalan server
-  // hali yañilanmagan) — bŏş ekran ŏrniga keyiñi sahifa
-  // avtomatik sŏraladi
+  // Sahifadagi hamma taom himoya filtridan o'tmasa (masalan server
+  // hali yangilanmagan) — bo'sh ekran o'rniga keyingi sahifa
+  // avtomatik so'raladi
   useEffect(() => {
     if (!loading && !error && !loadingMore && !moreFailed && hasMore
       && items.length > 0 && visibleItems.length === 0) {
@@ -219,7 +219,7 @@ export function DiscoverDishesPage() {
           <Icon name="arrowLeft" size={20} color="var(--ink)" />
         </button>
         <h1 className="discover-header__title">{title}</h1>
-        {/* Ŏñ tomon bŏş — sarlavha markazda muvozanatli tursin */}
+        {/* O'ng tomon bo'sh — sarlavha markazda muvozanatli tursin */}
         <span className="discover-header__spacer" aria-hidden="true" />
       </header>
 
@@ -246,9 +246,9 @@ export function DiscoverDishesPage() {
       </div>
 
       {/*
-        Kontent `flex: 1` — ma'lumot kam yoki umuman yŏq bŏlsa ham
-        pastki menyu ekran tagida qoladi (avval bŏş holatda menyu
-        kontent ortidan yuqoriga kŏtarilib qolardi).
+        Kontent `flex: 1` — ma'lumot kam yoki umuman yo'q bo'lsa ham
+        pastki menyu ekran tagida qoladi (avval bo'sh holatda menyu
+        kontent ortidan yuqoriga ko'tarilib qolardi).
       */}
       <main className="discover-main">
         {loading && (
@@ -288,9 +288,9 @@ export function DiscoverDishesPage() {
             )}
 
             {/*
-              Server kategoriya bŏyiça ham filtrlaydi, şuniñ
-              uçun tugma har qanday tanlañan kategoriyada ham
-              tŏğri işlaydi — keyiñi sahifa doim joriy
+              Server kategoriya bo'yicha ham filtrlaydi, shuning
+              uchun tugma har qanday tanlangan kategoriyada ham
+              to'g'ri ishlaydi — keyingi sahifa doim joriy
               kategoriyaga mos taomlarni qaytaradi.
             */}
             {hasMore && (

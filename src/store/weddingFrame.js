@@ -1,16 +1,16 @@
 import { create } from 'zustand';
 
 /*
- * Tŏyxonalar iframe'i ilova içida DOIM tirik turadi (fonda isitiladi),
- * sahifa oçilganda faqat kŏrinadi — şuniñ uçun oçiliş darhol bŏladi
- * va ma'lumotlar (tŏyxonalar rŏyxati) oldindan yuklañan bŏladi.
- *   visible — foydalanuvçi şu paytda tŏyxonalar sahifasida
- *   path    — iframe içida oçilişi kerak bŏlgan sahifa ("/" | "/venue/<slug>")
+ * To'yxonalar iframe'i ilova ichida DOIM tirik turadi (fonda isitiladi),
+ * sahifa ochilganda faqat ko'rinadi — shuning uchun ochilish darhol bo'ladi
+ * va ma'lumotlar (to'yxonalar ro'yxati) oldindan yuklangan bo'ladi.
+ *   visible — foydalanuvchi shu paytda to'yxonalar sahifasida
+ *   path    — iframe ichida ochilishi kerak bo'lgan sahifa ("/" | "/venue/<slug>")
  */
 /*
- *   canGoBack — iframe içida orqaga qaytiş mumkinmi (masalan tŏyxona sahifasidan rŏyxatga);
- *   goBack    — iframe'ni bir qadam orqaga qaytariş (WeddingHost ŏrnatadi).
- * Telegram "Назад" tugmasi avval iframe içida qaytaradi, keyiñina Lokma'ga chiqadi.
+ *   canGoBack — iframe ichida orqaga qaytish mumkinmi (masalan to'yxona sahifasidan ro'yxatga);
+ *   goBack    — iframe'ni bir qadam orqaga qaytarish (WeddingHost o'rnatadi).
+ * Telegram "Назад" tugmasi avval iframe ichida qaytaradi, keyingina Lokma'ga chiqadi.
  */
 export const useWeddingFrame = create((set) => ({
   visible: false,
@@ -19,8 +19,8 @@ export const useWeddingFrame = create((set) => ({
   goBack: null,
   /*
    * tone — sayt tepasidagi fon: 'dark' (rasm ustida) | 'light' (och fon ustida).
-   * Telegram sarlavha rañi şuña moslanadi: tŏq -> oq soat/antenna/"Назад",
-   * oç -> qora. Sayt aylantirilganda ŏzi yañilab turadi.
+   * Telegram sarlavha rangi shunga moslanadi: to'q -> oq soat/antenna/"Назад",
+   * och -> qora. Sayt aylantirilganda o'zi yangilab turadi.
    */
   tone: 'dark',
   setVisible: (visible) => set({ visible }),

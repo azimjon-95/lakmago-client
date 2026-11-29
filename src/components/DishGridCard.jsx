@@ -8,20 +8,20 @@ import { unitSuffix } from '@/data/market';
 import { isDishOffToday } from '@/hooks/useOpenStatus';
 
 /*
- * Taom grid kartasi (bosh sahifa qatorlari, «Barçasi», qidiruv,
+ * Taom grid kartasi (bosh sahifa qatorlari, «Barchasi», qidiruv,
  * sevimlilar). Rasm + nom + restoran + narx. Bosilsa modal ochiladi.
  *
- * `closed` (ixtiyoriy) — restoran hozir yopiq. Karta YAŞIRILMAYDI
- * (mijoz taom borligini kŏrsin), faqat xiralaşadi va «Hozir yopiq»
- * belgisi chiqadi. Buyurtma berişga urinilsa DishModal
- * ClosedAlert kŏrsatadi.
+ * `closed` (ixtiyoriy) — restoran hozir yopiq. Karta YASHIRILMAYDI
+ * (mijoz taom borligini ko'rsin), faqat xiralashadi va «Hozir yopiq»
+ * belgisi chiqadi. Buyurtma berishga urinilsa DishModal
+ * ClosedAlert ko'rsatadi.
  *
- * `onClick` ixtiyoriy — berilmasa karta bosilganda heç narsa
- * bŏlmaydi (avval `onClick(dish)` undefined bŏlib xato berardi).
+ * `onClick` ixtiyoriy — berilmasa karta bosilganda hech narsa
+ * bo'lmaydi (avval `onClick(dish)` undefined bo'lib xato berardi).
  */
 export const DishGridCard = memo(function DishGridCard({ dish, onClick, closed = false, photoHeight = 104, photoFit = 'cover' }) {
   const { t, lang } = useI18n();
-  // Dŏkon mahsuloti: "12 000 sŏm / kg", qadoq hajmi nom ostida (restoran taomida bŏş)
+  // Do'kon mahsuloti: "12 000 so'm / kg", qadoq hajmi nom ostida (restoran taomida bo'sh)
   const unit = unitSuffix(dish.unit, lang);
   const hasDiscount = isDiscountedDish(dish);
   return (

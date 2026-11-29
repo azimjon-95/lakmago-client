@@ -1,7 +1,7 @@
 /*
- * Boş sahifa taom kartasi — «Super Çegirmalar» / «Tavsiya qilamiz».
- * Pastki panel rasmga tŏlqinsimon çiziq bilan qŏşilib ketadi.
- * Karta keñligi ekraña qarab (≈ 2.3 ta karta kŏrinadi, keyiñisi biroz çiqib turadi).
+ * Bosh sahifa taom kartasi — «Super Chegirmalar» / «Tavsiya qilamiz».
+ * Pastki panel rasmga to'lqinsimon chiziq bilan qo'shilib ketadi.
+ * Karta kengligi ekranga qarab (≈ 2.3 ta karta ko'rinadi, keyingisi biroz chiqib turadi).
  */
 .hdc {
   --hc-w: clamp(150px, 41vw, 176px);
@@ -86,7 +86,7 @@
 .hdc.is-closed .hdc__img-fallback { filter: grayscale(0.6); }
 .hdc.is-closed .hdc__img.is-loaded { opacity: 0.75; }
 
-/* ── Ma'lumot paneli: yuqori çegarasi tŏlqinsimon ── */
+/* ── Ma'lumot paneli: yuqori chegarasi to'lqinsimon ── */
 .hdc__body {
   position: relative;
   flex: 1;

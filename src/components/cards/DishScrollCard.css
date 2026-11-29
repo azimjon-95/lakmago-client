@@ -1,8 +1,8 @@
 .dscard {
   flex: none; width: 150px; text-align: left;
   transition: transform 0.1s var(--ease);
-  /* Karta çegarasi — avval yŏq edi, taom rasmi va matni
-     bŏş sahifada "muallaq" turgandek kŏrinardi */
+  /* Karta chegarasi — avval yo'q edi, taom rasmi va matni
+     bo'sh sahifada "muallaq" turgandek ko'rinardi */
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -26,8 +26,8 @@
 .dscard__price-main { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; } /* "18 900 / kg" bir qatorda */
 .dscard__price-old { font-size: 11px; color: var(--muted); text-decoration: line-through; }
 
-/* Restoran yopiq — taom bosilmaydi, lekin kŏrinib turadi
-   (mijoz menyuni kŏrib, oçilişini kutişi mumkin) */
+/* Restoran yopiq — taom bosilmaydi, lekin ko'rinib turadi
+   (mijoz menyuni ko'rib, ochilishini kutishi mumkin) */
 .dscard.is-closed .dscard__photo,
 .dscard.is-closed .dscard__name,
 .dscard.is-closed .dscard__price { opacity: 0.42; }
@@ -38,6 +38,6 @@
   opacity: 1;
 }
 
-/* Dŏkon mahsuloti: qadoq hajmi va narx birligi */
+/* Do'kon mahsuloti: qadoq hajmi va narx birligi */
 .dscard__pack { font-size: 11px; color: var(--muted); margin-top: 1px; }
 .dscard__unit { font-size: 10.5px; font-weight: 500; color: var(--muted); }

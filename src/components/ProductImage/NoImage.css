@@ -1,6 +1,6 @@
-/* "Rasm yŏq" belgisi — mahsulot rasmi ŏrnida (tŏliq ŏlçamli, slot içida) */
+/* "Rasm yo'q" belgisi — mahsulot rasmi o'rnida (to'liq o'lchamli, slot ichida) */
 .noimg {
-  /* Ŏzi tŏliq slot: keñlik 100%, balandlik ota-element (yoki DishPhotŏdagi height) bŏyiça — ota-elementga boğliq emas */
+  /* O'zi to'liq slot: kenglik 100%, balandlik ota-element (yoki DishPhoto'dagi height) bo'yicha — ota-elementga bog'liq emas */
   position: relative; display: flex; width: 100%; height: 100%; min-height: 84px;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
   background: linear-gradient(160deg, #F3F6F4 0%, #E7ECE9 100%);

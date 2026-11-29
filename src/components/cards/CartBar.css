@@ -1,26 +1,26 @@
 /* Savat paneli — pastki menyu USTIDA qotirilgan (fixed).
-   Sticky emas: sticky BottomNav bilan tŏqnaşib kŏmilib qolardi. */
+   Sticky emas: sticky BottomNav bilan to'qnashib ko'milib qolardi. */
 .cart-bar-wrap {
   position: fixed;
-  /* Ekranni tŏliq qoplaydi — chap/ŏng çekkagaça (avval tor edi) */
+  /* Ekranni to'liq qoplaydi — chap/o'ng chekkagacha (avval tor edi) */
   left: 0;
   right: 0;
   /* BottomNav (~62px) + iPhone home indicator ustida */
-  /* Pastki kapsula ustidan 6 px: kapsula balandligi (--cap-h) ŏzgarsa, savat ham birga siljiydi */
+  /* Pastki kapsula ustidan 6 px: kapsula balandligi (--cap-h) o'zgarsa, savat ham birga siljiydi */
   bottom: calc(var(--nav-top, 68px) + 6px);
   padding: 0 20px;
-  /* Bŏlim rañlari (Lokma Go — tŏq sariq, Market — yaşil): rasmdagidek oç fon + tŏq urğu */
+  /* Bo'lim ranglari (Lokma Go — to'q sariq, Market — yashil): rasmdagidek och fon + to'q urg'u */
   --cb-accent: var(--brand);
   --cb-soft: #FFF1E6;
   /* Yon "notch" (yotiq iPhone) hisobga olinadi */
   padding-left: calc(20px + env(safe-area-inset-left, 0px));
   padding-right: calc(20px + env(safe-area-inset-right, 0px));
-  background: none;   /* oq fon yŏq — faqat kapsula kŏrinadi */
+  background: none;   /* oq fon yo'q — faqat kapsula ko'rinadi */
   z-index: 30;
   pointer-events: none;
 }
 .cart-bar-wrap > * { pointer-events: auto; }
-/* Savat paneli (rasmdagi uslub): oç bŏlim rañli kapsula, oq çegara, iñiçka, barça bŏlimlarda bir xil ŏlçam */
+/* Savat paneli (rasmdagi uslub): och bo'lim rangli kapsula, oq chegara, ingichka, barcha bo'limlarda bir xil o'lcham */
 .cart-bar {
   position: relative;
   width: 100%;
@@ -32,7 +32,7 @@
   padding: 0 14px 0 12px;
   border: 0;
   border-radius: 999px;
-  /* 3D: yuqoridan yoruğ, pastga tŏqroq gradient; tugma atrofida bir tekis soya (4 qatlam) */
+  /* 3D: yuqoridan yorug', pastga to'qroq gradient; tugma atrofida bir tekis soya (4 qatlam) */
   background: linear-gradient(180deg, color-mix(in srgb, #fff 55%, var(--cb-soft)) 0%, var(--cb-soft) 58%, color-mix(in srgb, var(--cb-soft) 84%, #000) 100%);
   color: #101418;
   box-shadow:
@@ -61,7 +61,7 @@
 .cart-bar__total { flex: none; font-size: 14px; font-weight: 700; color: var(--cb-accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .cart-bar > svg:last-child { flex: none; color: var(--cb-accent); }
 
-/* Bŏlim rañlari: Lokma Market — yaşil (rasmdagi), Lokma Go — tŏq sariq (standart) */
+/* Bo'lim ranglari: Lokma Market — yashil (rasmdagi), Lokma Go — to'q sariq (standart) */
 :root[data-section='market'] .cart-bar-wrap {
   --cb-accent: #148A43;
   --cb-soft: #E3F3E8;
@@ -69,9 +69,9 @@
 @keyframes cart-bar-up { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .cart-bar { animation: none; transition: none; } }
 
-/* Bepul yetkaziş progress (undovchi).
-   Ŏz foni bor — aks holda matn orqadagi kartalar ustiga
-   tuşib ŏqilmay qolardi (wrap gradienti tepada şaffof). */
+/* Bepul yetkazish progress (undovchi).
+   O'z foni bor — aks holda matn orqadagi kartalar ustiga
+   tushib o'qilmay qolardi (wrap gradienti tepada shaffof). */
 .cart-bar-promo {
   margin-bottom: 5px;
   max-width: var(--app-width);
@@ -87,10 +87,10 @@
 .cart-bar-promo__bar { height: 4px; background: var(--line); border-radius: 3px; margin-top: 5px; overflow: hidden; }
 .cart-bar-promo__fill { height: 100%; background: var(--brand); border-radius: 3px; transition: width 0.4s var(--ease); }
 
-/* Fixed panel balandligiça joy — oxirgi taom panel ostida qolmaydi */
+/* Fixed panel balandligicha joy — oxirgi taom panel ostida qolmaydi */
 .cart-bar-spacer { height: 66px; flex: none; }
 
-/* Ixçamlaşgan (pastga scroll): savat ham pastki menyu bilan birga kiçrayadi */
+/* Ixchamlashgan (pastga scroll): savat ham pastki menyu bilan birga kichrayadi */
 html.is-compact .cart-bar { padding: 0 11px 0 10px; gap: 8px; box-shadow: 0 0 0 1px rgba(255,255,255,0.9), 0 0 0 3px color-mix(in srgb, var(--cb-accent) 9%, transparent), 0 4px 12px -4px color-mix(in srgb, var(--cb-accent) 28%, transparent), 0 10px 22px -8px rgba(16,24,40,0.28), inset 0 1px 0 rgba(255,255,255,0.8), inset 0 -2px 3px rgba(0,0,0,0.06); }
 html.is-compact .cart-bar__label { font-size: 12.5px; }
 html.is-compact .cart-bar__total { font-size: 12.5px; }

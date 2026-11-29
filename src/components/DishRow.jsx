@@ -26,7 +26,7 @@ export const DishRow = memo(function DishRow({ dish, onOpen, restaurant, onClose
     dish.calories ? `${dish.calories} ${t('calories')}` : null,
   ].filter(Boolean).join(' · ');
 
-  // Restoran yopiq bŏlsa qŏşib bŏlmaydi
+  // Restoran yopiq bo'lsa qo'shib bo'lmaydi
   const { isOpen, alertInfo } = useOpenStatus(restaurant || dish);
   const blocked = stopped || !isOpen;
 

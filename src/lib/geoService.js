@@ -6,16 +6,16 @@ import { locationPermissionState } from './locationPermission';
 import { rememberFix } from './fixCollector.js';
 
 /*
- * ═══ TUMAN ANIQLAŞ UÇUN YAGONA GEOLOKATSIYA XIZMATI (Web / Telegram / iOS / Android) ═══
+ * ═══ TUMAN ANIQLASH UCHUN YAGONA GEOLOKATSIYA XIZMATI (Web / Telegram / iOS / Android) ═══
  *
- *   probeAccess()      — ruxsat va qurilma joylaşuv xizmati (GPS) holati, HEÇ QANDAY oyna kŏrsatmasdan:
+ *   probeAccess()      — ruxsat va qurilma joylashuv xizmati (GPS) holati, HECH QANDAY oyna ko'rsatmasdan:
  *                        { permission: 'granted'|'prompt'|'denied'|'unknown', services: 'on'|'off'|'unknown' }
- *   coarsePosition(ms) — PASTROQ aniqlikdagi joy (enableHighAccuracy: false — Wi-Fi/uyali tarmoq; bino içida ham
- *                        işlaydi, 5–10 daqiqalik keş qabul qilinadi). Aniq GPS natija bermaganda zaxira.
- *                        Natija tumaña FAQAT server butun aniqlik doirasini bitta tumanda tasdiqlasa qŏllanadi
- *                        (districtSwitch.coarseAccept) — notŏğri tuman tanlanmaydi.
+ *   coarsePosition(ms) — PASTROQ aniqlikdagi joy (enableHighAccuracy: false — Wi-Fi/uyali tarmoq; bino ichida ham
+ *                        ishlaydi, 5–10 daqiqalik kesh qabul qilinadi). Aniq GPS natija bermaganda zaxira.
+ *                        Natija tumanga FAQAT server butun aniqlik doirasini bitta tumanda tasdiqlasa qo'llanadi
+ *                        (districtSwitch.coarseAccept) — noto'g'ri tuman tanlanmaydi.
  *   classifyError(e)   — xato → 'denied' | 'services_off' | 'error'.
- * Koordinatalar heç qayerda log qilinmaydi.
+ * Koordinatalar hech qayerda log qilinmaydi.
  */
 const SERVICES_OFF_RE = /location services|not enabled|disabled|turned off|location is off/i;
 
@@ -26,7 +26,7 @@ export async function probeAccess() {
       const permission = p.location === 'granted' || p.coarseLocation === 'granted' ? 'granted' : p.location === 'denied' ? 'denied' : 'prompt';
       return { permission, services: 'on' };
     } catch (e) {
-      // Capacitor: qurilmada joylaşuv xizmati ŏçiq bŏlsa checkPermissions xato beradi
+      // Capacitor: qurilmada joylashuv xizmati o'chiq bo'lsa checkPermissions xato beradi
       return { permission: 'unknown', services: SERVICES_OFF_RE.test(String(e?.message || e)) ? 'off' : 'unknown' };
     }
   }
@@ -68,7 +68,7 @@ function asLocationError(e) {
   return new LocationError('unavailable', m);
 }
 
-/** Xato → holat. 'unavailable' bŏlsa GPS ŏçiqligini qŏşimça tekshiradi. */
+/** Xato → holat. 'unavailable' bo'lsa GPS o'chiqligini qo'shimcha tekshiradi. */
 export async function classifyError(e) {
   const code = e?.code;
   if (code === 'denied') return 'denied';

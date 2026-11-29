@@ -5,9 +5,9 @@ import { RestaurantBannerFallback } from './RestaurantBannerFallback';
 import { NoImage } from './ProductImage/NoImage';
 import { ProductImg as ImgOrNoImage } from './ProductImage/ProductImg';
 
-// Har bir "photo" kaliti uçun realistik rañ sxemasi. Backend integratsiyasida bu komponent
-// içida <img src={dish.imageUrl}> bilan almaştiriladi; hozirça restoran/taom yuklagan
-// rasm ŏrnini bosuvçi vizual taqlid (gradient + şaffof ikon + yoruğlik effekti).
+// Har bir "photo" kaliti uchun realistik rang sxemasi. Backend integratsiyasida bu komponent
+// ichida <img src={dish.imageUrl}> bilan almashtiriladi; hozircha restoran/taom yuklagan
+// rasm o'rnini bosuvchi vizual taqlid (gradient + shaffof ikon + yorug'lik effekti).
 export const PHOTO_STYLES = {
   plov: { grad: 'linear-gradient(145deg, #F4C468 0%, #D98A2E 55%, #B96A1A 100%)', icon: 'bowl', iconColor: 'rgba(70,35,0,0.55)' },
   manti: { grad: 'linear-gradient(145deg, #F0DCC0 0%, #DCB98A 55%, #B98F5C 100%)', icon: 'meat', iconColor: 'rgba(60,35,10,0.5)' },
@@ -24,9 +24,9 @@ export const PHOTO_STYLES = {
 
 
 
-// Rasm slot: photo bŏlsa gradient+ikon "fotosurat" taqlidi, bŏlmasa universal fallback (kamera belgisi bilan)
-// Cloudinary URL'ni optimallaştiriş (WebP/AVIF, ŏlçam) — tez yuklanadi
-// fit='contain' bŏlsa c_fit (rasm kesilmaydi), aks holda c_fill (tŏldiradi)
+// Rasm slot: photo bo'lsa gradient+ikon "fotosurat" taqlidi, bo'lmasa universal fallback (kamera belgisi bilan)
+// Cloudinary URL'ni optimallashtirish (WebP/AVIF, o'lcham) — tez yuklanadi
+// fit='contain' bo'lsa c_fit (rasm kesilmaydi), aks holda c_fill (to'ldiradi)
 export function optimizeCloudinary(url, width, fit = 'cover') {
   if (!url || !url.includes('/upload/')) return url;
   const crop = fit === 'contain' ? 'c_fit' : 'c_fill';
@@ -34,18 +34,18 @@ export function optimizeCloudinary(url, width, fit = 'cover') {
 }
 
 export function DishPhoto({ dish, height = 96, radius = 12, iconSize = 34, fill = false, fit = 'cover', aspect = null, priority = false }) {
-  // aspect (masalan '1 / 0.85') berilsa — ŏlçam ENIGA qarab bir xil nisbatda; aks holda qat'iy balandlik
+  // aspect (masalan '1 / 0.85') berilsa — o'lcham ENIGA qarab bir xil nisbatda; aks holda qat'iy balandlik
   const sz = aspect ? { width: '100%', aspectRatio: aspect } : { height };
-  // fill=true — ota elementни tŏliq egallaydi (modal uçun)
-  // fit='contain' — rasm kesilmaydi, tŏliq kŏrinadi
+  // fill=true — ota elementни to'liq egallaydi (modal uchun)
+  // fit='contain' — rasm kesilmaydi, to'liq ko'rinadi
   const boxStyle = fill
     ? { width: '100%', height: '100%', borderRadius: radius, overflow: 'hidden', background: dish.tint || 'var(--food-tint-1)' }
     : { ...sz, borderRadius: radius, overflow: 'hidden', background: dish.tint || 'var(--food-tint-1)' };
 
-  // 1) Haqiqiy rasm bŏlsa (Cloudinary) — uni kŏrsatamiz (optimallashtirilган, lazy)
+  // 1) Haqiqiy rasm bo'lsa (Cloudinary) — uni ko'rsatamiz (optimallashtirilган, lazy)
   const realUrl = dish.imageUrl || (dish.images && dish.images[0]);
   if (realUrl && realUrl.startsWith('http')) {
-    // contain rejimida kattaroq ŏlçam sŏraymiz (sifat yŏqolmasin)
+    // contain rejimida kattaroq o'lcham so'raymiz (sifat yo'qolmasin)
     const w = fit === 'contain' ? 800 : 400;
     return (
       <div style={boxStyle}>
@@ -67,13 +67,13 @@ export function DishPhoto({ dish, height = 96, radius = 12, iconSize = 34, fill 
 
   }
 
-  // Rasm umuman yŏq: aniq "Rasm yŏq" belgisi (oldingi tint+ikonka ŏrniga)
+  // Rasm umuman yo'q: aniq "Rasm yo'q" belgisi (oldingi tint+ikonka o'rniga)
   return (
     <div style={{ ...sz, borderRadius: radius, position: 'relative', overflow: 'hidden' }}>
       <NoImage compact={Number(height) < 70 || iconSize < 30} />
     </div>
   );
-  // eski kŏriniş (zaxira, işlatilmaydi):
+  // eski ko'rinish (zaxira, ishlatilmaydi):
   return (
     <div style={{ ...sz, borderRadius: radius, background: dish.tint, display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative' }}>
       <Icon name={dish.icon} size={iconSize} color="var(--brand)" />
@@ -89,15 +89,15 @@ export function DishPhoto({ dish, height = 96, radius = 12, iconSize = 34, fill 
 
 
 
-// Restoran banneri: real rasm (Cloudinary) bŏlsa uni kŏrsatadi, bŏlmasa universal banner
+// Restoran banneri: real rasm (Cloudinary) bo'lsa uni ko'rsatadi, bo'lmasa universal banner
 export function RestaurantBanner({ restaurant, height = 150, objectPosition = 'center' }) {
   const [index, setIndex] = useState(0);
-  // Haqiqiy rasm yuklañanmi — yuklañunça (yoki umuman bŏlmasa)
-  // RestaurantBannerFallback kŏrinadi.
+  // Haqiqiy rasm yuklanganmi — yuklanguncha (yoki umuman bo'lmasa)
+  // RestaurantBannerFallback ko'rinadi.
   const [imgLoaded, setImgLoaded] = useState(false);
   const images = restaurant.images || [];
 
-  // Haqiqiy rasm (http) bŏlsa — uni kŏrsatamiz
+  // Haqiqiy rasm (http) bo'lsa — uni ko'rsatamiz
   const realUrl = restaurant.imageUrl || images.find((u) => typeof u === 'string' && u.startsWith('http'));
 
   useEffect(() => {
@@ -113,9 +113,9 @@ export function RestaurantBanner({ restaurant, height = 150, objectPosition = 'c
     return (
       <div style={{ height, position: 'relative', flex: 'none', overflow: 'hidden', background: 'var(--surface-2)' }}>
         {/*
-          Rasm yuklañunça fallback kŏrinadi — sahifa oçilgan
-          zahoti bŏş joy emas, tŏliq banner kŏrinadi. Rasm
-          kelgaç ustiga yumşoq eriydi, fallback esa olib
+          Rasm yuklanguncha fallback ko'rinadi — sahifa ochilgan
+          zahoti bo'sh joy emas, to'liq banner ko'rinadi. Rasm
+          kelgach ustiga yumshoq eriydi, fallback esa olib
           tashlanadi.
         */}
         {!imgLoaded && <RestaurantBannerFallback name={restaurant.name} />}
@@ -140,12 +140,12 @@ export function RestaurantBanner({ restaurant, height = 150, objectPosition = 'c
   }
 
   /*
-   * Rasm YŎQ — tŏliq zaxira kŏrinish. Ilgari bu yerda şunçaki
-   * xira ikonka turardi (opacity 0.35) — bŏş, "sozlanmagan"
+   * Rasm YO'Q — to'liq zaxira ko'rinish. Ilgari bu yerda shunchaki
+   * xira ikonka turardi (opacity 0.35) — bo'sh, "sozlanmagan"
    * taassurot berardi. Endi RestaurantCard bilan bir xil
-   * (qoğoz fon, diagonal nom, yulduzçalar) kŏrsatiladi.
+   * (qog'oz fon, diagonal nom, yulduzchalar) ko'rsatiladi.
    *
-   * images içida yaroqsiz qiymat bŏlsa ham şu holat ishlaydi.
+   * images ichida yaroqsiz qiymat bo'lsa ham shu holat ishlaydi.
    */
   const hasValidImage = images.some((u) => typeof u === 'string' && u.startsWith('http'));
   if (!hasValidImage) {

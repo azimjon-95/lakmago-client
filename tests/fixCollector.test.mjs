@@ -1,4 +1,4 @@
-// Tez joylaşuv yiğuvçisi (src/lib/fixCollector.js) — sun'iy vaqt bilan.
+// Tez joylashuv yig'uvchisi (src/lib/fixCollector.js) — sun'iy vaqt bilan.
 import assert from 'node:assert/strict';
 import { collectFix, FIX, rememberFix, recentFix, _resetFixMemory } from '../src/lib/fixCollector.js';
 
@@ -20,7 +20,7 @@ function clock() {
     },
   };
 }
-// Qŏlda boşqariladigan manba
+// Qo'lda boshqariladigan manba
 function src() {
   const s = { fix: null, err: null, stopped: false };
   s.start = (onFix, onErr) => { s.fix = onFix; s.err = onErr; return () => { s.stopped = true; }; };
@@ -32,7 +32,7 @@ const settle = (p) => { let v = { state: 'pending' }; p.then((r) => { v = { stat
 let n = 0;
 const test = async (name, fn) => { await fn(); n += 1; console.log('  ✓', name); };
 
-await test('aniq GPS (≤30 m) — darhol, manbalar tŏxtatiladi', async () => {
+await test('aniq GPS (≤30 m) — darhol, manbalar to\'xtatiladi', async () => {
   const c = clock(); const a = src(); const b = src();
   const st = settle(collectFix([a.start, b.start], { timers: c.timers }));
   a.fix(P(12)); await c.advance(0);
@@ -48,7 +48,7 @@ await test('bino ichi: faqat tarmoq (150 m) — 4 s da qaytadi (avval 15 s edi)'
   await c.advance(1); assert.equal(st().state, 'ok'); assert.equal(st().r.accuracy, 150);
 });
 
-await test('60 m — 1,5 s kutib, GPS aniqlaştirsa yaxşiroği olinadi', async () => {
+await test('60 m — 1,5 s kutib, GPS aniqlashtirsa yaxshirog\'i olinadi', async () => {
   const c = clock(); const gps = src(); const net = src();
   const st = settle(collectFix([gps.start, net.start], { timers: c.timers }));
   net.fix(P(60)); await c.advance(700); gps.fix(P(35)); await c.advance(799);
@@ -56,7 +56,7 @@ await test('60 m — 1,5 s kutib, GPS aniqlaştirsa yaxşiroği olinadi', async 
   await c.advance(1); assert.equal(st().r.accuracy, 35);
 });
 
-await test('yomonroq keyiñi nuqta yaxşisini almaştirmaydi', async () => {
+await test('yomonroq keyingi nuqta yaxshisini almashtirmaydi', async () => {
   const c = clock(); const a = src();
   const st = settle(collectFix([a.start], { timers: c.timers }));
   a.fix(P(40)); a.fix(P(300)); await c.advance(FIX.SETTLE_PRECISE_MS);
@@ -77,26 +77,26 @@ await test('hamma manba xato — kutmasdan unavailable', async () => {
   b.err('other'); await c.advance(0); assert.equal(st().e.code, 'unavailable');
 });
 
-await test('heç nuqta yŏq — TOTAL_MS da timeout', async () => {
+await test('hech nuqta yo\'q — TOTAL_MS da timeout', async () => {
   const c = clock(); const a = src();
   const st = settle(collectFix([a.start], { timers: c.timers }));
   await c.advance(FIX.TOTAL_MS - 1); assert.equal(st().state, 'pending');
   await c.advance(1); assert.equal(st().e.code, 'timeout');
 });
 
-await test('Telegram taxminiy nuqtasi (initial) — manba yaxşilamasa 4 s da ŏşani qaytaradi', async () => {
+await test('Telegram taxminiy nuqtasi (initial) — manba yaxshilamasa 4 s da o\'shani qaytaradi', async () => {
   const c = clock(); const a = src();
   const st = settle(collectFix([a.start], { timers: c.timers, initial: P(400, { source: 'telegram' }) }));
   await c.advance(FIX.SETTLE_ANY_MS); assert.equal(st().r.accuracy, 400);
 });
 
-await test('notŏğri koordinata (0,0) e\'tiborsiz', async () => {
+await test('noto\'g\'ri koordinata (0,0) e\'tiborsiz', async () => {
   const c = clock(); const a = src();
   const st = settle(collectFix([a.start], { timers: c.timers }));
   a.fix({ lat: 0, lng: 0, accuracy: 5 }); await c.advance(0); assert.equal(st().state, 'pending');
 });
 
-await test('bekor qiliş (signal) — tŏxtaydi', async () => {
+await test('bekor qilish (signal) — to\'xtaydi', async () => {
   const c = clock(); const a = src(); const ctl = new AbortController();
   const st = settle(collectFix([a.start], { timers: c.timers, signal: ctl.signal }));
   ctl.abort(); await c.advance(0); assert.equal(st().state, 'err'); assert.ok(a.stopped);
@@ -108,10 +108,10 @@ await test('oxirgi nuqta xotirasi: yosh/aniqlik chegarasi', async () => {
   assert.ok(recentFix(45_000, 80, 20_000));
   assert.equal(recentFix(45_000, 80, 50_000), null);   // eskirgan
   assert.equal(recentFix(45_000, 20, 20_000), null);   // aniqlik yetmaydi
-  rememberFix(P(500), 5000);                            // noaniq yañi — aniq eskisini almaştirmaydi
+  rememberFix(P(500), 5000);                            // noaniq yangi — aniq eskisini almashtirmaydi
   assert.equal(recentFix(45_000, Infinity, 6000).accuracy, 30);
   rememberFix(P(500), 200_000);                         // 2 daqiqadan keyin — almashtiradi
   assert.equal(recentFix(45_000, Infinity, 200_000).accuracy, 500);
 });
 
-console.log(`fixCollector: ${n} ta test ŏtdi`);
+console.log(`fixCollector: ${n} ta test o'tdi`);

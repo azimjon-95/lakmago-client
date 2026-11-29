@@ -7,10 +7,10 @@
     <meta name="theme-color" content="#FFFFFF" />
     <!--
       iOS / Apple talablari:
-      • color-scheme light — ilova faqat yoruğ dizaynda; iOS qoronği rejimda tugma/kiritish maydonlarini ŏzi qoraytirmaydi
-        va pastki menyu şişasi har doim tŏğri rañlarda kŏrinadi.
-      • format-detection — iOS narxlarni ("59 850") telefon raqami deb kŏk havolaga aylantirmasin.
-      • apple-mobile-web-app-* — "Boş ekraña qŏşiş"da ilova tŏliq ekranda, ŏz nomi bilan oçiladi; status bar oq fonda tŏq.
+      • color-scheme light — ilova faqat yorug' dizaynda; iOS qorong'i rejimda tugma/kiritish maydonlarini o'zi qoraytirmaydi
+        va pastki menyu shishasi har doim to'g'ri ranglarda ko'rinadi.
+      • format-detection — iOS narxlarni ("59 850") telefon raqami deb ko'k havolaga aylantirmasin.
+      • apple-mobile-web-app-* — "Bosh ekranga qo'shish"da ilova to'liq ekranda, o'z nomi bilan ochiladi; status bar oq fonda to'q.
     -->
     <meta name="color-scheme" content="light" />
     <meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
@@ -20,18 +20,18 @@
     <meta name="apple-mobile-web-app-title" content="LokmaGo" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!--
-      MUHIM: index.html HEÇ QAÇON keşlanmasligi kerak — u har
-      deploy'da yañi hash'lañan JS/CSS fayllarga işora qiladi
-      (masalan index-b0dff25.js). Agar index.html'niñ ŏzi eskirib
-      qolib qolsa, brauzer YAÑI JS bor-yŏqligini BILMAYDI ham —
-      heç qaçon yañi kod işga tuşmaydi, HAR QANÇA marta
+      MUHIM: index.html HECH QACHON keshlanmasligi kerak — u har
+      deploy'da yangi hash'langan JS/CSS fayllarga ishora qiladi
+      (masalan index-b0dff25.js). Agar index.html'ning o'zi eskirib
+      qolib qolsa, brauzer YANGI JS bor-yo'qligini BILMAYDI ham —
+      hech qachon yangi kod ishga tushmaydi, HAR QANCHA marta
       deploy qilinsa ham.
 
-      HTTP header (Cache-Control: no-cache) EÑ IŞONÇLI yeçim
-      (server konfiguratsiyasi, qarañ DEPLOY-SPA.md) — bu meta teg
-      QŎŞIMÇA himoya, ayniqsa Telegram içki WebView (iOS
-      WKWebView) kabi ba'zi muhitlar HTTP header'ni tŏliq hurmat
-      qilmasligi mumkin bŏlgan hollarda.
+      HTTP header (Cache-Control: no-cache) ENG ISHONCHLI yechim
+      (server konfiguratsiyasi, qarang DEPLOY-SPA.md) — bu meta teg
+      QO'SHIMCHA himoya, ayniqsa Telegram ichki WebView (iOS
+      WKWebView) kabi ba'zi muhitlar HTTP header'ni to'liq hurmat
+      qilmasligi mumkin bo'lgan hollarda.
     -->
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
@@ -39,31 +39,31 @@
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <!--
       ============================================================
-      ERTA SOZLAMALAR — pastga surib yopilişni bloklaş + rañlar
+      ERTA SOZLAMALAR — pastga surib yopilishni bloklash + ranglar
       ============================================================
-      DIQQAT: bu yerda FULLSCREEN sŏralmaydi. Tŏliq ekran
+      DIQQAT: bu yerda FULLSCREEN so'ralmaydi. To'liq ekran
       BotFather'dagi "Mode: Fullscreen" sozlamasi orqali
-      ta'minlanadi va u işlaydi — bu yerga qŏşiş şart emas
-      (avval urinib kŏrilgan, faqat zarar keltirgan).
+      ta'minlanadi va u ishlaydi — bu yerga qo'shish shart emas
+      (avval urinib ko'rilgan, faqat zarar keltirgan).
 
-      NIMA UÇUN <head> DA:
-      disableVerticalSwipes() ilgari faqat React yuklañandan
-      keyin (authenticateWithTelegram içida) chaqirilardi. Bu
-      juda keç — foydalanuvçi ilova oçilişi bilanoq pastga
+      NIMA UCHUN <head> DA:
+      disableVerticalSwipes() ilgari faqat React yuklangandan
+      keyin (authenticateWithTelegram ichida) chaqirilardi. Bu
+      juda kech — foydalanuvchi ilova ochilishi bilanoq pastga
       surib ulgurar va Telegram uni yopib yuborardi. Endi u SDK
-      yuklañan zahoti, React bundle hatto sŏralmasidan oldin
+      yuklangan zahoti, React bundle hatto so'ralmasidan oldin
       ishlaydi.
 
-      ready() BU YERDA ÇAQIRILMAYDI — u Telegram'niñ yuklaş
-      ekranini erta olib tashlaydi. Uni React ŏz vaqtida
-      çaqiradi (lib/telegram.js).
+      ready() BU YERDA CHAQIRILMAYDI — u Telegram'ning yuklash
+      ekranini erta olib tashlaydi. Uni React o'z vaqtida
+      chaqiradi (lib/telegram.js).
     -->
     <script>
       (function () {
         var tg = window.Telegram && window.Telegram.WebApp;
         if (!tg) return;
 
-        // Eslab qoliñan bŏlim rañi: oçilişdayoq tepa qism tŏğri rañda (oqdan yaşilga "ŏynamasin")
+        // Eslab qolingan bo'lim rangi: ochilishdayoq tepa qism to'g'ri rangda (oqdan yashilga "o'ynamasin")
         var surf = function () {
           try {
             var p = location.pathname, h = localStorage.getItem('lokma_last_home_v1');
@@ -77,11 +77,11 @@
         };
 
         var apply = function () {
-          // Pastga/tepaga surib yopiş yoki kiçraytirişni bloklaymiz
-          // (Bot API 7.7+). Ilovadan çiqiş faqat Закрыть tugmasi orqali.
+          // Pastga/tepaga surib yopish yoki kichraytirishni bloklaymiz
+          // (Bot API 7.7+). Ilovadan chiqish faqat Закрыть tugmasi orqali.
           try { tg.disableVerticalSwipes && tg.disableVerticalSwipes(); } catch (e) {}
 
-          // Status bar foni oq -> Telegram ikonlarni tŏq çizişi kerak
+          // Status bar foni oq -> Telegram ikonlarni to'q chizishi kerak
           try { tg.setHeaderColor && tg.setHeaderColor(surf()); } catch (e) {}
           try { tg.setBackgroundColor && tg.setBackgroundColor('#FFFFFF'); } catch (e) {}
         };
@@ -89,27 +89,27 @@
         apply();
 
         /*
-         * ═══ PASTGA SURIB YOPILIŞNI BLOKLAŞ ═══
+         * ═══ PASTGA SURIB YOPILISHNI BLOKLASH ═══
          *
-         * NIMA UÇUN JS, CSS EMAS: avvalgi urinişda body-scroll
-         * ŏçirilib, aylaniş .app-shell içiga kŏçirilgan edi.
-         * U savat sahifasiniñ joylaşuvini buzdi (matn ustma-ust
-         * tuşdi, tŏlov bŏlimi oçilmadi) va qaytarib olindi.
-         * Bu yondaşuv HEÇ QANDAY CSS ŏzgartirmaydi — na
-         * joylaşuv, na aylaniş mexanizmi tegiladi. Faqat bitta
+         * NIMA UCHUN JS, CSS EMAS: avvalgi urinishda body-scroll
+         * o'chirilib, aylanish .app-shell ichiga ko'chirilgan edi.
+         * U savat sahifasining joylashuvini buzdi (matn ustma-ust
+         * tushdi, to'lov bo'limi ochilmadi) va qaytarib olindi.
+         * Bu yondashuv HECH QANDAY CSS o'zgartirmaydi — na
+         * joylashuv, na aylanish mexanizmi tegiladi. Faqat bitta
          * touchmove hodisasi ushlanadi.
          *
-         * MUAMMO: sahifa eñ tepasida turganda pastga tortilsa,
-         * iOS bu gestani WebView'dan çiqarib Telegram oynasiga
+         * MUAMMO: sahifa eng tepasida turganda pastga tortilsa,
+         * iOS bu gestani WebView'dan chiqarib Telegram oynasiga
          * uzatadi va u ilovani yopadi. disableVerticalSwipes()
-         * buña yordam bermadi.
+         * bunga yordam bermadi.
          *
-         * YEÇIM: aynan ŞU holatda (tepada + pastga harakat)
-         * preventDefault() chaqiramiz. Gesta WebView içida
-         * "iste'mol qiliñan" bŏladi va Telegram'ga yetib
-         * bormaydi. Boşqa barça holatlarda hodisaga TEGILMAYDI,
-         * şuniñ uçun oddiy aylantiriş, gorizontal karusellar
-         * va içki scroll bloklari ŏz işini davom ettiradi.
+         * YECHIM: aynan SHU holatda (tepada + pastga harakat)
+         * preventDefault() chaqiramiz. Gesta WebView ichida
+         * "iste'mol qilingan" bo'ladi va Telegram'ga yetib
+         * bormaydi. Boshqa barcha holatlarda hodisaga TEGILMAYDI,
+         * shuning uchun oddiy aylantirish, gorizontal karusellar
+         * va ichki scroll bloklari o'z ishini davom ettiradi.
          */
         var touchStartY = 0;
         var touchStartX = 0;
@@ -126,15 +126,15 @@
           var dy = e.touches[0].clientY - touchStartY;
           var dx = e.touches[0].clientX - touchStartX;
 
-          // Faqat PASTGA harakat muhim. Tepaga suriş va
-          // gorizontal siljiş (karusellar) tegilmaydi.
+          // Faqat PASTGA harakat muhim. Tepaga surish va
+          // gorizontal siljish (karusellar) tegilmaydi.
           if (dy <= 0) return;
           if (Math.abs(dx) > Math.abs(dy)) return;
 
           /*
-           * Barmoq içki aylanadigan blok ustidami? Agar şunday
-           * bŏlsa va u hali tepaga yetmagan bŏlsa, gesta
-           * ŏşaña tegişli — aralashmaymiz.
+           * Barmoq ichki aylanadigan blok ustidami? Agar shunday
+           * bo'lsa va u hali tepaga yetmagan bo'lsa, gesta
+           * o'shanga tegishli — aralashmaymiz.
            */
           var el = e.target;
           while (el && el !== document.body && el !== document.documentElement) {
@@ -148,19 +148,19 @@
             el = el.parentElement;
           }
 
-          // Sahifaniñ ŏzi ham eñ tepadami?
+          // Sahifaning o'zi ham eng tepadami?
           var top = window.scrollY || document.documentElement.scrollTop || 0;
           if (top > 0) return;
 
-          // Tepada turib pastga tortilmoqda — gestani uşlab qolamiz
+          // Tepada turib pastga tortilmoqda — gestani ushlab qolamiz
           e.preventDefault();
         }, { passive: false });
 
         /*
-         * Takrorlaş: Telegram oçiliş animatsiyasi davomida ŏz
-         * sozlamalarini ŏrnatadi va bizniñ erta çaqiruvimizni
-         * ustidan yozib yuborişi mumkin. Bir neça marta qayta
-         * beramiz — çaqiruvlar zararsiz (idempotent).
+         * Takrorlash: Telegram ochilish animatsiyasi davomida o'z
+         * sozlamalarini o'rnatadi va bizning erta chaqiruvimizni
+         * ustidan yozib yuborishi mumkin. Bir necha marta qayta
+         * beramiz — chaqiruvlar zararsiz (idempotent).
          */
         setTimeout(apply, 200);
         setTimeout(apply, 800);
@@ -174,33 +174,33 @@
       SPLASH MEDIASI — HTML bilan BIRGA yuklanadi.
 
       Avval GIF faqat React yuklanib, Splash komponenti render
-      bŏlgandan keyin sŏralardi. Ya'ni ~1 MB lik fayl navbatda
-      eñ oxirida turardi va sekin internetda foydalanuvçi
-      animatsiyani umuman kŏrmasdi.
+      bo'lgandan keyin so'ralardi. Ya'ni ~1 MB lik fayl navbatda
+      eng oxirida turardi va sekin internetda foydalanuvchi
+      animatsiyani umuman ko'rmasdi.
 
-      `preload` brauzerga uni DARHOL, eñ yuqori ustuvorlik bilan
-      yuklaşni aytadi — JS kutilmaydi.
+      `preload` brauzerga uni DARHOL, eng yuqori ustuvorlik bilan
+      yuklashni aytadi — JS kutilmaydi.
     -->
     <link rel="preload" as="image" href="/splash-courier.gif" fetchpriority="high" />
 
     <!--
-      Taom/mahsulot rasmlari Cloudinary'dan. Ulaniş (DNS + TCP + TLS) HTML bilan birga
-      oldindan oçiladi — sekin mobil internetda birinçi rasmlar JSON kelişi bilan
-      darhol yuklanadi (aks holda har biri avval 2–3 aylanma ulaniş kutardi).
+      Taom/mahsulot rasmlari Cloudinary'dan. Ulanish (DNS + TCP + TLS) HTML bilan birga
+      oldindan ochiladi — sekin mobil internetda birinchi rasmlar JSON kelishi bilan
+      darhol yuklanadi (aks holda har biri avval 2–3 aylanma ulanish kutardi).
     -->
     <link rel="preconnect" href="https://res.cloudinary.com" />
     <link rel="dns-prefetch" href="https://res.cloudinary.com" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <!-- Yandex xarita: DNS oldindan (bepul, ulaniş oçilmaydi) — "Kartadan tanlañ" tezroq oçiladi -->
+    <!-- Yandex xarita: DNS oldindan (bepul, ulanish ochilmaydi) — "Kartadan tanlang" tezroq ochiladi -->
     <link rel="dns-prefetch" href="https://api-maps.yandex.ru" />
     <link rel="dns-prefetch" href="https://yastatic.net" />
     <link rel="dns-prefetch" href="https://core-renderer-tiles.maps.yandex.net" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
     <!--
-      BOOT-SPLASH: native işga tuşiriş ekrani (iOS LaunchScreen / Android splash) bilan AYNAN bir xil kadr —
-      faqat fon gradienti (logo YŎQ), FAQAT iOS/Android ilovada (veb-saytda yŏq). JS yuklañunça şu turadi, sŏng React <Splash>
-      xuddi şu kadrni ŏz qŏliga oladi (components/Splash). Şunda native → veb ŏtişi kŏzga bilinmaydi,
-      oq "çaqnaş" bŏlmaydi. Splash sessiyada bir marta kŏrsatiladi (lokmago_splash_seen), boot ham shunday.
+      BOOT-SPLASH: native ishga tushirish ekrani (iOS LaunchScreen / Android splash) bilan AYNAN bir xil kadr —
+      faqat fon gradienti (logo YO'Q), FAQAT iOS/Android ilovada (veb-saytda yo'q). JS yuklanguncha shu turadi, so'ng React <Splash>
+      xuddi shu kadrni o'z qo'liga oladi (components/Splash). Shunda native → veb o'tishi ko'zga bilinmaydi,
+      oq "chaqnash" bo'lmaydi. Splash sessiyada bir marta ko'rsatiladi (lokmago_splash_seen), boot ham shunday.
     -->
     <style>
       html.boot-on, html.boot-on body { background: #032a37; }

@@ -1,24 +1,24 @@
 /**
- * Bron uçun bŏş vaqtlar.
+ * Bron uchun bo'sh vaqtlar.
  *
- * Vaqtlar restoran iş vaqtidan hosil qilinadi — avval rŏyxat
+ * Vaqtlar restoran ish vaqtidan hosil qilinadi — avval ro'yxat
  * qattiq yozilgan edi (18:00–20:30) va restoran soat 10 da
- * oçilsa ham kunduzgi vaqtga bron qilib bŏlmasdi.
+ * ochilsa ham kunduzgi vaqtga bron qilib bo'lmasdi.
  *
- * Mantiq toza funksiya: UI'dan mustaqil, tekşiriş oson.
+ * Mantiq toza funksiya: UI'dan mustaqil, tekshirish oson.
  *
- * MUHIM: "hozir neça soat/kun" — doim TOŞKENT vaqtida
- * hisoblanadi (lib/tashkentTime.js), foydalanuvçiniñ ŏz
- * qurilmasi qaysi vaqt mintaqasida bŏlişidan qat'i nazar.
- * Aks holda masalan Moskvadan kirgan mijoz uçun buguñi
- * bŏş vaqtlar notŏğri hisoblanardi (2 soat farq bilan).
+ * MUHIM: "hozir necha soat/kun" — doim TOSHKENT vaqtida
+ * hisoblanadi (lib/tashkentTime.js), foydalanuvchining o'z
+ * qurilmasi qaysi vaqt mintaqasida bo'lishidan qat'i nazar.
+ * Aks holda masalan Moskvadan kirgan mijoz uchun bugungi
+ * bo'sh vaqtlar noto'g'ri hisoblanardi (2 soat farq bilan).
  */
 import { tashkentMinutesOfDay, isSameTashkentDay } from './tashkentTime';
 
 const DEFAULT_OPEN = '10:00';
 const DEFAULT_CLOSE = '22:00';
 
-/** "HH:MM" → daqiqa. Notŏğri bŏlsa null. */
+/** "HH:MM" → daqiqa. Noto'g'ri bo'lsa null. */
 function toMinutes(hhmm) {
   const m = String(hhmm ?? '').trim().match(/^(\d{1,2}):(\d{2})$/);
   if (!m) return null;
@@ -35,13 +35,13 @@ function toLabel(mins) {
 }
 
 /**
- * Tanlañan sana uçun bŏş vaqtlar rŏyxati.
+ * Tanlangan sana uchun bo'sh vaqtlar ro'yxati.
  *
- * @param restaurant  openTime / closeTime bŏlgan obyekt
- * @param date        tanlañan sana (Date)
+ * @param restaurant  openTime / closeTime bo'lgan obyekt
+ * @param date        tanlangan sana (Date)
  * @param opts.stepMin   qadam, daqiqada (30)
- * @param opts.leadMin   hozirdan keyiñi eñ yaqin vaqt (45 daq)
- * @param opts.lastMin   yopilişdan neça daqiqa oldin tŏxtaydi (60)
+ * @param opts.leadMin   hozirdan keyingi eng yaqin vaqt (45 daq)
+ * @param opts.lastMin   yopilishdan necha daqiqa oldin to'xtaydi (60)
  * @returns ["18:00", "18:30", ...]
  */
 export function buildSlots(restaurant, date, opts = {}) {
@@ -53,11 +53,11 @@ export function buildSlots(restaurant, date, opts = {}) {
   // Yarim tundan oshadigan ish vaqti: 10:00–02:00
   if (close <= open) close += 1440;
 
-  // Oxirgi bron yopilişdan oldinroq tugaydi — mijoz ŏtirib
-  // ulgurişi kerak
+  // Oxirgi bron yopilishdan oldinroq tugaydi — mijoz o'tirib
+  // ulgurishi kerak
   const lastStart = close - lastMin;
 
-  // Buguñi kun bŏlsa ŏtib ketgan vaqtlar çiqmaydi
+  // Bugungi kun bo'lsa o'tib ketgan vaqtlar chiqmaydi
   const todaySelected = isSameTashkentDay(date, now);
   const earliest = todaySelected
     ? Math.max(open, tashkentMinutesOfDay(now) + leadMin)
@@ -71,12 +71,12 @@ export function buildSlots(restaurant, date, opts = {}) {
   return out;
 }
 
-/** Rŏyxatdagi eñ yaqin bŏş vaqt (yŏq bŏlsa null). */
+/** Ro'yxatdagi eng yaqin bo'sh vaqt (yo'q bo'lsa null). */
 export function firstSlot(slots) {
   return slots.length > 0 ? slots[0] : null;
 }
 
-/** Tanlañan vaqt hali ham mavjudmi; bŏlmasa eñ yaqinini beradi. */
+/** Tanlangan vaqt hali ham mavjudmi; bo'lmasa eng yaqinini beradi. */
 export function keepOrReset(time, slots) {
   if (time && slots.includes(time)) return time;
   return firstSlot(slots);

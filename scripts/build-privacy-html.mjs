@@ -1,6 +1,6 @@
 /*
- * public/privacy.html (https://lokma.uz/privacy.html — App Store / Google Play uçun oçiq havola) ni
- * ilova içidagi maxfiylik siyosati bilan BIR MANBADAN yiğadi: src/data/privacyContent.js + src/config/legal.js.
+ * public/privacy.html (https://lokma.uz/privacy.html — App Store / Google Play uchun ochiq havola) ni
+ * ilova ichidagi maxfiylik siyosati bilan BIR MANBADAN yig'adi: src/data/privacyContent.js + src/config/legal.js.
  *   node scripts/build-privacy-html.mjs
  */
 import { writeFileSync } from 'node:fs';
@@ -41,9 +41,9 @@ const html = `<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff8f1">
-  <meta name="description" content="Lokma Go maxfiylik siyosati — şaxsiy ma‘lumotlardan foydalaniş va ularni himoya qiliş haqida.">
+  <meta name="description" content="Lokma Go maxfiylik siyosati — shaxsiy ma‘lumotlardan foydalanish va ularni himoya qilish haqida.">
   <title>Maxfiylik siyosati — Lokma Go</title>
-  <!-- AVTOMATIK YIĞILADI: node scripts/build-privacy-html.mjs (qŏlda tahrirlamañ — src/data/privacyContent.js ni ŏzgartiriñ) -->
+  <!-- AVTOMATIK YIG'ILADI: node scripts/build-privacy-html.mjs (qo'lda tahrirlamang — src/data/privacyContent.js ni o'zgartiring) -->
   <style>
     :root{color-scheme:light;--ink:#242321;--muted:#68645f;--orange:#ff6b12;--line:#eee4dc;--paper:#fff;--bg:#fff8f1}
     *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -63,4 +63,4 @@ const html = `<!doctype html>
 </html>
 `;
 writeFileSync(new URL('../public/privacy.html', import.meta.url), html);
-console.log('public/privacy.html yiğildi', html.length, 'bayt');
+console.log('public/privacy.html yig‘ildi', html.length, 'bayt');

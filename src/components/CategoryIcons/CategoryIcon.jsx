@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
 
 // Kategoriya illyustratsiyalari — bir xil uslubda chizilgan SVG.
-// Taşqi rasm emas: darhol kŏrinadi, yuklaniş kutilmaydi, heç qaçon "sinmaydi".
+// Tashqi rasm emas: darhol ko'rinadi, yuklanish kutilmaydi, hech qachon "sinmaydi".
 
 const ART = {
-  // Barçasi — assorti tovoq
+  // Barchasi — assorti tovoq
   all: (
     <>
       <ellipse cx="32" cy="40" rx="24" ry="15" fill="#E8B457" />
@@ -28,7 +28,7 @@ const ART = {
       <path d="M22 31c2-1 5-1 7 0" stroke="#7FA84B" strokeWidth="2" strokeLinecap="round" />
     </>
   ),
-  // Çoyxona — çoynak va piyola
+  // Choyxona — choynak va piyola
   choyxona: (
     <>
       <path d="M18 28h20a4 4 0 0 1 4 4v8a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8v-8a4 4 0 0 1 4-4z" fill="#4A7BC4" />
@@ -63,7 +63,7 @@ const ART = {
       <path d="M20 20c4-2 20-2 24 0" stroke="#D9542F" strokeWidth="1.5" fill="none" />
     </>
   ),
-  // Şirinlik — tort bŏlagi
+  // Shirinlik — tort bo'lagi
   shirinlik: (
     <>
       <path d="M14 44V30l18-8 18 8v14z" fill="#F5E2C8" />
@@ -107,7 +107,7 @@ const ART = {
       <circle cx="42" cy="19" r="2" fill="#D9542F" />
     </>
   ),
-  // Magazin (dŏkon)
+  // Magazin (do'kon)
   magazin: (
     <>
       <path d="M12 24h40l-3-9H15z" fill="var(--appetite)" />
@@ -134,7 +134,7 @@ const LOCAL_CATEGORY_IMAGES = {
   fastfood: '/categories/fastfood.png',
   salqin: '/categories/ichimlik.png',
 };
-// Cloudinary rasmini optimallaştiriş (WebP/AVIF, kerakli ŏlçam)
+// Cloudinary rasmini optimallashtirish (WebP/AVIF, kerakli o'lcham)
 function optimizeImg(url, size) {
   if (!url) return url;
   if (url.includes('/upload/')) {
@@ -145,9 +145,9 @@ function optimizeImg(url, size) {
 }
 
 // Kategoriya ikoni.
-//   1) public/categories/<id>.png bŏlsa — haqiqiy foto
-//   2) img prop berilgan bŏlsa — ŏşa (Cloudinary havolasi)
-//   3) aks holda — çizma SVG (hech qaçon bŏş qolmaydi)
+//   1) public/categories/<id>.png bo'lsa — haqiqiy foto
+//   2) img prop berilgan bo'lsa — o'sha (Cloudinary havolasi)
+//   3) aks holda — chizma SVG (hech qachon bo'sh qolmaydi)
 export function CategoryIcon({ name, id, size = 56, img = '' }) {
   // Rasm yuklanmasa chizmaga qaytamiz
   const [failed, setFailed] = useState(false);

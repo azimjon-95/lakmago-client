@@ -26,9 +26,9 @@
   margin: 0 0 8px 2px;
 }
 
-/* Guruhlañan rŏyxat — qatorlar bitta qutida, orasida
-   iñiçka ajratgiç (iOS "grouped list"). Har qatorga alohida
-   quti berilsa rŏyxat parçalanib kŏrinardi. */
+/* Guruhlangan ro'yxat — qatorlar bitta qutida, orasida
+   ingichka ajratgich (iOS "grouped list"). Har qatorga alohida
+   quti berilsa ro'yxat parchalanib ko'rinardi. */
 .profile-list {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -50,10 +50,10 @@
 }
 .profile-row:active { background: var(--surface-2); }
 
-/* Ajratgiç — ikonka ustunidan keyin boşlanadi (iOS kabi) */
+/* Ajratgich — ikonka ustunidan keyin boshlanadi (iOS kabi) */
 .profile-list > * + * { box-shadow: inset 0 1px 0 var(--line); }
 
-/* Guruhdan taşqarida turgan qator ŏz qutisiga ega bŏladi */
+/* Guruhdan tashqarida turgan qator o'z qutisiga ega bo'ladi */
 .profile-row:only-child { border-radius: 16px; }
 
 .profile-row--required { box-shadow: inset 0 0 0 1.5px var(--brand) !important; border-radius: 16px; }
@@ -133,7 +133,7 @@
 
 /* ============ PREMIUM PROFIL ============ */
 
-/* Hero — yoruğ fon, yumşoq iliq soya */
+/* Hero — yorug' fon, yumshoq iliq soya */
 .profile-hero {
   position: relative;
   margin: 0 16px 16px;
@@ -145,7 +145,7 @@
   text-align: center;
   overflow: hidden;
 }
-/* Yumşoq amber yoruğlik — çuqurlik beradi */
+/* Yumshoq amber yorug'lik — chuqurlik beradi */
 .profile-hero__glow {
   position: absolute;
   top: -60px; left: 50%;
@@ -205,8 +205,8 @@
 .pcards__row {
   display: flex; gap: 10px;
   overflow-x: auto;
-  /* Çap çekka boşqa bŏlimlar bilan bir çiziqda (16px).
-     scroll-padding — surilganda ham karta çekkaga yopishmaydi. */
+  /* Chap chekka boshqa bo'limlar bilan bir chiziqda (16px).
+     scroll-padding — surilganda ham karta chekkaga yopishmaydi. */
   padding: 2px 16px 6px;
   scroll-padding-left: 16px;
   scroll-snap-type: x proximity;
@@ -286,7 +286,7 @@
   letter-spacing: 0.4px; flex: none;
 }
 
-/* Qŏşiş kartasi */
+/* Qo'shish kartasi */
 .pcard--add {
   background: transparent;
   border: 1.5px dashed var(--line);
@@ -299,7 +299,7 @@
   width: 96px;
 }
 
-/* Karta yŏq holati */
+/* Karta yo'q holati */
 .pcards-empty {
   display: flex; align-items: center; gap: 12px;
   width: calc(100% - 32px);
@@ -325,7 +325,7 @@
 }
 .profile-legal:active { transform: scale(0.96); color: var(--ink); }
 
-/* Bŏlimlar ketma-ket yumşoq oçiladi */
+/* Bo'limlar ketma-ket yumshoq ochiladi */
 .profile > .profile-section, .profile > .profile-hero, .profile > .referral-card {
   animation: profile-rise 480ms var(--ease) both;
 }

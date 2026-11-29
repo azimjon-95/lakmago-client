@@ -3,14 +3,14 @@ import { useRef, useState, useCallback, useEffect } from 'react';
 /*
  * ═══════════ SOZLAMALAR ═══════════
  *
- * START_SLOP — barmoq şunça px yurmagunça HEÇ NARSA
- *   bŏlmaydi. Bu tasodifan tegib ketişni tŏsadi va
- *   yŏnalişni aniqlaş uçun vaqt beradi. Ilgari bu yŏq
- *   edi: barmoq 1px siljişi bilanoq kŏrsatkiç çiqib,
- *   sahifa "yopişqoq" tuyulardi.
+ * START_SLOP — barmoq shuncha px yurmaguncha HECH NARSA
+ *   bo'lmaydi. Bu tasodifan tegib ketishni to'sadi va
+ *   yo'nalishni aniqlash uchun vaqt beradi. Ilgari bu yo'q
+ *   edi: barmoq 1px siljishi bilanoq ko'rsatkich chiqib,
+ *   sahifa "yopishqoq" tuyulardi.
  *
- * THREŞOLD — yañilaş uçun kerakli TORTILGAN masofa
- *   (qarshilikdan keyiñi), ya'ni ataylab qiliñan harakat.
+ * THRESHOLD — yangilash uchun kerakli TORTILGAN masofa
+ *   (qarshilikdan keyingi), ya'ni ataylab qilingan harakat.
  */
 const START_SLOP = 12;
 const THRESHOLD = 64;
@@ -19,12 +19,12 @@ const MAX_PULL = 110;
 /**
  * Barmoq masofasini tortilgan masofaga aylantiradi.
  *
- * ÇIZIQLI EMAS: boşida deyarli 1:1 (harakat "tirik"
- * tuyuladi), keyin borgan sari qattiqlaşadi va MAX_PULL ga
- * asimptotik yaqinlaşadi — xuddi rezina kabi.
+ * CHIZIQLI EMAS: boshida deyarli 1:1 (harakat "tirik"
+ * tuyuladi), keyin borgan sari qattiqlashadi va MAX_PULL ga
+ * asimptotik yaqinlashadi — xuddi rezina kabi.
  *
- * Ilgari oddiy `delta * 0.5` edi: oxirigaça bir xil yumşoq,
- * şuniñ uçun çegara qayerdaligi qŏlga bilinmasdi.
+ * Ilgari oddiy `delta * 0.5` edi: oxirigacha bir xil yumshoq,
+ * shuning uchun chegara qayerdaligi qo'lga bilinmasdi.
  */
 function resist(distance) {
   return MAX_PULL * (1 - Math.exp(-distance / (MAX_PULL * 0.9)));
@@ -33,9 +33,9 @@ function resist(distance) {
 /**
  * Gorizontal siljiy oladigan ota-element bormi.
  *
- * Boş sahifada uçta gorizontal karusel bor (bannerlar,
- * kategoriyalar, taomlar). Ularni surganda vertikal tortiş
- * IŞGA TUŞMASLIGI kerak — ilgari tuşardi va karusel
+ * Bosh sahifada uchta gorizontal karusel bor (bannerlar,
+ * kategoriyalar, taomlar). Ularni surganda vertikal tortish
+ * ISHGA TUSHMASLIGI kerak — ilgari tushardi va karusel
  * qaltirab ketardi.
  */
 function insideHorizontalScroller(node, root) {
@@ -53,10 +53,10 @@ function insideHorizontalScroller(node, root) {
 /**
  * Pastga tortib yangilash.
  *
- * Telegram Mini App'da disableVerticalSwipes() çaqirilgan
- * (lib/telegram.js) — ya'ni pastga tortiş ilovani yopmaydi va
- * bu işora bizniki. Şuniñ uçun uni haqiqiy ilovalardagidek
- * aniq qiliş bizniñ zimmamizda.
+ * Telegram Mini App'da disableVerticalSwipes() chaqirilgan
+ * (lib/telegram.js) — ya'ni pastga tortish ilovani yopmaydi va
+ * bu ishora bizniki. Shuning uchun uni haqiqiy ilovalardagidek
+ * aniq qilish bizning zimmamizda.
  */
 export function PullToRefresh({ onRefresh, children, reload = true }) {
   const [pull, setPull] = useState(0);
@@ -81,11 +81,11 @@ export function PullToRefresh({ onRefresh, children, reload = true }) {
   }, []);
 
   /*
-   * Tiñlovçilar QŎLDA qŏşiladi, React propi orqali emas.
+   * Tinglovchilar QO'LDA qo'shiladi, React propi orqali emas.
    *
-   * Sabab: touchmove'da preventDefault çaqiriş kerak, buniñ
-   * uçun listener { passive: false } bŏlişi shart. React'niñ
-   * onTouchMove'i passiv qŏşiladi va u yerdagi preventDefault
+   * Sabab: touchmove'da preventDefault chaqirish kerak, buning
+   * uchun listener { passive: false } bo'lishi shart. React'ning
+   * onTouchMove'i passiv qo'shiladi va u yerdagi preventDefault
    * brauzer tomonidan e'tiborsiz qoldiriladi.
    */
   useEffect(() => {
@@ -109,7 +109,7 @@ export function PullToRefresh({ onRefresh, children, reload = true }) {
     const onMove = (e) => {
       if (!start.current || refreshing) return;
 
-      // Ikkinçi barmoq qŏşilsa (masshtablash) — bekor
+      // Ikkinchi barmoq qo'shilsa (masshtablash) — bekor
       if (e.touches.length !== 1) { reset(); setPullBoth(0); return; }
 
       const t = e.touches[0];
@@ -117,11 +117,11 @@ export function PullToRefresh({ onRefresh, children, reload = true }) {
       const dx = t.clientX - start.current.x;
 
       /*
-       * YŎNALIŞNI QULFLASH.
+       * YO'NALISHNI QULFLASH.
        *
-       * Birinçi START_SLOP px içida qaysi ŏq ustunligini
-       * aniqlaymiz va gesture oxirigaça ŞUNDA qolamiz.
-       * Aks holda diagonal harakatda kŏrsatkiç chiqib-ŏchib
+       * Birinchi START_SLOP px ichida qaysi o'q ustunligini
+       * aniqlaymiz va gesture oxirigacha SHUNDA qolamiz.
+       * Aks holda diagonal harakatda ko'rsatkich chiqib-o'chib
        * turardi.
        */
       if (!axis.current) {
@@ -130,7 +130,7 @@ export function PullToRefresh({ onRefresh, children, reload = true }) {
         if (axis.current === 'x') { reset(); return; }
       }
 
-      // Yuqoriga tortiş — bu oddiy scroll, aralaşmaymiz
+      // Yuqoriga tortish — bu oddiy scroll, aralashmaymiz
       if (dy <= START_SLOP) {
         if (active.current) { setPullBoth(0); active.current = false; }
         return;
@@ -166,11 +166,11 @@ export function PullToRefresh({ onRefresh, children, reload = true }) {
       }
 
       /*
-       * TŎLIQ QAYTA YUKLASH.
+       * TO'LIQ QAYTA YUKLASH.
        *
-       * Telegram menyusidagi "Обновить страницу" aynan şuni
-       * qiladi. Ma'lumotni qayta sŏraş yetarli emas — u faqat
-       * sŏrovlarni yañilaydi, eski JS, keş va xotiradagi
+       * Telegram menyusidagi "Обновить страницу" aynan shuni
+       * qiladi. Ma'lumotni qayta so'rash yetarli emas — u faqat
+       * so'rovlarni yangilaydi, eski JS, kesh va xotiradagi
        * holat qolib ketadi.
        */
       if (reload) {
@@ -215,13 +215,13 @@ export function PullToRefresh({ onRefresh, children, reload = true }) {
       <div
         style={{
           /*
-           * transform FAQAT tortiş paytida.
+           * transform FAQAT tortish paytida.
            *
-           * Doim qŏyilsa (hatto translateY(0) bŏlsa ham) bu
-           * element position:fixed bolalar uçun yañi
-           * "containing block" yaratadi va barça modallar
-           * butun ekraña emas, şu konteynerga nisbatan
-           * joylaşadi — natijada ular kŏrinmay, faqat qora
+           * Doim qo'yilsa (hatto translateY(0) bo'lsa ham) bu
+           * element position:fixed bolalar uchun yangi
+           * "containing block" yaratadi va barcha modallar
+           * butun ekranga emas, shu konteynerga nisbatan
+           * joylashadi — natijada ular ko'rinmay, faqat qora
            * fon qolardi.
            */
           transform: pull > 0 ? `translateY(${pull}px)` : undefined,
@@ -236,15 +236,15 @@ export function PullToRefresh({ onRefresh, children, reload = true }) {
 }
 
 /**
- * LokmaGo kŏrsatkichi.
+ * LokmaGo ko'rsatkichi.
  *
- * Tortilayotganda: halqa progressga qarab tŏladi, vilka-pichoq
- * asta kŏrinadi. Çegaraga yetganda belgi "sakraydi" — qŏlga
- * bilinadigan tasdiq, matn ŏqiş şart emas.
- * Yañilanayotganda: halqa aylanadi.
+ * Tortilayotganda: halqa progressga qarab to'ladi, vilka-pichoq
+ * asta ko'rinadi. Chegaraga yetganda belgi "sakraydi" — qo'lga
+ * bilinadigan tasdiq, matn o'qish shart emas.
+ * Yangilanayotganda: halqa aylanadi.
  *
- * SVG tanlandi, GIF/Lottie emas: 1 KB dan kam, har ŏlçamda
- * aniq, rañi CSS ŏzgaruvçisidan keladi va qŏşimça
+ * SVG tanlandi, GIF/Lottie emas: 1 KB dan kam, har o'lchamda
+ * aniq, rangi CSS o'zgaruvchisidan keladi va qo'shimcha
  * kutubxona talab qilmaydi.
  */
 function LokmaLoader({ progress, spinning, ready }) {
@@ -259,7 +259,7 @@ function LokmaLoader({ progress, spinning, ready }) {
       <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
         <circle cx="16" cy="16" r={R} fill="none" stroke="var(--line)" strokeWidth="2.5" />
 
-        {/* Tŏlayotgan yoy — tortilgan masofaga mos */}
+        {/* To'layotgan yoy — tortilgan masofaga mos */}
         <circle
           className="ptr-loader__arc"
           cx="16" cy="16" r={R}
@@ -272,7 +272,7 @@ function LokmaLoader({ progress, spinning, ready }) {
           transform="rotate(-90 16 16)"
         />
 
-        {/* Vilka va piçoq — LokmaGo belgisi */}
+        {/* Vilka va pichoq — LokmaGo belgisi */}
         <g
           stroke="var(--brand)"
           strokeWidth="1.6"

@@ -19,8 +19,8 @@ import { useSection } from '@/store/section';
 import { MarketSearch } from './MarketSearch';
 
 /*
- * Market rejimida qidiruv — dŏkonlar va mahsulotlar (MarketSearch).
- * Lokma Gŏda — avvalgi restoran/taom qidiruvi (FoodSearchPage) ŏzgarmagan.
+ * Market rejimida qidiruv — do'konlar va mahsulotlar (MarketSearch).
+ * Lokma Go'da — avvalgi restoran/taom qidiruvi (FoodSearchPage) o'zgarmagan.
  */
 export function SearchPage() {
   const market = useSection((s) => s.section === 'market');
@@ -52,11 +52,11 @@ function FoodSearchPage() {
     return () => clearTimeout(timer);
   }, [query]);
 
-  // Faol filtrlar soni (badge uçun)
+  // Faol filtrlar soni (badge uchun)
   const activeCount =
     specials.length + categories.length + (maxTime ? 1 : 0) + (sort !== 'default' ? 1 : 0);
 
-  // Restoranlarni filtrlaş va saralaş
+  // Restoranlarni filtrlash va saralash
   const filteredRestaurants = useMemo(() => {
     let list = restaurants;
 
@@ -76,7 +76,7 @@ function FoodSearchPage() {
       list = list.filter((r) => (r.deliveryMin ?? 30) <= maxTime);
     }
     if (specials.includes('discount')) list = list.filter((r) => r.discount > 0);
-    // Kilometrli restoran "bepul" emas (1 km gaça bepul bŏlsa ham keyin pullik)
+    // Kilometrli restoran "bepul" emas (1 km gacha bepul bo'lsa ham keyin pullik)
     if (specials.includes('free')) list = list.filter((r) => isFreeDelivery(r));
     if (specials.includes('fresh')) list = list.filter((r) => r.isFresh);
     if (specials.includes('top')) list = list.filter((r) => (r.rating ?? 0) >= 4.5);
@@ -87,7 +87,7 @@ function FoodSearchPage() {
     return sorted;
   }, [restaurants, debounced, categories, maxTime, specials, sort]);
 
-  // Taomlarni qidiriş (faqat matn bŏyiça)
+  // Taomlarni qidirish (faqat matn bo'yicha)
   const foundDishes = useMemo(() => {
     if (!debounced && !categories.length) return [];
     let list = dishes;
@@ -144,7 +144,7 @@ function FoodSearchPage() {
         </button>
       </div>
 
-      {/* Kategoriyalar — tez tanlaş */}
+      {/* Kategoriyalar — tez tanlash */}
       <div className="search-cats no-scrollbar">
         {CATEGORIES.map((c) => (
           <button
@@ -210,7 +210,7 @@ function FoodSearchPage() {
             )}
 
             <h2 className="search-section-title">
-              {hasQuery || activeCount ? 'Topilgan muassasalar' : 'Barça muassasalar'}
+              {hasQuery || activeCount ? 'Topilgan muassasalar' : 'Barcha muassasalar'}
               <span className="search-section-count">{filteredRestaurants.length}</span>
             </h2>
             <div className="search-restaurants">

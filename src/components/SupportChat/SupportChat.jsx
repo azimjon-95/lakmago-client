@@ -14,17 +14,17 @@ import { useModalBackClose } from '@/hooks/useModalBackClose';
 /*
  * ═══ LOKMA GO — YORDAM XIZMATI ═══
  *
- * Dizayn (maket): krem tŏlqinli varaq, ustida operator (rasm varaq çetidan çiqib turadi), "Lokma Go / yordam
- * xizmatiga xuş kelibsiz!", ŏrtada ÇAT, "♥ Sizga yordam berişdan mamnunmiz!" va tŏq sariq kiritiş maydoni.
+ * Dizayn (maket): krem to'lqinli varaq, ustida operator (rasm varaq chetidan chiqib turadi), "Lokma Go / yordam
+ * xizmatiga xush kelibsiz!", o'rtada CHAT, "♥ Sizga yordam berishdan mamnunmiz!" va to'q sariq kiritish maydoni.
  *
- * Çat:
- *  • Oçilişi bilan operator "yozmoqda…" (3 nuqta), sŏng salomlaşuv HARFMA-HARF yoziladi (sun'iy intellekt kabi
- *    yumşoq: tiniş belgilarida tabiiy tŏxtaş). Vaqti — mijoz KIRGAN payt.
- *  • Har bir xabarda BIR XIL formatdagi vaqt (HH:MM, 24 soatlik, qurilma vaqti) va kun ajratgiçi (Bugun / Keça / sana).
- *  • Jonli kelgan javob ham qisqa "yozmoqda" bilan, tez yoziladi; tarix esa darhol kŏrinadi.
- *  • Klaviatura oçilsa yoki yozişmalar kŏpayib ekraña siğmasa — operator rasmi yumşoq yiğiladi (ixcham rejim),
- *    çatga joy beriladi. "Harakatni kamaytiriş" yoqilgan bŏlsa animatsiyalar ŏchadi.
- * Oçiş: FAB tugmasi yoki window.dispatchEvent(new Event('lokma:open-support')).
+ * Chat:
+ *  • Ochilishi bilan operator "yozmoqda…" (3 nuqta), so'ng salomlashuv HARFMA-HARF yoziladi (sun'iy intellekt kabi
+ *    yumshoq: tinish belgilarida tabiiy to'xtash). Vaqti — mijoz KIRGAN payt.
+ *  • Har bir xabarda BIR XIL formatdagi vaqt (HH:MM, 24 soatlik, qurilma vaqti) va kun ajratgichi (Bugun / Kecha / sana).
+ *  • Jonli kelgan javob ham qisqa "yozmoqda" bilan, tez yoziladi; tarix esa darhol ko'rinadi.
+ *  • Klaviatura ochilsa yoki yozishmalar ko'payib ekranga sig'masa — operator rasmi yumshoq yig'iladi (ixcham rejim),
+ *    chatga joy beriladi. "Harakatni kamaytirish" yoqilgan bo'lsa animatsiyalar o'chadi.
+ * Ochish: FAB tugmasi yoki window.dispatchEvent(new Event('lokma:open-support')).
  */
 
 const reduceMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -40,9 +40,9 @@ function dayLabel(d, t) {
   return `${pad2(x.getDate())}.${pad2(x.getMonth() + 1)}.${x.getFullYear()}`;
 }
 
-/** Harfma-harf yozish. Tiniş belgilarida tabiiy tŏxtaydi; `fast` — jonli javoblar uçun (jami ~1.2 s dan oşmaydi). */
+/** Harfma-harf yozish. Tinish belgilarida tabiiy to'xtaydi; `fast` — jonli javoblar uchun (jami ~1.2 s dan oshmaydi). */
 function useTypewriter(text, run, fast = false) {
-  // 0 dan boşlanadi: aks holda "tŏliq yozildi" tekşiruvi animatsiya boşlanmasdan işlab ketardi
+  // 0 dan boshlanadi: aks holda "to'liq yozildi" tekshiruvi animatsiya boshlanmasdan ishlab ketardi
   const [n, setN] = useState(0);
   useEffect(() => {
     if (!run) return undefined;
@@ -66,7 +66,7 @@ function TypingDots() {
   return <span className="sc-dots" aria-hidden="true"><i /><i /><i /></span>;
 }
 
-/** Bitta xabar. typing=true bŏlsa: avval "yozmoqda", sŏng harfma-harf. */
+/** Bitta xabar. typing=true bo'lsa: avval "yozmoqda", so'ng harfma-harf. */
 function Bubble({ msg, typing, fast, onTyped, t }) {
   const [stage, setStage] = useState(typing && !reduceMotion() ? 'dots' : 'done');
   useEffect(() => {
@@ -114,11 +114,11 @@ export function SupportChat({ hideFab = false } = {}) {
   const [messages, setMessages] = useState([]);   // { id, from, text, at, history?, fresh?, failed?, edited? }
   const [greetAt, setGreetAt] = useState(null);   // mijoz KIRGAN payt — salomlashuv vaqti
   const [focused, setFocused] = useState(false);
-  const [latched, setLatched] = useState(false);  // yozişmalar siğmay qolgan — ixçam rejim yopilgunça saqlanadi
+  const [latched, setLatched] = useState(false);  // yozishmalar sig'may qolgan — ixcham rejim yopilguncha saqlanadi
   const bodyRef = useRef(null);
   const inputRef = useRef(null);
   const blurTimer = useRef(null);
-  // Tugma bosilganda input fokusini yŏqotmaydi (Telegram kabi: klaviatura oçiq qoladi, maket siljimaydi)
+  // Tugma bosilganda input fokusini yo'qotmaydi (Telegram kabi: klaviatura ochiq qoladi, maket siljimaydi)
   const keepFocus = (e) => e.preventDefault();
 
   const [sending, setSending] = useState(false);
@@ -133,7 +133,7 @@ export function SupportChat({ hideFab = false } = {}) {
   const userId = useUser((st) => st.user?._id || st.user?.id);
 
   /*
-   * "Online" holati — Telegram kabi (admin qŏllab-quvvatlash sahifasida faol bŏlsa — online).
+   * "Online" holati — Telegram kabi (admin qo'llab-quvvatlash sahifasida faol bo'lsa — online).
    */
   const [presence, setPresence] = useState({ online: false, lastSeenAt: null });
   const [, forceTick] = useState(0);
@@ -158,7 +158,7 @@ export function SupportChat({ hideFab = false } = {}) {
     return `${Math.round(hours / 24)} ${t('supSeenDays')}`;
   }
 
-  // Oçilganda: kiriş vaqti + server tarixi (salomlashuv tarixdan KEYIN, kiriş vaqti bilan)
+  // Ochilganda: kirish vaqti + server tarixi (salomlashuv tarixdan KEYIN, kirish vaqti bilan)
   useEffect(() => {
     if (!open) return undefined;
     setGreetAt(new Date());
@@ -178,7 +178,7 @@ export function SupportChat({ hideFab = false } = {}) {
         })));
         setUnread(0);
       })
-      .catch(() => { if (!cancelled) setMessages([]); }); // server yŏq — salomlaşuv baribir kŏrinadi
+      .catch(() => { if (!cancelled) setMessages([]); }); // server yo'q — salomlashuv baribir ko'rinadi
     return () => { cancelled = true; };
   }, [open]);
 
@@ -212,7 +212,7 @@ export function SupportChat({ hideFab = false } = {}) {
     };
   }, [userId, open]);
 
-  // Vaqt çiziği: tarix → salomlaşuv (kirish payti) → şu sessiyadagi xabarlar
+  // Vaqt chizig'i: tarix → salomlashuv (kirish payti) → shu sessiyadagi xabarlar
   const timeline = useMemo(() => {
     if (!greetAt) return [];
     const greeting = { id: '__greeting__', from: 'support', text: t('chatWelcome'), at: greetAt, greeting: true };
@@ -226,15 +226,15 @@ export function SupportChat({ hideFab = false } = {}) {
   useEffect(() => { requestAnimationFrame(scrollDown); }, [timeline.length, scrollDown]);
 
   /*
-   * Yozişmalar siğmay qolsa — ixçam rejim (qaytib-qaytib miltillamasligi uçun yopilgunça saqlanadi).
-   * Faqat HAQIQIY yozişma bŏlsa (tarix yoki şu sessiya xabarlari): bitta salomlaşuvda maket ŏzgarişsiz turadi.
+   * Yozishmalar sig'may qolsa — ixcham rejim (qaytib-qaytib miltillamasligi uchun yopilguncha saqlanadi).
+   * Faqat HAQIQIY yozishma bo'lsa (tarix yoki shu sessiya xabarlari): bitta salomlashuvda maket o'zgarishsiz turadi.
    */
   useLayoutEffect(() => {
     const el = bodyRef.current;
     if (open && el && !latched && messages.length > 0 && el.scrollHeight > el.clientHeight + 6) setLatched(true);
   });
 
-  // iOS/Android klaviatura: varaq kŏrinadigan oyna balandligiga moslaşadi (kiritish maydoni klaviatura ostida qolmaydi)
+  // iOS/Android klaviatura: varaq ko'rinadigan oyna balandligiga moslashadi (kiritish maydoni klaviatura ostida qolmaydi)
   useEffect(() => {
     if (!open || !window.visualViewport) return undefined;
     const vv = window.visualViewport;
@@ -268,12 +268,12 @@ export function SupportChat({ hideFab = false } = {}) {
   };
 
   const compact = focused || latched;
-  // Bŏlim: Lokma Go (standart) yoki Lokma Market — nom, rasm va rañ şuña qarab
+  // Bo'lim: Lokma Go (standart) yoki Lokma Market — nom, rasm va rang shunga qarab
   const market = useSection((s) => s.section === 'market');
   const brand = market ? 'Lokma Market' : 'Lokma Go';
   const heroBase = market ? '/support/market/operator' : '/support/operator';
   const backdrop = market ? '/support/market/backdrop.svg' : '/support/backdrop.svg';
-  // Kun ajratgiçi faqat yozişma bir neça kunni qamrasa (bitta kun uçun "Bugun" — ortiqça şovqin)
+  // Kun ajratgichi faqat yozishma bir necha kunni qamrasa (bitta kun uchun "Bugun" — ortiqcha shovqin)
   const multiDay = new Set(timeline.map((m) => dayKey(m.at))).size > 1;
   let lastDay = '';
 

@@ -48,7 +48,7 @@
 .mds-slide:active { transform: scale(0.98); }
 .mds-slide.is-closed { filter: grayscale(0.55) brightness(0.9); }
 
-/* Yoruğlik taralişi (shimmer) */
+/* Yorug'lik taralishi (shimmer) */
 .mds-slide__shine {
   position: absolute; inset: -20% auto -20% -60%;
   width: 45%;
@@ -113,7 +113,7 @@
   box-shadow: none;
 }
 
-/* Nuqtalar + taymer çiziği */
+/* Nuqtalar + taymer chizig'i */
 .mds__dots { display: flex; justify-content: center; align-items: center; gap: 6px; padding: 8px 0 2px; }
 .mds__dot {
   position: relative; width: 7px; height: 7px; padding: 0; border: 0;
@@ -122,7 +122,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 .mds__dot.is-active { width: 26px; background: rgba(31, 157, 85, 0.25); }
-.mds__dot.is-active:not(:has(.mds__dot-fill)) { background: #1F9D55; } /* animatsiyasiz rejimda tŏliq */
+.mds__dot.is-active:not(:has(.mds__dot-fill)) { background: #1F9D55; } /* animatsiyasiz rejimda to'liq */
 .mds__dot-fill {
   position: absolute; inset: 0; border-radius: inherit;
   background: #1F9D55; transform-origin: left center;
@@ -137,12 +137,12 @@
 @keyframes mds-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes mds-skeleton { to { background-position: -200% 0; } }
 
-/* Harakatni kamaytiriş — barça animatsiyalar ŏçiq */
+/* Harakatni kamaytirish — barcha animatsiyalar o'chiq */
 @media (prefers-reduced-motion: reduce) {
   .mds-slide__shine, .mds-slide__blob, .mds-slide__photo, .mds-slide__badge, .mds__fire, .mds-slide--skeleton { animation: none; }
 }
 
-/* "Barçasi" — çiroyli havola-tugma (yashil kapsula, ŏñ strelka) */
+/* "Barchasi" — chiroyli havola-tugma (yashil kapsula, o'ng strelka) */
 .mds__all {
   display: inline-flex; align-items: center; gap: 4px; flex: none;
   height: 32px; padding: 0 12px 0 14px; border-radius: 999px; border: 0;

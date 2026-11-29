@@ -1,8 +1,8 @@
 /*
- * Reklama çastotasi uçun anonim mijoz belgisi.
- * Server çastotani foydalanuvçi ID (kirgan bŏlsa) yoki qurilma / şu belgi bŏyiça yuritadi —
- * şuniñ uçun brauzer xotirasi tozalansa ham, reklama sanoği serverda saqlanadi.
- * Belgi tasodifiy (shaxsiy ma'lumot emas) va faqat reklama sanoği uçun ishlatiladi.
+ * Reklama chastotasi uchun anonim mijoz belgisi.
+ * Server chastotani foydalanuvchi ID (kirgan bo'lsa) yoki qurilma / shu belgi bo'yicha yuritadi —
+ * shuning uchun brauzer xotirasi tozalansa ham, reklama sanog'i serverda saqlanadi.
+ * Belgi tasodifiy (shaxsiy ma'lumot emas) va faqat reklama sanog'i uchun ishlatiladi.
  */
 const KEY = 'lokma_viewer_v1';
 let mem = '';
@@ -19,6 +19,6 @@ export function viewerId() {
     if (saved && /^[\w-]{8,64}$/.test(saved)) return (mem = saved);
     mem = uuid();
     localStorage.setItem(KEY, mem);
-  } catch { mem = mem || uuid(); } // xotira yopiq — şu sessiya uçun
+  } catch { mem = mem || uuid(); } // xotira yopiq — shu sessiya uchun
   return mem;
 }

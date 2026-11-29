@@ -1,10 +1,10 @@
 /*
  * ═══════════════════════════════════════════════════════════
- * DiscoverDishesPage — TŎLIQ IZOLYATSIYA
+ * DiscoverDishesPage — TO'LIQ IZOLYATSIYA
  * ═══════════════════════════════════════════════════════════
- * Barça klasslar `.discover` prefiksi bilan. Faqat
- * DiscoverDishesPage.jsx şu faylni import qiladi — boşqa
- * heç qanday sahifa bu qoidalarga tegişli emas.
+ * Barcha klasslar `.discover` prefiksi bilan. Faqat
+ * DiscoverDishesPage.jsx shu faylni import qiladi — boshqa
+ * hech qanday sahifa bu qoidalarga tegishli emas.
  */
 
 .discover {
@@ -12,10 +12,10 @@
 }
 
 /*
- * Kontent qolgan balandlikni tŏliq egallaydi — ma'lumot kam
- * yoki bŏş bŏlsa ham pastki menyu ekran tagida turadi.
- * Pastki bŏşliq: savat paneli (fixed, menyu ustida) oxirgi
- * kartalarni yopib qŏymasin.
+ * Kontent qolgan balandlikni to'liq egallaydi — ma'lumot kam
+ * yoki bo'sh bo'lsa ham pastki menyu ekran tagida turadi.
+ * Pastki bo'shliq: savat paneli (fixed, menyu ustida) oxirgi
+ * kartalarni yopib qo'ymasin.
  */
 .discover-main {
   flex: 1 0 auto;
@@ -54,9 +54,9 @@
   white-space: nowrap;
   padding: 0 4px;
 }
-/* Orqaga tugmasi bilan bir xil keñlik — sarlavha aniq markazda
-   turişi uçun (aks holda faqat çap tomonda tugma borligi
-   sababli matn ŏñga siljib kŏrinardi) */
+/* Orqaga tugmasi bilan bir xil kenglik — sarlavha aniq markazda
+   turishi uchun (aks holda faqat chap tomonda tugma borligi
+   sababli matn o'ngga siljib ko'rinardi) */
 .discover-header__spacer { flex: none; width: 36px; }
 
 /* ═══ KATEGORIYA CHIPLARI ═══ */
@@ -87,24 +87,24 @@
   color: var(--brand-text);
 }
 
-/* ═══ GRID — KARTALAR USTMA-UST QATOR BŎLIB TŎLDIRADI ═══ */
+/* ═══ GRID — KARTALAR USTMA-UST QATOR BO'LIB TO'LDIRADI ═══ */
 .discover-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   padding: 4px 16px 20px;
 }
-/* Keñ ekranda uç ustun — planshet/kompyuterda ikkitasi
-   çŏzilib ketmasin */
+/* Keng ekranda uch ustun — planshet/kompyuterda ikkitasi
+   cho'zilib ketmasin */
 @media (min-width: 560px) {
   .discover-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-/* DishGridCard siğimga moslaşsin — kartaniñ ŏzidagi
-   qat'iy keñlik (agar bŏlsa) şu yerda bekor qilinadi */
+/* DishGridCard sig'imga moslashsin — kartaning o'zidagi
+   qat'iy kenglik (agar bo'lsa) shu yerda bekor qilinadi */
 .discover-grid .dgcard { width: 100%; }
 
-/* Yuklaniş skeleti — karta ŏlçamiga mos, yeñil miltillaş */
+/* Yuklanish skeleti — karta o'lchamiga mos, yengil miltillash */
 .discover-sk {
   aspect-ratio: 3 / 4;
   border-radius: 14px;
@@ -113,7 +113,7 @@
 }
 @keyframes discover-sk-pulse { 50% { opacity: 0.55; } }
 
-/* ═══ "YANA KŎRSATIŞ" ═══ */
+/* ═══ "YANA KO'RSATISH" ═══ */
 .discover-more {
   display: block;
   margin: 4px auto 24px;
@@ -130,7 +130,7 @@
 .discover-more:active:not(:disabled) { transform: scale(0.97); background: var(--surface-2); }
 .discover-more:disabled { color: var(--muted); }
 
-/* ═══ BŎŞ / XATO HOLAT ═══ */
+/* ═══ BO'SH / XATO HOLAT ═══ */
 .discover-empty {
   text-align: center;
   margin: 12px 16px;

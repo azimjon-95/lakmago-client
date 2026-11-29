@@ -1,10 +1,10 @@
-/* "Sizniñ buyurtmañiz" — boş sahifa pastida suzib turadi */
+/* "Sizning buyurtmangiz" — bosh sahifa pastida suzib turadi */
 .aob {
   position: fixed; left: 50%; transform: translateX(-50%);
   bottom: calc(var(--bottom-nav-h, 0px) + 16px + var(--cart-bar-offset, 0px) + var(--tg-bottom-offset, 0px));
   transition: bottom 0.25s var(--ease);
   z-index: 40;
-  /* Eni ANIQ: --app-width ŏrnatilmagan bŏlsa ham torayib ketmaydi; ŏñdagi yordam tugmasi (56px) bilan tŏqnaşmaydi */
+  /* Eni ANIQ: --app-width o'rnatilmagan bo'lsa ham torayib ketmaydi; o'ngdagi yordam tugmasi (56px) bilan to'qnashmaydi */
   width: min(calc(100vw - 150px), 340px); min-width: 232px;
   display: flex; flex-direction: column; gap: 9px;
   padding: 11px 14px 11px;

@@ -7,17 +7,17 @@ import { tapHaptic } from '@/lib/tapHaptic';
 import './HomeSections.css';
 
 /*
- * ═══ BŎLIMLAR ORASIDA ŎTIŞ TUGMALARI ═══
+ * ═══ BO'LIMLAR ORASIDA O'TISH TUGMALARI ═══
  *
- * Boş sahifada (current='home'):   [ Lokma Market ]  [ Lokma Tŏyxonalari ]
- * Market sahifasida (current='market'): [ Lokma Go ]  [ Lokma Tŏyxonalari ]
- * Şu tariqa bŏlimlar orasida bir bosişda ŏtiladi.
+ * Bosh sahifada (current='home'):   [ Lokma Market ]  [ Lokma To'yxonalari ]
+ * Market sahifasida (current='market'): [ Lokma Go ]  [ Lokma To'yxonalari ]
+ * Shu tariqa bo'limlar orasida bir bosishda o'tiladi.
  *
- * Kŏriniş — server .env ruxsatiga qarab (LOKMA_MARKET_ACCESS /
- * LOKMA_WEDDING_ACCESS): `all` yoki test uçun Telegram ID'lar.
- * Boş sahifada heç biri oçiq bŏlmasa — blok chizilmaydi.
+ * Ko'rinish — server .env ruxsatiga qarab (LOKMA_MARKET_ACCESS /
+ * LOKMA_WEDDING_ACCESS): `all` yoki test uchun Telegram ID'lar.
+ * Bosh sahifada hech biri ochiq bo'lmasa — blok chizilmaydi.
  *
- * Rasmlar: public/sections/*.webp (fon şaffof, obyekt tŏliq — kesilmagan).
+ * Rasmlar: public/sections/*.webp (fon shaffof, obyekt to'liq — kesilmagan).
  */
 const IMG = {
   market: '/sections/market-basket.webp',
@@ -26,10 +26,10 @@ const IMG = {
 };
 
 /*
- * Orqa fon rasmlari (tŏyxona saytidagi tugmalar bilan BIR XIL uslub):
- *   go / market — Unsplaş (tŏyxona saytidagi bilan bir xil rasmlar),
- *   weddiñ     — haqiqiy tŏyxona zali (public/sections/wedding-bg.webp).
- * Rasm yuklanmasa ham tugma ŏz rañida (--hs-base) çiroyli kŏrinadi.
+ * Orqa fon rasmlari (to'yxona saytidagi tugmalar bilan BIR XIL uslub):
+ *   go / market — Unsplash (to'yxona saytidagi bilan bir xil rasmlar),
+ *   wedding     — haqiqiy to'yxona zali (public/sections/wedding-bg.webp).
+ * Rasm yuklanmasa ham tugma o'z rangida (--hs-base) chiroyli ko'rinadi.
  */
 const PHOTO = {
   go: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=640&q=70&auto=format&fit=crop',
@@ -46,9 +46,9 @@ function Tile({ variant, img, title, sub, onClick }) {
       className={`home-section-tile home-section-tile--${variant}`}
       style={{ '--hs-photo': `url("${PHOTO[variant]}")` }}
     >
-      {/* Yuqorida: eski 3D belgi (chapda) va strelka (ŏngda); pastda — nom tŏliq keñlikda */}
+      {/* Yuqorida: eski 3D belgi (chapda) va strelka (o'ngda); pastda — nom to'liq kenglikda */}
       <span className="home-section-tile__top">
-        {/* Belgi ŏz ŏlçamidagi oq (xira şişa) quti ustida */}
+        {/* Belgi o'z o'lchamidagi oq (xira shisha) quti ustida */}
         <span className="home-section-tile__icon-box">
           <img className="home-section-tile__icon" src={img} alt="" width="34" height="34" loading="eager" decoding="async" draggable="false" />
         </span>
@@ -70,12 +70,12 @@ export const HomeSections = memo(function HomeSections({ current = 'home', marke
   const setSection = useSection((s) => s.setSection);
 
   const first = current === 'market'
-    // Marketdan — ovqat bŏlimiga qaytiş (doim mavjud)
+    // Marketdan — ovqat bo'limiga qaytish (doim mavjud)
     ? <Tile variant="go" img={IMG.go} title={t('lokmaGo')} sub={t('lokmaGoSubtitle')} onClick={() => { setSection('go'); navigate('/'); }} />
     : market
       ? <Tile variant="market" img={IMG.market} title={t('lokmaMarket')} sub={t('marketSubtitle')} onClick={() => navigate('/market')} />
       : null;
-  // Tŏyxonalar — Lokma içida oçiladi (pages/Weddings, alohida sayt iframe'da)
+  // To'yxonalar — Lokma ichida ochiladi (pages/Weddings, alohida sayt iframe'da)
   const second = wedding
     ? <Tile variant="wedding" img={IMG.wedding} title={t('lokmaWedding')} sub={t('weddingSubtitle')} onClick={() => navigate('/weddings')} />
     : null;

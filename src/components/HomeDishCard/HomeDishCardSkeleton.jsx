@@ -1,7 +1,7 @@
 import { Skeleton } from '../Skeleton/Skeleton';
 import './HomeDishCard.css';
 
-// «Super Çegirmalar» / «Tavsiya qilamiz» kartasi skeletoni (HomeDishCard bilan bir xil ŏlçam)
+// «Super Chegirmalar» / «Tavsiya qilamiz» kartasi skeletoni (HomeDishCard bilan bir xil o'lcham)
 export function HomeDishCardSkeleton() {
   return (
     <div className="hdc-skel">

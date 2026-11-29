@@ -1,32 +1,32 @@
 /*
  * ═══════════════════════════════════════════════════════════
- * ÇIDAMLI FETCH — SERVER JAVOB BERMASA OSILIB QOLMASIN
+ * CHIDAMLI FETCH — SERVER JAVOB BERMASA OSILIB QOLMASIN
  * ═══════════════════════════════════════════════════════════
  *
- * MUAMMO: oddiy `fetch` da vaqt çegarasi YŎQ. Server qayta
- * işga tuşayotganda (pm2 reload), tarmoq uzilganda yoki server
- * juda sekin javob berganda sŏrov ÇEKSIZ kutadi — ekranda
- * aylanuvçi belgi abadiy qoladi va foydalanuvçi heç narsa
+ * MUAMMO: oddiy `fetch` da vaqt chegarasi YO'Q. Server qayta
+ * ishga tushayotganda (pm2 reload), tarmoq uzilganda yoki server
+ * juda sekin javob berganda so'rov CHEKSIZ kutadi — ekranda
+ * aylanuvchi belgi abadiy qoladi va foydalanuvchi hech narsa
  * qila olmaydi.
  *
- * YEÇIM — ikki himoya:
+ * YECHIM — ikki himoya:
  *
- *   1) VAQT ÇEGARASI (standart 15 s). Undan keyin sŏrov
- *      tŏxtatiladi va tuşunarli xato qaytadi — sahifa
- *      "Qayta uriniş" holatiga ŏtadi, osilib qolmaydi.
+ *   1) VAQT CHEGARASI (standart 15 s). Undan keyin so'rov
+ *      to'xtatiladi va tushunarli xato qaytadi — sahifa
+ *      "Qayta urinish" holatiga o'tadi, osilib qolmaydi.
  *
- *   2) QAYTA URINIŞ — faqat ŎQIŞ sŏrovlarida (GET/HEAD).
- *      Server qayta işga tuşayotgan paytda (502/503/504 yoki
+ *   2) QAYTA URINISH — faqat O'QISH so'rovlarida (GET/HEAD).
+ *      Server qayta ishga tushayotgan paytda (502/503/504 yoki
  *      tarmoq xatosi) 2 marta, oraliq bilan qayta uriniladi.
- *      Qayta işga tuşiş odatda bir neça soniya — foydalanuvçi
+ *      Qayta ishga tushish odatda bir necha soniya — foydalanuvchi
  *      buni sezmay qoladi.
  *
- *      YOZIŞ sŏrovlari (POST/PATCH/PUT/DELETE) HEÇ QAÇON
- *      qayta yuborilmaydi: buyurtma yoki tŏlov ikki marta
- *      yaratilib qolişi mumkin.
+ *      YOZISH so'rovlari (POST/PATCH/PUT/DELETE) HECH QACHON
+ *      qayta yuborilmaydi: buyurtma yoki to'lov ikki marta
+ *      yaratilib qolishi mumkin.
  *
- * Taşqi `signal` (masalan sahifadan çiqilganda bekor qiliş)
- * avvalgidek işlaydi — u vaqt çegarasi bilan birlashtiriladi.
+ * Tashqi `signal` (masalan sahifadan chiqilganda bekor qilish)
+ * avvalgidek ishlaydi — u vaqt chegarasi bilan birlashtiriladi.
  */
 
 const DEFAULT_TIMEOUT_MS = 15000;
@@ -36,13 +36,13 @@ const SAFE_METHODS = new Set(['GET', 'HEAD']);
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-/** Bitta uriniş — vaqt çegarasi bilan. */
+/** Bitta urinish — vaqt chegarasi bilan. */
 async function attempt(url, init, timeoutMs, outerSignal) {
   const ctrl = new AbortController();
   let timedOut = false;
   const timer = setTimeout(() => { timedOut = true; ctrl.abort(); }, timeoutMs);
 
-  // Taşqi bekor qiliş — içki sŏrovni ham tŏxtatadi
+  // Tashqi bekor qilish — ichki so'rovni ham to'xtatadi
   const onOuterAbort = () => ctrl.abort();
   if (outerSignal) {
     if (outerSignal.aborted) ctrl.abort();
@@ -53,7 +53,7 @@ async function attempt(url, init, timeoutMs, outerSignal) {
     return await fetch(url, { ...init, signal: ctrl.signal });
   } catch (e) {
     if (timedOut) {
-      const err = new Error('Server javob bermadi. Birozdan keyin qayta urinib kŏriñ');
+      const err = new Error('Server javob bermadi. Birozdan keyin qayta urinib ko‘ring');
       err.kind = 'timeout';
       err.name = 'TimeoutError';
       throw err;
@@ -80,14 +80,14 @@ export async function resilientFetch(url, init = {}) {
   for (let i = 0; ; i++) {
     try {
       const res = await attempt(url, rest, timeoutMs, signal);
-      // Server qayta işga tuşmoqda — ŏqiş sŏrovini qayta urinamiz
+      // Server qayta ishga tushmoqda — o'qish so'rovini qayta urinamiz
       if (RETRY_STATUSES.has(res.status) && i < maxRetries) {
         await sleep(RETRY_DELAYS_MS[i] ?? 2000);
         continue;
       }
       return res;
     } catch (e) {
-      // Foydalanuvçi ŏzi bekor qildi — qayta urinmaymiz
+      // Foydalanuvchi o'zi bekor qildi — qayta urinmaymiz
       if (e?.name === 'AbortError' || signal?.aborted) throw e;
       if (i >= maxRetries) throw e;
       await sleep(RETRY_DELAYS_MS[i] ?? 2000);

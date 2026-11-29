@@ -1,22 +1,22 @@
 /*
  * Yagona orqa-fon scroll qulfi (ref-count).
  *
- * NIMA UÇUN KERAK
+ * NIMA UCHUN KERAK
  * ────────────────
- * Bir neçta modal/sheet mustaqil ravişda body/html overflow
- * yoki position:fixed qŏyib, "oldiñi" qiymatni ŏzida saqlardi.
- * Ular ketma-ket yoki birga oçilganda prev qiymat allaqaçon
- * "hidden" bŏlib qolardi — yopilganda ham overflow: hidden
+ * Bir nechta modal/sheet mustaqil ravishda body/html overflow
+ * yoki position:fixed qo'yib, "oldingi" qiymatni o'zida saqlardi.
+ * Ular ketma-ket yoki birga ochilganda prev qiymat allaqachon
+ * "hidden" bo'lib qolardi — yopilganda ham overflow: hidden
  * qolib, sahifa scroll qotib qolardi. Refresh yordamida
- * tozalañani shundan.
+ * tozalangani shundan.
  *
- * YEÇIM
+ * YECHIM
  * ──────
- * Bitta hisoblagiç: birinçi lock stilni qŏyadi va asl
+ * Bitta hisoblagich: birinchi lock stilni qo'yadi va asl
  * qiymatlarni eslab qoladi; oxirgi unlock asl holatga qaytaradi.
- * Oradagi lock/unlock stilni umuman ŏzgartirmaydi.
+ * Oradagi lock/unlock stilni umuman o'zgartirmaydi.
  *
- * iOS Safari uçun position:fixed + top:-scrollY işlatiladi —
+ * iOS Safari uchun position:fixed + top:-scrollY ishlatiladi —
  * oddiy overflow:hidden yetarli emas.
  */
 

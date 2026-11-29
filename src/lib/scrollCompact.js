@@ -1,21 +1,21 @@
 /*
- * UMUMIY SCROLL HOLATI — pastki menyu, savat paneli va operator tugmasi şu bitta manbadan harakatlanadi (Instagram kabi).
- * Pastga scroll → <html class="is-compact">: menyu kiçrayib pastda turadi; yuqoriga scroll (yoki sahifa tepasi) → qaytadi.
+ * UMUMIY SCROLL HOLATI — pastki menyu, savat paneli va operator tugmasi shu bitta manbadan harakatlanadi (Instagram kabi).
+ * Pastga scroll → <html class="is-compact">: menyu kichrayib pastda turadi; yuqoriga scroll (yoki sahifa tepasi) → qaytadi.
  *
- * Avvalgi xatolar (videoda menyu "ŏynardi"):
- *   • gorizontal karusel surilganda ham `scroll` hodisasi tutilardi (scrollTop = 0 → "tepada" deb hisoblanib menyu keñayardi);
- *   • iOS'da sahifa oxirida/boshida "bounce" yŏnalişni teskari kŏrsatardi → menyu pirpirardi;
- *   • har hodisada qaror qilinardi (rAF yŏq).
- * Endi: faqat HUJJAT scrolli (yoki haqiqiy vertikal skroll konteyneri); bounce çegaradan taşqarida e'tiborsiz;
- * qaror kadrda bir marta; tŏplañan masofa bŏyiça (gisterezis) — mayda siljişlar holatni ŏzgartirmaydi.
+ * Avvalgi xatolar (videoda menyu "o'ynardi"):
+ *   • gorizontal karusel surilganda ham `scroll` hodisasi tutilardi (scrollTop = 0 → "tepada" deb hisoblanib menyu kengayardi);
+ *   • iOS'da sahifa oxirida/boshida "bounce" yo'nalishni teskari ko'rsatardi → menyu pirpirardi;
+ *   • har hodisada qaror qilinardi (rAF yo'q).
+ * Endi: faqat HUJJAT scrolli (yoki haqiqiy vertikal skroll konteyneri); bounce chegaradan tashqarida e'tiborsiz;
+ * qaror kadrda bir marta; to'plangan masofa bo'yicha (gisterezis) — mayda siljishlar holatni o'zgartirmaydi.
  */
 export const COMPACT_AFTER = 64;   // px: shundan pastroqda ixchamlashadi
 export const DOWN_DIST = 18;       // px: shuncha PASTGA harakat — ixcham
 export const UP_DIST = 26;         // px: shuncha YUQORIGA harakat — qaytadi (sal qaytarish menyuni ochmasin)
-export const TOP_EPS = 8;          // px: sahifa tepasi — har doim tŏliq
-export const MIN_SCROLLABLE = 140; // px: sahifa şundan qisqa bŏlsa ixçamlaşmaydi (surish deyarli yŏq)
+export const TOP_EPS = 8;          // px: sahifa tepasi — har doim to'liq
+export const MIN_SCROLLABLE = 140; // px: sahifa shundan qisqa bo'lsa ixchamlashmaydi (surish deyarli yo'q)
 
-/** Toza holat maşinasi: step(y, max) → ixchammi. y — joriy scroll, max — eñ katta scroll (scrollHeight − kŏriniş). */
+/** Toza holat mashinasi: step(y, max) → ixchammi. y — joriy scroll, max — eng katta scroll (scrollHeight − ko'rinish). */
 export function createCompactTracker() {
   let compact = false;
   let last = null;
@@ -30,7 +30,7 @@ export function createCompactTracker() {
     if (m < MIN_SCROLLABLE || c <= TOP_EPS) { compact = false; dir = 0; acc = 0; return compact; }
     if (Math.abs(dy) < 1) return compact;
     const d = Math.sign(dy);
-    if (d !== dir) { dir = d; acc = 0; }   // yŏnaliş ŏzgarsa — hisob qayta boşlanadi
+    if (d !== dir) { dir = d; acc = 0; }   // yo'nalish o'zgarsa — hisob qayta boshlanadi
     acc += dy;
     if (dir > 0 && acc >= DOWN_DIST && c > COMPACT_AFTER) compact = true;
     else if (dir < 0 && -acc >= UP_DIST) compact = false;
@@ -39,7 +39,7 @@ export function createCompactTracker() {
 }
 
 const isDoc = (t) => t === document || t === window || t === document.documentElement || t === document.body;
-// Haqiqiy vertikal skroll konteyneri (gorizontal karusel emas): kŏriniş yetarliça baland va içida vertikal oşiq kontent bor
+// Haqiqiy vertikal skroll konteyneri (gorizontal karusel emas): ko'rinish yetarlicha baland va ichida vertikal oshiq kontent bor
 const isVerticalScroller = (el) => el && el.clientHeight >= 200 && el.scrollHeight - el.clientHeight > 40;
 
 let installed = false;

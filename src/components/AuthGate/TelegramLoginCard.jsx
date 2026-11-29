@@ -5,23 +5,23 @@ import { renderTelegramLoginWidget } from '@/lib/telegramWebAuth';
 import '@/components/TelegramOnly/TelegramOnly.css';
 
 /*
- * Telegram Login Widget'niñ "karta" kŏrinişi — brauzer (Chrome/
- * Safari) orqali kiriş uchun.
+ * Telegram Login Widget'ning "karta" ko'rinishi — brauzer (Chrome/
+ * Safari) orqali kirish uchun.
  *
  * MUHIM (Phase 3, 1-bosqich): bu komponent components/TelegramOnly/
- * TelegramOnly.jsx dagi IÇKI JSX/state mantiğiniñ NUSXASI (bir
+ * TelegramOnly.jsx dagi ICHKI JSX/state mantig'ining NUSXASI (bir
  * xil CSS sinflari — TelegramOnly.css qayta import qilinadi, bir
- * xil renderTelegramLoginWidget() çaqiruvi). TelegramOnly.jsx
- * ATAYLAB ŏzgartirilmadi — u hali App.jsx'da tŏğridan-tŏğri
- * işlatilmoqda, "kiçik va xavfsiz bosqiçlar" tamoyiliga kŏra
- * uña tegmaslik şart edi. App.jsx integratsiyasi bosqiçida
- * (tasdiqlangandan keyin) TelegramOnly.jsx ham şu komponentdan
- * foydalanadigan qilib refaktor qilinişi mumkin — bu HOZIRGI
- * bosqiç doirasidan taşqari, alohida, kiçikroq qadam.
+ * xil renderTelegramLoginWidget() chaqiruvi). TelegramOnly.jsx
+ * ATAYLAB o'zgartirilmadi — u hali App.jsx'da to'g'ridan-to'g'ri
+ * ishlatilmoqda, "kichik va xavfsiz bosqichlar" tamoyiliga ko'ra
+ * unga tegmaslik shart edi. App.jsx integratsiyasi bosqichida
+ * (tasdiqlangandan keyin) TelegramOnly.jsx ham shu komponentdan
+ * foydalanadigan qilib refaktor qilinishi mumkin — bu HOZIRGI
+ * bosqich doirasidan tashqari, alohida, kichikroq qadam.
  *
- * Login logikasi (renderTelegramLoginWidget — widget çiziş,
- * serverga sŏrov, token saqlaş) BUTUNLAY qayta işlatiladi,
- * heç qanday nusxa YOKI yañi implementatsiya yŏq — faqat UI
+ * Login logikasi (renderTelegramLoginWidget — widget chizish,
+ * serverga so'rov, token saqlash) BUTUNLAY qayta ishlatiladi,
+ * hech qanday nusxa YOKI yangi implementatsiya yo'q — faqat UI
  * qatlami (widgetReady/authing/error state va JSX) TelegramOnly
  * bilan bir xil.
  */

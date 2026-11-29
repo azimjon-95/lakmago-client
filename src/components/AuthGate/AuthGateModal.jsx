@@ -18,27 +18,27 @@ function initialsOf(first, last) {
 }
 
 /*
- * Order/booking submit paytida (guest holatda) oçiladigan auth
+ * Order/booking submit paytida (guest holatda) ochiladigan auth
  * modal — useRequireAuth() orqali boshqariladi.
  *
- * MUHIM ARXITEKTURA QARORI (Telegram içida): App.jsx boot vaqtida
- * authenticateWithTelegram() ALLAQAÇON fonda işga tuşirilgan
- * (mavjud silent-auth mexanizmi — bu bosqiçda ŏzgartirilmadi).
- * Odatiy holatda bu modal Telegram içida DEYARLI HEÇ QAÇON
- * oçilmaydi — useRequireAuth() token borligini tekşiradi, va
- * auth odatda checkout'gaça allaqaçon tugagan bŏladi.
+ * MUHIM ARXITEKTURA QARORI (Telegram ichida): App.jsx boot vaqtida
+ * authenticateWithTelegram() ALLAQACHON fonda ishga tushirilgan
+ * (mavjud silent-auth mexanizmi — bu bosqichda o'zgartirilmadi).
+ * Odatiy holatda bu modal Telegram ichida DEYARLI HECH QACHON
+ * ochilmaydi — useRequireAuth() token borligini tekshiradi, va
+ * auth odatda checkout'gacha allaqachon tugagan bo'ladi.
  *
- * Agar modal BARIBIR oçilsa (kam uçraydigan holat — masalan
+ * Agar modal BARIBIR ochilsa (kam uchraydigan holat — masalan
  * mijoz JUDA tez checkout bossa, auth hali fonda ketayotgan
- * bŏlsa), bu komponent authenticateWithTelegram()NI QAYTA
- * ÇAQIRMAYDI — buniñ ŏrniga useUser store'dagi authStatus'ni
- * kuzatadi va App.jsx'dagi fon jarayoni tugaşini kutadi (spinner).
- * Faqat authStatus==='failed' bŏlsa (fon jarayon xato bergan
- * bŏlsa) — "Qayta uriniş" tugmasi authenticateWithTelegram()ni
- * bitta marta qŏlda chaqiradi.
+ * bo'lsa), bu komponent authenticateWithTelegram()NI QAYTA
+ * CHAQIRMAYDI — buning o'rniga useUser store'dagi authStatus'ni
+ * kuzatadi va App.jsx'dagi fon jarayoni tugashini kutadi (spinner).
+ * Faqat authStatus==='failed' bo'lsa (fon jarayon xato bergan
+ * bo'lsa) — "Qayta urinish" tugmasi authenticateWithTelegram()ni
+ * bitta marta qo'lda chaqiradi.
  *
  * Browser (Safari) holatida — TelegramLoginCard (Login Widget,
- * mavjud, ŏzgartirilmagan) kŏrsatiladi.
+ * mavjud, o'zgartirilmagan) ko'rsatiladi.
  */
 export function AuthGateModal({ open, onSuccess, onClose, reason = 'order' }) {
   const t = useT();
@@ -50,12 +50,12 @@ export function AuthGateModal({ open, onSuccess, onClose, reason = 'order' }) {
   const authStatus = useUser((s) => s.authStatus);
   const currentUser = useUser((s) => s.user);
 
-  // Brauzer/native: asosiy yŏl — bot havolasi (LokmaSignIn); "Boşqa usul" — eski Telegram Login Widget
+  // Brauzer/native: asosiy yo'l — bot havolasi (LokmaSignIn); "Boshqa usul" — eski Telegram Login Widget
   const [useWidget, setUseWidget] = useState(false);
   const [retrying, setRetrying] = useState(false);
   const [retryError, setRetryError] = useState(null);
 
-  // ===== Manzil sinxronlaş holati (guest tempId address -> server) =====
+  // ===== Manzil sinxronlash holati (guest tempId address -> server) =====
   const [syncingAddresses, setSyncingAddresses] = useState(false);
   const [addressSyncError, setAddressSyncError] = useState(null);
   const pendingProfileRef = useRef(null);
@@ -64,33 +64,33 @@ export function AuthGateModal({ open, onSuccess, onClose, reason = 'order' }) {
   const inTelegram = isTelegramEnv();
 
   /*
-   * Guest holatida CartPage/AddressFlow orqali LOCAL qŏşilgan
-   * manzillar 'addr' + Date.now() kŏrinişidagi vaqtinçalik ID
-   * bilan belgilanadi (store/user.js, addAddress()) — bu tekşiruv
-   * endi lib/syncGuestAddresses.js içida (umumiy, App.jsx bilan
-   * baham kŏriladi).
+   * Guest holatida CartPage/AddressFlow orqali LOCAL qo'shilgan
+   * manzillar 'addr' + Date.now() ko'rinishidagi vaqtinchalik ID
+   * bilan belgilanadi (store/user.js, addAddress()) — bu tekshiruv
+   * endi lib/syncGuestAddresses.js ichida (umumiy, App.jsx bilan
+   * baham ko'riladi).
    */
 
   /*
-   * ASOSIY TUZATIŞ: profil maydonlari YOZILGANDAN keyin,
-   * loadAddresses() DARHOL çaqirilmaydi — avval guest tempId
-   * manzillari (agar bŏlsa) SERVERGA ketma-ket saqlanadi
+   * ASOSIY TUZATISH: profil maydonlari YOZILGANDAN keyin,
+   * loadAddresses() DARHOL chaqirilmaydi — avval guest tempId
+   * manzillari (agar bo'lsa) SERVERGA ketma-ket saqlanadi
    * (syncGuestAddresses(), lib/syncGuestAddresses.js — App.jsx
-   * bilan UMUMIY), VA şundan KEYIÑINA loadAddresses() chaqiriladi.
+   * bilan UMUMIY), VA shundan KEYINGINA loadAddresses() chaqiriladi.
    *
-   * ILGARI: loadAddresses() darhol çaqirilardi -> serverda hali
-   * mavjud bŏlmagan (guest holatida 401 bilan saqlanmagan) yañi
-   * manzil, serverniñ (bŏsh yoki eski) rŏyxati bilan DARHOL
-   * ezib taşlanardi -> selectedAddress undefined bŏlib qolardi
+   * ILGARI: loadAddresses() darhol chaqirilardi -> serverda hali
+   * mavjud bo'lmagan (guest holatida 401 bilan saqlanmagan) yangi
+   * manzil, serverning (bo'sh yoki eski) ro'yxati bilan DARHOL
+   * ezib tashlanardi -> selectedAddress undefined bo'lib qolardi
    * -> confirmAndSubmit() da crash.
    *
-   * Xato bŏlsa: tŏxtaydi, aniq xabar kŏrsatadi, onSuccess()
-   * ÇAQIRILMAYDI (demak order davom etmaydi), local manzil
-   * ŏzgarişsiz qoladi (yŏqotilmaydi). Muvaffaqiyatli yuborilgan
+   * Xato bo'lsa: to'xtaydi, aniq xabar ko'rsatadi, onSuccess()
+   * CHAQIRILMAYDI (demak order davom etmaydi), local manzil
+   * o'zgarishsiz qoladi (yo'qotilmaydi). Muvaffaqiyatli yuborilgan
    * har bir manzil DARHOL local state'ga (real ID bilan) yoziladi
-   * (syncGuestAddresses() içida) — şuniñ uçun "Qayta uriniş"
-   * bosilsa, ALLAQAÇON saqlañan manzil QAYTA POST qilinmaydi
-   * (duplicate yŏq).
+   * (syncGuestAddresses() ichida) — shuning uchun "Qayta urinish"
+   * bosilsa, ALLAQACHON saqlangan manzil QAYTA POST qilinmaydi
+   * (duplicate yo'q).
    */
   async function finishWithAddressSync(profile) {
     setSyncingAddresses(true);
@@ -98,9 +98,9 @@ export function AuthGateModal({ open, onSuccess, onClose, reason = 'order' }) {
 
     const result = await syncGuestAddresses();
     if (!result.ok) {
-      // Xato — TŎXTAYMIZ. loadAddresses() ÇAQIRILMAYDI, onSuccess()
-      // ÇAQIRILMAYDI (order/booking davom etmaydi). Local manzil(lar)
-      // (hali tempId bilan) ŏzgarişsiz — heç narsa yŏqolmadi.
+      // Xato — TO'XTAYMIZ. loadAddresses() CHAQIRILMAYDI, onSuccess()
+      // CHAQIRILMAYDI (order/booking davom etmaydi). Local manzil(lar)
+      // (hali tempId bilan) o'zgarishsiz — hech narsa yo'qolmadi.
       setSyncingAddresses(false);
       setAddressSyncError(result.error || t('addressSyncFailed'));
       pendingProfileRef.current = profile;
@@ -122,7 +122,7 @@ export function AuthGateModal({ open, onSuccess, onClose, reason = 'order' }) {
 
   // Profilni store'ga yozadi — App.jsx'dagi applyProfile() bilan
   // BIR XIL maydonlar (ikkalasi ham authenticateWithTelegram() /
-  // Login Widget'dan bir xil şakldagi profil obyekti oladi).
+  // Login Widget'dan bir xil shakldagi profil obyekti oladi).
   const applyProfile = (profile) => {
     updateUser({
       telegramId: profile.telegramId,
@@ -142,15 +142,15 @@ export function AuthGateModal({ open, onSuccess, onClose, reason = 'order' }) {
   };
 
   /*
-   * Telegram içida: fon jarayoni (App.jsx) tugaşini kuzatamiz —
-   * yañi authenticateWithTelegram() çaqiruvi YŎQ, faqat holatni
-   * kutamiz. authStatus 'done' bŏlib qolsa — modal darhol yopiladi.
+   * Telegram ichida: fon jarayoni (App.jsx) tugashini kuzatamiz —
+   * yangi authenticateWithTelegram() chaqiruvi YO'Q, faqat holatni
+   * kutamiz. authStatus 'done' bo'lib qolsa — modal darhol yopiladi.
    *
-   * MUHIM: bu yŏl App.jsx'niñ ŎZI profil maydonlarini ALLAQAÇON
-   * yozgan (applyProfile, App.jsx'da) — şuniñ uçun bu yerda
-   * qayta updateUser() çaqirilmaydi, FAQAT manzil-sinxronlash
-   * (finishWithAddressSync) işga tuşiriladi — aks holda Telegram
-   * içida ham xuddi şu manzil-yŏqolish xatosi (endi şu joyda)
+   * MUHIM: bu yo'l App.jsx'ning O'ZI profil maydonlarini ALLAQACHON
+   * yozgan (applyProfile, App.jsx'da) — shuning uchun bu yerda
+   * qayta updateUser() chaqirilmaydi, FAQAT manzil-sinxronlash
+   * (finishWithAddressSync) ishga tushiriladi — aks holda Telegram
+   * ichida ham xuddi shu manzil-yo'qolish xatosi (endi shu joyda)
    * takrorlanardi.
    */
   useEffect(() => {

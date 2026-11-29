@@ -1,8 +1,8 @@
-/* ============ Yordam: kŏp beriladigan savollar ============ */
+/* ============ Yordam: ko'p beriladigan savollar ============ */
 .help {
   background: var(--canvas);
   padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
-  /* Bŏlim rañi: Lokma Go — tŏq sariq (standart), Market — yashil. Almaşganda yumşoq ŏtadi */
+  /* Bo'lim rangi: Lokma Go — to'q sariq (standart), Market — yashil. Almashganda yumshoq o'tadi */
   --h-brand: #FF5C00; --h-tint: #FFF1E8; --h-deep: #E8590C;
   transition: background-color 400ms var(--ease);
 }
@@ -30,7 +30,7 @@
 .help__hello { font-size: 16px; font-weight: 700; color: var(--ink); line-height: 1.25; }
 .help__sub { margin-top: 3px; font-size: 13px; color: var(--muted); line-height: 1.35; }
 
-/* Bŏlim almaştirgiç — sirpanuvçi "tabletka" */
+/* Bo'lim almashtirgich — sirpanuvchi "tabletka" */
 .help__seg {
   position: relative; display: grid; grid-template-columns: 1fr 1fr;
   margin: 0 16px 14px; padding: 4px; border-radius: 16px;

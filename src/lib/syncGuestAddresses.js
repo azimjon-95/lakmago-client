@@ -2,10 +2,10 @@ import { useUser } from '@/store/user';
 import { api } from '@/api';
 
 /*
- * Guest holatida CartPage/AddressFlow orqali LOCAL qŏşilgan
- * manzillar 'addr' + Date.now() kŏrinişidagi vaqtinçalik ID
+ * Guest holatida CartPage/AddressFlow orqali LOCAL qo'shilgan
+ * manzillar 'addr' + Date.now() ko'rinishidagi vaqtinchalik ID
  * bilan belgilanadi (store/user.js, addAddress()). Haqiqiy server
- * ID (MongoDB ObjectId) bunday kŏrinişda BŎLMAYDI — şu farq
+ * ID (MongoDB ObjectId) bunday ko'rinishda BO'LMAYDI — shu farq
  * orqali "hali serverga saqlanmagan" manzillarni aniqlaymiz.
  */
 function isTempId(id) {
@@ -14,19 +14,19 @@ function isTempId(id) {
 
 /**
  * Auth muvaffaqiyatli tugagandan KEYIN, loadAddresses() dan OLDIN
- * çaqirilişi kerak bŏlgan yordamçi: hali serverga saqlanmagan
+ * chaqirilishi kerak bo'lgan yordamchi: hali serverga saqlanmagan
  * (tempId) guest manzillarini ketma-ket serverga yuboradi.
  *
- * MUHIM (ikki çaqiruvçi ŏrtasida umumiy): bu funksiya
- * AuthGateModal.jsx (checkout paytida oçiladigan auth modal) va
- * App.jsx (ilova oçilişidagi fon-auth) ikkalasida ham
- * işlatiladi — mantiq FAQAT ŞU YERDA, ikki joyda nusxalanmaydi.
+ * MUHIM (ikki chaqiruvchi o'rtasida umumiy): bu funksiya
+ * AuthGateModal.jsx (checkout paytida ochiladigan auth modal) va
+ * App.jsx (ilova ochilishidagi fon-auth) ikkalasida ham
+ * ishlatiladi — mantiq FAQAT SHU YERDA, ikki joyda nusxalanmaydi.
  *
- * Xato bŏlsa: TŎXTAYDI (qolgan tempId manzillarga tegilmaydi),
- * xato qaytariladi (chaqiruvchi buni kŏrsatişi yoki jim
- * qoldirişi mumkin). Muvaffaqiyatli yuborilgan har bir manzil
+ * Xato bo'lsa: TO'XTAYDI (qolgan tempId manzillarga tegilmaydi),
+ * xato qaytariladi (chaqiruvchi buni ko'rsatishi yoki jim
+ * qoldirishi mumkin). Muvaffaqiyatli yuborilgan har bir manzil
  * DARHOL (loop davomida) real ID bilan local state'ga yoziladi —
- * şuniñ uçun qayta çaqirilsa (retry), allaqaçon saqlañan
+ * shuning uchun qayta chaqirilsa (retry), allaqachon saqlangan
  * manzil QAYTA POST qilinmaydi (duplicate himoyasi).
  *
  * @returns {Promise<{ ok: boolean, error?: string }>}

@@ -1,42 +1,42 @@
 /*
  * ═══════════════════════════════════════════════════════════
- * TAOM NARXI — HAJM/RAZMER VA QŎŞIMÇALAR
+ * TAOM NARXI — HAJM/RAZMER VA QO'SHIMCHALAR
  * ═══════════════════════════════════════════════════════════
  *
- * DIQQAT: bu mantiq serverda ham AYNAN ŞUNDAY yozilgan
+ * DIQQAT: bu mantiq serverda ham AYNAN SHUNDAY yozilgan
  * (lakmago-server/src/services/dishVariants.js). Ikkalasi bir
- * xil natija berişi ŞART — aks holda mijoz ekranda bir summani
- * kŏrib, boşqasini tŏlaydi. Ŏzgartirsañiz — ikkalasini birga.
+ * xil natija berishi SHART — aks holda mijoz ekranda bir summani
+ * ko'rib, boshqasini to'laydi. O'zgartirsangiz — ikkalasini birga.
  *
  * ─── IKKI TUR TANLOV GURUHI ───
  *
- *   addon   — QŎŞIMÇA: narxi taom narxiga QŎŞILADI
- *             (masalan "Pişloq +5 000"). Bir neçtasini tanlaş
- *             mumkin. Avvalgi xatti-harakat — ŏzgarmagan.
+ *   addon   — QO'SHIMCHA: narxi taom narxiga QO'SHILADI
+ *             (masalan "Pishloq +5 000"). Bir nechtasini tanlash
+ *             mumkin. Avvalgi xatti-harakat — o'zgarmagan.
  *
- *   variant — HAJM/RAZMER: narxi taom narxini ALMAŞTIRADI
+ *   variant — HAJM/RAZMER: narxi taom narxini ALMASHTIRADI
  *             (masalan "33 sm — 61 500", "40 sm — 76 875").
- *             Faqat BITTASI tanlanadi va tanlaş SHART.
+ *             Faqat BITTASI tanlanadi va tanlash SHART.
  *
- * ─── XATO (nima uçun kerak bŏldi) ───
+ * ─── XATO (nima uchun kerak bo'ldi) ───
  *
- * Ma'lumotlar bazaga tŏğridan-tŏğri import qiliñanda hajm
- * guruhlari oddiy qŏşimça sifatida tushdi. Natijada:
+ * Ma'lumotlar bazaga to'g'ridan-to'g'ri import qilinganda hajm
+ * guruhlari oddiy qo'shimcha sifatida tushdi. Natijada:
  *   • ikkala hajm bir vaqtda tanlanardi;
- *   • narx QŎŞILARDI: 61 500 + 61 500 + 76 875 = 199 875 —
- *     mijozdan uç barobar kŏp pul olinardi.
+ *   • narx QO'SHILARDI: 61 500 + 61 500 + 76 875 = 199 875 —
+ *     mijozdan uch barobar ko'p pul olinardi.
  *
  * ─── ESKI MA'LUMOT (kind yozilmagan) ───
  *
- * Admin guruhni aniq belgilamagan bŏlsa, ehtiyotkor aniqlaş
- * işlaydi — UÇALA şart birga bajarilişi kerak:
- *   1) sarlavhada hajm sŏzi bor ("Porsiya hajmi", "Razmer",
+ * Admin guruhni aniq belgilamagan bo'lsa, ehtiyotkor aniqlash
+ * ishlaydi — UCHALA shart birga bajarilishi kerak:
+ *   1) sarlavhada hajm so'zi bor ("Porsiya hajmi", "Razmer",
  *      "Gramm", "Размер" ...);
  *   2) kamida 2 ta variant;
- *   3) HAR BIR variant narxi taom narxiniñ kamida yarmi —
- *      ya'ni bu tŏliq narx, qŏşimça emas ("Pişloq +5 000"
- *      bu şartdan ŏtmaydi).
- * Admin `kind` ni aniq belgilasa — aniqlaş ishlatilmaydi.
+ *   3) HAR BIR variant narxi taom narxining kamida yarmi —
+ *      ya'ni bu to'liq narx, qo'shimcha emas ("Pishloq +5 000"
+ *      bu shartdan o'tmaydi).
+ * Admin `kind` ni aniq belgilasa — aniqlash ishlatilmaydi.
  */
 
 const SIZE_WORDS = /(hajm|razmer|o['‘ʻ’`]?lcham|porsiya|portsiya|gramm?|\bgr\b|size|litr|объ[её]м|размер|порци|вес|литр)/i;
@@ -56,7 +56,7 @@ export function isVariantGroup(group, basePrice) {
   return options.every((o) => Number(o.price) >= base * 0.5);
 }
 
-/** Option qaysi guruhga tegişli — avval id, keyin nom bŏyicha. */
+/** Option qaysi guruhga tegishli — avval id, keyin nom bo'yicha. */
 function groupOf(groups, option) {
   const oid = String(option?.id ?? option?._id ?? '');
   return groups.find((g) => (g.options || []).some((o) => (
@@ -67,8 +67,8 @@ function groupOf(groups, option) {
 /**
  * Bitta taom narxi (tanlovlar bilan).
  *
- * variant tanlañan bŏlsa — uniñ narxi taom narxini ALMAŞTIRADI,
- * qŏşimçalar esa ustiga QŎSHILADI.
+ * variant tanlangan bo'lsa — uning narxi taom narxini ALMASHTIRADI,
+ * qo'shimchalar esa ustiga QO'SHILADI.
  */
 export function dishUnitPrice(dish, selectedOptions = []) {
   const groups = dish?.optionGroups || [];
@@ -90,7 +90,7 @@ export function dishUnitPrice(dish, selectedOptions = []) {
   return base + addons;
 }
 
-/** Variant guruhiniñ eñ arzon varianti — oldindan tanlaş uchun. */
+/** Variant guruhining eng arzon varianti — oldindan tanlash uchun. */
 export function cheapestOption(group) {
   return [...(group?.options || [])]
     .sort((a, b) => (Number(a.price) || 0) - (Number(b.price) || 0))[0] || null;

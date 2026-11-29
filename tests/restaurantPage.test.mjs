@@ -1,4 +1,4 @@
-/* Restoran/dŏkon sahifasi — yagona dizayn: sof yordamçilar + simlar (statik). npm run test:restaurant */
+/* Restoran/do'kon sahifasi — yagona dizayn: sof yordamchilar + simlar (statik). npm run test:restaurant */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
@@ -7,17 +7,17 @@ import { monogram, brandHex, brandVars, sectionIcon, startsWithEmoji } from '../
 const src = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const noComments = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '');
 
-test('monogramma: har restoran ŏz nominiñ boş harflari', () => {
+test('monogramma: har restoran o\'z nomining bosh harflari', () => {
   assert.equal(monogram('Ziynat Restaurant'), 'ZR');
   assert.equal(monogram('Tutti'), 'TU');
   assert.equal(monogram('Samarqand Milliy Taomlar Markazi'), 'SM');
-  assert.equal(monogram("Ŏzbegim"), 'ŎZ');
+  assert.equal(monogram("O'zbegim"), 'O\'');
   assert.equal(monogram('  '), '🍽');
   assert.equal(monogram(undefined), '🍽');
   assert.equal(monogram('x'), 'X');
 });
 
-test('brend rañi: faqat #RRGGBB; ŏzgaruvçilar JS da hisoblanadi (color-mix kerak emas)', () => {
+test('brend rangi: faqat #RRGGBB; o\'zgaruvchilar JS da hisoblanadi (color-mix kerak emas)', () => {
   assert.equal(brandHex('#B8341E'), '#B8341E');
   assert.equal(brandHex(' #17803f '), '#17803f');
   for (const bad of ['red', '#fff', '#GGGGGG', '', undefined, null, 'javascript:alert(1)', '#B8341E;x']) assert.equal(brandHex(bad), '', String(bad));
@@ -30,10 +30,10 @@ test('brend rañi: faqat #RRGGBB; ŏzgaruvçilar JS da hisoblanadi (color-mix ke
   assert.equal(v['--rp-accent-soft'], 'rgb(246, 229, 226)'); // 13% + oq
 });
 
-test('bŏlim ikonkasi nomdan: şaşlik, şŏrva, salat, milliy, içimlik, non, şirinlik, burger; boşqa — umumiy', () => {
+test('bo\'lim ikonkasi nomdan: shashlik, sho\'rva, salat, milliy, ichimlik, non, shirinlik, burger; boshqa — umumiy', () => {
   assert.equal(sectionIcon('Shashlik'), 'skewer');
-  assert.equal(sectionIcon("Şŏrva"), 'soup');
-  assert.equal(sectionIcon('Şŏrvalar'), 'soup');   // typografik apostrof ham
+  assert.equal(sectionIcon("Sho'rva"), 'soup');
+  assert.equal(sectionIcon('Sho‘rvalar'), 'soup');   // typografik apostrof ham
   assert.equal(sectionIcon('Salatlar'), 'leaf');
   assert.equal(sectionIcon('Milliy taom'), 'bowl');
   assert.equal(sectionIcon('Ichimlik'), 'cup');
@@ -46,32 +46,32 @@ test('bŏlim ikonkasi nomdan: şaşlik, şŏrva, salat, milliy, içimlik, non, �
   assert.equal(sectionIcon(undefined), 'utensils');
 });
 
-test('emoji bilan boşlañan nom (dŏkon bŏlimi) — ikonka qŏyilmaydi', () => {
+test('emoji bilan boshlangan nom (do\'kon bo\'limi) — ikonka qo\'yilmaydi', () => {
   assert.equal(startsWithEmoji('🥛 Sut mahsulotlari'), true);
   assert.equal(startsWithEmoji('🍎 Mevalar'), true);
   assert.equal(startsWithEmoji('Shashlik'), false);
   assert.equal(startsWithEmoji(''), false);
 });
 
-test('sahifa: yagona dizayn komponentlari ulañan; gridLayout (restoranlar orasida nomuvofiqlik) yŏq', () => {
+test('sahifa: yagona dizayn komponentlari ulangan; gridLayout (restoranlar orasida nomuvofiqlik) yo\'q', () => {
   const p = src('src/pages/Restaurant/RestaurantPage.jsx');
   for (const c of ['<RestaurantHero', '<RestaurantIdentity', '<RestaurantStats', '<ReserveBanner', '<SectionChips']) assert.ok(p.includes(c), c);
   assert.ok(!p.includes('gridLayout'));
   assert.ok(p.includes('const [expanded, setExpanded] = useState({})') && p.includes('defaultExpanded') && p.includes('toggleSection'));
   assert.ok(p.includes('const canReserve = restaurant.reservationEnabled !== false && !isStore'));
   assert.ok(p.includes('style={brandVars(restaurant.brandColor)}') && p.includes('restaurant-page'));
-  // statistika HAR DOIM 4 ta (ma'lumot yŏq bŏlsa xiralaşadi)
+  // statistika HAR DOIM 4 ta (ma'lumot yo'q bo'lsa xiralashadi)
   assert.equal((p.match(/key: '(time|rating|route|info)'/g) || []).length, 4);
   assert.ok(p.includes('showFav') && p.includes('showCurrency') && p.includes('photoAspect="1 / 0.85"') && p.includes("addLabel={t('addToCart')}"));
 });
 
-test('nom har restoranniñ ŎZIDAN olinadi — komponentlarda qattiq yozilgan restoran nomi yŏq', () => {
+test('nom har restoranning O\'ZIDAN olinadi — komponentlarda qattiq yozilgan restoran nomi yo\'q', () => {
   const header = src('src/components/RestaurantPage/RestaurantHeader.jsx');
   assert.ok(header.includes('{restaurant.name}'));
   for (const f of ['RestaurantHeader.jsx', 'SectionChips.jsx']) assert.ok(!/ziynat/i.test(noComments(src(`src/components/RestaurantPage/${f}`))), f);
 });
 
-test('stol bron banneri: foydalanuvçi rasmi (webp + png zaxira) mavjud', () => {
+test('stol bron banneri: foydalanuvchi rasmi (webp + png zaxira) mavjud', () => {
   assert.ok(existsSync(new URL('../public/restaurant/reserve-table.webp', import.meta.url)));
   assert.ok(existsSync(new URL('../public/restaurant/reserve-table.png', import.meta.url)));
   const h = src('src/components/RestaurantPage/RestaurantHeader.jsx');
@@ -84,7 +84,7 @@ test('ТЗ qiymatlari: fluid clamp() tokenlari, 4 teng ustun, bron 76–90, chip
   has('--rp-accent: #17803F');                                   // standart yashil (ZIYNAT eталon); brendniki — brandVars
   has('--rp-pad: clamp(14px, 4vw, 24px)'); has('--rp-hero-h: clamp(176px, 48vw, 220px)'); has('text-size-adjust: 100%');
   has('width: clamp(66px, 19.5vw, 80px); aspect-ratio: 1 / 1');   // logotip
-  has('font-size: clamp(19px, 5.6vw, 23px)');                    // nom (iPhone 13 Prŏda ~22 px)
+  has('font-size: clamp(19px, 5.6vw, 23px)');                    // nom (iPhone 13 Pro'da ~22 px)
   has('font-size: clamp(12.5px, 3.4vw, 14px)');                  // tur
   has('grid-template-columns: repeat(4, minmax(0, 1fr))');       // statistika: 4 teng ustun
   has('width: clamp(46px, 12.8vw, 56px)');                       // ikonka doirasi
@@ -92,12 +92,12 @@ test('ТЗ qiymatlari: fluid clamp() tokenlari, 4 teng ustun, bron 76–90, chip
   has('aspect-ratio: 640 / 413');                                // stol rasmi deformatsiyalanmaydi
   has('min-height: clamp(40px, 10.6vw, 46px)');                    // chip (bosish maydoni ::before bilan ≥44)
   has('scrollbar-width: none');                                  // chip scrollbar yashirin
-  has('overflow-x: clip');                                       // gorizontal overflow yŏq
+  has('overflow-x: clip');                                       // gorizontal overflow yo'q
   for (const bp of ['(max-width: 359px)', '(min-width: 431px)', '(min-width: 601px)', '(min-width: 769px)']) has(bp);
   has('prefers-reduced-motion');
   assert.ok(/\.rp-chip\.is-active \{[^}]*var\(--rp-accent-dark\)/.test(css));
   assert.ok(/\.rp-sheet \{[^}]*margin-top: calc\(-1 \* clamp\(22px, 7vw, 30px\)\)/.test(css));
-  assert.ok(/\.rp-hbtn \{[^}]*width: 40px; height: 40px/.test(css) && css.includes('inset: -3px'));    // kŏrinadigan 40, bosiş maydoni 46
+  assert.ok(/\.rp-hbtn \{[^}]*width: 40px; height: 40px/.test(css) && css.includes('inset: -3px'));    // ko'rinadigan 40, bosish maydoni 46
   const page = noComments(src('src/pages/Restaurant/Restaurant.css'));
   const pg = (s) => assert.ok(page.includes(s), s);
   pg('grid-auto-columns: calc((100% - var(--rp-gaps) * var(--rp-gap)) / var(--rp-cols))');
@@ -109,14 +109,14 @@ test('ТЗ qiymatlari: fluid clamp() tokenlari, 4 teng ustun, bron 76–90, chip
   assert.ok(/\.rp-sec__all \{[^}]*min-height: 44px/.test(page));
 });
 
-test('umumiy DishScrollCard: yañi proplar ixtiyoriy (standart xatti-harakat ŏzgarmaydi)', () => {
+test('umumiy DishScrollCard: yangi proplar ixtiyoriy (standart xatti-harakat o\'zgarmaydi)', () => {
   const c = src('src/components/DishScrollCard.jsx');
   assert.ok(c.includes('photoHeight = 112') && c.includes('photoAspect = null') && c.includes('showFav = false') && c.includes('showCurrency = false'));
   const ph = src('src/components/DishPhoto.jsx');
   assert.ok(ph.includes('aspect = null') && ph.includes('aspectRatio: aspect') && ph.includes('objectPosition'));
 });
 
-test('tarjimalar: yañi kalitlar uz/uzc/ru uçun', () => {
+test('tarjimalar: yangi kalitlar uz/uzc/ru uchun', () => {
   const tr = src('src/i18n/translations.js');
   for (const k of ['restOpenNow', 'restClosedNow', 'restOffToday', 'restDelivery', 'restRating', 'restCollapse', 'restVerified', 'restMore', 'restFavAdd', 'restFavRemove', 'restNoRating', 'restNoRoute']) {
     assert.equal((tr.match(new RegExp(`${k}:`, 'g')) || []).length, 3, k);

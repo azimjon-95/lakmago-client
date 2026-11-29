@@ -5,16 +5,16 @@ import fs from 'fs';
 import crypto from 'crypto';
 import fontScale from './build/postcssFontScale.mjs';
 
-// Client 5173-portda ishlaydi. /api va /bot sŏrovlari backend (4000)ga uzatiladi.
-// Backend ŏçiq bŏlsa, api/index.js mock ma'lumotga tushadi.
-// Har build'ga noyob belgi — qurilmadagi katalog keşi (lib/queryPersist.js) yañi deploy'da eskisini işlatmasin
+// Client 5173-portda ishlaydi. /api va /bot so'rovlari backend (4000)ga uzatiladi.
+// Backend o'chiq bo'lsa, api/index.js mock ma'lumotga tushadi.
+// Har build'ga noyob belgi — qurilmadagi katalog keshi (lib/queryPersist.js) yangi deploy'da eskisini ishlatmasin
 const APP_BUILD = process.env.VERCEL_GIT_COMMIT_SHA || `local-${Date.now()}`;
 
 /*
- * NATIVE MOSLIK IZI — ilova içidagi native qism (Capacitor + plaginlar) qaysi tŏplam.
- * Jim yañilaniş (lib/liveUpdate.js) yañi veb-versiyani faqat izi BIR XIL native ilovaga
- * qŏllaydi: yañi plagin qŏşilgan veb-kod eski native ilovada işlamaydi → u holda
- * dŏkon orqali yañilaş taklif qilinadi. major.minor — patch farqi izni ŏzgartirmaydi.
+ * NATIVE MOSLIK IZI — ilova ichidagi native qism (Capacitor + plaginlar) qaysi to'plam.
+ * Jim yangilanish (lib/liveUpdate.js) yangi veb-versiyani faqat izi BIR XIL native ilovaga
+ * qo'llaydi: yangi plagin qo'shilgan veb-kod eski native ilovada ishlamaydi → u holda
+ * do'kon orqali yangilash taklif qilinadi. major.minor — patch farqi izni o'zgartirmaydi.
  */
 export function nativeFingerprint(root = process.cwd()) {
   const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
@@ -31,8 +31,8 @@ export function nativeFingerprint(root = process.cwd()) {
 const NATIVE_FP = nativeFingerprint();
 
 /*
- * API boşqa domenda bŏlsa (masalan https://api....), uña ham ulaniş HTML bilan birga
- * oldindan oçiladi — birinçi sŏrov JS yuklanişini kutib, keyin ulaniş ochmaydi.
+ * API boshqa domenda bo'lsa (masalan https://api....), unga ham ulanish HTML bilan birga
+ * oldindan ochiladi — birinchi so'rov JS yuklanishini kutib, keyin ulanish ochmaydi.
  */
 function apiPreconnect(mode) {
   return {

@@ -2,26 +2,26 @@ import './cards/RestaurantBannerFallback.css';
 
 /*
  * ═══════════════════════════════════════════════════════════
- * RESTORAN BANNERI — RASM YŎQ / HALI YUKLANMAGAN HOLAT
+ * RESTORAN BANNERI — RASM YO'Q / HALI YUKLANMAGAN HOLAT
  * ═══════════════════════════════════════════════════════════
  *
- * Işlatiladigan ikki joy:
- *   • RestaurantCard.jsx  — boş sahifadagi restoran kartasi
+ * Ishlatiladigan ikki joy:
+ *   • RestaurantCard.jsx  — bosh sahifadagi restoran kartasi
  *   • DishPhoto.jsx (RestaurantBanner) — restoran sahifasi hero
  *
- * BITTA KOMPONENT, IKKI JOY. Ilgari har biri ŏziça (bittasi
- * şunçaki nom, ikkinçisi şunçaki xira ikonka) kŏrsatardi.
- * Endi ikkalasi ham bir xil, brendga mos kŏrinişni kŏrsatadi —
- * qoğoz fon, diagonal takrorlanuvçi nom, uçib yuruvçi
+ * BITTA KOMPONENT, IKKI JOY. Ilgari har biri o'zicha (bittasi
+ * shunchaki nom, ikkinchisi shunchaki xira ikonka) ko'rsatardi.
+ * Endi ikkalasi ham bir xil, brendga mos ko'rinishni ko'rsatadi —
+ * qog'oz fon, diagonal takrorlanuvchi nom, uchib yuruvchi
  * yulduzchalar.
  *
- * TŎLIQ IZOLYATSIYA: bu yerdagi barça CSS klasslari `rbfb`
- * prefiksi bilan boşlanadi (RestaurantBannerFallback) va faqat
- * şu komponentda ishlatiladi. Boşqa fayllarga tegilmagan.
+ * TO'LIQ IZOLYATSIYA: bu yerdagi barcha CSS klasslari `rbfb`
+ * prefiksi bilan boshlanadi (RestaurantBannerFallback) va faqat
+ * shu komponentda ishlatiladi. Boshqa fayllarga tegilmagan.
  */
 
-// Har biriniñ joyi, ŏlçami va vaqti qŏlda tanlañan —
-// tasodifiy emas, "tarqoq, lekin tartibli" kŏriniş uchun.
+// Har birining joyi, o'lchami va vaqti qo'lda tanlangan —
+// tasodifiy emas, "tarqoq, lekin tartibli" ko'rinish uchun.
 const SPARKLES = [
   { top: '12%', left: '14%', size: 7, delay: '0s', duration: '3.2s' },
   { top: '68%', left: '9%', size: 5, delay: '0.7s', duration: '2.6s' },
@@ -32,10 +32,10 @@ const SPARKLES = [
 ];
 
 /*
- * Bitta qatorlik matnni banner eniga yetarliça tŏldiriş uçun
- * neça marta takrorlaş kerakligini hisoblaydi. Nom uzun bŏlsa
- * kamroq, qisqa bŏlsa kŏproq marta takrorlanadi — natijada har
- * doim qator tŏla kŏrinadi, na bŏş joy qoladi, na ortiqça
+ * Bitta qatorlik matnni banner eniga yetarlicha to'ldirish uchun
+ * necha marta takrorlash kerakligini hisoblaydi. Nom uzun bo'lsa
+ * kamroq, qisqa bo'lsa ko'proq marta takrorlanadi — natijada har
+ * doim qator to'la ko'rinadi, na bo'sh joy qoladi, na ortiqcha
  * uzun matn hisoblanadi.
  */
 function buildWatermarkLine(name) {
@@ -51,8 +51,8 @@ export function RestaurantBannerFallback({ name }) {
     <div className="rbfb" aria-hidden="true">
       <div className="rbfb__watermark">
         {[0, 1, 2, 3, 4].map((row) => (
-          // Toq qatorlar biroz çapga siljitilgan — tekis "tŏr"
-          // emas, qŏlda yozilgandek tabiiy kŏriniş uçun
+          // Toq qatorlar biroz chapga siljitilgan — tekis "to'r"
+          // emas, qo'lda yozilgandek tabiiy ko'rinish uchun
           <div key={row} className="rbfb__row" style={row % 2 ? { marginLeft: '-6%' } : undefined}>
             {line}
           </div>

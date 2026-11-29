@@ -1,4 +1,4 @@
-/* Lokma Market boş banneri (MarketHero.jsx) — dizayn maketiga 1:1 */
+/* Lokma Market bosh banneri (MarketHero.jsx) — dizayn maketiga 1:1 */
 .mhero {
   position: relative; overflow: hidden; isolation: isolate;
   margin: 0 12px; height: clamp(98px, 27vw, 110px); border-radius: 15px;
@@ -35,7 +35,7 @@
 .mhero__ic--deal { width: 17px; height: 17px; border-radius: 5px; background: #fde047; color: #0b6b2f; }
 .mhero__ic--shield svg { color: #0b6b2f; fill: #fde047; stroke: #0b6b2f; }
 
-/* Kuryer: ŎÑDAN çapga qarab yumşoq yurib kiradi (oldi çapga qaragan), keyin yeñil "yuriş" tebranişi */
+/* Kuryer: O'NGDAN chapga qarab yumshoq yurib kiradi (oldi chapga qaragan), keyin yengil "yurish" tebranishi */
 .mhero__courier {
   position: absolute; z-index: 1; right: -2px; bottom: -2px;
   height: 100%; width: auto; max-width: 30%; object-fit: contain; object-position: right bottom;
@@ -51,7 +51,7 @@
 }
 @keyframes mhero-ride { 0%, 100% { transform: translate(0, 0); opacity: 1; } 50% { transform: translate(0, -2px); opacity: 1; } }
 
-/* Kirişda tezlik çiziqlari — kuryer tŏxtagaç sŏnadi */
+/* Kirishda tezlik chiziqlari — kuryer to'xtagach so'nadi */
 .mhero__streaks { position: absolute; z-index: 0; right: 0; bottom: 22%; width: 36%; height: 40%; pointer-events: none; }
 .mhero__streaks i {
   position: absolute; left: 0; height: 2px; border-radius: 2px; background: linear-gradient(270deg, transparent, rgba(255, 255, 255, 0.75));
@@ -62,7 +62,7 @@
 .mhero__streaks i:nth-child(3) { top: 80%; width: 55%; animation-delay: 0.41s; }
 @keyframes mhero-streak { 0% { opacity: 0; transform: translateX(60%); } 35% { opacity: 1; } 100% { opacity: 0; transform: translateX(-40%); } }
 
-/* Yozuvlar ketma-ket yumşoq paydo bŏladi */
+/* Yozuvlar ketma-ket yumshoq paydo bo'ladi */
 .mhero__in { opacity: 0; transform: translateY(8px); animation: mhero-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) forwards; }
 @keyframes mhero-in { to { opacity: 1; transform: none; } }
 

@@ -23,14 +23,14 @@ export function I18nProvider({ children }) {
   }, []);
 
     /*
-   * Tarjima funksiyasi — kalit topilmasa, uz'ga, u ham yŏq bŏlsa kalitniñ ŏziga qaytadi.
+   * Tarjima funksiyasi — kalit topilmasa, uz'ga, u ham yo'q bo'lsa kalitning o'ziga qaytadi.
    *
-   * Ixtiyoriy `params`: matndagi {nom} ŏrniga qiymat qŏyiladi —
-   *   t('deliveryUpToKm', { km: 1 })  →  "1 km gaça"
-   * TŎLIQ jumla tarjima qilinadi (sŏz tartibi tillarda har xil:
-   * "1 km gaça" / "До 1 км"), şuniñ uçun bŏlaklarni yopiştirib
-   * bŏlmaydi. `params` berilmasa — avvalgidek, heç narsa almaştirilmaydi
-   * (matndagi {…} belgilari buzilmaydi). Topilmagan {nom} ŏz holiça qoladi.
+   * Ixtiyoriy `params`: matndagi {nom} o'rniga qiymat qo'yiladi —
+   *   t('deliveryUpToKm', { km: 1 })  →  "1 km gacha"
+   * TO'LIQ jumla tarjima qilinadi (so'z tartibi tillarda har xil:
+   * "1 km gacha" / "До 1 км"), shuning uchun bo'laklarni yopishtirib
+   * bo'lmaydi. `params` berilmasa — avvalgidek, hech narsa almashtirilmaydi
+   * (matndagi {…} belgilari buzilmaydi). Topilmagan {nom} o'z holicha qoladi.
    */
   const t = useCallback((key, params) => {
     const text = translations[lang]?.[key] ?? translations[DEFAULT_LANG]?.[key] ?? key;
@@ -48,11 +48,11 @@ export function I18nProvider({ children }) {
 // Asosiy hook — komponentlarda ishlatiladi
 export function useI18n() {
   const ctx = useContext(I18nContext);
-  if (!ctx) throw new Error('useI18n I18nProvider içida işlatilişi kerak');
+  if (!ctx) throw new Error('useI18n I18nProvider ichida ishlatilishi kerak');
   return ctx;
 }
 
-// Qisqa yordamçi — faqat t() kerak bŏlsa
+// Qisqa yordamchi — faqat t() kerak bo'lsa
 export function useT() {
   return useI18n().t;
 }

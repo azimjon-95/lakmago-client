@@ -1,13 +1,13 @@
 import { Icon } from '@/components/Icon';
 
 /*
- * SAVAT — buyurtma bŏlimlari uçun TAQDIMOT komponentlari (faqat kŏriniş).
- * Holat, şartlar va bosiş mantiqi CartPage'da qoladi — bu yerda heç qanday biznes mantiq yŏq.
+ * SAVAT — buyurtma bo'limlari uchun TAQDIMOT komponentlari (faqat ko'rinish).
+ * Holat, shartlar va bosish mantiqi CartPage'da qoladi — bu yerda hech qanday biznes mantiq yo'q.
  */
 
 /**
- * Sarlavha belgilari — dizaynda TŎLDIRILGAN tŏq sariq (chiziqli Lucide emas).
- * Oq tafsilotlar ("teşik", qŏl) belgi içida chiziladi.
+ * Sarlavha belgilari — dizaynda TO'LDIRILGAN to'q sariq (chiziqli Lucide emas).
+ * Oq tafsilotlar ("teshik", qo'l) belgi ichida chiziladi.
  */
 function HeadIcon({ name }) {
   const brand = 'var(--brand)';
@@ -35,13 +35,13 @@ function HeadIcon({ name }) {
           <circle cx="12" cy="9.8" r="2.7" fill="#fff" />
         </svg>
       );
-    case 'phone': // boğlaniş
+    case 'phone': // bog'lanish
       return (
         <svg {...common}>
           <path d="M21.5 16.9v2.9a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.6 4.1 2 2 0 0 1 3.6 2h2.9a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.5 9.8a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.9 2z" fill={brand} stroke={brand} strokeWidth="1.2" strokeLinejoin="round" />
         </svg>
       );
-    case 'wallet': // tŏlov
+    case 'wallet': // to'lov
       return (
         <svg {...common}>
           <path d="M5 3.6h12.6A1.4 1.4 0 0 1 19 5v2H5.2A2 2 0 0 1 5 3.6z" fill={brand} opacity="0.75" />
@@ -55,7 +55,7 @@ function HeadIcon({ name }) {
   }
 }
 
-/** Oq karta: tepada belgi + sarlavha, içida kontent. */
+/** Oq karta: tepada belgi + sarlavha, ichida kontent. */
 export function CoCard({ icon, title, warn = false, className = '', children }) {
   return (
     <section className={`co-card ${warn ? 'co-card--warn' : ''} ${className}`}>
@@ -68,7 +68,7 @@ export function CoCard({ icon, title, warn = false, className = '', children }) 
   );
 }
 
-/** Tanlañan holat belgisi (tŏldirilgan doira + oq galoçka). */
+/** Tanlangan holat belgisi (to'ldirilgan doira + oq galochka). */
 export function CheckBadge({ className = '' }) {
   return (
     <span className={`co-check ${className}`} aria-hidden="true">
@@ -77,9 +77,9 @@ export function CheckBadge({ className = '' }) {
   );
 }
 
-/** Variant kartasi (buyurtma turi, tŏlov usuli). */
+/** Variant kartasi (buyurtma turi, to'lov usuli). */
 export function CoOption({ active, disabled, locked = false, onClick, media, title, sub, testId }) {
-  // locked — tanlab bŏlmaydi, lekin BOSILADI (sababini kŏrsatiş uçun): naqd ŏçirilgan mijoz
+  // locked — tanlab bo'lmaydi, lekin BOSILADI (sababini ko'rsatish uchun): naqd o'chirilgan mijoz
   return (
     <button
       type="button"
@@ -101,7 +101,7 @@ export function CoOption({ active, disabled, locked = false, onClick, media, tit
   );
 }
 
-/** Yetkazib beriş belgisi: tŏq sariq doira içida oq skuter. */
+/** Yetkazib berish belgisi: to'q sariq doira ichida oq skuter. */
 export function ScooterBadge() {
   return (
     <span className="co-scooter">
@@ -110,7 +110,7 @@ export function ScooterBadge() {
   );
 }
 
-/** Naqd pul — yaşil banknotalar dastasi (SVG, rasm fayli kerak emas). */
+/** Naqd pul — yashil banknotalar dastasi (SVG, rasm fayli kerak emas). */
 export function CashArt() {
   return (
     <svg width="46" height="38" viewBox="0 0 46 38" aria-hidden="true">
@@ -132,7 +132,7 @@ export function CashArt() {
   );
 }
 
-/** Plastik karta — oltin-kŏk gradient, chip va çiziq (SVG). */
+/** Plastik karta — oltin-ko'k gradient, chip va chiziq (SVG). */
 export function CardArt() {
   return (
     <svg width="46" height="38" viewBox="0 0 46 38" aria-hidden="true">

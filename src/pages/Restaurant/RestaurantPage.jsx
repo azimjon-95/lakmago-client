@@ -28,9 +28,9 @@ import './Restaurant.css';
 
 const REVIEWS_TAB = '__reviews__';
 const SALE_TAB = '__sale__';
-// Dŏkon bŏlimlari hali kelmagan — nomsiz skeleton (avval "Boşqa mahsulotlar" deb çiqib, çalğitardi)
+// Do'kon bo'limlari hali kelmagan — nomsiz skeleton (avval "Boshqa mahsulotlar" deb chiqib, chalg'itardi)
 const LOADING_SECTION = '__loading__';
-// Dŏkon qoidasi — server services/storeRules.js bilan bir xil (eski serverda isStore bŏlmasa ham)
+// Do'kon qoidasi — server services/storeRules.js bilan bir xil (eski serverda isStore bo'lmasa ham)
 
 export function RestaurantPage() {
   const { id = '' } = useParams();
@@ -40,7 +40,7 @@ export function RestaurantPage() {
   const [modalDish, setModalDish] = useState(null);
   // Sevimlilar — localStorage'da saqlanadi.
   // Selector primitiv (boolean) qaytarishi shart: massiv qaytarilsa
-  // har render'da yañi havola bŏlib, çeksiz qayta render bŏladi.
+  // har render'da yangi havola bo'lib, cheksiz qayta render bo'ladi.
   const toggleFavorite = useUser((st) => st.toggleFavorite);
   const isFav = useUser((st) =>
     Boolean(st.user.favorites?.restaurants?.includes(id)));
@@ -50,49 +50,49 @@ export function RestaurantPage() {
   const highlightHandled = useRef(false);
 
   /*
-   * Kartadan keliñanda (RestaurantCard/MarketStoreCard) — rŏyxatdagi restoran ma'lumoti.
-   * Sahifa server javobini kutmasdan şu bilan çiziladi va menyu sŏrovi darhol boshlanadi.
-   * Birinçi render'da bir marta olinadi: keyin location.state tozalansa ham (highlightDish) yŏqolmaydi.
+   * Kartadan kelinganda (RestaurantCard/MarketStoreCard) — ro'yxatdagi restoran ma'lumoti.
+   * Sahifa server javobini kutmasdan shu bilan chiziladi va menyu so'rovi darhol boshlanadi.
+   * Birinchi render'da bir marta olinadi: keyin location.state tozalansa ham (highlightDish) yo'qolmaydi.
    */
   const [previewRestaurant] = useState(() => location.state?.preview || null);
 
   // Real data — TanStack Query
   const { data: restaurant, isLoading: restLoading, error: restError, isPlaceholderData: restIsPreview } = useRestaurant(id, previewRestaurant);
-  // Şarhlar faqat tŏliq javobda bor (kartadagi preview'da yŏq)
+  // Sharhlar faqat to'liq javobda bor (kartadagi preview'da yo'q)
   const restaurantReviews = restaurant?.reviews || [];
 
   /*
-   * DŎKON (Lokma Market): menyu Lokma Go taom kategoriyalari (Milliy taom, Osh...) bilan
-   * EMAS, Market kategoriyalari (Mevalar, Sut, Gŏsht...) bŏyiça guruhlanadi, tepada
-   * "Çegirmalar". Kategoriyalar rŏyxati serverdan (GET /market/categories).
+   * DO'KON (Lokma Market): menyu Lokma Go taom kategoriyalari (Milliy taom, Osh...) bilan
+   * EMAS, Market kategoriyalari (Mevalar, Sut, Go'sht...) bo'yicha guruhlanadi, tepada
+   * "Chegirmalar". Kategoriyalar ro'yxati serverdan (GET /market/categories).
    */
   const isStore = isStoreRestaurant(restaurant);
   /*
-   * RESTORAN: butun menyu bir sŏrovda (odatda ~100 ta). DŎKON: 2000+ mahsulot bŏlişi mumkin — şuniñ uçun
-   * faqat bŏlimlar rŏyxati (yengil) olinadi, mahsulotlar har bŏlim ekraña yaqinlaşganda sahifa-sahifa
-   * (components/RestaurantPage/StoreMenuSection.jsx). Dŏkonda butun rŏyxat HEÇ QAÇON bir yŏla sŏralmaydi.
+   * RESTORAN: butun menyu bir so'rovda (odatda ~100 ta). DO'KON: 2000+ mahsulot bo'lishi mumkin — shuning uchun
+   * faqat bo'limlar ro'yxati (yengil) olinadi, mahsulotlar har bo'lim ekranga yaqinlashganda sahifa-sahifa
+   * (components/RestaurantPage/StoreMenuSection.jsx). Do'konda butun ro'yxat HECH QACHON bir yo'la so'ralmaydi.
    */
   const { data: rawDishes = [], isLoading: dishesLoading } = useDishes(restaurant && !isStore ? id : '');
   const { data: menuIndex, isError: indexError, refetch: refetchIndex } = useStoreMenuIndex(id, isStore);
   const indexLoading = isStore && !menuIndex && !indexError;
-  // Havola orqali kirilganda ham bŏlim mazmuña mos bŏladi (dŏkon → Market, restoran → Go): rañlar, pastki menyu, "Назад"
+  // Havola orqali kirilganda ham bo'lim mazmunga mos bo'ladi (do'kon → Market, restoran → Go): ranglar, pastki menyu, "Назад"
   useSyncSection(restaurant ? isStore : undefined);
   const goBack = useBack();
   const { data: market } = useMarketCategories(isStore);
   const catsLoading = isStore && !market;
   const marketCatMap = useMemo(() => new Map((market?.categories || []).map((c) => [c.value, c])), [market]);
 
-  // Iş vaqti har daqiqada qayta hisoblanadi: restoran oçilganda
-  // sahifa ŏzi jonlanadi, mijoz yañilaşi şart emas
+  // Ish vaqti har daqiqada qayta hisoblanadi: restoran ochilganda
+  // sahifa o'zi jonlanadi, mijoz yangilashi shart emas
   const { isOpen, hoursLabel, offToday, daysLabel, alertInfo, manualClosed, closedReason } = useOpenStatus(restaurant);
 
-  // Bŏş ma'lumotlar kŏrsatilmasin — element umuman çizilmaydi
-  // Oyna içida kŏrsatişga biror narsa bormi
+  // Bo'sh ma'lumotlar ko'rsatilmasin — element umuman chizilmaydi
+  // Oyna ichida ko'rsatishga biror narsa bormi
   //
-  // `restaurant?.phone` ATAYLAB olib taşlandi: server endi bu
+  // `restaurant?.phone` ATAYLAB olib tashlandi: server endi bu
   // maydonni umuman qaytarmaydi (controllers/catalog.js,
   // xavfsizlik tuzatishi) — restoranning shaxsiy telefon
-  // raqami mijoz brauzeriga tuşmasin uchun.
+  // raqami mijoz brauzeriga tushmasin uchun.
   const hasInfo = Boolean(
     restaurant?.openTime || restaurant?.closeTime || restaurant?.legalName ||
     restaurant?.legalAddress || restaurant?.inn || restaurant?.address ||
@@ -101,12 +101,12 @@ export function RestaurantPage() {
   );
 
   /*
-   * ═══ RESTORAÑAÇA YŎNALIŞ ═══
+   * ═══ RESTORANGACHA YO'NALISH ═══
    *
-   * Koordinatalar bŏlmasa tugma UMUMAN kŏrsatilmaydi. Sabab:
-   * koordinatasiz Yandex faqat qidiruv oynasini oçardi va
-   * mijozda "bosdim, heç narsa bŏlmadi" degan taassurot
-   * qolardi. Işlamaydigan tugmadan kŏra yŏq tugma yaxshi.
+   * Koordinatalar bo'lmasa tugma UMUMAN ko'rsatilmaydi. Sabab:
+   * koordinatasiz Yandex faqat qidiruv oynasini ochardi va
+   * mijozda "bosdim, hech narsa bo'lmadi" degan taassurot
+   * qolardi. Ishlamaydigan tugmadan ko'ra yo'q tugma yaxshi.
    */
   const hasCoords = Number.isFinite(restaurant?.lat) && Number.isFinite(restaurant?.lng);
 
@@ -117,16 +117,16 @@ export function RestaurantPage() {
     const dest = `${restaurant.lat},${restaurant.lng}`;
 
     /*
-     * `rtext=~` — boşlaniş nuqtasi BŎŞ qoldiriladi.
+     * `rtext=~` — boshlanish nuqtasi BO'SH qoldiriladi.
      *
-     * Mijozniñ joylaşuvini ŏzimiz sŏrab, uzatişimiz ham
-     * mumkin edi, lekin bu yomonroq: brauzer ruxsat sŏraydi,
-     * mijoz kutadi, rad etsa esa umuman ishlamaydi. Bŏş
-     * qoldirilsa Yandex ŎZI joriy joylaşuvni oladi — u
-     * allaqaçon ruxsatga ega va aniqroq ishlaydi.
+     * Mijozning joylashuvini o'zimiz so'rab, uzatishimiz ham
+     * mumkin edi, lekin bu yomonroq: brauzer ruxsat so'raydi,
+     * mijoz kutadi, rad etsa esa umuman ishlamaydi. Bo'sh
+     * qoldirilsa Yandex O'ZI joriy joylashuvni oladi — u
+     * allaqachon ruxsatga ega va aniqroq ishlaydi.
      *
-     * `rtt=auto` — avtomobil yŏnalişi (kuryer emas, mijoz
-     * ŏzi borişi uçun).
+     * `rtt=auto` — avtomobil yo'nalishi (kuryer emas, mijoz
+     * o'zi borishi uchun).
      */
     const url = `https://yandex.uz/maps/?rtext=~${dest}&rtt=auto&z=16`;
 
@@ -137,10 +137,10 @@ export function RestaurantPage() {
     window.open(url, '_blank', 'noopener');
   };
 
-  // Taomlarga restoran meta'sini biriktiramiz (savatга tŏğri ŏtişi uçun)
+  // Taomlarga restoran meta'sini biriktiramiz (savatга to'g'ri o'tishi uchun)
   const attachMeta = useCallback((d) => ({
     ...d,
-    // Savat aynan şu maydon bŏyiça guruhlaydi — bŏlmasa buyurtma yaratilmaydi
+    // Savat aynan shu maydon bo'yicha guruhlaydi — bo'lmasa buyurtma yaratilmaydi
     restaurantId: d.restaurantId || restaurant?.id || restaurant?._id || id,
     restaurantName: restaurant?.name,
     restaurantTint: restaurant?.tint,
@@ -148,40 +148,40 @@ export function RestaurantPage() {
     restaurantDeliveryMin: restaurant?.deliveryMin,
     restaurantDeliveryMax: restaurant?.deliveryMax,
     restaurantDeliveryFee: restaurant?.deliveryFee,
-    // Naqd qabul qilinadimi — savatda tŏlov tanlovi uçun
+    // Naqd qabul qilinadimi — savatda to'lov tanlovi uchun
     restaurantCashEnabled: restaurant?.cashEnabled,
   }), [restaurant, id]);
   const restaurantDishes = useMemo(() => rawDishes.map(attachMeta), [rawDishes, attachMeta]);
 
   const sections = useMemo(() => {
     if (isStore) {
-      // Bŏlimlar rŏyxati/kategoriyalar hali kelmagan — vaqtinça bitta skeletonli guruh
+      // Bo'limlar ro'yxati/kategoriyalar hali kelmagan — vaqtincha bitta skeletonli guruh
       if (!market || !menuIndex) return [[LOADING_SECTION, { key: '__loading__', count: 0, loading: true }], [REVIEWS_TAB, []]];
       const byKey = new Map((menuIndex.sections || []).map((s) => [s.key, s.count]));
       const out = [];
       if (menuIndex.sale > 0) out.push([SALE_TAB, { key: '__sale__', count: menuIndex.sale }]);
-      // Market kategoriyalari — serverdagi (barcha dŏkonda bir xil) tartibda
+      // Market kategoriyalari — serverdagi (barcha do'konda bir xil) tartibda
       (market.categories || []).forEach((c) => {
         const n = byKey.get(c.value);
         if (n > 0) { out.push([`${c.emoji} ${marketCatLabel(c, lang)}`, { key: c.value, count: n }]); byKey.delete(c.value); }
       });
-      // Rŏyxatda yŏq (eski/boshqa) kalitlar — ŏz nomi bilan; kategoriyasizlar — oxirida
+      // Ro'yxatda yo'q (eski/boshqa) kalitlar — o'z nomi bilan; kategoriyasizlar — oxirida
       byKey.forEach((n, key) => { if (key !== '__other__' && n > 0) out.push([key, { key, count: n }]); });
       if (byKey.get('__other__') > 0) out.push([t('otherProducts'), { key: '__other__', count: byKey.get('__other__') }]);
       out.push([REVIEWS_TAB, []]);
       return out;
     }
     /*
-     * Taomlar platformaniñ YAGONA kategoriyalari bŏyiça
-     * guruhlanadi (Milliy taom, Oş, Shashlik...), restoran
-     * ŏzi yozgan erkin "section" matni bŏyiça emas.
+     * Taomlar platformaning YAGONA kategoriyalari bo'yicha
+     * guruhlanadi (Milliy taom, Osh, Shashlik...), restoran
+     * o'zi yozgan erkin "section" matni bo'yicha emas.
      *
-     * Sabab: har restoran ŏz bilganiça yozadi ("bambuk",
-     * "ddb", "zakuska") va mijoz uçun bu heç narsa
-     * anglatmaydi. Kategoriya esa taom qŏşilganda rŏyxatdan
-     * tanlanadi, ya'ni doim tuşunarli va bir xil.
+     * Sabab: har restoran o'z bilganicha yozadi ("bambuk",
+     * "ddb", "zakuska") va mijoz uchun bu hech narsa
+     * anglatmaydi. Kategoriya esa taom qo'shilganda ro'yxatdan
+     * tanlanadi, ya'ni doim tushunarli va bir xil.
      *
-     * Tartib ham CATEGORIES rŏyxatidagidek — barça restoranda
+     * Tartib ham CATEGORIES ro'yxatidagidek — barcha restoranda
      * bir xil ketma-ketlik.
      */
     const byId = new Map();
@@ -202,22 +202,22 @@ export function RestaurantPage() {
       }
     });
 
-    // Qolganlari (kategoriyasi yŏq yoki rŏyxatda yŏq) — oxirida
+    // Qolganlari (kategoriyasi yo'q yoki ro'yxatda yo'q) — oxirida
     const rest = [];
     byId.forEach((items) => rest.push(...items));
-    if (rest.length) map.set('Boşqa', rest);
-    // Bŏş kategoriya kŏrsatilmaydi — taomi yŏq bŏlim
-    // tabda ham, rŏyxatda ham çiqmasligi kerak
+    if (rest.length) map.set('Boshqa', rest);
+    // Bo'sh kategoriya ko'rsatilmaydi — taomi yo'q bo'lim
+    // tabda ham, ro'yxatda ham chiqmasligi kerak
     const list = Array.from(map.entries()).filter(([, items]) => items.length > 0);
     list.push([REVIEWS_TAB, []]);
     return list;
   }, [restaurantDishes, isStore, market, menuIndex, lang, t]);
 
-  // Ulaşilган havola bilan kelinса (highlightDish) — ŏşa taomni avtomatik oçamiz
+  // Ulashilган havola bilan kelinса (highlightDish) — o'sha taomni avtomatik ochamiz
   useEffect(() => {
     const targetId = location.state?.highlightDish;
     if (!targetId || highlightHandled.current) return;
-    // Dŏkon: mahsulotlar sahifa-sahifa — ulaşilgan mahsulot tŏğridan-tŏğri olinadi (butun rŏyxat kerak emas)
+    // Do'kon: mahsulotlar sahifa-sahifa — ulashilgan mahsulot to'g'ridan-to'g'ri olinadi (butun ro'yxat kerak emas)
     if (isStore) {
       if (!restaurant) return;
       highlightHandled.current = true;
@@ -229,25 +229,25 @@ export function RestaurantPage() {
     const dish = restaurantDishes.find((d) => (d.id || d._id) === targetId);
     if (dish) {
       highlightHandled.current = true;
-      // Kичик keçikiş bilan oçamiz (sahifa render bŏlib ulgursin)
+      // Kичик kechikish bilan ochamiz (sahifa render bo'lib ulgursin)
       setTimeout(() => setModalDish(dish), 300);
-      // State'ни tozalaymiz (qayta oçilmasligi uçun)
+      // State'ни tozalaymiz (qayta ochilmasligi uchun)
       navigate(location.pathname, { replace: true, state: {} });
     }
   }, [restaurantDishes, location.state, location.pathname, navigate, isStore, restaurant, attachMeta]);
 
   const [active, setActive] = useState('');
-  // "Barçasini kŏriş": bŏlim karuseldan 2 ustunli setkaga yoyiladi (tanlanmagan bŏlsa — standart qoida pastda)
+  // "Barchasini ko'rish": bo'lim karuseldan 2 ustunli setkaga yoyiladi (tanlanmagan bo'lsa — standart qoida pastda)
   const [expanded, setExpanded] = useState({});
   const tabsRef = useRef(null);
-  // Bosilgandan keyin kuzatuvçi darhol boşqa bŏlimga
-  // ŏtkazib yubormasligi uçun qisqa muddat tŏxtatiladi
+  // Bosilgandan keyin kuzatuvchi darhol boshqa bo'limga
+  // o'tkazib yubormasligi uchun qisqa muddat to'xtatiladi
   const lockRef = useRef(0);
 
   /*
-   * MENYU KŎRINIŞI — hamma restoranda BIR XIL: har bŏlim gorizontal karusel + "Barçasini kŏriş".
-   * Bŏlimlar 1–2 ta bŏlsa karusel boşidan YOYILGAN (2 ustunli setka) — sahifada bŏş joy bor, suriş şart emas.
-   * Mijoz istalgan bŏlimni "Barçasini kŏriş" / "Yiğiş" bilan almaştira oladi.
+   * MENYU KO'RINISHI — hamma restoranda BIR XIL: har bo'lim gorizontal karusel + "Barchasini ko'rish".
+   * Bo'limlar 1–2 ta bo'lsa karusel boshidan YOYILGAN (2 ustunli setka) — sahifada bo'sh joy bor, surish shart emas.
+   * Mijoz istalgan bo'limni "Barchasini ko'rish" / "Yig'ish" bilan almashtira oladi.
    */
   const dishSectionNames = sections.filter(([name]) => name !== REVIEWS_TAB && name !== SALE_TAB).map(([name]) => name);
   const dishSections = dishSectionNames.length;
@@ -261,9 +261,9 @@ export function RestaurantPage() {
   }
 
   /**
-   * Aylantirilganda joriy bŏlim ŏzi belgilanadi (Yandex Eda kabi).
-   * Avval faol tab faqat bosilganda ŏzgarardi — pastga surilganda
-   * yuqorida notŏğri bŏlim yonib turardi.
+   * Aylantirilganda joriy bo'lim o'zi belgilanadi (Yandex Eda kabi).
+   * Avval faol tab faqat bosilganda o'zgarardi — pastga surilganda
+   * yuqorida noto'g'ri bo'lim yonib turardi.
    */
   useEffect(() => {
     if (sections.length === 0) return;
@@ -276,13 +276,13 @@ export function RestaurantPage() {
     const io = new IntersectionObserver(
       (entries) => {
         if (Date.now() < lockRef.current) return;
-        // Ekranniñ yuqori qismidagi eñ birinçi bŏlim
+        // Ekranning yuqori qismidagi eng birinchi bo'lim
         const visible = entries
           .filter((e) => e.isIntersecting)
           .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
         if (visible) setActive(visible.target.id.replace('sec-', ''));
       },
-      // Tepadagi yopişqoq panel ostidagi tor "ŏqiş çiziği"
+      // Tepadagi yopishqoq panel ostidagi tor "o'qish chizig'i"
       { rootMargin: '-96px 0px -70% 0px', threshold: 0 },
     );
 
@@ -291,9 +291,9 @@ export function RestaurantPage() {
   }, [sections]);
 
   /*
-   * Dŏkon bŏlimlari kelgan zahoti faol bŏlim tozalanadi va çiplar boşiga qaytadi:
-   * yuklaniş paytida sahifa qisqa bŏlib, "Şarhlar" faol bŏlib qolardi va bŏlimlar
-   * kelganda çiplar qatori oxiriga surilgan holda turardi.
+   * Do'kon bo'limlari kelgan zahoti faol bo'lim tozalanadi va chiplar boshiga qaytadi:
+   * yuklanish paytida sahifa qisqa bo'lib, "Sharhlar" faol bo'lib qolardi va bo'limlar
+   * kelganda chiplar qatori oxiriga surilgan holda turardi.
    */
   const wasLoading = useRef(false);
   const firstSection = sections[0]?.[0];
@@ -305,7 +305,7 @@ export function RestaurantPage() {
     if (tabsRef.current) tabsRef.current.scrollLeft = 0;
   }, [firstSection]);
 
-  /** Faol chip gorizontal rŏyxatda kŏrinib tursin. */
+  /** Faol chip gorizontal ro'yxatda ko'rinib tursin. */
   useEffect(() => {
     if (!active || !tabsRef.current) return;
     const chip = tabsRef.current.querySelector('[data-on="1"]');
@@ -316,7 +316,7 @@ export function RestaurantPage() {
     return <div className="app-shell rest-loading"><div className="spinner" /></div>;
   }
 
-  // Xato yoki topilmadi — tuşunarli xabar va çiqiş yŏli
+  // Xato yoki topilmadi — tushunarli xabar va chiqish yo'li
   if (restError || !restaurant) {
     return (
       <div className="app-shell rest-error">
@@ -329,19 +329,19 @@ export function RestaurantPage() {
         </p>
         <div className="rest-error__actions">
           <button onClick={() => window.location.reload()} className="rest-error__btn rest-error__btn--primary">
-            Qayta uriniş
+            Qayta urinish
           </button>
           <button onClick={() => navigate('/')} className="rest-error__btn">
-            Boş sahifa
+            Bosh sahifa
           </button>
         </div>
       </div>
     );
   }
 
-  // Stol bron qiliş: restoranda yoqilgan bŏlsa va bu dŏkon bŏlmasa
+  // Stol bron qilish: restoranda yoqilgan bo'lsa va bu do'kon bo'lmasa
   const canReserve = restaurant.reservationEnabled !== false && !isStore;
-  // Statistika kartasi: HAR DOIM 4 ta teñ ustun (ma'lumot bŏlmasa ustun xiralaşadi). Bepul yetkaziş — birinçi ustun yorliğida
+  // Statistika kartasi: HAR DOIM 4 ta teng ustun (ma'lumot bo'lmasa ustun xiralashadi). Bepul yetkazish — birinchi ustun yorlig'ida
   const freeDelivery = isFreeDelivery(restaurant);
   const hasTime = Number.isFinite(restaurant.deliveryMin) && Number.isFinite(restaurant.deliveryMax);
   const hasRating = restaurant.rating > 0;
@@ -369,7 +369,7 @@ export function RestaurantPage() {
         favLabel={t(isFav ? 'restFavRemove' : 'restFavAdd')}
       />
 
-      {/* Oq varaq: belgi · NOM · holat · statistika · bron — hamma restoranda bir xil dizayn, har biri ŏz ma'lumoti bilan */}
+      {/* Oq varaq: belgi · NOM · holat · statistika · bron — hamma restoranda bir xil dizayn, har biri o'z ma'lumoti bilan */}
       <div className="rp-sheet">
         <RestaurantIdentity
           restaurant={restaurant}
@@ -380,22 +380,22 @@ export function RestaurantPage() {
           t={t}
         />
 
-        {/* Yopiq bŏlsa sababni aytamiz (ish vaqti/kunlari) */}
+        {/* Yopiq bo'lsa sababni aytamiz (ish vaqti/kunlari) */}
         {!isOpen && (
           <div className="rest-closed">
             <Icon name="clock" size={16} color="var(--danger)" />
             <span>
-              {manualClosed ? 'Hozir yopiq' : offToday ? 'Bugun işlamaydi (dam oliş kuni)' : 'Hozir yopiq'}
+              {manualClosed ? 'Hozir yopiq' : offToday ? 'Bugun ishlamaydi (dam olish kuni)' : 'Hozir yopiq'}
               {manualClosed && closedReason && <> · {closedReason}</>}
-              {hoursLabel && <> · Iş vaqti {hoursLabel}</>}
-              {daysLabel && <> · Iş kunlari {daysLabel}</>}
+              {hoursLabel && <> · Ish vaqti {hoursLabel}</>}
+              {daysLabel && <> · Ish kunlari {daysLabel}</>}
             </span>
           </div>
         )}
 
         <RestaurantStats items={statItems} />
 
-        {/* Stol bron qiliş — dŏkonda stol yŏq (server isStore beradi; eski serverda kind/category bŏyiça ham yaşiriladi) */}
+        {/* Stol bron qilish — do'konda stol yo'q (server isStore beradi; eski serverda kind/category bo'yicha ham yashiriladi) */}
         {canReserve && <ReserveBanner label={t('reserveTable')} onClick={() => {
           // Lokma admini yopgan restoranda bron qabul qilinmaydi
           if (manualClosed) { haptic(); showClosed({ name: restaurant?.name, ...alertInfo }); return; }
@@ -403,7 +403,7 @@ export function RestaurantPage() {
         }} />}
       </div>
 
-      {/* Bŏlimlar — ikonkali çiplar */}
+      {/* Bo'limlar — ikonkali chiplar */}
       <SectionChips
         sections={sections.filter(([name]) => name !== LOADING_SECTION)}
         active={active}
@@ -415,7 +415,7 @@ export function RestaurantPage() {
 
       {/* Menyu + sharhlar */}
       <div className="rest-content">
-        {/* Restoran menyusi kelgunça — skeleton (avval faqat "şarh yŏq" kŏrinib, sahifa bŏş tuyulardi) */}
+        {/* Restoran menyusi kelguncha — skeleton (avval faqat "sharh yo'q" ko'rinib, sahifa bo'sh tuyulardi) */}
         {!isStore && dishesLoading && (
           <div className="rest-section" aria-busy="true" data-testid="menu-loading">
             <div className="rp-sec__head"><span className="rest-row__sk rest-row__sk--title" /></div>
@@ -425,7 +425,7 @@ export function RestaurantPage() {
           </div>
         )}
         {sections.map(([name, list]) => {
-          // Çegirmalar — jonli slayder (Lokma Market bilan bir xil), faqat dŏkonda
+          // Chegirmalar — jonli slayder (Lokma Market bilan bir xil), faqat do'konda
           if (name === SALE_TAB) {
             const onOpenSale = (d) => {
               if (!isOpen) { haptic(); showClosed({ name: restaurant?.name, ...alertInfo }); return; }
@@ -456,11 +456,11 @@ export function RestaurantPage() {
 
                 {restIsPreview ? null : restaurantReviews.length === 0 ? (
                   <div className="rest-reviews__empty">
-                    Hozirça şarh yŏq. Birinçi bŏlib baho beriñ!
+                    Hozircha sharh yo&apos;q. Birinchi bo&apos;lib baho bering!
                   </div>
                 ) : (
                   <>
-                    {/* Jamlanma: ŏrtaça baho va taqsimot */}
+                    {/* Jamlanma: o'rtacha baho va taqsimot */}
                     <ReviewSummary reviews={restaurantReviews} />
 
                     <div className="rest-reviews__list">
@@ -496,14 +496,14 @@ export function RestaurantPage() {
             );
           }
           const isExpanded = expanded[name] ?? defaultExpanded;
-          // DŎKON: bŏlim ŏz sahifalari bilan (skeleton → 24 ta → surilganda/tushilganda davomi)
+          // DO'KON: bo'lim o'z sahifalari bilan (skeleton → 24 ta → surilganda/tushilganda davomi)
           if (isStore && !Array.isArray(list)) {
             if (list.loading) {
               return (
                 <div key={name} id={`sec-${name}`} className="rest-section">
                   <div className="rp-sec__head"><span className="rest-row__sk rest-row__sk--title" aria-hidden="true" /></div>
                   {indexError ? (
-                    <div className="rest-more-error" role="alert"><span>Yuklab bŏlmadi</span><button type="button" onClick={() => refetchIndex()}>Qayta uriniş</button></div>
+                    <div className="rest-more-error" role="alert"><span>Yuklab bo&apos;lmadi</span><button type="button" onClick={() => refetchIndex()}>Qayta urinish</button></div>
                   ) : (
                     <div className="rest-row no-scrollbar" aria-busy="true">{Array.from({ length: 6 }).map((_, i) => <div key={i} className="rest-row__sk" />)}</div>
                   )}
@@ -546,9 +546,9 @@ export function RestaurantPage() {
                 )}
               </div>
 
-              {/* Gorizontal slayd — har kategoriya ŏz qatorida.
-                  Vertikal rŏyxatda bitta kategoriya butun ekranni
-                  egallab, qolganini topiş uçun uzoq suriş
+              {/* Gorizontal slayd — har kategoriya o'z qatorida.
+                  Vertikal ro'yxatda bitta kategoriya butun ekranni
+                  egallab, qolganini topish uchun uzoq surish
                   kerak edi. */}
               <div className={isExpanded && !(dishesLoading || catsLoading) ? 'rest-grid' : 'rest-row no-scrollbar'} role="group" aria-label={name} tabIndex={isExpanded ? undefined : 0}>
                 {dishesLoading || catsLoading
@@ -601,10 +601,10 @@ export function RestaurantPage() {
 }
 
 /**
- * Şarhlar jamlanmasi — ŏrtaça baho va yulduzlar taqsimoti.
+ * Sharhlar jamlanmasi — o'rtacha baho va yulduzlar taqsimoti.
  *
- * Yalpi rŏyxatdan oldin turadi: mijoz "umuman qanday" degan
- * savolga bir qaraşda javob oladi, keyin tafsilotga tushadi.
+ * Yalpi ro'yxatdan oldin turadi: mijoz "umuman qanday" degan
+ * savolga bir qarashda javob oladi, keyin tafsilotga tushadi.
  */
 function ReviewSummary({ reviews }) {
   const total = reviews.length;
@@ -649,7 +649,7 @@ function ReviewSummary({ reviews }) {
   );
 }
 
-/** Dŏkon çegirmalari: faqat birinçi sahifa (slayder 10 tagaça kŏrsatadi) — butun rŏyxat yuklanmaydi. */
+/** Do'kon chegirmalari: faqat birinchi sahifa (slayder 10 tagacha ko'rsatadi) — butun ro'yxat yuklanmaydi. */
 function StoreSaleSlider({ restaurantId, title, attach, isOpen, emojiOf, onOpen }) {
   const { data, isLoading } = useStoreMenuSection(restaurantId, '__sale__', true);
   const items = useMemo(() => (data?.pages?.[0]?.items || []).map(attach), [data, attach]);

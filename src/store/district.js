@@ -2,14 +2,14 @@ import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 
 /*
- * ═══ KATALOG TUMANI (header tanlagiçi) — saqlañan yetkaziş manzilidan ALOHIDA ═══
+ * ═══ KATALOG TUMANI (header tanlagichi) — saqlangan yetkazish manzilidan ALOHIDA ═══
  * GPS koordinatalari bu yerda SAQLANMAYDI (ular store/deviceLocation.js da, faqat xotirada).
- * Saqlanadi (persist): faol tuman, rejim (auto/manual), oxirgi avtomatik aniqlañan tuman, çegara versiyasi.
+ * Saqlanadi (persist): faol tuman, rejim (auto/manual), oxirgi avtomatik aniqlangan tuman, chegara versiyasi.
  *
- *   activeDistrictId          — katalog şu tuman bŏyiça (null — tanlanmagan: katalog filtrsiz, eski xatti-harakat)
- *   selectionMode             — 'autŏ | 'manual' (qŏlda tanlañan bŏlsa GPS uni bosib ketmaydi)
+ *   activeDistrictId          — katalog shu tuman bo'yicha (null — tanlanmagan: katalog filtrsiz, eski xatti-harakat)
+ *   selectionMode             — 'auto' | 'manual' (qo'lda tanlangan bo'lsa GPS uni bosib ketmaydi)
  *   lastAutoDetectedDistrictId, lastResolvedAt, boundaryVersion
- *   isResolving, autoStatus   — vaqtinçalik (persist qilinmaydi): 'idle' | 'checkinğ | 'denied' | 'no_permission' | 'low_accuracy' | 'outside' | 'uncertain' | 'error'
+ *   isResolving, autoStatus   — vaqtinchalik (persist qilinmaydi): 'idle' | 'checking' | 'denied' | 'no_permission' | 'low_accuracy' | 'outside' | 'uncertain' | 'error'
  */
 const memoryFallback = () => {
   const m = new Map();
@@ -29,11 +29,11 @@ export const useDistrict = create(persist(
     isResolving: false,
     autoStatus: 'idle',
 
-    /** Qŏlda tanlaş: GPS "Avtomatik"ka qaytmagunça bosib ketmaydi. */
+    /** Qo'lda tanlash: GPS "Avtomatik"ka qaytmaguncha bosib ketmaydi. */
     selectManual: (id) => set({ activeDistrictId: id, selectionMode: 'manual' }),
-    /** "Avtomatik joylaşuvga qaytiş": oxirgi avtomatik natija (bŏlsa) darhol qŏyiladi, keyin GPS qayta tekshiriladi. */
+    /** "Avtomatik joylashuvga qaytish": oxirgi avtomatik natija (bo'lsa) darhol qo'yiladi, keyin GPS qayta tekshiriladi. */
     backToAuto: () => set((s) => ({ selectionMode: 'auto', activeDistrictId: s.lastAutoDetectedDistrictId ?? s.activeDistrictId })),
-    /** Avtomatik natija (tasdiqlangan). Manual rejimda faqat lastAuto yañilanadi, faol tuman ŏzgarmaydi. */
+    /** Avtomatik natija (tasdiqlangan). Manual rejimda faqat lastAuto yangilanadi, faol tuman o'zgarmaydi. */
     applyAuto: (id, version) => set((s) => ({
       lastAutoDetectedDistrictId: id,
       lastResolvedAt: new Date().toISOString(),
@@ -41,7 +41,7 @@ export const useDistrict = create(persist(
       ...(s.selectionMode === 'auto' && id !== s.activeDistrictId ? { activeDistrictId: id } : {}),
     })),
     setStatus: (autoStatus, isResolving = false) => set({ autoStatus, isResolving }),
-    /** Server tumanni qŏllab-quvvatlamasa (versiya/rŏyxat ŏzgargan) — tanlov bekor qilinadi (notŏğri tuman kŏrsatilmasin). */
+    /** Server tumanni qo'llab-quvvatlamasa (versiya/ro'yxat o'zgargan) — tanlov bekor qilinadi (noto'g'ri tuman ko'rsatilmasin). */
     dropUnsupported: (supported) => {
       const s = get();
       if (s.activeDistrictId && !supported.includes(s.activeDistrictId)) set({ activeDistrictId: null, selectionMode: 'auto' });
@@ -60,8 +60,8 @@ export const useDistrict = create(persist(
 ));
 
 /*
- * Server metama'lumoti (/districts → boundaries): qaysi tumanlar qŏllab-quvvatlanadi, katalog filtri / avto-aniqlash yoqilganmi.
- * Persist QILINMAYDI — har işga tuşişda serverdan (server ŏçirsa — mijoz darhol tŏxtaydi).
+ * Server metama'lumoti (/districts → boundaries): qaysi tumanlar qo'llab-quvvatlanadi, katalog filtri / avto-aniqlash yoqilganmi.
+ * Persist QILINMAYDI — har ishga tushishda serverdan (server o'chirsa — mijoz darhol to'xtaydi).
  */
 export const useDistrictMeta = create((set) => ({
   meta: null,      // { version, supported[], noBoundary[], autoDetect{enabled,minAccuracyMeters,confirmationReadings}, catalogFilterEnabled }

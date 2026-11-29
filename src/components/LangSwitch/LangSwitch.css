@@ -1,4 +1,4 @@
-/* Til tanlaş */
+/* Til tanlash */
 .lang-switch--compact { position: relative; }
 .lang-switch__trigger {
   font-size: 13px;
@@ -31,7 +31,7 @@
 .lang-switch__item:hover { background: var(--surface-2); }
 .lang-switch__item.is-active { color: var(--brand); }
 
-/* Tŏliq variant (pill'lar) */
+/* To'liq variant (pill'lar) */
 .lang-switch--full { display: flex; gap: 8px; }
 .lang-switch__pill {
   flex: 1;

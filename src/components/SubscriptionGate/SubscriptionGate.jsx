@@ -6,8 +6,8 @@ import { getTelegram, haptic } from '@/lib/telegram';
 import { useT } from '@/i18n';
 import './SubscriptionGate.css';
 
-// Asosiy kanалга obuna bŏlmagunça webapp'ни bloklaydi.
-// Obuna talab qilinmasa (kanал sozlanmagan) — heç nima kŏrsatmaydi.
+// Asosiy kanалга obuna bo'lmaguncha webapp'ни bloklaydi.
+// Obuna talab qilinmasa (kanал sozlanmagan) — hech nima ko'rsatmaydi.
 export function SubscriptionGate({ children }) {
   const t = useT();
   const [state, setState] = useState({ loading: true, required: false, subscribed: true, channelUrl: '' });
@@ -47,13 +47,13 @@ export function SubscriptionGate({ children }) {
     if (tg?.openTelegramLink && state.channelUrl) tg.openTelegramLink(state.channelUrl);
     else if (state.channelUrl) window.open(state.channelUrl, '_blank');
 
-    // Foydalanuvçi kanalga ŏtdi — qaytganda avtomatik tekshiramiz.
-    // Telegram avtomatik obuna qilişga ruxsat bermaydi, lekin bu
+    // Foydalanuvchi kanalga o'tdi — qaytganda avtomatik tekshiramiz.
+    // Telegram avtomatik obuna qilishga ruxsat bermaydi, lekin bu
     // tajribani deyarli avtomatik qiladi: bir bosish → obuna → qaytish.
     setAutoChecking(true);
   };
 
-  // Ilova fokusga qaytganda avtomatik tekşiriş
+  // Ilova fokusga qaytganda avtomatik tekshirish
   useEffect(() => {
     if (!autoChecking) return;
     const onFocus = async () => {
@@ -62,7 +62,7 @@ export function SubscriptionGate({ children }) {
     };
     window.addEventListener('focus', onFocus);
     document.addEventListener('visibilitychange', onFocus);
-    // Har 2 soniyada ham tekşiramiz (Telegram içida focus işlamasligi mumkin)
+    // Har 2 soniyada ham tekshiramiz (Telegram ichida focus ishlamasligi mumkin)
     const poll = setInterval(onFocus, 2000);
     return () => {
       window.removeEventListener('focus', onFocus);
@@ -72,9 +72,9 @@ export function SubscriptionGate({ children }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoChecking]);
 
-  // Yuklanmoqда — bŏş (tez ŏtadi)
+  // Yuklanmoqда — bo'sh (tez o'tadi)
   if (state.loading) return children;
-  // Obuna talab qilinmaydi yoki obuna bor — ilovани kŏrsatamiz
+  // Obuna talab qilinmaydi yoki obuna bor — ilovани ko'rsatamiz
   if (!state.required || state.subscribed) return children;
 
   // Obuna gate ekrani

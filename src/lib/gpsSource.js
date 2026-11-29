@@ -1,15 +1,15 @@
 import { getCurrentPosition, watchFixes, withTimeout } from './location';
 
 /*
- * ═══ GPS MANBASI (lib/gpsCheck.js uçun) ═══
+ * ═══ GPS MANBASI (lib/gpsCheck.js uchun) ═══
  *
- *   first() — BIRINÇI ŏlçov: GPS oqimi (har bir yañi nuqta) VA mavjud getCurrentPosition() (Telegram/native
- *             ruxsat oqimlari) PARALLEL işga tuşadi, qaysi biri avval javob bersa — shu. Oqim yaxşi, çunki
- *             sovuq GPS'da getCurrentPosition() 15 s gaça "yaxşi aniqlik"ni kutib, heç narsa kŏrsatmaydi.
- *             getCurrentPosition() xatosi (ruxsat yŏq, qŏllanmaydi ...) — yuqoriga chiqadi.
- *   next(ms) — KEYIÑI yañi ŏlçov (oqimdan), `ms` içida kelmasa null.
- *              Oqim yŏq (Telegram brauzer GPS'ini bermasa) — bitta yañi sŏrov (getCurrentPosition).
- *   close() — oqimni tŏxtatadi (batareya!). Tekşiruv tugagach/bekor bŏlganda DOIM chaqiriladi.
+ *   first() — BIRINCHI o'lchov: GPS oqimi (har bir yangi nuqta) VA mavjud getCurrentPosition() (Telegram/native
+ *             ruxsat oqimlari) PARALLEL ishga tushadi, qaysi biri avval javob bersa — shu. Oqim yaxshi, chunki
+ *             sovuq GPS'da getCurrentPosition() 15 s gacha "yaxshi aniqlik"ni kutib, hech narsa ko'rsatmaydi.
+ *             getCurrentPosition() xatosi (ruxsat yo'q, qo'llanmaydi ...) — yuqoriga chiqadi.
+ *   next(ms) — KEYINGI yangi o'lchov (oqimdan), `ms` ichida kelmasa null.
+ *              Oqim yo'q (Telegram brauzer GPS'ini bermasa) — bitta yangi so'rov (getCurrentPosition).
+ *   close() — oqimni to'xtatadi (batareya!). Tekshiruv tugagach/bekor bo'lganda DOIM chaqiriladi.
  */
 export function createFixSource({ getFirst = getCurrentPosition, watch = watchFixes } = {}) {
   const queue = [];
@@ -18,13 +18,13 @@ export function createFixSource({ getFirst = getCurrentPosition, watch = watchFi
   let stop = null;
   let live = false;
   let closed = false;
-  const ctl = new AbortController();   // getFirst()niñ içki GPS kuzatuvini tŏxtatiş uçun
+  const ctl = new AbortController();   // getFirst()ning ichki GPS kuzatuvini to'xtatish uchun
 
   const stamp = (f) => ({ ...f, ts: f.ts ?? Date.now() });
   const push = (f) => {
     if (closed) return;
     const fix = stamp(f);
-    // Oqim birinçi ŏlçovni berdi — demak ruxsat bor; ikkinçi (getCurrentPosition) kuzatuvi keraksiz: batareya
+    // Oqim birinchi o'lchovni berdi — demak ruxsat bor; ikkinchi (getCurrentPosition) kuzatuvi keraksiz: batareya
     if (onFirst) { const r = onFirst; onFirst = null; ctl.abort(); r(fix); return; }
     queue.push(fix);
     if (queue.length > 20) queue.shift();

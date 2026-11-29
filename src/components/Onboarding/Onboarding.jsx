@@ -8,31 +8,31 @@ import { api } from '@/api';
 
 /*
  * ═══════════════════════════════════════════════════════════
- * BIRINÇI KIRIŞDAGI SOZLAŞ (onboarding)
+ * BIRINCHI KIRISHDAGI SOZLASH (onboarding)
  * ═══════════════════════════════════════════════════════════
  *
  * Ikki qadam:
  *   1) Ism va familiya
- *   2) Yetkaziş manzili (mavjud AddressFlow qayta işlatiladi)
+ *   2) Yetkazish manzili (mavjud AddressFlow qayta ishlatiladi)
  *
- * ─── NIMA UÇUN ISM QAYTA SŎRALADI ───
- * Telegram ism/familiyani ŏzi beradi, lekin kŏp mijozlar u
- * yerda taxallus, emoji yoki qisqartma yozib qŏygan bŏladi
- * ("Aka", "🔥Bek🔥"). Kuryer va restoran uçun bu yaramaydi.
- * Şuniñ uçun sŏraymiz — LEKIN MAJBUR QILMAYMIZ: "Ŏtkazib
- * yuboriş" bosilsa Telegram'dagi nom ŏz holiça qoladi.
+ * ─── NIMA UCHUN ISM QAYTA SO'RALADI ───
+ * Telegram ism/familiyani o'zi beradi, lekin ko'p mijozlar u
+ * yerda taxallus, emoji yoki qisqartma yozib qo'ygan bo'ladi
+ * ("Aka", "🔥Bek🔥"). Kuryer va restoran uchun bu yaramaydi.
+ * Shuning uchun so'raymiz — LEKIN MAJBUR QILMAYMIZ: "O'tkazib
+ * yuborish" bosilsa Telegram'dagi nom o'z holicha qoladi.
  *
- * ─── QAÇON KŎRSATILADI ───
- * Mijozniñ saqlañan manzili YŎQ bŏlsa. Bu şart ataylab
- * tanlañan:
- *   • qŏşimça "onboardingDone" bayroği, ya'ni server va
- *     model ŏzgarişi TALAB QILINMAYDI
- *   • manzillar serverdan keladi, şuniñ uçun bir qurilmada
- *     tŏldirilsa boşqasida QAYTA sŏralmaydi
- *   • manzil buyurtma uçun baribir şart — ya'ni bu qadam
- *     sun'iy tŏsiq emas, mijozga keyin baribir kerak bŏladi
+ * ─── QACHON KO'RSATILADI ───
+ * Mijozning saqlangan manzili YO'Q bo'lsa. Bu shart ataylab
+ * tanlangan:
+ *   • qo'shimcha "onboardingDone" bayrog'i, ya'ni server va
+ *     model o'zgarishi TALAB QILINMAYDI
+ *   • manzillar serverdan keladi, shuning uchun bir qurilmada
+ *     to'ldirilsa boshqasida QAYTA so'ralmaydi
+ *   • manzil buyurtma uchun baribir shart — ya'ni bu qadam
+ *     sun'iy to'siq emas, mijozga keyin baribir kerak bo'ladi
  *
- * Yopib yuborilsa localStorage'ga belgi qŏyiladi va şu sessiya
+ * Yopib yuborilsa localStorage'ga belgi qo'yiladi va shu sessiya
  * davomida qayta bezovta qilmaydi.
  */
 
@@ -49,7 +49,7 @@ export function Onboarding({ onDone }) {
   const [lastName, setLastName] = useState(user?.lastName || '');
   const [saving, setSaving] = useState(false);
 
-  // Ikkalasi ham bŏş bŏlsa "Yuboriş" işlamaydi
+  // Ikkalasi ham bo'sh bo'lsa "Yuborish" ishlamaydi
   const canSubmit = firstName.trim().length > 0 && lastName.trim().length > 0;
 
   const finish = () => {
@@ -62,11 +62,11 @@ export function Onboarding({ onDone }) {
     setSaving(true);
 
     /*
-     * Nom AVVAL lokal holatga yoziladi, keyin serverga. Şunday
-     * qiliñanda mijoz keyiñi qadamga darhol ŏtadi va sekin
-     * tarmoqda kutib turmaydi. Server sŏrovi muvaffaqiyatsiz
-     * bŏlsa ham oqim tŏxtamaydi — nom keyin profil sahifasidan
-     * ham ŏzgartirilişi mumkin.
+     * Nom AVVAL lokal holatga yoziladi, keyin serverga. Shunday
+     * qilinganda mijoz keyingi qadamga darhol o'tadi va sekin
+     * tarmoqda kutib turmaydi. Server so'rovi muvaffaqiyatsiz
+     * bo'lsa ham oqim to'xtamaydi — nom keyin profil sahifasidan
+     * ham o'zgartirilishi mumkin.
      */
     updateUser({ firstName: firstName.trim(), lastName: lastName.trim() });
     setStep('address');
@@ -123,10 +123,10 @@ export function Onboarding({ onDone }) {
 
         <div className="onb__actions">
           {/*
-            "Ŏtkazib yuboriş" ATAYLAB kam kŏzga taşlanadi:
-            u zaxira yŏl, asosiy harakat emas. Lekin YAŞIRIN
-            ham emas — mijoz Telegram'dagi nomi bilan qolişni
-            tanlaşi mumkin.
+            "O'tkazib yuborish" ATAYLAB kam ko'zga tashlanadi:
+            u zaxira yo'l, asosiy harakat emas. Lekin YASHIRIN
+            ham emas — mijoz Telegram'dagi nomi bilan qolishni
+            tanlashi mumkin.
           */}
           <button type="button" onClick={() => setStep('address')} className="onb__skip">
             {t('skipStep')}
@@ -146,7 +146,7 @@ export function Onboarding({ onDone }) {
   );
 }
 
-/** Sozlaş kerakmi — App şu orqali tekshiradi. */
+/** Sozlash kerakmi — App shu orqali tekshiradi. */
 export function needsOnboarding(user) {
   if (!user) return false;
   try { if (localStorage.getItem(DISMISS_KEY)) return false; } catch { /* e'tiborsiz */ }

@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { NoImage } from './NoImage';
 
-/* Mahsulot rasmi: yuklanmasa (xato) yoki manzil bŏş bŏlsa — "Rasm yŏq" belgisi (bŏsh joy qolmaydi). */
-/* priority — ekraña birinçi tuşadigan rasm: kutmasdan va yuqori ustuvorlik bilan yuklanadi (sekin internetda muhim). */
+/* Mahsulot rasmi: yuklanmasa (xato) yoki manzil bo'sh bo'lsa — "Rasm yo'q" belgisi (bo'sh joy qolmaydi). */
+/* priority — ekranga birinchi tushadigan rasm: kutmasdan va yuqori ustuvorlik bilan yuklanadi (sekin internetda muhim). */
 export function ProductImg({ src, alt = '', fit = 'contain', compact = true, priority = false }) {
   const [failed, setFailed] = useState(false);
   if (!src || failed) return <NoImage compact={compact} />;

@@ -2,26 +2,26 @@ import { isNativeApp } from './clientInfo';
 
 /*
  * ═══════════════════════════════════════════════════════════
- * JIM YAÑILANIŞ (veb-qism) — faqat iOS / Android ilova
+ * JIM YANGILANISH (veb-qism) — faqat iOS / Android ilova
  * ═══════════════════════════════════════════════════════════
  *
- * Ilova içidagi veb-kod saytdagi (Vercel) eñ sŏñgi versiyaga ŏzi yañilanadi —
- * dŏkon va mijoz roziligi kerak emas:
+ * Ilova ichidagi veb-kod saytdagi (Vercel) eng so'nggi versiyaga o'zi yangilanadi —
+ * do'kon va mijoz roziligi kerak emas:
  *
- *   1. lokma.uz/ota/manifest.json ŏqiladi (scripts/build-ota.mjs yaratadi)
- *   2. versiya yañi VA native izi bir xil → plagin FAQAT ŏzgargan fayllarni fonda yuklaydi
- *      (har fayl sha256 bilan tekşiriladi)
- *   3. qŏllanadi: keyiñi oçilişda (splash paytida) yoki ilova fonda 10 daqiqadan kŏp
- *      turib boş sahifaga qaytganda. Tŏlov sahifasiga chiqib-qaytishda HEÇ QAÇON
+ *   1. lokma.uz/ota/manifest.json o'qiladi (scripts/build-ota.mjs yaratadi)
+ *   2. versiya yangi VA native izi bir xil → plagin FAQAT o'zgargan fayllarni fonda yuklaydi
+ *      (har fayl sha256 bilan tekshiriladi)
+ *   3. qo'llanadi: keyingi ochilishda (splash paytida) yoki ilova fonda 10 daqiqadan ko'p
+ *      turib bosh sahifaga qaytganda. To'lov sahifasiga chiqib-qaytishda HECH QACHON
  *      qayta yuklanmaydi (qisqa fon), savat/buyurtma oqimi buzilmaydi.
- *   4. yañi versiya 10 s içida "tayyorman" demasa (notifyAppReady) — plagin oldiñisiga
- *      qaytaradi; bunday versiya 2 urinişdan keyin taşlab qŏyiladi.
+ *   4. yangi versiya 10 s ichida "tayyorman" demasa (notifyAppReady) — plagin oldingisiga
+ *      qaytaradi; bunday versiya 2 urinishdan keyin tashlab qo'yiladi.
  *
- * Native izi boşqa (yangi plagin qŏşilgan) → 'native_required': dŏkon orqali yañilaş
+ * Native izi boshqa (yangi plagin qo'shilgan) → 'native_required': do'kon orqali yangilash
  * (lib/appUpdate.js — Android Google Play, iPhone taklif). Har qanday xato — jim.
  */
 export const OTA_BASE = (import.meta.env.VITE_OTA_BASE || 'https://lokma.uz').replace(/\/+$/, '');
-export const READY_KEY = 'lokma_ota_ready_v1';     // { id, version } — yuklañan, qŏllaşga tayyor
+export const READY_KEY = 'lokma_ota_ready_v1';     // { id, version } — yuklangan, qo'llashga tayyor
 export const FAIL_KEY = 'lokma_ota_fail_v1';       // { version, attempts }
 export const MAX_ATTEMPTS = 2;
 export const APPLY_AFTER_BACKGROUND_MS = 10 * 60_000;
@@ -42,7 +42,7 @@ export function decideLive({ manifest, current = CURRENT_VERSION, nativeFp = NAT
   return 'download';
 }
 
-/** Manifest → plagin formati (tŏliq URL; yŏl çetga çiqa olmaydi) */
+/** Manifest → plagin formati (to'liq URL; yo'l chetga chiqa olmaydi) */
 export function toPluginManifest(manifest, base = OTA_BASE) {
   return manifest.files
     .filter((f) => f && typeof f.file_name === 'string' && /^[a-f0-9]{64}$/.test(f.file_hash || '')
@@ -61,9 +61,9 @@ async function updater() {
 }
 
 /**
- * Ilova oçilişida (main.jsx, render'dan oldin): joriy versiya "tayyor" deb belgilanadi
- * (aks holda plagin 10 s da oldiñisiga qaytaradi) va oldin yuklañan yañi versiya bŏlsa —
- * darhol qŏllanadi (splash paytida, mijoz sezmaydi).
+ * Ilova ochilishida (main.jsx, render'dan oldin): joriy versiya "tayyor" deb belgilanadi
+ * (aks holda plagin 10 s da oldingisiga qaytaradi) va oldin yuklangan yangi versiya bo'lsa —
+ * darhol qo'llanadi (splash paytida, mijoz sezmaydi).
  */
 export async function liveUpdateBoot() {
   if (!isNativeApp()) return;
@@ -72,7 +72,7 @@ export async function liveUpdateBoot() {
     await U.notifyAppReady();
     const ready = read(READY_KEY);
     if (!ready) return;
-    if (ready.version === CURRENT_VERSION) { write(READY_KEY, null); write(FAIL_KEY, null); return; } // qŏllañan
+    if (ready.version === CURRENT_VERSION) { write(READY_KEY, null); write(FAIL_KEY, null); return; } // qo'llangan
     await applyReady(U, ready);
   } catch { /* jim */ }
 }
@@ -84,13 +84,13 @@ async function applyReady(U, ready) {
   const list = await U.list().catch(() => ({ bundles: [] }));
   const b = (list.bundles || []).find((x) => x.id === ready.id);
   if (!b || b.status === 'error' || b.status === 'deleted') { write(READY_KEY, null); return false; }
-  write(FAIL_KEY, { version: ready.version, attempts: attempts + 1 }); // yañi versiya oçilsa — tozalanadi (boot)
-  await U.set({ id: ready.id }); // ilova şu yerda qayta yuklanadi
+  write(FAIL_KEY, { version: ready.version, attempts: attempts + 1 }); // yangi versiya ochilsa — tozalanadi (boot)
+  await U.set({ id: ready.id }); // ilova shu yerda qayta yuklanadi
   return true;
 }
 
 /**
- * Yañilanişni tekşiriş va fonda yuklash.
+ * Yangilanishni tekshirish va fonda yuklash.
  * @returns 'none' | 'ready' | 'native_required' | 'error'
  */
 export async function checkLiveUpdate({ fetchImpl = fetch } = {}) {
@@ -116,7 +116,7 @@ export async function checkLiveUpdate({ fetchImpl = fetch } = {}) {
   }
 }
 
-/** Fondan qaytganda: uzoq turgan bŏlsa va boş sahifada bŏlsa — tayyor versiyani qŏllaydi */
+/** Fondan qaytganda: uzoq turgan bo'lsa va bosh sahifada bo'lsa — tayyor versiyani qo'llaydi */
 export async function applyIfIdle({ backgroundMs, onHome }) {
   if (!isNativeApp() || !onHome || backgroundMs < APPLY_AFTER_BACKGROUND_MS) return false;
   const ready = read(READY_KEY);

@@ -18,10 +18,10 @@ const RETRY_MS = 5000;
 const MAX_WAIT_MS = 90_000;
 
 /**
- * Ilova uçun push kŏprigi (faqat iOS/Android; veb/Telegramda heç narsa qilmaydi):
- *  • bildirişnoma bosilsa — router orqali taom sahifasiga ŏtiş;
- *  • til, tuman, hisob ŏzgarsa — serverga yañilaş (rozi bŏlsa);
- *  • BIR MARTA rozilik oynasi: ilova oçilgandan ~7 s keyin, boşqa oyna oçiq bŏlmasa. Ilovani bloklamaydi.
+ * Ilova uchun push ko'prigi (faqat iOS/Android; veb/Telegramda hech narsa qilmaydi):
+ *  • bildirishnoma bosilsa — router orqali taom sahifasiga o'tish;
+ *  • til, tuman, hisob o'zgarsa — serverga yangilash (rozi bo'lsa);
+ *  • BIR MARTA rozilik oynasi: ilova ochilgandan ~7 s keyin, boshqa oyna ochiq bo'lmasa. Ilovani bloklamaydi.
  */
 export function PromoPush() {
   const navigate = useNavigate();
@@ -37,7 +37,7 @@ export function PromoPush() {
     return () => setPushNavigator(null);
   }, [navigate]);
 
-  // Til / tuman / hisob — serverga (faqat rozi bŏlsa). Birinçi render'da pushBoot ŏzi rŏyxatdan ŏtkazadi.
+  // Til / tuman / hisob — serverga (faqat rozi bo'lsa). Birinchi render'da pushBoot o'zi ro'yxatdan o'tkazadi.
   useEffect(() => {
     setPushContext({ district });
     if (!isNativeApp() || !isOptedIn()) return;
@@ -46,7 +46,7 @@ export function PromoPush() {
   }, [lang, district]);
   useEffect(() => { if (userId) refreshPushRegistration(); }, [userId]);
 
-  // Rozilik oynasi: bir marta, boşqa modal (reklama, yañilaniş, kiriş) oçiq bŏlmaganda
+  // Rozilik oynasi: bir marta, boshqa modal (reklama, yangilanish, kirish) ochiq bo'lmaganda
   useEffect(() => {
     if (!isNativeApp()) return undefined;
     let stopped = false;

@@ -4,13 +4,13 @@ import { isNativeApp, storeUrlFor } from '@/lib/clientInfo';
 import { shouldShow } from './promoSeen';
 
 /*
- * Reklama holati (bitta sessiya uçun, xotirada):
- *   list          — serverdan kelgan, şu mijozga mos faol reklamalar (null — hali yuklanmagan)
- *   modalOpen     — hozir modal oçiq (bir vaqtda faqat bitta)
- *   modalShown    — bu sessiyada modal allaqaçon kŏrsatilgan → boşqasi "darhol" çiqmaydi
+ * Reklama holati (bitta sessiya uchun, xotirada):
+ *   list          — serverdan kelgan, shu mijozga mos faol reklamalar (null — hali yuklanmagan)
+ *   modalOpen     — hozir modal ochiq (bir vaqtda faqat bitta)
+ *   modalShown    — bu sessiyada modal allaqachon ko'rsatilgan → boshqasi "darhol" chiqmaydi
  *   lastCloseAt   — oxirgi modal yopilgan vaqt (suzuvchi banner undan keyin biroz kutadi)
- *   hidden        — bu sessiyada yopilgan/kŏrsatilgan reklamalar
- *   counted       — "kŏrildi" yozilgan reklamalar (bir sessiyada bir marta sanaladi)
+ *   hidden        — bu sessiyada yopilgan/ko'rsatilgan reklamalar
+ *   counted       — "ko'rildi" yozilgan reklamalar (bir sessiyada bir marta sanaladi)
  */
 export const MODAL_FORMATS = ['center', 'sheet', 'fullscreen'];
 export const formatOf = (p) => (['center', 'sheet', 'fullscreen', 'floating', 'inline'].includes(p?.format) ? p.format : 'center');
@@ -29,7 +29,7 @@ export const usePromoStore = create((set, get) => ({
   count: (id) => set((s) => ({ counted: { ...s.counted, [id]: true } })),
 }));
 
-/** "Ilovani yuklab oliş" havolasi (qurilmaga mos dŏkon); ilova içida bunday reklama kŏrsatilmaydi */
+/** "Ilovani yuklab olish" havolasi (qurilmaga mos do'kon); ilova ichida bunday reklama ko'rsatilmaydi */
 export async function resolveInstallPromos(list, { native = isNativeApp(), getConfig = () => api.getAppConfig(), label = '' } = {}) {
   const needsStore = list.some((p) => p.cta === 'install_app');
   if (!needsStore) return list;
@@ -42,7 +42,7 @@ export async function resolveInstallPromos(list, { native = isNativeApp(), getCo
 }
 
 let loading = null;
-/** Faol reklamalarni bir sessiyada bir marta oladi (parallel çaqiruvlar bitta sŏrovga birlaşadi) */
+/** Faol reklamalarni bir sessiyada bir marta oladi (parallel chaqiruvlar bitta so'rovga birlashadi) */
 export function loadPromos({ label = '' } = {}) {
   const cur = get_list();
   if (cur) return Promise.resolve(cur);
@@ -55,7 +55,7 @@ export function loadPromos({ label = '' } = {}) {
         usePromoStore.getState().setList(list);
         return list;
       } catch {
-        usePromoStore.getState().setList([]); // tarmoq xatosi — reklama yŏq, ilova işlayveradi
+        usePromoStore.getState().setList([]); // tarmoq xatosi — reklama yo'q, ilova ishlayveradi
         return [];
       } finally { loading = null; }
     })();

@@ -2,26 +2,26 @@ import { calcDeliveryFee } from './pricing.js';
 
 /*
  * ═══════════════════════════════════════════════════════════
- * YETKAZIŞ ŞARTLARI — MIJOZGA QANDAY KŎRSATILADI
+ * YETKAZISH SHARTLARI — MIJOZGA QANDAY KO'RSATILADI
  * ═══════════════════════════════════════════════════════════
  *
- * Restoran yetkazişni ikki xil hisoblaşi mumkin:
- *   flat  — bitta narx (`deliveryFee`), masofaga boğliq emas;
- *   perKm — kilometrga qarab: boşlanğiç masofagaça (freeKm) belgilañan
- *           summa (basePrice, 0 = bepul), undan keyin har km uçun perKm
- *           QŎŞILIB boradi.
+ * Restoran yetkazishni ikki xil hisoblashi mumkin:
+ *   flat  — bitta narx (`deliveryFee`), masofaga bog'liq emas;
+ *   perKm — kilometrga qarab: boshlang'ich masofagacha (freeKm) belgilangan
+ *           summa (basePrice, 0 = bepul), undan keyin har km uchun perKm
+ *           QO'SHILIB boradi.
  *
- * MUAMMO: mijoz ilovasi HAR DOIM `deliveryFee` ni kŏrsatardi. Kilometrli
- * restoranda bu maydon faqat ZAXIRA narx (masofa noma'lum bŏlganda):
- *   • `deliveryFee = 15 000` — kartoçka "15 000 sŏm" deb yozardi, aslida
- *     narx 5 000 dan boşlanib km ga qarab ŏsadi;
- *   • `deliveryFee = 0` — kartoçka "Bepul yetkaziş" deb yozardi va qidiruvdagi
- *     "Bepul yetkaziş" filtriga tuşardi, holbuki mijoz har km uçun tŏlaydi.
+ * MUAMMO: mijoz ilovasi HAR DOIM `deliveryFee` ni ko'rsatardi. Kilometrli
+ * restoranda bu maydon faqat ZAXIRA narx (masofa noma'lum bo'lganda):
+ *   • `deliveryFee = 15 000` — kartochka "15 000 so'm" deb yozardi, aslida
+ *     narx 5 000 dan boshlanib km ga qarab o'sadi;
+ *   • `deliveryFee = 0` — kartochka "Bepul yetkazish" deb yozardi va qidiruvdagi
+ *     "Bepul yetkazish" filtriga tushardi, holbuki mijoz har km uchun to'laydi.
  *
- * Bu modul HAMMA joy uçun (ma'lumot oynasi, kartoçka, restoran sahifasi,
+ * Bu modul HAMMA joy uchun (ma'lumot oynasi, kartochka, restoran sahifasi,
  * qidiruv) yagona qoidani beradi. Narx misollari lib/pricing.js dagi AYNAN
- * şu formuladan olinadi (u serverdagi deliveryEngine.js bilan bir xil
- * ekani sinovdan ŏtgan) — ekrandagi misol savatdagi narxdan farq qilmaydi.
+ * shu formuladan olinadi (u serverdagi deliveryEngine.js bilan bir xil
+ * ekani sinovdan o'tgan) — ekrandagi misol savatdagi narxdan farq qilmaydi.
  */
 
 const num = (x) => {
@@ -31,7 +31,7 @@ const num = (x) => {
 
 /**
  * @returns {
- *   { mode: 'off' }                                   — yetkaziş ŏçirilgan
+ *   { mode: 'off' }                                   — yetkazish o'chirilgan
  * | { mode: 'flat', fee, free, threshold, maxKm }     — bitta narx
  * | { mode: 'perKm', freeKm, basePrice, perKm, hasFirstTier, threshold, maxKm, examples }
  * }
@@ -47,7 +47,7 @@ export function deliveryTerms(r) {
       mode: 'flat',
       fee,
       free: fee === 0,
-      // Bepul yetkaziş çegarasi faqat narx pullik bŏlsa mantiqli
+      // Bepul yetkazish chegarasi faqat narx pullik bo'lsa mantiqli
       threshold: fee > 0 ? Math.max(0, num(r?.freeDeliveryThreshold)) : 0,
       maxKm,
     };
@@ -60,9 +60,9 @@ export function deliveryTerms(r) {
   const threshold = Math.max(0, num(r?.freeDeliveryThreshold));
 
   /*
-   * Har km uçun 0 bŏlsa masofa narxga ta'sir qilmaydi — bu aslida
-   * BITTA narx (basePrice; 0 bŏlsa hamma joyda bepul). "Kilometrga qarab"
-   * deb yoziş mijozni chalğitardi.
+   * Har km uchun 0 bo'lsa masofa narxga ta'sir qilmaydi — bu aslida
+   * BITTA narx (basePrice; 0 bo'lsa hamma joyda bepul). "Kilometrga qarab"
+   * deb yozish mijozni chalg'itardi.
    */
   if (perKm === 0) {
     return {
@@ -74,7 +74,7 @@ export function deliveryTerms(r) {
     };
   }
 
-  // Misollar: bepul masofadan 2 va 4 km keyin (radiusdan uzoq bŏlmasin)
+  // Misollar: bepul masofadan 2 va 4 km keyin (radiusdan uzoq bo'lmasin)
   const from = Math.ceil(freeKm);
   let kms = [from + 2, from + 4].filter((km) => !maxKm || km <= maxKm);
   if (!kms.length && maxKm > freeKm) kms = [maxKm];
@@ -85,7 +85,7 @@ export function deliveryTerms(r) {
     freeKm,
     basePrice,
     perKm,
-    // "X km gaça ..." qatori kerakmi (masofa yoki boşlanğiç narx bor)
+    // "X km gacha ..." qatori kerakmi (masofa yoki boshlang'ich narx bor)
     hasFirstTier: freeKm > 0 || basePrice > 0,
     threshold,
     maxKm,
@@ -94,9 +94,9 @@ export function deliveryTerms(r) {
 }
 
 /**
- * Haqiqatan ham HAMMA masofada bepulmi ("Bepul yetkaziş" belgisi va
- * qidiruv filtri uçun). Kilometrli restoran — bepul emas (1 km gaça bepul
- * bŏlsa ham keyin pullik); yetkaziş ŏçirilgan restoran ham emas.
+ * Haqiqatan ham HAMMA masofada bepulmi ("Bepul yetkazish" belgisi va
+ * qidiruv filtri uchun). Kilometrli restoran — bepul emas (1 km gacha bepul
+ * bo'lsa ham keyin pullik); yetkazish o'chirilgan restoran ham emas.
  */
 export function isFreeDelivery(r) {
   const t = deliveryTerms(r);
@@ -104,13 +104,13 @@ export function isFreeDelivery(r) {
 }
 
 /**
- * Kartoçkadagi QISQA yozuv uçun tur.
- *   { kind: 'free' }                    — bepul yetkaziş
+ * Kartochkadagi QISQA yozuv uchun tur.
+ *   { kind: 'free' }                    — bepul yetkazish
  *   { kind: 'flat', price }             — bitta narx
- *   { kind: 'from', price }             — "5 000 dan" (kilometrli, boşlanğiç narx bor)
- *   { kind: 'freeUpTo', km }            — "1 km gaça bepul" (kilometrli, boşlanğiç narx 0)
- *   { kind: 'perKm', price }            — "har km 2 000" (kilometrli, bepul masofa ham yŏq)
- *   null                                — yetkaziş yŏq (kŏrsatilmaydi)
+ *   { kind: 'from', price }             — "5 000 dan" (kilometrli, boshlang'ich narx bor)
+ *   { kind: 'freeUpTo', km }            — "1 km gacha bepul" (kilometrli, boshlang'ich narx 0)
+ *   { kind: 'perKm', price }            — "har km 2 000" (kilometrli, bepul masofa ham yo'q)
+ *   null                                — yetkazish yo'q (ko'rsatilmaydi)
  */
 export function cardDeliveryLabel(r) {
   const t = deliveryTerms(r);
@@ -121,7 +121,7 @@ export function cardDeliveryLabel(r) {
   return { kind: 'perKm', price: t.perKm };
 }
 
-/** Ma'lumot oynasi/havolasi kŏrsatilişi kerakmi (yetkazish haqida aytadigan gap bor). */
+/** Ma'lumot oynasi/havolasi ko'rsatilishi kerakmi (yetkazish haqida aytadigan gap bor). */
 export function hasDeliveryTerms(r) {
   const t = deliveryTerms(r);
   return t.mode === 'perKm' || t.mode === 'off' || (t.mode === 'flat' && !t.free);

@@ -51,14 +51,14 @@
 /* Xizmat haqi jadvali */
 .rinfo-rows { display: flex; flex-direction: column; }
 /*
- * QATOR JOYLAŞUVI — UZUN QIYMATLAR UCHUN.
+ * QATOR JOYLASHUVI — UZUN QIYMATLAR UCHUN.
  *
- * MUAMMO: `white-space: nowrap` va qattiq yonma-yon joylaşuv
- * tufayli uzun qiymat (masalan tŏliq yuridik manzil) qatordan
- * ÇIQIB KETARDI — oyna gorizontal siljib, matn kesilib qolardi.
+ * MUAMMO: `white-space: nowrap` va qattiq yonma-yon joylashuv
+ * tufayli uzun qiymat (masalan to'liq yuridik manzil) qatordan
+ * CHIQIB KETARDI — oyna gorizontal siljib, matn kesilib qolardi.
  *
- * YEÇIM: qiymat ŏralişi mumkin va siğmasa PASTGA tushadi.
- * flex-wrap qatorni ikkiga bŏladi: yorliq tepada, qiymat
+ * YECHIM: qiymat o'ralishi mumkin va sig'masa PASTGA tushadi.
+ * flex-wrap qatorni ikkiga bo'ladi: yorliq tepada, qiymat
  * ostida. Qisqa qiymatlar esa avvalgidek yonma-yon qoladi.
  */
 .rinfo-row {
@@ -74,11 +74,11 @@
 }
 .rinfo-row__value {
   font-size: 14.5px; font-weight: 700; color: var(--brand-100);
-  /* Qisqa bŏlsa ŏñda, uzun bŏlsa butun keñlikni oladi */
+  /* Qisqa bo'lsa o'ngda, uzun bo'lsa butun kenglikni oladi */
   flex: 1 1 auto;
   min-width: 0;
   text-align: right;
-  /* nowrap OLIB TAŞLANDI — matn ŏralsin */
+  /* nowrap OLIB TASHLANDI — matn o'ralsin */
   overflow-wrap: anywhere;
   line-height: 1.4;
 }
@@ -103,9 +103,9 @@
 .rinfo-note--tight { margin-top: 6px; }
 
 /*
- * YETKAZIŞ ŞARTLARI — asosiy qator ostidagi tuşuntiriş bloki.
- * Çap çiziq bu qatorlar yuqoridagi "Yetkazib beriş"ga tegişli
- * ekanini kŏrsatadi; ixçam qatorlar oynani çŏzib yubormaydi.
+ * YETKAZISH SHARTLARI — asosiy qator ostidagi tushuntirish bloki.
+ * Chap chiziq bu qatorlar yuqoridagi "Yetkazib berish"ga tegishli
+ * ekanini ko'rsatadi; ixcham qatorlar oynani cho'zib yubormaydi.
  */
 .rinfo-sub {
   margin: -2px 0 6px;

@@ -16,7 +16,7 @@
 .rx-blocked__text { margin: 0 0 20px; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
 .rx-blocked__btn { width: 100%; padding: 14px; border-radius: 14px; background: var(--ink); color: #fff; font-weight: 700; }
 
-/* Naqd ŏçirilgan — pastdan çiqadigan oyna */
+/* Naqd o'chirilgan — pastdan chiqadigan oyna */
 .rx-sheet { position: fixed; inset: 0; z-index: 900; display: flex; align-items: flex-end; justify-content: center; background: rgba(0, 0, 0, 0.45); }
 .rx-sheet__panel {
   width: 100%; max-width: 480px;

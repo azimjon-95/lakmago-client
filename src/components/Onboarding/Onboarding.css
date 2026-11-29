@@ -1,8 +1,8 @@
 /*
- * Birinçi kirişdagi sozlaş ekrani.
+ * Birinchi kirishdagi sozlash ekrani.
  *
- * Uslub kiriş ekrani (TelegramOnly) bilan ataylab bir xil —
- * mijoz uçun bu bitta uzluksiz jarayondek his qilinadi, ikkita
+ * Uslub kirish ekrani (TelegramOnly) bilan ataylab bir xil —
+ * mijoz uchun bu bitta uzluksiz jarayondek his qilinadi, ikkita
  * begona ekran emas.
  */
 .onb {
@@ -78,7 +78,7 @@
   border: 1.5px solid var(--line);
   border-radius: 13px;
   background: var(--canvas);
-  font-size: 15.5px;   /* 16px dan kiçik bŏlsa iOS sahifani kattalaştiradi */
+  font-size: 15.5px;   /* 16px dan kichik bo'lsa iOS sahifani kattalashtiradi */
   color: var(--ink);
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
@@ -97,9 +97,9 @@
 }
 
 /*
- * "Ŏtkazib yuboriş" — ikkilamçi harakat. Kŏrinadi, lekin
- * diqqatni tortmaydi: fon yŏq, matn xira. Mijoz asosiy yŏlni
- * (ism kiritiş) tanlaşi uchun.
+ * "O'tkazib yuborish" — ikkilamchi harakat. Ko'rinadi, lekin
+ * diqqatni tortmaydi: fon yo'q, matn xira. Mijoz asosiy yo'lni
+ * (ism kiritish) tanlashi uchun.
  */
 .onb__skip {
   flex: none;
@@ -131,8 +131,8 @@
 }
 
 /*
- * Ikkala maydon ham tŏldirilmagunça ŏçirilgan holat.
- * Ataylab SEZILARLI: mijoz nima kutilayotganini kŏrib turadi.
+ * Ikkala maydon ham to'ldirilmaguncha o'chirilgan holat.
+ * Ataylab SEZILARLI: mijoz nima kutilayotganini ko'rib turadi.
  */
 .onb__submit:disabled {
   background: var(--surface-2);
@@ -140,7 +140,7 @@
   cursor: default;
 }
 
-/* AddressFlow tŏliq ekranni egallaydi — ustidan çiqişi uçun */
+/* AddressFlow to'liq ekranni egallaydi — ustidan chiqishi uchun */
 .onb-portal { position: relative; z-index: 9000; }
 
 @media (prefers-reduced-motion: reduce) {

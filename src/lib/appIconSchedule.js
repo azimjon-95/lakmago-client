@@ -1,28 +1,28 @@
 /**
- * Mavsumiy ilova ikonkasi: SANAGA qarab qaysi mavzu bŏlişi kerakligi (toza mantiq — Capacitor/DOM kerak emas).
- * Natijani native plagin (AppIcon: iOS alternate icon / Android activity-alias) qŏllaydi — src/lib/appIcon.js.
+ * Mavsumiy ilova ikonkasi: SANAGA qarab qaysi mavzu bo'lishi kerakligi (toza mantiq — Capacitor/DOM kerak emas).
+ * Natijani native plagin (AppIcon: iOS alternate icon / Android activity-alias) qo'llaydi — src/lib/appIcon.js.
  *
- * Sana — TOŞKENT vaqti bŏyiça (qurilma vaqt mintaqasidan mustaqil, lib/tashkentTime.js bilan bir xil qoida).
+ * Sana — TOSHKENT vaqti bo'yicha (qurilma vaqt mintaqasidan mustaqil, lib/tashkentTime.js bilan bir xil qoida).
  *
- * Ustuvorlik (yuqoridan pastga, birinçi mos kelgani):
- *   1. OVERRIDES            — qŏlda belgilañan aniq sanalar (pastda)
- *   2. 'ramadan'            — Ramazon oyi + Rŏza hayit (1–4 Şavvol) hamda Qurbon hayit (9–13 Zulhijja) — hijriy taqvim
+ * Ustuvorlik (yuqoridan pastga, birinchi mos kelgani):
+ *   1. OVERRIDES            — qo'lda belgilangan aniq sanalar (pastda)
+ *   2. 'ramadan'            — Ramazon oyi + Ro'za hayit (1–4 Shavvol) hamda Qurbon hayit (9–13 Zulhijja) — hijriy taqvim
  *   3. 'newyear'            — 15-dekabr … 14-yanvar
- *   4. fasllar              — 'sprinğ mart–may · 'summer' iyun–avgust · 'autumn' sentabr–noyabr
+ *   4. fasllar              — 'spring' mart–may · 'summer' iyun–avgust · 'autumn' sentabr–noyabr
  *   5. 'default'            — 15-yanvar … fevral oxiri (asosiy logotip)
  *
- * Hijriy sana Intl 'islamic-umalqura' (Umm al-Qura) bŏyiça: Ŏzbekistonda Ramazon/hayit bir kun farq qilişi mumkin.
- * Şu sababli oynalar biroz keñroq (hayit 4 kun) — xato kŏpi bilan 1 kunlik erta/kech almashish. Aniq sanani belgilaş:
- * OVERRIDES ga { from, to, theme } qŏşiñ (masalan Muftiyat e'lon qilgan Ramazon sanalari).
+ * Hijriy sana Intl 'islamic-umalqura' (Umm al-Qura) bo'yicha: O'zbekistonda Ramazon/hayit bir kun farq qilishi mumkin.
+ * Shu sababli oynalar biroz kengroq (hayit 4 kun) — xato ko'pi bilan 1 kunlik erta/kech almashish. Aniq sanani belgilash:
+ * OVERRIDES ga { from, to, theme } qo'shing (masalan Muftiyat e'lon qilgan Ramazon sanalari).
  *
- * MAVZULAR RŎYXATI native tomon bilan BIR XIL bŏlişi şart (tests/appIconNative.test.mjs tekşiradi):
+ * MAVZULAR RO'YXATI native tomon bilan BIR XIL bo'lishi shart (tests/appIconNative.test.mjs tekshiradi):
  * AppIconPlugin.java, AppIconPlugin.swift, AndroidManifest.xml, pbxproj, scripts/make-seasonal-icons.py.
  */
 import { tashkentParts } from './tashkentTime.js';
 
 export const ICON_THEMES = ['default', 'spring', 'summer', 'autumn', 'ramadan', 'newyear'];
 
-/** Qŏlda belgilañan sanalar (ikkala çegara ham KIRADI), 'YYYY-MM-DD' (Toshkent). Hozirça bŏsh. */
+/** Qo'lda belgilangan sanalar (ikkala chegara ham KIRADI), 'YYYY-MM-DD' (Toshkent). Hozircha bo'sh. */
 export const OVERRIDES = [
   // { from: '2027-02-08', to: '2027-03-12', theme: 'ramadan' },
 ];
@@ -36,13 +36,13 @@ function hijriParts(date) {
     const month = get('month'); const day = get('day');
     return month >= 1 && month <= 12 && day >= 1 && day <= 30 ? { month, day } : null;
   } catch {
-    return null;                       // Intl hijriy taqvimni bilmasa — faqat grigorian qoidalar işlaydi
+    return null;                       // Intl hijriy taqvimni bilmasa — faqat grigorian qoidalar ishlaydi
   }
 }
 
 const pad = (n) => String(n).padStart(2, '0');
 
-/** { theme, reason } — reason: 'override' | 'ramadan' | 'eid-al-adha' | 'newyear' | 'sprinğ | 'summer' | 'autumn' | 'winter'. */
+/** { theme, reason } — reason: 'override' | 'ramadan' | 'eid-al-adha' | 'newyear' | 'spring' | 'summer' | 'autumn' | 'winter'. */
 export function iconPlanForDate(date = new Date(), { overrides = OVERRIDES } = {}) {
   const { year, month, day } = tashkentParts(date);
   const iso = `${year}-${pad(month)}-${pad(day)}`;

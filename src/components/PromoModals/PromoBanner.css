@@ -35,14 +35,14 @@ button.pb-main:active { transform: scale(.975); }
   display: flex; align-items: center; justify-content: center; color: #fff; background: rgba(28,16,8,.72);
   backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: 0 4px 10px rgba(0,0,0,.25); cursor: pointer;
 }
-.pb-close::after { content: ''; position: absolute; inset: -9px; } /* barmoq uçun kattaroq tegiş maydoni */
+.pb-close::after { content: ''; position: absolute; inset: -9px; } /* barmoq uchun kattaroq tegish maydoni */
 .pb-close:active { transform: scale(.9); }
 
 /* Suzuvchi: ekran chetida, pastki menyu ustida */
 .pb--floating { position: fixed; left: 12px; right: 12px; bottom: calc(86px + env(safe-area-inset-bottom)); width: auto; max-width: 460px; margin: 0 auto; z-index: 900; }
 .pb--floating .pb-main { box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 0 0 1px rgba(242,102,26,.16), 0 18px 40px -12px rgba(80,30,0,.5); }
 
-/* Admin oldindan kŏriş: ŏlçamga siğadi */
+/* Admin oldindan ko'rish: o'lchamga sig'adi */
 .pb--preview { pointer-events: none; }
 .pb--preview .pb-main { min-height: 64px; }
 

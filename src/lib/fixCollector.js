@@ -1,24 +1,24 @@
 /*
- * ═══ TEZ JOYLAŞUV: BIR NEÇA MANBADAN EÑ YAXŞI NUQTA (toza mantiq, platformaga boğliq emas) ═══
+ * ═══ TEZ JOYLASHUV: BIR NECHA MANBADAN ENG YAXSHI NUQTA (toza mantiq, platformaga bog'liq emas) ═══
  *
- * MUAMMO (mijozlar şikoyati): «Joylaşuvni avtomatik aniqlaş» 15–25 s «Aniqlanmoqda...» bŏlib turardi.
- *   • Brauzer kuzatuvi aniqlik ≤ 20 m bŏlgunça TŎLIQ 15 s kutardi. Bino içida GPS heç qaçon 20 m ga yetmaydi —
- *     demak bino içida HAR DOIM 15 s.
- *   • Faqat aniq GPS sŏralardi (enableHighAccuracy). Bino içida u umuman javob bermasa — xato, garçi telefon
- *     Wi-Fi/uyali tarmoq bŏyiça joyni 1–2 s da bera olsa ham.
- *   • Telegram'da avval Telegram (8 s gaça), keyin brauzer (15 s) — KETMA-KET.
+ * MUAMMO (mijozlar shikoyati): «Joylashuvni avtomatik aniqlash» 15–25 s «Aniqlanmoqda...» bo'lib turardi.
+ *   • Brauzer kuzatuvi aniqlik ≤ 20 m bo'lguncha TO'LIQ 15 s kutardi. Bino ichida GPS hech qachon 20 m ga yetmaydi —
+ *     demak bino ichida HAR DOIM 15 s.
+ *   • Faqat aniq GPS so'ralardi (enableHighAccuracy). Bino ichida u umuman javob bermasa — xato, garchi telefon
+ *     Wi-Fi/uyali tarmoq bo'yicha joyni 1–2 s da bera olsa ham.
+ *   • Telegram'da avval Telegram (8 s gacha), keyin brauzer (15 s) — KETMA-KET.
  *
- * YEÇIM: manbalar PARALLEL işlaydi (aniq GPS kuzatuvi + tarmoq bŏyiça tezkor joy [+ ruxsat berilgan Telegram]),
- * eñ aniq nuqta saqlanadi va yetarli bŏlişi bilan TŎXTAYMIZ:
+ * YECHIM: manbalar PARALLEL ishlaydi (aniq GPS kuzatuvi + tarmoq bo'yicha tezkor joy [+ ruxsat berilgan Telegram]),
+ * eng aniq nuqta saqlanadi va yetarli bo'lishi bilan TO'XTAYMIZ:
  *   aniqlik ≤ EXCELLENT_M (30 m)  → darhol;
- *   aniqlik ≤ PRECISE_M (80 m)    → yana SETTLE_PRECISE_MS kutib (GPS aniqlaştirsa — yaxşiroq), keyin;
- *   har qanday birinçi nuqta     → SETTLE_ANY_MS içida yaxşilanmasa ham şu (bino içi: tarmoq bŏyiça joy) —
- *                                   çaqiruvçi aniq bŏlmagan joyni XARITADA tasdiqlatadi (notŏğri manzil ketmaydi);
- *   heç nuqta yŏq               → TOTAL_MS (sovuq GPS oçiq havoda) → xato.
- * Ruxsat rad etilsa — darhol 'denied'. Barça manbalar xato bersa — darhol (kutib ŏtirmaymiz).
+ *   aniqlik ≤ PRECISE_M (80 m)    → yana SETTLE_PRECISE_MS kutib (GPS aniqlashtirsa — yaxshiroq), keyin;
+ *   har qanday birinchi nuqta     → SETTLE_ANY_MS ichida yaxshilanmasa ham shu (bino ichi: tarmoq bo'yicha joy) —
+ *                                   chaqiruvchi aniq bo'lmagan joyni XARITADA tasdiqlatadi (noto'g'ri manzil ketmaydi);
+ *   hech nuqta yo'q               → TOTAL_MS (sovuq GPS ochiq havoda) → xato.
+ * Ruxsat rad etilsa — darhol 'denied'. Barcha manbalar xato bersa — darhol (kutib o'tirmaymiz).
  *
- * Bu fayl heç narsa import qilmaydi — Node'da sun'iy vaqt bilan sinaladi (tests/fixCollector.test.mjs).
- * Koordinatalar log qilinmaydi va diskka yozilmaydi (faqat xotirada, ilova yopilsa yŏqoladi).
+ * Bu fayl hech narsa import qilmaydi — Node'da sun'iy vaqt bilan sinaladi (tests/fixCollector.test.mjs).
+ * Koordinatalar log qilinmaydi va diskka yozilmaydi (faqat xotirada, ilova yopilsa yo'qoladi).
  */
 export const FIX = {
   EXCELLENT_M: 30,
@@ -38,7 +38,7 @@ const accOf = (f) => (Number.isFinite(f?.accuracy) ? f.accuracy : Infinity);
 
 /**
  * @param {Array<(onFix:(f)=>void, onErr:(kind:'denied'|'other')=>void) => (()=>void)|void>} sources
- *        Har biri işga tuşadi va tŏxtatiş funksiyasini qaytaradi.
+ *        Har biri ishga tushadi va to'xtatish funksiyasini qaytaradi.
  * @param {{ initial?: object, signal?: AbortSignal, cfg?: typeof FIX, timers?: {set,clear,now} }} opts
  * @returns {Promise<{lat,lng,accuracy}>}  rad: FixError code 'denied' | 'timeout' | 'unavailable'
  */
@@ -99,25 +99,25 @@ export function collectFix(sources, { initial = null, signal, cfg = FIX, timers 
     });
 
     if (!done) {
-      consider(initial);   // masalan Telegram'dan kelgan taxminiy nuqta — manbalar uni faqat yaxşilaşi mumkin
+      consider(initial);   // masalan Telegram'dan kelgan taxminiy nuqta — manbalar uni faqat yaxshilashi mumkin
       if (!done) arm(cfg.TOTAL_MS);
     }
     if (sources.length === 0 && !done) finish(new FixError('unsupported'));
   });
 }
 
-/* ═══ Oxirgi nuqta (faqat XOTIRADA) — qayta-qayta kutmaslik uçun ═══ */
+/* ═══ Oxirgi nuqta (faqat XOTIRADA) — qayta-qayta kutmaslik uchun ═══ */
 let last = null;
-/** Har qanday muvaffaqiyatli ŏlçovni eslab qoladi (tuman aniqlaş, manzil, kuzatuv — hammasi). */
+/** Har qanday muvaffaqiyatli o'lchovni eslab qoladi (tuman aniqlash, manzil, kuzatuv — hammasi). */
 export function rememberFix(f, now = Date.now()) {
   if (!validFix(f)) return;
   const acc = accOf(f);
-  // Yañiroq yoki aniqroq bŏlsa almaştiramiz (2 daqiqadan eski aniq nuqta yañi noaniqdan ustun emas)
+  // Yangiroq yoki aniqroq bo'lsa almashtiramiz (2 daqiqadan eski aniq nuqta yangi noaniqdan ustun emas)
   if (!last || acc <= accOf(last) || now - last.at > 120_000) {
     last = { lat: f.lat, lng: f.lng, accuracy: Number.isFinite(f.accuracy) ? f.accuracy : null, at: now };
   }
 }
-/** maxAgeMs içida va aniqligi ≤ maxAccM bŏlgan oxirgi nuqta yoki null. */
+/** maxAgeMs ichida va aniqligi ≤ maxAccM bo'lgan oxirgi nuqta yoki null. */
 export function recentFix(maxAgeMs, maxAccM = Infinity, now = Date.now()) {
   if (!last || now - last.at > maxAgeMs || accOf(last) > maxAccM) return null;
   return { lat: last.lat, lng: last.lng, accuracy: last.accuracy, at: last.at };

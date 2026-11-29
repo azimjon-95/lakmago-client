@@ -17,10 +17,10 @@ import './Search.css';
 
 /*
  * ═══ MARKET QIDIRUVI ═══
- * Market rejimida pastki menyudagi "Qidiruv" şu sahifani oçadi:
+ * Market rejimida pastki menyudagi "Qidiruv" shu sahifani ochadi:
  *   • mahsulotlar — serverda (nom / brend / shtrix-kod, ?q=)
- *   • dŏkonlar — nomi bŏyiça
- *   • sŏz yozilmagan bŏlsa — kategoriyalar (bosilsa şu kategoriya mahsulotlari)
+ *   • do'konlar — nomi bo'yicha
+ *   • so'z yozilmagan bo'lsa — kategoriyalar (bosilsa shu kategoriya mahsulotlari)
  */
 export function MarketSearch() {
   const { t, lang } = useI18n();

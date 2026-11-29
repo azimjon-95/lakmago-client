@@ -2,8 +2,8 @@ import { useEffect } from 'react';
 import './ConfirmDialog.css';
 
 /*
- * Tasdiqlaş oynasi (chiqish, hisobni ŏçiriş). `busy` paytida yopilmaydi; xato matni oyna içida kŏrinadi.
- * Pastdan çiqadi (telefonda bosiş oson), Escape va foña bosiş — bekor qilish.
+ * Tasdiqlash oynasi (chiqish, hisobni o'chirish). `busy` paytida yopilmaydi; xato matni oyna ichida ko'rinadi.
+ * Pastdan chiqadi (telefonda bosish oson), Escape va fonga bosish — bekor qilish.
  */
 export function ConfirmDialog({ title, body, confirmLabel, cancelLabel, danger = false, busy = false, error = '', onConfirm, onCancel }) {
   useEffect(() => {

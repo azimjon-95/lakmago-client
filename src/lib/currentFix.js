@@ -1,31 +1,31 @@
 /*
- * ═══ HOZIRGI JOY: BARQAROR GPS NUQTA (bir martalik manzil uçun) ═══
+ * ═══ HOZIRGI JOY: BARQAROR GPS NUQTA (bir martalik manzil uchun) ═══
  *
- * "Hozirgi joyimga yetkaziş" bosilganda BITTA ŏlçovga işonilmaydi: GPS bir joyda turganda ham 20–50 m "tebranadi",
- * birinçi ŏlçov esa kŏpinça eski (keshdagi) yoki past aniqlikda. Şuniñ uçun YAÑI ŏlçovlar yiğiladi
- * (lib/gpsSource.js oqimi), oxirgi WINDOW tasidan aniqlikka vaznlañan ŏrtaça nuqta olinadi (lib/gpsCheck.js `estimate`)
- * va koordinata BARQARORLAŞGUNÇA kutiladi.
+ * "Hozirgi joyimga yetkazish" bosilganda BITTA o'lchovga ishonilmaydi: GPS bir joyda turganda ham 20–50 m "tebranadi",
+ * birinchi o'lchov esa ko'pincha eski (keshdagi) yoki past aniqlikda. Shuning uchun YANGI o'lchovlar yig'iladi
+ * (lib/gpsSource.js oqimi), oxirgi WINDOW tasidan aniqlikka vaznlangan o'rtacha nuqta olinadi (lib/gpsCheck.js `estimate`)
+ * va koordinata BARQARORLASHGUNCHA kutiladi.
  *
- *   ok    — barqaror (kamida 2 ta YAÑI ŏlçov, xato U ≤ GOOD_ACC_M)            → tŏğridan-tŏğri tasdiqlaş mumkin
- *   weak  — aniqlik ŏrtaça (GOOD < U ≤ USABLE)                                   → tasdiqlaş mumkin, lekin qayta aniqlash/xaritada tŏğrilaş taklif qilinadi
- *   poor  — aniqlik past (U > USABLE)                                              → tasdiqlab BŎLMAYDI: qayta aniqlaş yoki xaritadan nuqta tanlaş
+ *   ok    — barqaror (kamida 2 ta YANGI o'lchov, xato U ≤ GOOD_ACC_M)            → to'g'ridan-to'g'ri tasdiqlash mumkin
+ *   weak  — aniqlik o'rtacha (GOOD < U ≤ USABLE)                                   → tasdiqlash mumkin, lekin qayta aniqlash/xaritada to'g'rilash taklif qilinadi
+ *   poor  — aniqlik past (U > USABLE)                                              → tasdiqlab BO'LMAYDI: qayta aniqlash yoki xaritadan nuqta tanlash
  *
- * Bitta yagona ŏlçov (GPS sekin/oqim yŏq): u ŏzi ≤ GOOD_ACC_M bŏlsa ham faqat vaqt tugagaç ('ok') qabul qilinadi —
- * "eski keşdagi nuqta" bilan adaşmaslik uçun kamida MIN_SAMPLES ta ŏlçovni kutamiz.
+ * Bitta yagona o'lchov (GPS sekin/oqim yo'q): u o'zi ≤ GOOD_ACC_M bo'lsa ham faqat vaqt tugagach ('ok') qabul qilinadi —
+ * "eski keshdagi nuqta" bilan adashmaslik uchun kamida MIN_SAMPLES ta o'lchovni kutamiz.
  *
- * Bu fayl faqat gpsCheck.js ni import qiladi (toza mantiq) — Node'da vaqtni sun'iy boşqarib sinaladi (tests/currentFix.test.mjs).
+ * Bu fayl faqat gpsCheck.js ni import qiladi (toza mantiq) — Node'da vaqtni sun'iy boshqarib sinaladi (tests/currentFix.test.mjs).
  */
 import { GPS, estimate } from './gpsCheck.js';
 
 export const ONCE = {
   GOOD_ACC_M: 50,        // shundan aniq → barqaror
-  USABLE_ACC_M: 100,     // şundan yomon bŏlsa tasdiqlab bŏlmaydi
-  MIN_SAMPLES: 2,        // erta çiqiş uçun kamida şunça YAÑI ŏlçov
-  WINDOW: 3,             // oxirgi 3 ta ŏlçovdan baho (bitta sakraş keyiñilar bilan çiqib ketadi)
+  USABLE_ACC_M: 100,     // shundan yomon bo'lsa tasdiqlab bo'lmaydi
+  MIN_SAMPLES: 2,        // erta chiqish uchun kamida shuncha YANGI o'lchov
+  WINDOW: 3,             // oxirgi 3 ta o'lchovdan baho (bitta sakrash keyingilar bilan chiqib ketadi)
   MAX_SAMPLES: 8,
-  BUDGET_MS: 15000,      // birinçi ŏlçovdan keyin barqarorlaşişni kutiş çegarasi
+  BUDGET_MS: 15000,      // birinchi o'lchovdan keyin barqarorlashishni kutish chegarasi
   NEXT_WAIT_MS: 4000,
-  STALL_MS: 6000,        // şunça vaqt YAÑI ŏlçov kelmasa — kutmasdan yakunlaymiz
+  STALL_MS: 6000,        // shuncha vaqt YANGI o'lchov kelmasa — kutmasdan yakunlaymiz
 };
 
 const valid = (f) => f && Number.isFinite(f.lat) && Number.isFinite(f.lng) && !(f.lat === 0 && f.lng === 0);
@@ -39,16 +39,16 @@ export function qualityOf(U, cfg = ONCE) {
 
 /**
  * source: { first(): Promise<fix>, next(ms): Promise<fix|null> } (fix = { lat, lng, accuracy, ts? }) — lib/gpsSource.js.
- * first() xato otsa (ruxsat yŏq, signal yŏq ...) — şu xato yuqoriga chiqadi.
- * onUpdate({ pos, U, n }) — jarayon davomida (xarita markeri va "aniqlanmoqda ±X m" yozuvi uçun).
- * Qaytaradi: { state, pos: {lat,lng}, U, n } yoki null (bekor qiliñan).
+ * first() xato otsa (ruxsat yo'q, signal yo'q ...) — shu xato yuqoriga chiqadi.
+ * onUpdate({ pos, U, n }) — jarayon davomida (xarita markeri va "aniqlanmoqda ±X m" yozuvi uchun).
+ * Qaytaradi: { state, pos: {lat,lng}, U, n } yoki null (bekor qilingan).
  */
 export async function collectStableFix({ source, onUpdate, isCancelled = () => false, now = Date.now, cfg = ONCE }) {
   const all = [];
   let lastAdd = now();
   const add = (f) => {
     if (!valid(f)) return false;
-    // Aynan bir xil qiymat (kesh / birinçi va oqimniñ birinçi javobi) — YAÑI ŏlçov emas
+    // Aynan bir xil qiymat (kesh / birinchi va oqimning birinchi javobi) — YANGI o'lchov emas
     if (all.slice(-3).some((p) => p.lat === f.lat && p.lng === f.lng && p.accuracy === f.accuracy)) return false;
     all.push(f);
     lastAdd = now();
@@ -57,7 +57,7 @@ export async function collectStableFix({ source, onUpdate, isCancelled = () => f
 
   const f0 = await source.first();
   if (isCancelled()) return null;
-  if (!add(f0)) throw Object.assign(new Error('Qurilma notŏğri koordinata qaytardi'), { code: 'unavailable' });
+  if (!add(f0)) throw Object.assign(new Error('Qurilma noto‘g‘ri koordinata qaytardi'), { code: 'unavailable' });
   const t0 = now();
 
   for (;;) {

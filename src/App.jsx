@@ -6,7 +6,7 @@ import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { queryClient } from '@/lib/queryClient';
 import { HomePage } from '@/pages/Home/HomePage'; // asosiy sahifa — darhol yuklanadi
-// Qolgan sahifalar lazy — kerak bŏlganda yuklanadi (bundle kiçrayadi, tez oçiladi)
+// Qolgan sahifalar lazy — kerak bo'lganda yuklanadi (bundle kichrayadi, tez ochiladi)
 const RestaurantPage = lazy(() => import('@/pages/Restaurant/RestaurantPage').then((m) => ({ default: m.RestaurantPage })));
 const CartPage = lazy(() => import('@/pages/Cart/CartPage').then((m) => ({ default: m.CartPage })));
 const OrderTrackPage = lazy(() => import('@/pages/OrderTrack/OrderTrackPage').then((m) => ({ default: m.OrderTrackPage })));
@@ -22,7 +22,7 @@ const SearchPage = lazy(() => import('@/pages/Search/SearchPage').then((m) => ({
 const DiscoverDishesPage = lazy(() => import('@/pages/Discover/DiscoverDishesPage').then((m) => ({ default: m.DiscoverDishesPage })));
 const MarketPage = lazy(() => import('@/pages/Market/MarketPage').then((m) => ({ default: m.MarketPage })));
 const MarketProductsPage = lazy(() => import('@/pages/Market/MarketProductsPage').then((m) => ({ default: m.MarketProductsPage })));
-// Lokma Tŏyxonalari — alohida sayt, Lokma içida (iframe)
+// Lokma To'yxonalari — alohida sayt, Lokma ichida (iframe)
 const WeddingsPage = lazy(() => import('@/pages/Weddings/WeddingsPage').then((m) => ({ default: m.WeddingsPage })));
 import { useUser } from '@/store/user';
 import { authenticateWithTelegram, getStartParam, isTelegramEnv } from '@/lib/telegram';
@@ -50,14 +50,14 @@ import { isIOSDevice } from '@/components/BottomNav/liquidGlass';
 import { installRepaintKick, scheduleRepaintKick } from '@/lib/repaintKick';
 
 
-// Global suzuvçi elementlar (buyurtma nişoni + çat) — faqat
-// boş sahifada kŏrinadi, içki sahifalarda (restoran, savat,
+// Global suzuvchi elementlar (buyurtma nishoni + chat) — faqat
+// bosh sahifada ko'rinadi, ichki sahifalarda (restoran, savat,
 // bron, qidiruv va h.k.) umuman chiqmaydi.
 function FloatingLayer() {
-  useActiveOrderSync(); // faol buyurtmani tiklaş + jonli holat (har sahifada, nişon uçun)
+  useActiveOrderSync(); // faol buyurtmani tiklash + jonli holat (har sahifada, nishon uchun)
   const location = useLocation();
   const isHome = location.pathname === '/';
-  // Yordam çati: Lokma Go boş sahifasida VA Lokma Market sahifasida (bŏlim rangi/rasmi SupportChat içida)
+  // Yordam chati: Lokma Go bosh sahifasida VA Lokma Market sahifasida (bo'lim rangi/rasmi SupportChat ichida)
   const isMarketPage = location.pathname === '/market';
   return (
     <>
@@ -67,7 +67,7 @@ function FloatingLayer() {
   );
 }
 
-// iOS: sahifa almaşgaç (orqaga ham) slayderlar oq qolmasin — lib/repaintKick.js
+// iOS: sahifa almashgach (orqaga ham) slayderlar oq qolmasin — lib/repaintKick.js
 function RepaintKick() {
   const { pathname } = useLocation();
   useEffect(() => { if (isIOSDevice()) installRepaintKick(); }, []);
@@ -78,27 +78,27 @@ function RepaintKick() {
 export default function App() {
   /*
    * PHASE 3 (Guest-First Auth): ilova endi HAR DOIM <AppInner />
-   * kŏrsatadi — Telegram içida ham, Safari'da ham, guest bŏlsa
-   * ham. TelegramOnly (Login Widget) endi App darajasida BLOKLOVÇI
-   * ekran sifatida işlatilmaydi — u faqat AuthGateModal içida
+   * ko'rsatadi — Telegram ichida ham, Safari'da ham, guest bo'lsa
+   * ham. TelegramOnly (Login Widget) endi App darajasida BLOKLOVCHI
+   * ekran sifatida ishlatilmaydi — u faqat AuthGateModal ichida
    * (order/booking submit vaqtida, useRequireAuth() orqali) chiqadi.
-   * TelegramOnly.jsx fayli ŏzi ŏzgartirilmadi, faqat bu yerdan
-   * çaqirilişi olib tashlandi.
+   * TelegramOnly.jsx fayli o'zi o'zgartirilmadi, faqat bu yerdan
+   * chaqirilishi olib tashlandi.
    *
-   * AVVAL (2-bosqich): brauzerda login qilinmagan bŏlsa <TelegramOnly />
-   * tŏliq ekranni bloklardi — Main Page'ni umuman kŏrsatmasdi.
+   * AVVAL (2-bosqich): brauzerda login qilinmagan bo'lsa <TelegramOnly />
+   * to'liq ekranni bloklardi — Main Page'ni umuman ko'rsatmasdi.
    */
   const inTelegram = isTelegramEnv();
 
   /*
-   * ═══ SESSIYANI TIKLAŞ (ŏzgarishsiz — mavjud mexanizm) ═══
+   * ═══ SESSIYANI TIKLASH (o'zgarishsiz — mavjud mexanizm) ═══
    *
    * accessToken sessionStorage'da saqlanadi — brauzer/tab
-   * yopilganda ŏchadi. Agar refreshToken localStorage'da bŏlsa
-   * (oldin login qiliñan bŏlsa), jimgina tiklaymiz. Bu YAÑI
-   * (hech qaçon login qilmagan) guest uçun UMUMAN işga
-   * tuşmaydi (hasRefreshToken()===false), şuniñ uçun ular
-   * uçun Main Page HEÇ QANDAY keçikişsiz ochiladi.
+   * yopilganda o'chadi. Agar refreshToken localStorage'da bo'lsa
+   * (oldin login qilingan bo'lsa), jimgina tiklaymiz. Bu YANGI
+   * (hech qachon login qilmagan) guest uchun UMUMAN ishga
+   * tushmaydi (hasRefreshToken()===false), shuning uchun ular
+   * uchun Main Page HECH QANDAY kechikishsiz ochiladi.
    */
   const [restoring, setRestoring] = useState(
     () => !inTelegram && !getAuthToken() && hasRefreshToken(),
@@ -108,7 +108,7 @@ export default function App() {
     if (!restoring) return;
     let cancelled = false;
     restoreSession()
-      .catch(() => { /* tiklab bŏlmadi — AppInner guest sifatida oçiladi */ })
+      .catch(() => { /* tiklab bo'lmadi — AppInner guest sifatida ochiladi */ })
       .finally(() => { if (!cancelled) setRestoring(false); });
     return () => { cancelled = true; };
   }, [restoring]);
@@ -121,9 +121,9 @@ export default function App() {
 }
 
 /*
- * Menyu tablari sahifalariniñ kodi ilova oçilgaç FONDA oldindan yuklanadi (bŏsh vaqtda, ~3 s keyin):
- * tab bosilganda sahifa Telegram'dagidek DARHOL almaşadi — tarmoqdan kod kutilmaydi (lazy bŏlib qoladi,
- * birinçi oçiliş tezligiga ta'sir qilmaydi).
+ * Menyu tablari sahifalarining kodi ilova ochilgach FONDA oldindan yuklanadi (bo'sh vaqtda, ~3 s keyin):
+ * tab bosilganda sahifa Telegram'dagidek DARHOL almashadi — tarmoqdan kod kutilmaydi (lazy bo'lib qoladi,
+ * birinchi ochilish tezligiga ta'sir qilmaydi).
  */
 function preloadTabPages() {
   const run = () => {
@@ -140,7 +140,7 @@ function AppInner({ authMode = 'telegram' }) {
   const updateUser = useUser((s) => s.updateUser);
   const setAuthStatus = useUser((s) => s.setAuthStatus);
 
-  // Splash faqat sessiya boşида bir marta (qayta yuklaшда emas)
+  // Splash faqat sessiya boshида bir marta (qayta yuklaшда emas)
   const [showSplash, setShowSplash] = useState(() => !sessionStorage.getItem('lokmago_splash_seen'));
 
   const finishSplash = () => {
@@ -148,7 +148,7 @@ function AppInner({ authMode = 'telegram' }) {
     setShowSplash(false);
   };
 
-  // Joriy bŏlim (Lokma Go / Market) rañlari — sahifa yañilansa ham tiklanadi
+  // Joriy bo'lim (Lokma Go / Market) ranglari — sahifa yangilansa ham tiklanadi
   useEffect(() => { initSectionTheme(); }, [showSplash]);
 
   useEffect(() => {
@@ -156,21 +156,21 @@ function AppInner({ authMode = 'telegram' }) {
 
     const applyProfile = async (profile) => {
       /*
-       * MUHIM TUZATIŞ (residual risk audit): bu useEffect([])
-       * FAQAT bir marta (mount'da) işga tuşadi — şuniñ uçun
-       * yopilgan funksiya (closure) içida "currentUser"ni
-       * TŎĞRIDAN-TŎĞRI işlatiş REACT STALE CLOSURE xatosiga
+       * MUHIM TUZATISH (residual risk audit): bu useEffect([])
+       * FAQAT bir marta (mount'da) ishga tushadi — shuning uchun
+       * yopilgan funksiya (closure) ichida "currentUser"ni
+       * TO'G'RIDAN-TO'G'RI ishlatish REACT STALE CLOSURE xatosiga
        * olib kelardi: applyProfile har doim MOUNT PAYTIDAGI
-       * currentUser qiymatini kŏrardi, undan keyin (masalan auth
-       * hali tugamagan paytda guest manzil qŏşsa) sodir bŏlgan
-       * ŏzgarişlarni HEÇ QAÇON kŏrmasdi. Natijada guest
-       * qŏşgan manzil updateUser() niñ ŎZIDA (loadAddresses()
-       * gaça yetmasdan ham) yŏqolib qolardi.
+       * currentUser qiymatini ko'rardi, undan keyin (masalan auth
+       * hali tugamagan paytda guest manzil qo'shsa) sodir bo'lgan
+       * o'zgarishlarni HECH QACHON ko'rmasdi. Natijada guest
+       * qo'shgan manzil updateUser() ning O'ZIDA (loadAddresses()
+       * gacha yetmasdan ham) yo'qolib qolardi.
        *
-       * TUZATIŞ: useUser.getState().user — bu Zustand'niñ
-       * tŏğridan-tŏğri, EÑ SŎÑGI holatni ŏqiş usuli,
+       * TUZATISH: useUser.getState().user — bu Zustand'ning
+       * to'g'ridan-to'g'ri, ENG SO'NGGI holatni o'qish usuli,
        * React render siklidan MUSTAQIL — closure muammosiga
-       * duçor emas.
+       * duchor emas.
        */
       const latest = useUser.getState().user;
       updateUser({
@@ -187,7 +187,7 @@ function AppInner({ authMode = 'telegram' }) {
         phoneVerified: Boolean(profile.phoneVerified),
         addresses: latest.addresses.length ? latest.addresses : profile.addresses ?? [],
         verified: true,
-        // Admin naqd tŏlovni ŏçirgan bŏlsa — savatda faqat karta (sababi bilan)
+        // Admin naqd to'lovni o'chirgan bo'lsa — savatda faqat karta (sababi bilan)
         cashDisabled: profile.cashDisabled?.active
           ? { active: true, reason: profile.cashDisabled.reason || '', at: profile.cashDisabled.at || null }
           : null,
@@ -195,47 +195,47 @@ function AppInner({ authMode = 'telegram' }) {
       setAuthStatus('done');
 
       /*
-       * ASOSIY TUZATIŞ (AuthGateModal.jsx bilan BIR XIL, umumiy
+       * ASOSIY TUZATISH (AuthGateModal.jsx bilan BIR XIL, umumiy
        * lib/syncGuestAddresses.js orqali): loadAddresses() DARHOL
-       * çaqirilmaydi — avval guest tempId manzillari (agar bŏlsa)
-       * SERVERGA ketma-ket saqlanadi, şundan KEYIÑINA
+       * chaqirilmaydi — avval guest tempId manzillari (agar bo'lsa)
+       * SERVERGA ketma-ket saqlanadi, shundan KEYINGINA
        * loadAddresses() chaqiriladi. Bu yerda (App.jsx, fon
-       * jarayoni, UI yŏq) xato bŏlsa — faqat log qilinadi,
-       * loadAddresses() ÇAQIRILMAYDI (manzil local'da tempId
-       * bilan qoladi — order baribir muvaffaqiyatli bŏladi,
-       * çunki checkout manzil MA'LUMOTINI tŏğridan-tŏğri
-       * yuboradi, server Address yozuviga boğliq emas — faqat
-       * "boşqa qurilmada ham kŏriniş" keyiña qoladi).
+       * jarayoni, UI yo'q) xato bo'lsa — faqat log qilinadi,
+       * loadAddresses() CHAQIRILMAYDI (manzil local'da tempId
+       * bilan qoladi — order baribir muvaffaqiyatli bo'ladi,
+       * chunki checkout manzil MA'LUMOTINI to'g'ridan-to'g'ri
+       * yuboradi, server Address yozuviga bog'liq emas — faqat
+       * "boshqa qurilmada ham ko'rinish" keyinga qoladi).
        */
       const syncResult = await syncGuestAddresses();
       if (!syncResult.ok) {
-        console.warn('Guest manzilini serverga saqlab bŏlmadi (keyinroq qayta urinilişi mumkin):', syncResult.error);
+        console.warn('Guest manzilini serverga saqlab bo\'lmadi (keyinroq qayta urinilishi mumkin):', syncResult.error);
       } else {
-        // Serverdagi manzillar va şaxsiy socket xonasi
+        // Serverdagi manzillar va shaxsiy socket xonasi
         await loadAddresses?.();
       }
 
       const uid = profile._id || profile.id;
       if (uid) joinUserRoom(uid);
 
-      // Telefonni Telegram orqali tasdiqlaş — BIR MARTA, ixtiyoriy, buyurtmani tŏxtatmaydi
+      // Telefonni Telegram orqali tasdiqlash — BIR MARTA, ixtiyoriy, buyurtmani to'xtatmaydi
       setTimeout(() => { maybeAskContactOnce(); }, 6000);
     };
 
     /*
-     * authMode==='web': token Login Widget orqali ALLAQAÇON
-     * oliñan (TelegramOnly ekranida) — bu yerda faqat profilni
-     * ŏqiymiz. authenticateWithTelegram() IŞLATILMAYDI, çunki u
+     * authMode==='web': token Login Widget orqali ALLAQACHON
+     * olingan (TelegramOnly ekranida) — bu yerda faqat profilni
+     * o'qiymiz. authenticateWithTelegram() ISHLATILMAYDI, chunki u
      * Telegram.WebApp.initData'ga tayanadi — brauzerda bu obyekt
      * umuman mavjud emas.
      *
-     * MUHIM (Phase 3): guest (hali heç qaçon login qilmagan
-     * brauzer foydalanuvçisi) uçun ham api.getMe() çaqiriladi —
-     * token yŏq bŏlgani uçun bu 401 bilan tugaydi va catch()
+     * MUHIM (Phase 3): guest (hali hech qachon login qilmagan
+     * brauzer foydalanuvchisi) uchun ham api.getMe() chaqiriladi —
+     * token yo'q bo'lgani uchun bu 401 bilan tugaydi va catch()
      * setAuthStatus('failed') qiladi. Bu XATO EMAS: 'failed'
-     * şunçaki "hali autentifikatsiya qilinmagan" degani —
-     * ilova guest sifatida işlayveradi, checkout/booking
-     * vaqtida useRequireAuth() kerak bŏlganda AuthGateModal'ni
+     * shunchaki "hali autentifikatsiya qilinmagan" degani —
+     * ilova guest sifatida ishlayveradi, checkout/booking
+     * vaqtida useRequireAuth() kerak bo'lganda AuthGateModal'ni
      * ochadi.
      */
     const authPromise = authMode === 'web'
@@ -255,8 +255,8 @@ function AppInner({ authMode = 'telegram' }) {
     <QueryClientProvider client={queryClient}>
       {showSplash && <Splash onDone={finishSplash} />}
       {/*
-        v7_startTransition: sahifa almaşişi startTransition içida — lazy sahifa yuklañunça ESKI sahifa kŏrinib turadi
-        (avval Suspense butun ekranni oq spinner bilan almaştirardi: menyu, tuman dvigateli va oynalar ŏchib-yonardi).
+        v7_startTransition: sahifa almashishi startTransition ichida — lazy sahifa yuklanguncha ESKI sahifa ko'rinib turadi
+        (avval Suspense butun ekranni oq spinner bilan almashtirardi: menyu, tuman dvigateli va oynalar o'chib-yonardi).
       */}
       <BrowserRouter future={{ v7_startTransition: true }}>
         <ErrorBoundary>
@@ -264,17 +264,17 @@ function AppInner({ authMode = 'telegram' }) {
           <StartParamHandler />
           <HomeMemory />
           <ScrollToTop />
-          {/* Katalog tumani (flag ŏçiq bŏlsa umuman çizilmaydi). Splash bilan parallel işlaydi va uni kuttirmaydi; avto rejimda
-              ruxsat sŏralmagan bŏlsa GPS oynasi 24 soatda bir marta (CLAUDE.md 2-qoida istisnosi). */}
+          {/* Katalog tumani (flag o'chiq bo'lsa umuman chizilmaydi). Splash bilan parallel ishlaydi va uni kuttirmaydi; avto rejimda
+              ruxsat so'ralmagan bo'lsa GPS oynasi 24 soatda bir marta (CLAUDE.md 2-qoida istisnosi). */}
           {DISTRICT_SELECTOR_ENABLED && <DistrictEngine />}
           <TelegramBackHandler />
-          {/* Reklama oynalari: splash tugagaç, boş sahifada (kuniga bir marta, navbat bilan) */}
+          {/* Reklama oynalari: splash tugagach, bosh sahifada (kuniga bir marta, navbat bilan) */}
           {!showSplash && <PromoModals />}
-          {/* Native ilova yañilanişi (iOS/Android); veb va Telegram'da heç narsa qilmaydi */}
+          {/* Native ilova yangilanishi (iOS/Android); veb va Telegram'da hech narsa qilmaydi */}
           {!showSplash && <AppUpdate />}
-          {/* Taom takliflari push'i (iOS/Android): bosilganda taomga ŏtiş va BIR MARTA rozilik oynasi (bloklamaydi) */}
+          {/* Taom takliflari push'i (iOS/Android): bosilganda taomga o'tish va BIR MARTA rozilik oynasi (bloklamaydi) */}
           {!showSplash && <PromoPush />}
-          {/* Joylaşuv olinmagan bŏlsa — boş sahifada kiçik «ulaşasizmi?» oynasi (bloklamaydi) */}
+          {/* Joylashuv olinmagan bo'lsa — bosh sahifada kichik «ulashasizmi?» oynasi (bloklamaydi) */}
           {!showSplash && DISTRICT_SELECTOR_ENABLED && <LocationPrompt />}
           <Routes>
             <Route path="/" element={<HomePage />} />
@@ -285,7 +285,7 @@ function AppInner({ authMode = 'telegram' }) {
             <Route path="/restaurant/:id/reserve" element={<ReservationPage />} />
             <Route path="/cart" element={<CartPage />} />
             <Route path="/order/track" element={<OrderTrackPage />} />
-            {/* Aniq buyurtma (Buyurtmalar rŏyxati, boş sahifa nişoni) */}
+            {/* Aniq buyurtma (Buyurtmalar ro'yxati, bosh sahifa nishoni) */}
             <Route path="/order/track/:orderId" element={<OrderTrackPage />} />
             <Route path="/search" element={<SearchPage />} />
             <Route path="/discover/:type" element={<DiscoverDishesPage />} />
@@ -300,13 +300,13 @@ function AppInner({ authMode = 'telegram' }) {
           </Routes>
         </Suspense>
         </ErrorBoundary>
-        {/* Pastki menyu — ilovada BITTA, sahifa almaşganda qayta yaratilmaydi (sahifalardagi <BottomNav/> — faqat joy egallovçi) */}
+        {/* Pastki menyu — ilovada BITTA, sahifa almashganda qayta yaratilmaydi (sahifalardagi <BottomNav/> — faqat joy egallovchi) */}
         <NavHost />
         <RepaintKick />
         <FloatingLayer />
         {/* Admin bloklagan mijoz — butun ekranli oyna (sababi bilan) */}
         <BlockedGate />
-        {/* Tŏyxonalar: fonda isitiladigan doimiy iframe (tŏyxonalar sahifasi uni kŏrsatadi) */}
+        {/* To'yxonalar: fonda isitiladigan doimiy iframe (to'yxonalar sahifasi uni ko'rsatadi) */}
         <WeddingHost />
       </BrowserRouter>
     </QueryClientProvider>
@@ -314,13 +314,13 @@ function AppInner({ authMode = 'telegram' }) {
 }
 
 /**
- * Ulaşilgan havola bilan oçilganda (startapp=food_<id>).
+ * Ulashilgan havola bilan ochilganda (startapp=food_<id>).
  *
- * Parametr getStartParam() da tekşirilgan — faqat tŏğri
- * ObjectId ŏtadi. Taom mavjudligi sahifaniñ ŏzida backend
+ * Parametr getStartParam() da tekshirilgan — faqat to'g'ri
+ * ObjectId o'tadi. Taom mavjudligi sahifaning o'zida backend
  * orqali tasdiqlanadi, topilmasa "Taom topilmadi" chiqadi.
  *
- * Ilova işga tuşganda BIR MARTA bajariladi va oddiy
+ * Ilova ishga tushganda BIR MARTA bajariladi va oddiy
  * navigatsiyaga xalaqit bermaydi.
  */
 function StartParamHandler() {
@@ -333,11 +333,11 @@ function StartParamHandler() {
 
     const param = getStartParam();
     if (!param) return;
-    // Bŏlim havolasi: t.me/<bot>/<app>?startapp=weddiñs | market
+    // Bo'lim havolasi: t.me/<bot>/<app>?startapp=weddings | market
     if (param.type === 'section') { navigate(param.to, { replace: true }); return; }
     if (param.type !== 'dish') return;
 
-    // Sahifa ŏzi taomni yuklaydi va tekşiradi
+    // Sahifa o'zi taomni yuklaydi va tekshiradi
     navigate(`/food/${param.id}`, { replace: true });
   }, [navigate]);
 
@@ -345,7 +345,7 @@ function StartParamHandler() {
 }
 
 // Android/Telegram "orqaga" tugmasi — useNavigate/useLocation
-// kerak bŏlgani uçun BrowserRouter IÇIDA çaqiriladi (App()
+// kerak bo'lgani uchun BrowserRouter ICHIDA chaqiriladi (App()
 // darajasida emas). Tafsilot: hooks/useTelegramBack.js
 function TelegramBackHandler() {
   useTelegramBack();

@@ -2,7 +2,7 @@
 .lsi { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 6px 4px 4px; }
 .lsi--center { padding-top: 14px; }
 
-/* ── Boşlanğiç: hero ── */
+/* ── Boshlang'ich: hero ── */
 .lsi-hero { position: relative; width: 168px; height: 150px; margin: 6px 0 8px; }
 .lsi-logo {
   position: absolute; left: 50%; top: 50%; width: 92px; height: 92px; margin: -46px 0 0 -46px;
@@ -62,7 +62,7 @@
   font-size: 14.5px; font-weight: 700; cursor: pointer;
 }
 
-/* ── Kutiş: ilova ↔ Telegram ── */
+/* ── Kutish: ilova ↔ Telegram ── */
 .lsi-link { display: flex; align-items: center; justify-content: center; gap: 0; width: 100%; max-width: 300px; margin: 6px 0 14px; }
 .lsi-link__logo { width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 10px 22px -10px rgba(255, 92, 0, 0.6); }
 .lsi-link__tg {
@@ -104,7 +104,7 @@
 .lsi-confetti:nth-child(3n) { background: #FFB347; } .lsi-confetti:nth-child(3n + 1) { background: #22A55B; }
 .lsi-oops { width: 72px; height: 72px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--brand-50); margin: 6px 0 8px; }
 
-/* ── Profil: mehmon kartoçkasi ── */
+/* ── Profil: mehmon kartochkasi ── */
 .lsi-guest {
   position: relative; overflow: hidden; margin: 14px 16px 6px; padding: 18px 16px 16px; border-radius: 22px;
   background: linear-gradient(160deg, var(--brand-50) 0%, #fff 70%); border: 1px solid rgba(var(--brand-rgb), 0.18);

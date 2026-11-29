@@ -3,7 +3,7 @@ import { getSocket, trackOrder } from '@/lib/socket';
 
 // Buyurtmalarning real-time holatini kuzatadi.
 // backendIds — kuzatiladigan order _id'lar.
-// onStatus(orderId, status) — holat ŏzgarganda chaqiriladi.
+// onStatus(orderId, status) — holat o'zgarganda chaqiriladi.
 export function useOrderTracking(backendIds, onStatus) {
   useEffect(() => {
     const ids = (backendIds || []).filter(Boolean);

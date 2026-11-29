@@ -1,4 +1,4 @@
-/* «Joylaşuviñizni ulaşiñ» — pastdan çiquvçi oyna (dizayn: 3D rasm, 3 afzallik, bitta tugma) */
+/* «Joylashuvingizni ulashing» — pastdan chiquvchi oyna (dizayn: 3D rasm, 3 afzallik, bitta tugma) */
 .locm { position: fixed; inset: 0; z-index: 1200; display: flex; align-items: flex-end; justify-content: center; }
 .locm__backdrop {
   position: absolute; inset: 0; background: rgba(20, 16, 12, 0.38);

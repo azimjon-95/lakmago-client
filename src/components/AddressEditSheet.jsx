@@ -11,28 +11,28 @@ import './AddressEditSheet.css';
 
 /*
  * ═══════════════════════════════════════════════════════════
- * MAVJUD MANZILNI TAHRIRLAŞ
+ * MAVJUD MANZILNI TAHRIRLASH
  * ═══════════════════════════════════════════════════════════
  *
- * Buyurtma tasdiqlaş qadamida (OrderConfirmModal) mijoz "Tahrirlaş"
- * ni bossa ochiladi. Avval manzilni faqat QŎŞIŞ mumkin edi —
- * xato yozilgan uy raqamini tuzatiş uçun yañisini qŏşib,
- * eskisini taşlab ketiş kerak edi.
+ * Buyurtma tasdiqlash qadamida (OrderConfirmModal) mijoz "Tahrirlash"
+ * ni bossa ochiladi. Avval manzilni faqat QO'SHISH mumkin edi —
+ * xato yozilgan uy raqamini tuzatish uchun yangisini qo'shib,
+ * eskisini tashlab ketish kerak edi.
  *
  * Tahrirlanadi: nomi (Uy/Ish/Boshqa), manzil matni, kuryerga izoh,
- * xaritadagi nuqta. `id` va tanlañanlik (default) ŏzgarmaydi.
+ * xaritadagi nuqta. `id` va tanlanganlik (default) o'zgarmaydi.
  *
  * ─── XARITA NUQTASI ───
- * Nuqta bŏlmasa (eski matnli manzil) — saqlab bŏlmaydi: yetkazişda
- * kuryerga aniq joy kerak. Şuniñ uçun bu oyna koordinatasiz
- * manzilni tuzatişniñ ham eñ qisqa yŏli.
+ * Nuqta bo'lmasa (eski matnli manzil) — saqlab bo'lmaydi: yetkazishda
+ * kuryerga aniq joy kerak. Shuning uchun bu oyna koordinatasiz
+ * manzilni tuzatishning ham eng qisqa yo'li.
  *
- * Nuqta SURILSA manzil matni yañi joyniñ nomi bilan almaşadi
+ * Nuqta SURILSA manzil matni yangi joyning nomi bilan almashadi
  * (matn nuqtani tasvirlaydi). Nuqta deyarli joyida qolsa (≈15 m)
- * mijozniñ qŏlda yozgan matni SAQLANADI.
+ * mijozning qo'lda yozgan matni SAQLANADI.
  *
- * Xarita ostidagi oyna (bu) oçiq qoladi: mijoz xaritadan
- * qaytganda yozgan izohi yŏqolmaydi.
+ * Xarita ostidagi oyna (bu) ochiq qoladi: mijoz xaritadan
+ * qaytganda yozgan izohi yo'qolmaydi.
  */
 
 const LABELS = [
@@ -68,7 +68,7 @@ export function AddressEditSheet({ address, onSave, onClose }) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 
-  // Xarita oçiq bŏlsa — "orqaga" avval uni yopadi (yozilgan izoh yŏqolmaydi)
+  // Xarita ochiq bo'lsa — "orqaga" avval uni yopadi (yozilgan izoh yo'qolmaydi)
   useModalBackClose(mapOpen, () => setMapOpen(false));
 
   const textOk = text.trim().length >= 3;
@@ -77,7 +77,7 @@ export function AddressEditSheet({ address, onSave, onClose }) {
   const pickLabel = (l) => {
     haptic();
     setLabelId(l.id);
-    // "Boşqa" — nomni mijoz ŏzi yozadi
+    // "Boshqa" — nomni mijoz o'zi yozadi
     setTitle(l.id === 'other' ? '' : t(l.labelKey));
   };
 
@@ -88,7 +88,7 @@ export function AddressEditSheet({ address, onSave, onClose }) {
     const moved = !point || metersBetween(point, next) > 15;
     setPoint(next);
     if (moved) {
-      // Yañi joy — yañi manzil matni (bŏsh kelsa eskisi qoladi)
+      // Yangi joy — yangi manzil matni (bo'sh kelsa eskisi qoladi)
       const street = loc.street || loc.address;
       if (typeof street === 'string' && street.trim()) setText(street.trim());
       if (typeof loc.city === 'string') setCity(loc.city);
@@ -219,8 +219,8 @@ export function AddressEditSheet({ address, onSave, onClose }) {
         </div>
       </div>
 
-      {/* Xarita — AddressFlow bilan bir xil tŏliq ekran qobiği (z-index 200,
-          tahrirlaş oynasidan yuqori). Tahrirlaş oynasi ostida oçiq qoladi. */}
+      {/* Xarita — AddressFlow bilan bir xil to'liq ekran qobig'i (z-index 200,
+          tahrirlash oynasidan yuqori). Tahrirlash oynasi ostida ochiq qoladi. */}
       {mapOpen && (
         <div className="addrflow-overlay">
           <MapAddressPicker

@@ -1,20 +1,20 @@
 /*
  * ═══════════════════════════════════════════════════════════
- * JIM YAÑILANIŞ MANIFESTI — `npm run build` dan keyin (Vercel)
+ * JIM YANGILANISH MANIFESTI — `npm run build` dan keyin (Vercel)
  * ═══════════════════════════════════════════════════════════
  *
  * dist/ota/manifest.json:
  *   { version, native, files: [{ file_name, file_hash (sha256) }], size, createdAt }
  *
- * Fayllarniñ ŏzi saytda allaqaçon bor (lokma.uz/<file_name>) — alohida zip yŏq.
- * iOS/Android ilova (lib/liveUpdate.js) manifestni ŏqiydi; versiya yañi va native izi
- * bir xil bŏlsa — plagin (@capgo/capacitor-updater, manifest rejimi) FAQAT ŎZGARGAN
- * fayllarni yuklaydi: qolganlari ilova içidagi yoki oldin yuklañan nusxadan olinadi,
- * har fayl sha256 bilan tekshiriladi. Odatda yañilaniş — bir neça yuz KB.
+ * Fayllarning o'zi saytda allaqachon bor (lokma.uz/<file_name>) — alohida zip yo'q.
+ * iOS/Android ilova (lib/liveUpdate.js) manifestni o'qiydi; versiya yangi va native izi
+ * bir xil bo'lsa — plagin (@capgo/capacitor-updater, manifest rejimi) FAQAT O'ZGARGAN
+ * fayllarni yuklaydi: qolganlari ilova ichidagi yoki oldin yuklangan nusxadan olinadi,
+ * har fayl sha256 bilan tekshiriladi. Odatda yangilanish — bir necha yuz KB.
  *
- * XAVFSIZLIK ŞARTI: manifest FAQAT VITE_API_URL tŏliq https manzil bŏlsa yaratiladi —
- * aks holda ilova içida '/api' işlamaydi va yañilañan ilova serverga ulana olmaydi.
- * Skript HEÇ QAÇON build'ni yiqitmaydi (sayt deploy'i tŏxtamasin): xatoda ogohlantiradi.
+ * XAVFSIZLIK SHARTI: manifest FAQAT VITE_API_URL to'liq https manzil bo'lsa yaratiladi —
+ * aks holda ilova ichida '/api' ishlamaydi va yangilangan ilova serverga ulana olmaydi.
+ * Skript HECH QACHON build'ni yiqitmaydi (sayt deploy'i to'xtamasin): xatoda ogohlantiradi.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -23,7 +23,7 @@ import { pathToFileURL } from 'node:url';
 
 const ROOT = process.cwd();
 
-/** dist içidagi barça fayllar (ota/ dan taşqari), saralañan */
+/** dist ichidagi barcha fayllar (ota/ dan tashqari), saralangan */
 export function listFiles(dir, base = dir, out = []) {
   for (const name of fs.readdirSync(dir).sort()) {
     const full = path.join(dir, name);
@@ -39,8 +39,8 @@ const sha256 = (file) => crypto.createHash('sha256').update(fs.readFileSync(file
 
 export async function buildOta({ dist = path.join(ROOT, 'dist'), env = process.env, nativeFp } = {}) {
   const api = env.VITE_API_URL || '';
-  if (!/^https:\/\//.test(api)) return { skipped: 'VITE_API_URL tŏliq https emas — jim yañilaniş manifesti yaratilmadi' };
-  if (!fs.existsSync(path.join(dist, 'index.html'))) return { skipped: 'dist/index.html yŏq' };
+  if (!/^https:\/\//.test(api)) return { skipped: 'VITE_API_URL to‘liq https emas — jim yangilanish manifesti yaratilmadi' };
+  if (!fs.existsSync(path.join(dist, 'index.html'))) return { skipped: 'dist/index.html yo‘q' };
 
   const version = String(env.VERCEL_GIT_COMMIT_SHA || env.OTA_VERSION || '').slice(0, 40);
   if (!/^[\w.-]{6,40}$/.test(version)) return { skipped: 'versiya (commit) aniqlanmadi' };

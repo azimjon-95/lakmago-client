@@ -1,15 +1,15 @@
 /*
- * ═══ MATN MASŞTABI (Android "Şrift ŏlçami") ═══
+ * ═══ MATN MASSHTABI (Android "Shrift o'lchami") ═══
  *
- * Android WebView tizim şrift masştabini (Samsung: Sozlamalar → Displey → Şrift ŏlçami) har bir px şriftga kŏpaytiradi.
- * Natija: kartalar, tugmalar, "Buyurtma turi" kabi bŏlimlar matn siğmay buziladi (Samsung Note/S Ultra).
- * Biz uni ŏlçaymiz va --tz ŏzgaruvçisiga yozamiz; build/postcssFontScale.mjs har bir font-size ni --tz ga bŏladi,
- * şunda ekranda matn dizayndagi ŏlçamda çiqadi (iPhone 13 Prŏdagi kabi). Chrome/Safari/iOS'da --tz = 1 (ŏzgarish yŏq).
+ * Android WebView tizim shrift masshtabini (Samsung: Sozlamalar → Displey → Shrift o'lchami) har bir px shriftga ko'paytiradi.
+ * Natija: kartalar, tugmalar, "Buyurtma turi" kabi bo'limlar matn sig'may buziladi (Samsung Note/S Ultra).
+ * Biz uni o'lchaymiz va --tz o'zgaruvchisiga yozamiz; build/postcssFontScale.mjs har bir font-size ni --tz ga bo'ladi,
+ * shunda ekranda matn dizayndagi o'lchamda chiqadi (iPhone 13 Pro'dagi kabi). Chrome/Safari/iOS'da --tz = 1 (o'zgarish yo'q).
  */
-export const TZ_MIN = 1.04;   // şundan kiçik oğiş ŏlçov xatosi
+export const TZ_MIN = 1.04;   // shundan kichik og'ish o'lchov xatosi
 export const TZ_MAX = 2;
 
-/** Skrinridersiz toza hisob: ŏlçañan balandlik / kutilgan balandlik → masshtab. */
+/** Skrinridersiz toza hisob: o'lchangan balandlik / kutilgan balandlik → masshtab. */
 export function zoomFromProbe(measured, expected) {
   if (!Number.isFinite(measured) || !Number.isFinite(expected) || expected <= 0) return 1;
   const r = measured / expected;
@@ -21,7 +21,7 @@ export function measureTextZoom(doc = document) {
   const SIZE = 100;
   const el = doc.createElement('div');
   el.setAttribute('aria-hidden', 'true');
-  // calc(var(--tz)) işlatilmaydi — xom px ŏlçanadi
+  // calc(var(--tz)) ishlatilmaydi — xom px o'lchanadi
   el.style.cssText = `position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none;font:${SIZE}px/1 sans-serif;font-size:${SIZE}px;line-height:1;white-space:nowrap;-webkit-text-size-adjust:100%;text-size-adjust:100%;`;
   el.textContent = 'Hg';
   doc.body.appendChild(el);
@@ -45,7 +45,7 @@ export function startTextScale() {
   const run = () => { try { applyTextZoom(); } catch { /* */ } };
   const boot = () => {
     run();
-    // Mijoz şriftni sozlamalarda ŏzgartirib qaytsa (ilova fonda edi) — qayta ŏlçaymiz
+    // Mijoz shriftni sozlamalarda o'zgartirib qaytsa (ilova fonda edi) — qayta o'lchaymiz
     document.addEventListener('visibilitychange', () => { if (!document.hidden) run(); });
     window.addEventListener('resize', run);
     window.addEventListener('focus', run);

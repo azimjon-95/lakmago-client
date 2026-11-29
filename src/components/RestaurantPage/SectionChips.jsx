@@ -2,8 +2,8 @@ import { sectionIcon, startsWithEmoji } from '@/lib/restaurantUi';
 import './RestaurantHeader.css';
 
 /*
- * Menyu bŏlimlari — ikonkali çiplar (yopishqoq). Ikonka bŏlim NOMIGA qarab tanlanadi (kalit sŏz bŏyiça);
- * mos kelmasa — umumiy "sançqi va piçoq". Faol chip — bŏlim rañida (Go: tŏq sariq, Market: yaşil).
+ * Menyu bo'limlari — ikonkali chiplar (yopishqoq). Ikonka bo'lim NOMIGA qarab tanlanadi (kalit so'z bo'yicha);
+ * mos kelmasa — umumiy "sanchqi va pichoq". Faol chip — bo'lim rangida (Go: to'q sariq, Market: yashil).
  */
 const S = ({ children }) => (
   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>
@@ -23,7 +23,7 @@ const ICONS = {
   grid: <S><rect x="4" y="4" width="6.5" height="6.5" rx="1.6" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6" /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6" /></S>,
 };
 
-/** sections: [[name, list]]; labelOf(name) → kŏrinadigan matn; kindOf(name) → 'sale' | 'reviews' | 'dish' */
+/** sections: [[name, list]]; labelOf(name) → ko'rinadigan matn; kindOf(name) → 'sale' | 'reviews' | 'dish' */
 export function SectionChips({ sections, active, onPick, labelOf, kindOf, innerRef }) {
   return (
     <div ref={innerRef} className="rp-chips no-scrollbar" role="tablist" data-testid="rp-chips">

@@ -1,6 +1,6 @@
 import './Skeleton.css';
 
-// Asosiy skeleton bŏlagi (shimmer animatsiyali)
+// Asosiy skeleton bo'lagi (shimmer animatsiyali)
 export function Skeleton({ w, h, r = 8, className = '', style = {} }) {
   return (
     <span

@@ -10,18 +10,18 @@ import { applyIfIdle, checkLiveUpdate } from '@/lib/liveUpdate';
 import './AppUpdate.css';
 
 /*
- * ═══ ILOVA YAÑILANIŞI — faqat native iOS / Android ═══
- * Tartib: (1) majburiy (min versiya) → (2) JIM yañilaniş (veb-qism, lib/liveUpdate.js —
- * mijoz sezmaydi) → (3) jim bŏlmasa (yangi native qism kerak / xato) — dŏkon orqali:
+ * ═══ ILOVA YANGILANISHI — faqat native iOS / Android ═══
+ * Tartib: (1) majburiy (min versiya) → (2) JIM yangilanish (veb-qism, lib/liveUpdate.js —
+ * mijoz sezmaydi) → (3) jim bo'lmasa (yangi native qism kerak / xato) — do'kon orqali:
  * Android Google Play fonda, iPhone taklif.
- * Qaçon tekşiriladi: ilova oçilgaç (splash tugab, biroz kutib) va fondan qaytganda
+ * Qachon tekshiriladi: ilova ochilgach (splash tugab, biroz kutib) va fondan qaytganda
  * (majburiy — har safar, ixtiyoriy — 6 soatda bir). Qarorlar: lib/appUpdate.js decide().
  *
- *   force    — yopib bŏlmaydigan oyna (eski versiya serverda işlamaydi)
- *   prompt   — "Yañi versiya" taklifi, faqat boş sahifada (savat/tŏlov paytida bezovta qilinmaydi)
- *   flexible — Android: Google Play fonda yuklaydi; tayyor bŏlgaç pastda "Qayta işga tuşiriş"
+ *   force    — yopib bo'lmaydigan oyna (eski versiya serverda ishlamaydi)
+ *   prompt   — "Yangi versiya" taklifi, faqat bosh sahifada (savat/to'lov paytida bezovta qilinmaydi)
+ *   flexible — Android: Google Play fonda yuklaydi; tayyor bo'lgach pastda "Qayta ishga tushirish"
  *
- * Har qanday xato — jim (ilova işlayveradi).
+ * Har qanday xato — jim (ilova ishlayveradi).
  */
 const FIRST_CHECK_MS = 2500;
 const SOFT_EVERY_MS = 6 * 60 * 60_000;
@@ -30,7 +30,7 @@ export function AppUpdate() {
   const t = useT();
   const location = useLocation();
   const [state, setState] = useState({ action: 'none' });
-  const [ready, setReady] = useState(false);     // Android: yuklab olindi, ŏrnatişga tayyor
+  const [ready, setReady] = useState(false);     // Android: yuklab olindi, o'rnatishga tayyor
   const lastSoft = useRef(0);
   const flexibleStarted = useRef(false);
   const busy = useRef(false);
@@ -61,7 +61,7 @@ export function AppUpdate() {
       }
       if (!soft) return;
       lastSoft.current = Date.now();
-      // Jim yañilaniş yuklandi — keyiñi oçilişda ŏzi qŏllanadi, mijozdan heç narsa sŏralmaydi
+      // Jim yangilanish yuklandi — keyingi ochilishda o'zi qo'llanadi, mijozdan hech narsa so'ralmaydi
       if (live === 'ready') return;
       if (res.action === 'flexible' && !flexibleStarted.current) {
         flexibleStarted.current = true;
@@ -74,14 +74,14 @@ export function AppUpdate() {
     }
   }, []);
 
-  // Birinçi tekşiruv — ilova kŏriñaç
+  // Birinchi tekshiruv — ilova ko'ringach
   useEffect(() => {
     if (!isNativeApp()) return undefined;
     const tm = setTimeout(() => check({ soft: true }), FIRST_CHECK_MS);
     return () => clearTimeout(tm);
   }, [check]);
 
-  // Fondan qaytganda: uzoq (10+ daq) turgan va boş sahifada bŏlsa — tayyor jim yañilaniş qŏllanadi;
+  // Fondan qaytganda: uzoq (10+ daq) turgan va bosh sahifada bo'lsa — tayyor jim yangilanish qo'llanadi;
   // majburiy tekshiruv — har safar, ixtiyoriy — 6 soatda bir
   const pathRef = useRef(location.pathname);
   useEffect(() => { pathRef.current = location.pathname; }, [location.pathname]);
@@ -117,7 +117,7 @@ export function AppUpdate() {
     );
   }
 
-  // Ixtiyoriy taklif — faqat boş sahifada (buyurtma berayotganda halal berilmaydi)
+  // Ixtiyoriy taklif — faqat bosh sahifada (buyurtma berayotganda halal berilmaydi)
   if (state.action === 'prompt' && location.pathname === '/') {
     return (
       <div className="aup" role="dialog" aria-modal="true" aria-labelledby="aup-title">

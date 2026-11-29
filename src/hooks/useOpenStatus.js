@@ -5,19 +5,19 @@ import {
 import { api } from '@/api';
 
 /**
- * Iş vaqti nazorati — YAGONA manba.
+ * Ish vaqti nazorati — YAGONA manba.
  *
- * Muammolar va yeçimlar:
+ * Muammolar va yechimlar:
  *
- * 1. Client soati notŏğri bŏlişi mumkin → server bilan
- *    farqni bir marta ŏlçaymiz va şu tuzatiş bilan ishlaymiz.
+ * 1. Client soati noto'g'ri bo'lishi mumkin → server bilan
+ *    farqni bir marta o'lchaymiz va shu tuzatish bilan ishlaymiz.
  *
- * 2. Iş vaqti tugaganda sahifa ŏzi yañilanişi kerak →
- *    daqiqada bir marta tekshiramiz. API sŏrov YUBORILMAYDI,
+ * 2. Ish vaqti tugaganda sahifa o'zi yangilanishi kerak →
+ *    daqiqada bir marta tekshiramiz. API so'rov YUBORILMAYDI,
  *    faqat mahalliy hisob.
  *
- * 3. Har komponent ŏz taymerini yaratsa resurs isrof bŏladi →
- *    bitta umumiy taymer, barça komponentlar uña obuna.
+ * 3. Har komponent o'z taymerini yaratsa resurs isrof bo'ladi →
+ *    bitta umumiy taymer, barcha komponentlar unga obuna.
  */
 
 // ===== Umumiy holat =====
@@ -31,7 +31,7 @@ export function serverNow() {
   return new Date(Date.now() + serverOffset);
 }
 
-/** Server bilan farqni bir marta ŏlchaymiz. */
+/** Server bilan farqni bir marta o'lchaymiz. */
 async function syncTime() {
   if (offsetLoaded) return;
   offsetLoaded = true;
@@ -41,7 +41,7 @@ async function syncTime() {
     // Tarmoq kechikishining yarmini hisobga olamiz
     const latency = (Date.now() - t0) / 2;
     const offset = Number(now) + latency - Date.now();
-    // Server vaqti kelmasa/yaroqsiz bŏlsa (NaN) — client soatiga tayanamiz; aks holda sana yaroqsiz bŏlib Intl yiqiladi
+    // Server vaqti kelmasa/yaroqsiz bo'lsa (NaN) — client soatiga tayanamiz; aks holda sana yaroqsiz bo'lib Intl yiqiladi
     serverOffset = Number.isFinite(offset) ? offset : 0;
   } catch {
     serverOffset = 0; // Server javob bermasa client soatiga tayanamiz
@@ -59,7 +59,7 @@ function startTimer() {
 
   const schedule = () => {
     const now = serverNow();
-    // Keyiñi daqiqa boşigaça qança qolgan
+    // Keyingi daqiqa boshigacha qancha qolgan
     const msToNextMinute = (60 - now.getSeconds()) * 1000 - now.getMilliseconds();
     timerId = setTimeout(() => {
       notify();
@@ -84,26 +84,26 @@ function subscribe(fn) {
   };
 }
 
-// Har daqiqada ŏzgaradigan "snapshot" — daqiqa raqami
+// Har daqiqada o'zgaradigan "snapshot" — daqiqa raqami
 function getSnapshot() {
   return Math.floor((Date.now() + serverOffset) / 60000);
 }
 
 /**
  * Restoran hozir ochiqmi.
- * Daqiqa ŏtganda avtomatik qayta hisoblanadi.
+ * Daqiqa o'tganda avtomatik qayta hisoblanadi.
  *
  * @param {object} source - restoran yoki taom (restaurantOpenTime bilan)
  */
 export function useOpenStatus(source) {
-  // Daqiqa ŏzgarganda komponent qayta render bŏladi
+  // Daqiqa o'zgarganda komponent qayta render bo'ladi
   useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
 
-  // Taom bŏlsa restaurantOpenTime, restoran bŏlsa openTime
+  // Taom bo'lsa restaurantOpenTime, restoran bo'lsa openTime
   const hours = {
     openTime: source?.openTime ?? source?.restaurantOpenTime ?? '',
     closeTime: source?.closeTime ?? source?.restaurantCloseTime ?? '',
-    // Iş kunlari — restoran: workingDays, taom: restaurantWorkingDays
+    // Ish kunlari — restoran: workingDays, taom: restaurantWorkingDays
     workingDays: source?.workingDays ?? source?.restaurantWorkingDays,
   };
 
@@ -112,23 +112,23 @@ export function useOpenStatus(source) {
 
   /*
    * Server /restaurants javobida tayyor `isOpen` maydonini
-   * beradi (services/restaurantTime.js orqali) — bu iş
-   * kunlari (workingDays) va restoranniñ ŏz vaqt mintaqasini
+   * beradi (services/restaurantTime.js orqali) — bu ish
+   * kunlari (workingDays) va restoranning o'z vaqt mintaqasini
    * ham hisobga oladi, mijozdagi soddaroq hisob esa faqat
    * soat/daqiqani biladi.
    *
-   * Şuniñ uçun: server aniq "YOPIQ" (false) desa — DARHOL
-   * şuña işonamiz (masalan bugun dam oliş kuni bŏlişi
-   * mumkin, buni mijoz bilmaydi). Server "OÇIQ" desa yoki
-   * umuman bermagan bŏlsa (eski keşlañan ma'lumot) — mijoz
-   * ŏzi har daqiqada jonli hisoblagan natijasiga tayanamiz,
-   * şunda soat aynan yopiliş daqiqasida ham darhol yañilanadi
-   * (server javobini qayta sŏramasdan).
+   * Shuning uchun: server aniq "YOPIQ" (false) desa — DARHOL
+   * shunga ishonamiz (masalan bugun dam olish kuni bo'lishi
+   * mumkin, buni mijoz bilmaydi). Server "OCHIQ" desa yoki
+   * umuman bermagan bo'lsa (eski keshlangan ma'lumot) — mijoz
+   * o'zi har daqiqada jonli hisoblagan natijasiga tayanamiz,
+   * shunda soat aynan yopilish daqiqasida ham darhol yangilanadi
+   * (server javobini qayta so'ramasdan).
    */
   /*
-   * QŎLDA YOPILGAN (Lokma admini yopgan) restoran — jadvalga
-   * boğliq emas: soat/kun/"ertaga oçiladi" kŏrsatilmaydi,
-   * "Bugun işlamaydi" EMAS, oddiygina "Yopiq" (+ qisqa sabab).
+   * QO'LDA YOPILGAN (Lokma admini yopgan) restoran — jadvalga
+   * bog'liq emas: soat/kun/"ertaga ochiladi" ko'rsatilmaydi,
+   * "Bugun ishlamaydi" EMAS, oddiygina "Yopiq" (+ qisqa sabab).
    * Taomda maydon `restaurantClosed`, restoranda `manualClosed`.
    */
   const manualClosed = source?.manualClosed === true || source?.restaurantClosed === true;
@@ -154,12 +154,12 @@ export function useOpenStatus(source) {
     offToday,            // bugun dam olish kuni
     daysLabel,           // "Du–Ju" (har kuni ishlasa null)
     offDaysLabel: offLabel, // "Sh, Ya"
-    manualClosed,        // admin qŏlda yopgan
-    closedReason,        // qisqa sabab ('' bŏlişi mumkin)
+    manualClosed,        // admin qo'lda yopgan
+    closedReason,        // qisqa sabab ('' bo'lishi mumkin)
     /*
-     * ClosedAlert uçun tayyor ma'lumot — çaqiruvçilar
-     * `showClosed({ name, ...alertInfo })` qiladi, şunda
-     * yañi maydon qŏşilsa har joyni qayta yoziş şart emas.
+     * ClosedAlert uchun tayyor ma'lumot — chaqiruvchilar
+     * `showClosed({ name, ...alertInfo })` qiladi, shunda
+     * yangi maydon qo'shilsa har joyni qayta yozish shart emas.
      */
     alertInfo: {
       hoursLabel, nextOpen, offToday, daysLabel, offDaysLabel: offLabel,
@@ -169,8 +169,8 @@ export function useOpenStatus(source) {
 }
 
 /**
- * Yopiq restoran taomlarini rŏyxatdan chiqaradi.
- * Daqiqa ŏtganda avtomatik qayta filtrlanadi.
+ * Yopiq restoran taomlarini ro'yxatdan chiqaradi.
+ * Daqiqa o'tganda avtomatik qayta filtrlanadi.
  */
 export function useOpenDishes(dishes) {
   useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
@@ -180,15 +180,15 @@ export function useOpenDishes(dishes) {
 }
 
 /**
- * Taomniñ restorani hozir ochiqmi.
- * Iş vaqti kŏrsatilmagan bŏlsa — doim ochiq.
+ * Taomning restorani hozir ochiqmi.
+ * Ish vaqti ko'rsatilmagan bo'lsa — doim ochiq.
  */
 export function isDishOpen(dish, now = serverNow()) {
-  // Admin qŏlda yopgan restoran — jadvalga qaramasdan yopiq
+  // Admin qo'lda yopgan restoran — jadvalga qaramasdan yopiq
   if (dish?.restaurantClosed === true || dish?.restaurant?.manualClosed === true) return false;
   const open = dish?.restaurantOpenTime || dish?.restaurant?.openTime;
   const close = dish?.restaurantCloseTime || dish?.restaurant?.closeTime;
-  // Iş kunlari (dam oliş kunida taom ham savatga olinmaydi)
+  // Ish kunlari (dam olish kunida taom ham savatga olinmaydi)
   const workingDays = dish?.restaurantWorkingDays ?? dish?.restaurant?.workingDays;
   return isOpenNow({ openTime: open || '', closeTime: close || '', workingDays }, now);
 }
@@ -200,16 +200,16 @@ export function isDishOffToday(dish, now = serverNow()) {
 }
 
 /**
- * Taomlarni OÇIQ va YOPIQ restoranlarnikiga ajratadi.
+ * Taomlarni OCHIQ va YOPIQ restoranlarnikiga ajratadi.
  *
- * useOpenDishes'dan FARQI: yopiq restoran taomlari taşlab
- * yuborilmaydi. Mijoz kategoriya tanlaganda bor taomlarniñ
- * HAMMASINI kŏrişi kerak — yopiq restoran taomi rŏyxat
- * oxirida, "Hozir yopiq" belgisi bilan çiqadi, savatga
- * qŏşişga urinilsa ClosedAlert kŏrsatiladi.
+ * useOpenDishes'dan FARQI: yopiq restoran taomlari tashlab
+ * yuborilmaydi. Mijoz kategoriya tanlaganda bor taomlarning
+ * HAMMASINI ko'rishi kerak — yopiq restoran taomi ro'yxat
+ * oxirida, "Hozir yopiq" belgisi bilan chiqadi, savatga
+ * qo'shishga urinilsa ClosedAlert ko'rsatiladi.
  *
- * Daqiqa ŏtganda avtomatik qayta hisoblanadi; natija daqiqa
- * içida barqaror (memo) — kartalar keraksiz qayta chizilmaydi.
+ * Daqiqa o'tganda avtomatik qayta hisoblanadi; natija daqiqa
+ * ichida barqaror (memo) — kartalar keraksiz qayta chizilmaydi.
  */
 export function useOpenPartition(dishes) {
   const minute = useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
@@ -223,14 +223,14 @@ export function useOpenPartition(dishes) {
     }
     const closedIds = new Set(closed.map((d) => String(d.id || d._id)));
     return { open, closed, closedIds };
-    // `minute` — daqiqa almaşganda qayta hisoblaş uçun
+    // `minute` — daqiqa almashganda qayta hisoblash uchun
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dishes, minute]);
 }
 
 /**
- * "Restoran yopiq" ogohlantirişini boshqaradi.
- * Bir joyda saqlanadi — har komponent ŏzi yaratmasin.
+ * "Restoran yopiq" ogohlantirishini boshqaradi.
+ * Bir joyda saqlanadi — har komponent o'zi yaratmasin.
  */
 export function useClosedAlert() {
   const [closedInfo, setClosedInfo] = useState(null);
@@ -241,7 +241,7 @@ export function useClosedAlert() {
 
   const hideClosed = useCallback(() => setClosedInfo(null), []);
 
-  // Escape bilan yopiş
+  // Escape bilan yopish
   useEffect(() => {
     if (!closedInfo) return;
     const onKey = (e) => e.key === 'Escape' && hideClosed();

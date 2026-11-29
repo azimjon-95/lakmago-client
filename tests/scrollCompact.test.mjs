@@ -6,7 +6,7 @@ import { createCompactTracker, COMPACT_AFTER, DOWN_DIST, UP_DIST } from '../src/
 
 const run = (ys, max = 5000) => { const t = createCompactTracker(); return ys.map((y) => t(y, max)); };
 
-test('COMPACT_AFTER gaça ixçamlaşmaydi; undan ŏtgaç DOWN_DIST yiğilsa — ixçam', () => {
+test('COMPACT_AFTER gacha ixchamlashmaydi; undan o\'tgach DOWN_DIST yig\'ilsa — ixcham', () => {
   const t = createCompactTracker();
   assert.equal(t(0, 5000), false);
   assert.equal(t(30, 5000), false);
@@ -20,14 +20,14 @@ test('ixchamlashadi: ketma-ket pastga harakat', () => {
   assert.equal(r.at(-1), true);
 });
 
-test('yuqoriga UP_DIST dan kam harakat ixçamlikni QAYTARMAYDI; yetarli bŏlsa — qaytadi', () => {
+test('yuqoriga UP_DIST dan kam harakat ixchamlikni QAYTARMAYDI; yetarli bo\'lsa — qaytadi', () => {
   const t = createCompactTracker();
   [0, 40, 90, 140, 300].forEach((y) => t(y, 5000));
   assert.equal(t(300 - (UP_DIST - 6), 5000), true);    // sal qaytish — ixcham
   assert.equal(t(300 - (UP_DIST + 4), 5000), false);   // yetarli — kengayadi
 });
 
-test('mayda titraş (±1–3 px) holatni ŏzgartirmaydi', () => {
+test('mayda titrash (±1–3 px) holatni o\'zgartirmaydi', () => {
   const t = createCompactTracker();
   [0, 60, 120, 200].forEach((y) => t(y, 5000));        // ixcham
   for (const y of [201, 199, 202, 200, 198, 201]) assert.equal(t(y, 5000), true);
@@ -37,19 +37,19 @@ test('iOS bounce: oxiridan oshgan/manfiy qiymatlar holatni buzmaydi', () => {
   const t = createCompactTracker();
   [0, 100, 400, 4900, 4999].forEach((y) => t(y, 5000));  // pastda, ixcham
   assert.equal(t(5000, 5000), true);
-  assert.equal(t(5060, 5000), true);                      // oşib ketdi (chŏzilish)
-  assert.equal(t(5030, 5000), true);                      // qaytiş — çegaraga qisqartirilgan, yuqoriga harakat emas
+  assert.equal(t(5060, 5000), true);                      // oshib ketdi (cho'zilish)
+  assert.equal(t(5030, 5000), true);                      // qaytish — chegaraga qisqartirilgan, yuqoriga harakat emas
   assert.equal(t(5000, 5000), true);
 });
 
-test('sahifa tepasiga qaytilsa har doim tŏliq; qisqa sahifada ixçamlaşmaydi', () => {
+test('sahifa tepasiga qaytilsa har doim to\'liq; qisqa sahifada ixchamlashmaydi', () => {
   const t = createCompactTracker();
   [0, 100, 200, 300].forEach((y) => t(y, 5000));
   assert.equal(t(5, 5000), false);
   assert.deepEqual(run([0, 30, 60, 90, 120], 100), [false, false, false, false, false]);
 });
 
-test('ŏrnatuvçi: faqat hujjat/vertikal konteyner, rAF, gorizontal karusel e\'tiborsiz (statik)', () => {
+test('o\'rnatuvchi: faqat hujjat/vertikal konteyner, rAF, gorizontal karusel e\'tiborsiz (statik)', () => {
   const src = readFileSync(new URL('../src/lib/scrollCompact.js', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
   assert.match(src, /isVerticalScroller/);
   assert.match(src, /requestAnimationFrame\(flush\)/);

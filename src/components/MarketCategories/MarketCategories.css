@@ -1,4 +1,4 @@
-/* Market kategoriyalari: çapda QOTIRILGAN "Barçasi", ŏñda gorizontal slayder (faqat kategoriyalar). Rañ: --market */
+/* Market kategoriyalari: chapda QOTIRILGAN "Barchasi", o'ngda gorizontal slayder (faqat kategoriyalar). Rang: --market */
 .mcats {
   display: flex; align-items: flex-start; gap: 0;
   padding: 6px 0 0 12px;
@@ -8,8 +8,8 @@
   overflow-x: auto; overflow-y: hidden;                    /* vertikal siljimaydi: qator "buzilmaydi" */
   overscroll-behavior-x: contain; touch-action: pan-x; -webkit-overflow-scrolling: touch;
   scroll-snap-type: x proximity; scroll-padding-left: 6px; scrollbar-width: none;
-  padding: 6px 14px 14px 6px;                               /* halqa va pastki çiziq kesilmasligi uçun joy */
-  /* ikki çetda yumşoq sŏniş: davomi borligini bildiradi (rasm çetlari sŏnmaydi — plitka içida 7 px bŏş joy bor) */
+  padding: 6px 14px 14px 6px;                               /* halqa va pastki chiziq kesilmasligi uchun joy */
+  /* ikki chetda yumshoq so'nish: davomi borligini bildiradi (rasm chetlari so'nmaydi — plitka ichida 7 px bo'sh joy bor) */
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6px, #000 calc(100% - 22px), transparent 100%);
           mask-image: linear-gradient(90deg, transparent 0, #000 6px, #000 calc(100% - 22px), transparent 100%);
 }
@@ -32,7 +32,7 @@
 .mcat__art img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .mcat__emoji { font-size: 22px; line-height: 1; }
 
-/* Yozuv: siğmasa pastki qatorga ŏtadi (3 qatorgaça), markazda */
+/* Yozuv: sig'masa pastki qatorga o'tadi (3 qatorgacha), markazda */
 .mcat__label {
   width: 100%; font-size: 10px; line-height: 1.2; font-weight: 600; color: #1f2a24; text-align: center;
   white-space: normal; overflow-wrap: break-word; word-break: normal;
@@ -41,7 +41,7 @@
 .mcat:active .mcat__art { transform: scale(0.93); }
 .mcat:focus-visible .mcat__art { box-shadow: 0 0 0 3px var(--market, #1f9d55); }
 
-/* Tanlañan: yaşil halqa + ostida yaşil çiziq */
+/* Tanlangan: yashil halqa + ostida yashil chiziq */
 .mcat.is-active .mcat__art { box-shadow: 0 0 0 2.5px #fff, 0 0 0 4.5px var(--market, #1f9d55), 0 6px 14px rgba(31, 157, 85, 0.25); }
 .mcat.is-active .mcat__label { color: #0f5132; font-weight: 800; }
 .mcat.is-active::after {
@@ -50,16 +50,16 @@
 }
 @keyframes mcat-bar { from { width: 0; } to { width: 26px; } }
 
-/* "Barçasi" — yaşil yumaloq kvadrat va setka belgisi */
+/* "Barchasi" — yashil yumaloq kvadrat va setka belgisi */
 .mcat--all .mcat__art { border-radius: 15px; background: #fff; color: var(--market, #1f9d55); box-shadow: 0 0 0 1.5px #cfe9da, 0 2px 8px rgba(16, 24, 40, 0.08); }
 .mcat--all.is-active .mcat__art { background: linear-gradient(160deg, #2bb563, #148a43); color: #fff; box-shadow: 0 6px 14px rgba(20, 138, 67, 0.32); }
 
-/* Mahsuloti yŏq kategoriya: xira */
+/* Mahsuloti yo'q kategoriya: xira */
 .mcat.is-empty .mcat__art { opacity: 0.5; filter: saturate(0.55); }
 .mcat.is-empty .mcat__label { color: #8a948e; }
 .mcat.is-empty.is-active .mcat__art { opacity: 0.85; }
 
-/* ─── Pastdan çiqadigan oyna: barça kategoriyalar ─── */
+/* ─── Pastdan chiqadigan oyna: barcha kategoriyalar ─── */
 .mcsheet { position: fixed; inset: 0; z-index: 1200; display: flex; align-items: flex-end; justify-content: center; }
 .mcsheet__backdrop { position: absolute; inset: 0; background: rgba(9, 30, 18, 0.45); animation: mcsheet-fade 200ms ease-out; }
 .mcsheet__panel {

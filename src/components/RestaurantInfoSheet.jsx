@@ -9,9 +9,9 @@ import './cards/RestaurantInfoSheet.css';
 /**
  * Restoran ma'lumot oynasi.
  *
- * Avval ikkita alohida oyna bor edi — "iş tartibi" va "xizmat
- * haqi va şartlar". Mijoz uçun bu bitta savol: "şartlar
- * qanday?". Ikkiga bŏliş faqat qidirişni qiyinlaştirardi,
+ * Avval ikkita alohida oyna bor edi — "ish tartibi" va "xizmat
+ * haqi va shartlar". Mijoz uchun bu bitta savol: "shartlar
+ * qanday?". Ikkiga bo'lish faqat qidirishni qiyinlashtirardi,
  * ustiga sahifada ikkita alohida havola joy egallardi.
  * Endi hammasi bitta oynada, tartib bilan.
  */
@@ -21,36 +21,36 @@ export function RestaurantInfoSheet({ restaurant, onClose }) {
   const { isOpen, hoursLabel, nextOpen, offToday, daysLabel, offDaysLabel, manualClosed, closedReason } = useOpenStatus(r);
 
   /*
-   * Yetkaziş şartlari — restoranniñ FAOL rejimiga qarab (lib/deliveryInfo.js).
-   * Avval faqat `deliveryFee` kŏrsatilardi: kilometrli restoranda u zaxira
-   * narx bŏlgani uçun mijoz notŏğri narxni kŏrardi.
+   * Yetkazish shartlari — restoranning FAOL rejimiga qarab (lib/deliveryInfo.js).
+   * Avval faqat `deliveryFee` ko'rsatilardi: kilometrli restoranda u zaxira
+   * narx bo'lgani uchun mijoz noto'g'ri narxni ko'rardi.
    */
   const terms = deliveryTerms(r);
   const hasFees = hasDeliveryTerms(r)
     || r.minOrderAmount > 0 || r.deliveryMin > 0;
 
   /*
-   * `r.phone` ATAYLAB olib taşlandi — hozirça restoran
-   * telefon raqami mijozga umuman kŏrsatilmaydi. Bu tuzatiş
-   * FRONTEND darajasida, server allaqaçon bu maydonni
-   * qaytarmasa ham: agar eski API javobi keşda qolgan bŏlsa
-   * yoki server hali yañilanmagan bŏlsa ham, mijoz telefonni
-   * kŏrmasligi kafolatlanadi.
+   * `r.phone` ATAYLAB olib tashlandi — hozircha restoran
+   * telefon raqami mijozga umuman ko'rsatilmaydi. Bu tuzatish
+   * FRONTEND darajasida, server allaqachon bu maydonni
+   * qaytarmasa ham: agar eski API javobi keshda qolgan bo'lsa
+   * yoki server hali yangilanmagan bo'lsa ham, mijoz telefonni
+   * ko'rmasligi kafolatlanadi.
    */
   /*
-   * MIJOZGA FAQAT MANZIL KŎRSATILADI.
+   * MIJOZGA FAQAT MANZIL KO'RSATILADI.
    *
    * Yuridik nom, yuridik manzil va INN OLIB TASHLANDI. Ular
-   * mijoz uçun foydasiz: u ovqat buyurtma qilyapti, hujjat
-   * tekshirmayapti. Bundan taşqari uzun yuridik nomlar
-   * ("... mas'uliyati çeklañan jamiyati") oynani buzardi.
+   * mijoz uchun foydasiz: u ovqat buyurtma qilyapti, hujjat
+   * tekshirmayapti. Bundan tashqari uzun yuridik nomlar
+   * ("... mas'uliyati cheklangan jamiyati") oynani buzardi.
    *
    * Ma'lumotlar bazada va admin panelda saqlanib qoladi —
-   * şartnoma va hisob-kitob uçun ular kerak.
+   * shartnoma va hisob-kitob uchun ular kerak.
    */
   const hasLegal = Boolean(r.address);
 
-  // Pastga tortib yopiş
+  // Pastga tortib yopish
   const { dragProps, overlayStyle } = useSheetDrag(onClose);
 
   return (
@@ -64,7 +64,7 @@ export function RestaurantInfoSheet({ restaurant, onClose }) {
         <div className="rinfo-body">
           <h3 className="rinfo-title rinfo-title--left">{r.name || t('restaurantFallback')}</h3>
 
-          {/* Hozirgi holat — eñ kerakli ma'lumot yuqorida */}
+          {/* Hozirgi holat — eng kerakli ma'lumot yuqorida */}
           <div className={`rinfo-status ${isOpen ? 'is-open' : 'is-closed'}`}>
             <Icon name="clock" size={16} color={isOpen ? 'var(--success)' : 'var(--danger)'} />
             <span>
@@ -75,7 +75,7 @@ export function RestaurantInfoSheet({ restaurant, onClose }) {
           </div>
           {daysLabel && (
             <p className="rinfo-note rinfo-note--tight">
-              Iş kunlari: {daysLabel}{offDaysLabel ? ` · Dam olish: ${offDaysLabel}` : ''}
+              Ish kunlari: {daysLabel}{offDaysLabel ? ` · Dam olish: ${offDaysLabel}` : ''}
             </p>
           )}
           {!isOpen && nextOpen && (
@@ -90,10 +90,10 @@ export function RestaurantInfoSheet({ restaurant, onClose }) {
               <div className="rinfo-rows">
                 {/*
                   "Xizmat haqi" qatori OLIB TASHLANDI.
-                  Mijoz uçun bu çalkaş edi: u savatda baribir
-                  yakuniy summani kŏradi, bu yerda esa foiz
-                  kŏrsatilib, "yana qança qŏşiladi?" degan
-                  savol tuğilardi. Hisob-kitobda ŏzgariş yŏq.
+                  Mijoz uchun bu chalkash edi: u savatda baribir
+                  yakuniy summani ko'radi, bu yerda esa foiz
+                  ko'rsatilib, "yana qancha qo'shiladi?" degan
+                  savol tug'ilardi. Hisob-kitobda o'zgarish yo'q.
                 */}
                 <DeliveryRows terms={terms} t={t} />
                 <Row
@@ -106,9 +106,9 @@ export function RestaurantInfoSheet({ restaurant, onClose }) {
               </div>
 
               {/*
-                Xizmat haqi izohi ham olib taşlandi — u yuqoridagi
-                "*" belgisiga havola qilardi, ŏşa qator esa endi
-                yŏq. Izohsiz yulduzça mijozni chalğitardi.
+                Xizmat haqi izohi ham olib tashlandi — u yuqoridagi
+                "*" belgisiga havola qilardi, o'sha qator esa endi
+                yo'q. Izohsiz yulduzcha mijozni chalg'itardi.
               */}
             </>
           )}
@@ -125,7 +125,7 @@ export function RestaurantInfoSheet({ restaurant, onClose }) {
               <h4 className="rinfo-title rinfo-title--left rinfo-title--mt">{t('establishmentTitle')}</h4>
               <div className="rinfo-rows">
                 {r.address && <Row label={t('address')} value={r.address} />}
-                {/* Telefon qatori HOZIRÇA olib taşlandi — yuqoridagi izohga qarañ */}
+                {/* Telefon qatori HOZIRCHA olib tashlandi — yuqoridagi izohga qarang */}
               </div>
             </>
           )}
@@ -147,18 +147,18 @@ function Row({ label, value, free, muted }) {
 }
 
 /*
- * "Yetkazib beriş" qatori + faol rejimni TUŞUNTIRADIGAN pastki qatorlar.
+ * "Yetkazib berish" qatori + faol rejimni TUSHUNTIRADIGAN pastki qatorlar.
  *
- *   Kilometrga qarab:   1 km gaça — 5 000 sŏm
- *                       Keyin har km uçun +2 000 sŏm
- *                       Masalan, 3 km — 9 000 sŏm
- *                       Masalan, 5 km — 13 000 sŏm
- *   Bitta narx:         15 000 sŏm  (+ "masofadan qat'i nazar")
- *   Bepul / ŏçiq:     Bepul / Mavjud emas
+ *   Kilometrga qarab:   1 km gacha — 5 000 so'm
+ *                       Keyin har km uchun +2 000 so'm
+ *                       Masalan, 3 km — 9 000 so'm
+ *                       Masalan, 5 km — 13 000 so'm
+ *   Bitta narx:         15 000 so'm  (+ "masofadan qat'i nazar")
+ *   Bepul / o'chiq:     Bepul / Mavjud emas
  *
- * Bepul yetkaziş çegarasi va eñ uzoq masofa — ikkala rejimda ham.
+ * Bepul yetkazish chegarasi va eng uzoq masofa — ikkala rejimda ham.
  * Kilometrli rejimda oxirida "aniq narx savatda" eslatmasi: mijoz ekrandagi
- * misolni ŏz narxi deb ŏylamasin.
+ * misolni o'z narxi deb o'ylamasin.
  */
 function DeliveryRows({ terms, t }) {
   const title = t('deliveryTabTitle');

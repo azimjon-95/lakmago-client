@@ -4,16 +4,16 @@ import { useSection } from '@/store/section';
 import { getStartParam, setTelegramSurfaceColor } from '@/lib/telegram';
 
 /*
- * ═══ OXIRGI BŎLIM XOTIRASI: Lokma Go / Lokma Market / Lokma Tŏyxonalari ═══
+ * ═══ OXIRGI BO'LIM XOTIRASI: Lokma Go / Lokma Market / Lokma To'yxonalari ═══
  *
- * Mijoz qaysi bŏlimda bŏlsa, qurilma eslab qoladi (localStorage) va ilova keyiñi safar şu bŏlimniñ
- * boş sahifasini ochadi. Qŏlda almaştirsa — xotira yangilanadi.
+ * Mijoz qaysi bo'limda bo'lsa, qurilma eslab qoladi (localStorage) va ilova keyingi safar shu bo'limning
+ * bosh sahifasini ochadi. Qo'lda almashtirsa — xotira yangilanadi.
  *
  * Qoidalar:
- *  • Faqat bŏlimniñ BOŞ sahifasi eslanadi ('/', '/market', aynan '/weddings'). Boşqa sahifalar (taom, savat…)
- *    xotirani ŏzgartirmaydi.
- *  • Tiklaş faqat ilova '/' da oçilganda va çuqur havola (startapp / push) YŎQ bŏlganda — havola doim ustun.
- *  • Heç narsa sŏralmaydi, ilovani bloklamaydi (guest-first, 2-qoida).
+ *  • Faqat bo'limning BOSH sahifasi eslanadi ('/', '/market', aynan '/weddings'). Boshqa sahifalar (taom, savat…)
+ *    xotirani o'zgartirmaydi.
+ *  • Tiklash faqat ilova '/' da ochilganda va chuqur havola (startapp / push) YO'Q bo'lganda — havola doim ustun.
+ *  • Hech narsa so'ralmaydi, ilovani bloklamaydi (guest-first, 2-qoida).
  */
 const KEY = 'lokma_last_home_v1';
 const PATHS = { go: '/', market: '/market', weddings: '/weddings' };
@@ -46,7 +46,7 @@ export function rememberHome(pathname) {
   try { if (localStorage.getItem(KEY) !== h) localStorage.setItem(KEY, h); } catch { /* bloklangan */ }
 }
 
-/** Render'dan OLDIN (main.jsx): ilova '/' da oçilgan bŏlsa va çuqur havola bŏlmasa — oxirgi bŏlimga ŏtkazadi. */
+/** Render'dan OLDIN (main.jsx): ilova '/' da ochilgan bo'lsa va chuqur havola bo'lmasa — oxirgi bo'limga o'tkazadi. */
 export function restoreLastHome() {
   try {
     if (typeof window === 'undefined' || window.location.pathname !== '/') return;
@@ -54,18 +54,18 @@ export function restoreLastHome() {
     const h = readLastHome();
     if (h === 'go') return;
     useSection.getState().setSection(h === 'market' ? 'market' : 'go');
-    // Tŏyxonalar: Telegram tepa qismi oxirgi marta kŏrilgan rañda (sahifa ŏzi keyin aniqlaydi)
+    // To'yxonalar: Telegram tepa qismi oxirgi marta ko'rilgan rangda (sahifa o'zi keyin aniqlaydi)
     if (h === 'weddings') setTelegramSurfaceColor(readWeddingSurface());
     window.history.replaceState(window.history.state, '', PATHS[h] + window.location.search + window.location.hash);
-  } catch { /* xotira yordamçi: xato bŏlsa ilova odatdagidek oçiladi */ }
+  } catch { /* xotira yordamchi: xato bo'lsa ilova odatdagidek ochiladi */ }
 }
 
-/** Bŏlim mijozga mavjud emas (ŏchirilgan) — xotira şu bŏlimda bŏlsa Lokma Gŏga qaytariladi. */
+/** Bo'lim mijozga mavjud emas (o'chirilgan) — xotira shu bo'limda bo'lsa Lokma Go'ga qaytariladi. */
 export function forgetHome(name) {
   try { if (localStorage.getItem(KEY) === name) localStorage.setItem(KEY, 'go'); } catch { /* bloklangan */ }
 }
 
-/** Router içida: bŏlim boş sahifasi oçilganda eslab qoladi. */
+/** Router ichida: bo'lim bosh sahifasi ochilganda eslab qoladi. */
 export function HomeMemory() {
   const { pathname } = useLocation();
   useEffect(() => { rememberHome(pathname); }, [pathname]);

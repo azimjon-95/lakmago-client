@@ -1,5 +1,5 @@
 /*
- * Manzilni tahrirlaş oynasi. z-index: OrderConfirmModal (60) va
+ * Manzilni tahrirlash oynasi. z-index: OrderConfirmModal (60) va
  * AddressSheet (100) dan YUQORI; xarita (AddressFlow overlay, 200)
  * esa bundan ham yuqori.
  */
@@ -62,7 +62,7 @@
   border-radius: 14px;
   border: 1.5px solid var(--line);
   background: var(--canvas);
-  font-size: 16px;            /* iOS: 16px dan kiçik bŏlsa sahifa yaqinlaşib ketadi */
+  font-size: 16px;            /* iOS: 16px dan kichik bo'lsa sahifa yaqinlashib ketadi */
   color: var(--ink);
   font-family: inherit;
   resize: none;

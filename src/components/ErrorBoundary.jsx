@@ -3,13 +3,13 @@ import { Component } from 'react';
 /**
  * Xato ushlagich.
  *
- * React'da komponent xatosi uşlanmasa BUTUN daraxt ŏçadi —
- * foydalanuvçi qora ekran kŏradi va nima bŏlganini bilmaydi.
+ * React'da komponent xatosi ushlanmasa BUTUN daraxt o'chadi —
+ * foydalanuvchi qora ekran ko'radi va nima bo'lganini bilmaydi.
  *
- * Telegram WebApp içida brauzer konsoli oçilmaydi, şuniñ uçun
- * xato matni şu yerda kŏrsatiladi: foydalanuvçi "Xato tafsiloti"
- * ni oçib nusxa oladi va yuboradi. Aks holda nosozlikni topib
- * bŏlmaydi — faqat "nimadir işlamayapti" degan xabar keladi.
+ * Telegram WebApp ichida brauzer konsoli ochilmaydi, shuning uchun
+ * xato matni shu yerda ko'rsatiladi: foydalanuvchi "Xato tafsiloti"
+ * ni ochib nusxa oladi va yuboradi. Aks holda nosozlikni topib
+ * bo'lmaydi — faqat "nimadir ishlamayapti" degan xabar keladi.
  */
 export class ErrorBoundary extends Component {
   constructor(props) {
@@ -26,7 +26,7 @@ export class ErrorBoundary extends Component {
     this.setState({ stack: info?.componentStack || null });
   }
 
-  /** Yuboriş uçun bir bŏlak matn. */
+  /** Yuborish uchun bir bo'lak matn. */
   report() {
     const e = this.state.error;
     return [
@@ -43,7 +43,7 @@ export class ErrorBoundary extends Component {
     try {
       await navigator.clipboard.writeText(text);
     } catch {
-      // Telegram WebView'da clipboard API bloklañan bŏlişi mumkin
+      // Telegram WebView'da clipboard API bloklangan bo'lishi mumkin
       const ta = document.createElement('textarea');
       ta.value = text;
       ta.style.position = 'fixed';
@@ -67,9 +67,9 @@ export class ErrorBoundary extends Component {
       <div className="app-shell err-screen">
         <div className="err-screen__box">
           <div className="err-screen__icon">⚠️</div>
-          <h2 className="err-screen__title">Nimadir notŏğri ketdi</h2>
+          <h2 className="err-screen__title">Nimadir noto&apos;g&apos;ri ketdi</h2>
           <p className="err-screen__text">
-            Sahifani yuklaşda xato yuz berdi. Qayta urinib kŏring.
+            Sahifani yuklashda xato yuz berdi. Qayta urinib ko&apos;ring.
           </p>
 
           <div className="err-screen__actions">
@@ -77,34 +77,34 @@ export class ErrorBoundary extends Component {
               onClick={() => { this.setState({ error: null, stack: null, open: false }); }}
               className="err-screen__btn err-screen__btn--primary"
             >
-              Qayta uriniş
+              Qayta urinish
             </button>
             <button
               onClick={() => { window.location.href = '/'; }}
               className="err-screen__btn"
             >
-              Boş sahifa
+              Bosh sahifa
             </button>
           </div>
 
-          {/* Tafsilot — WebApp içida ham oçiladi, aks holda
-              xatoni aniqlab bŏlmaydi */}
+          {/* Tafsilot — WebApp ichida ham ochiladi, aks holda
+              xatoni aniqlab bo'lmaydi */}
           <button
             className="err-screen__toggle"
             onClick={() => this.setState({ open: !open })}
             aria-expanded={open}
           >
-            {open ? 'Tafsilotni yaşiriş' : 'Xato tafsiloti'}
+            {open ? 'Tafsilotni yashirish' : 'Xato tafsiloti'}
           </button>
 
           {open && (
             <div className="err-screen__report">
               <pre className="err-screen__detail">{this.report()}</pre>
               <button className="err-screen__btn err-screen__btn--copy" onClick={this.copy}>
-                {copied ? 'Nusxa olindi ✓' : 'Nusxa oliş'}
+                {copied ? 'Nusxa olindi ✓' : 'Nusxa olish'}
               </button>
               <p className="err-screen__hint">
-                Şu matnni qŏllab-quvvatlashga yuboriñ — nosozlik
+                Shu matnni qo&apos;llab-quvvatlashga yuboring — nosozlik
                 tezroq topiladi.
               </p>
             </div>

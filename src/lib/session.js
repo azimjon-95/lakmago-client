@@ -4,11 +4,11 @@ import { queryClient } from '@/lib/queryClient';
 import { clearTgLoginCache } from '@/lib/tgLinkAuth';
 
 /*
- * Hisobdan ÇIQIŞ (va hisob ŏçirilgandan keyin): hamma narsa tozalanadi, ilova MEHMON holatiga qaytadi.
- *  • server sessiyasi bekor qilinadi, tokenlar ŏçadi (store.logout);
- *  • savat tozalanadi (keyingi hisobga oldiñi savat ŏtib ketmasin);
- *  • TanStack keş tozalanadi (oldingi foydalanuvçiniñ buyurtmalari/profili kŏrinmasin);
- *  • kiriş oynasiniñ vaqtinçalik holati tozalanadi.
+ * Hisobdan CHIQISH (va hisob o'chirilgandan keyin): hamma narsa tozalanadi, ilova MEHMON holatiga qaytadi.
+ *  • server sessiyasi bekor qilinadi, tokenlar o'chadi (store.logout);
+ *  • savat tozalanadi (keyingi hisobga oldingi savat o'tib ketmasin);
+ *  • TanStack kesh tozalanadi (oldingi foydalanuvchining buyurtmalari/profili ko'rinmasin);
+ *  • kirish oynasining vaqtinchalik holati tozalanadi.
  */
 export async function signOut() {
   await useUser.getState().logout();

@@ -5,21 +5,21 @@ import { renderTelegramLoginWidget } from '@/lib/telegramWebAuth';
 import './TelegramOnly.css';
 
 /*
- * Brauzerda (Chrome / Safari / Windows — Telegram taşqarisida)
- * oçilganda kŏrsatiladigan kiriş ekrani.
+ * Brauzerda (Chrome / Safari / Windows — Telegram tashqarisida)
+ * ochilganda ko'rsatiladigan kirish ekrani.
  *
- * ═══ YAGONA KIRIŞ YŎLI — TELEGRAM LOGIN WIDGET ═══
+ * ═══ YAGONA KIRISH YO'LI — TELEGRAM LOGIN WIDGET ═══
  *
- * Ilgari bu yerda uçta variant bor edi: vidjet, "Telegram'da
- * oçiş" va "Tŏğridan ilovani oçiş". Ikkinçi va uçinçisi
- * mijozni saytdan ÇIQARIB yuborardi — u Telegram ilovasiga
- * ŏtib ketardi va veb versiya umuman ishlatilmasdi. Endi ular
- * olib taşlandi: brauzerdan kelgan mijoz şu yerda kirib,
- * xaridini şu yerda davom ettiradi.
+ * Ilgari bu yerda uchta variant bor edi: vidjet, "Telegram'da
+ * ochish" va "To'g'ridan ilovani ochish". Ikkinchi va uchinchisi
+ * mijozni saytdan CHIQARIB yuborardi — u Telegram ilovasiga
+ * o'tib ketardi va veb versiya umuman ishlatilmasdi. Endi ular
+ * olib tashlandi: brauzerdan kelgan mijoz shu yerda kirib,
+ * xaridini shu yerda davom ettiradi.
  *
  * Akkaunt bitta: vidjet ham, Mini App ham serverda bir xil
- * `telegramId` bŏyiça topiladi, şuniñ uçun savat, manzillar
- * va buyurtmalar ikkala kiriş yŏlida ham umumiy.
+ * `telegramId` bo'yicha topiladi, shuning uchun savat, manzillar
+ * va buyurtmalar ikkala kirish yo'lida ham umumiy.
  */
 export function TelegramOnly({ onLoggedIn }) {
   const t = useT();
@@ -28,17 +28,17 @@ export function TelegramOnly({ onLoggedIn }) {
   const [error, setError] = useState(null);
 
   /*
-   * Vidjet iframe'iniñ ŎLCHAMI.
+   * Vidjet iframe'ining O'LCHAMI.
    *
-   * Telegram tugmasi cross-origin iframe içida — uniñ rañini
-   * yoki şaklini CSS bilan ŏzgartirib bŏlmaydi. Şuniñ uçun
-   * ostiga ŎZIMIZNIÑ brend tugmamizni qŏyamiz, iframe esa
-   * ustida şaffof holda turadi: mijoz bizniñ tugmani kŏradi,
-   * bosganda esa bosiş haqiqiy Telegram tugmasiga tushadi.
+   * Telegram tugmasi cross-origin iframe ichida — uning rangini
+   * yoki shaklini CSS bilan o'zgartirib bo'lmaydi. Shuning uchun
+   * ostiga O'ZIMIZNING brend tugmamizni qo'yamiz, iframe esa
+   * ustida shaffof holda turadi: mijoz bizning tugmani ko'radi,
+   * bosganda esa bosish haqiqiy Telegram tugmasiga tushadi.
    *
-   * Buniñ işlaşi uçun ikkalasi AYNAN bir ŏlçamda bŏlişi
-   * şart — şuniñ uçun iframe çizilgaç ŏlçamini ŏlçab,
-   * brend tugmasiga beramiz. Til yoki şrift ŏzgarsa ham
+   * Buning ishlashi uchun ikkalasi AYNAN bir o'lchamda bo'lishi
+   * shart — shuning uchun iframe chizilgach o'lchamini o'lchab,
+   * brend tugmasiga beramiz. Til yoki shrift o'zgarsa ham
    * mos kelib turadi.
    */
   const [box, setBox] = useState(null);
@@ -46,12 +46,12 @@ export function TelegramOnly({ onLoggedIn }) {
   /*
    * IKKI XIL HOLAT — ILGARI BITTASI BILAN BOSHQARILARDI.
    *
-   * Eski kodda `loading` mount'da true qilinardi va faqat kiriş
-   * TUGAGANDA false bŏlardi. Vidjet çizilgani tekşirilmasdi,
-   * şuniñ uçun "Yuklanmoqda..." yozuvi vidjet allaqaçon
+   * Eski kodda `loading` mount'da true qilinardi va faqat kirish
+   * TUGAGANDA false bo'lardi. Vidjet chizilgani tekshirilmasdi,
+   * shuning uchun "Yuklanmoqda..." yozuvi vidjet allaqachon
    * ekranda turganda ham qolib ketardi.
    *
-   *   widgetReady — vidjet çizildimi (ungacha skelet)
+   *   widgetReady — vidjet chizildimi (ungacha skelet)
    *   authing     — mijoz Telegram'da tasdiqladi, server javobi kutilmoqda
    */
   const [widgetReady, setWidgetReady] = useState(false);
@@ -63,7 +63,7 @@ export function TelegramOnly({ onLoggedIn }) {
       (profile) => { setAuthing(false); onLoggedIn?.(profile); },
       (e) => {
         setAuthing(false);
-        setWidgetReady(true); // skeletni olib taşlaymiz, xato kŏrinsin
+        setWidgetReady(true); // skeletni olib tashlaymiz, xato ko'rinsin
         setError(e.message === 'WIDGET_LOAD_FAILED' ? t('widgetLoadFailed') : e.message);
       },
       {
@@ -95,9 +95,9 @@ export function TelegramOnly({ onLoggedIn }) {
           style={box ? { width: box.w, height: box.h } : undefined}
         >
           {/*
-            Kŏrinadigan brend tugmasi. Bosişni ŎZI qabul
-            qilmaydi — ustidagi şaffof Telegram iframe'i qabul
-            qiladi (izohga qarañ). Şuniñ uçun aria-hidden.
+            Ko'rinadigan brend tugmasi. Bosishni O'ZI qabul
+            qilmaydi — ustidagi shaffof Telegram iframe'i qabul
+            qiladi (izohga qarang). Shuning uchun aria-hidden.
           */}
           {widgetReady && !authing && (
             <div className="tg-only__fakebtn" aria-hidden="true">
@@ -109,7 +109,7 @@ export function TelegramOnly({ onLoggedIn }) {
           {/* Haqiqiy vidjet — ustida, shaffof */}
           <div ref={widgetRef} className="tg-only__widget" data-masked={widgetReady && !authing} />
 
-          {/* Vidjet çizilguniça — ŏlçamdoş skelet, sakraş bŏlmasin */}
+          {/* Vidjet chizilgunicha — o'lchamdosh skelet, sakrash bo'lmasin */}
           {!widgetReady && !error && <div className="tg-only__skeleton" aria-hidden="true" />}
 
           {/* Server javobi kutilmoqda */}

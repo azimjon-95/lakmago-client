@@ -10,11 +10,11 @@ import { useT } from '@/i18n';
 import './MarketStoreCard.css';
 
 /*
- * ═══ MARKET: DŎKON KARTASI (dizayn maketi 1:1) ═══
- *  ┌──────── rasm ────────┐  ★ Tavsiya etamiz (eng yuqori reytiñli)        🛵 25–40 daq
+ * ═══ MARKET: DO'KON KARTASI (dizayn maketi 1:1) ═══
+ *  ┌──────── rasm ────────┐  ★ Tavsiya etamiz (eng yuqori reytingli)        🛵 25–40 daq
  *  │ [🛒] ANOR MARKET    ›│  Oziq-ovqat · 1,2 km
- *  │ 🕐 24 soat  Oçiq  🚲 Bepul yetkaziş
- * Iş vaqti / oçiqlik / yetkaziş — RestaurantCard bilan BIR XIL mantiq (lib/workHours, lib/deliveryInfo).
+ *  │ 🕐 24 soat  Ochiq  🚲 Bepul yetkazish
+ * Ish vaqti / ochiqlik / yetkazish — RestaurantCard bilan BIR XIL mantiq (lib/workHours, lib/deliveryInfo).
  */
 export const MarketStoreCard = memo(function MarketStoreCard({ restaurant: r, recommended = false, distanceKm = null }) {
   const t = useT();
@@ -22,7 +22,7 @@ export const MarketStoreCard = memo(function MarketStoreCard({ restaurant: r, re
   const prefetch = usePrefetchRestaurant();
   const [loaded, setLoaded] = useState(false);
   const rid = r.id || r._id;
-  const manual = r.manualClosed === true; // Lokma admini qŏlda yopgan
+  const manual = r.manualClosed === true; // Lokma admini qo'lda yopgan
   const open = manual ? false : r.isOpen === false ? false : isOpenNow(r);
   const offToday = manual ? false : isOffToday(r);
   const hours = manual ? '' : workHoursLabel(r);
@@ -54,7 +54,7 @@ export const MarketStoreCard = memo(function MarketStoreCard({ restaurant: r, re
           <span className="mscard__sub">{[r.cuisine, dist].filter(Boolean).join(' · ')}</span>
           <span className="mscard__chips">
             {hours && <span className="mchip"><Icon name="clock" size={13} strokeWidth={2.2} />{hours}</span>}
-            <span className={`mchip ${open ? 'mchip--open' : 'mchip--closed'}`}>{open ? 'Oçiq' : (offToday ? 'Bugun işlamaydi' : 'Yopiq')}</span>
+            <span className={`mchip ${open ? 'mchip--open' : 'mchip--closed'}`}>{open ? 'Ochiq' : (offToday ? 'Bugun ishlamaydi' : 'Yopiq')}</span>
             {deliveryText && <span className={`mchip mchip--deliv ${delivery.kind === 'free' ? 'is-free' : ''}`}><Icon name="bike" size={14} strokeWidth={2} />{deliveryText}</span>}
           </span>
         </span>

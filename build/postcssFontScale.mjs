@@ -1,8 +1,8 @@
 /*
- * Android WebView (Telegram Mini App, Capacitor) tizim "Şrift ŏlçami" (textZoom) ni HAR BIR px şriftga kŏpaytiradi
- * (Samsung Note/S Ultra, "Katta şrift" yoqilgan telefonlarda matn 20-40 % kattalaşib, kartalar buziladi).
- * Chrome/Safari'da bunday emas. Bu plagin CSS'dagi har bir `font-size` ni `calc(<qiymat> / var(--tz, 1))` ga ŏraydi:
- * --tz (lib/textScale.js ŏlçaydi) 1 bŏlsa heç narsa ŏzgarmaydi; 1,3 bŏlsa dizayndagi ŏlçam qaytadi.
+ * Android WebView (Telegram Mini App, Capacitor) tizim "Shrift o'lchami" (textZoom) ni HAR BIR px shriftga ko'paytiradi
+ * (Samsung Note/S Ultra, "Katta shrift" yoqilgan telefonlarda matn 20-40 % kattalashib, kartalar buziladi).
+ * Chrome/Safari'da bunday emas. Bu plagin CSS'dagi har bir `font-size` ni `calc(<qiymat> / var(--tz, 1))` ga o'raydi:
+ * --tz (lib/textScale.js o'lchaydi) 1 bo'lsa hech narsa o'zgarmaydi; 1,3 bo'lsa dizayndagi o'lcham qaytadi.
  * Faqat px / vw qiymatlar; em, %, inherit, var(...) tegilmaydi.
  */
 export default function fontScale() {

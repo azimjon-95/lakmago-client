@@ -1,10 +1,10 @@
 import { getTelegram } from '@/lib/telegram';
 
 /*
- * Yagona "bosilganini his qiliş" tebranishi.
+ * Yagona "bosilganini his qilish" tebranishi.
  *  • Telegram: HapticFeedback (yumshoq).
- *  • iOS/Android ilova: @capacitor/haptics (Taptic Engine / vibratsiya) — plagin ilovada bŏlmasa jimgina ŏtkaziladi.
- *  • Android brauzer: navigator.vibrate (iOS Safari qŏllamaydi).
+ *  • iOS/Android ilova: @capacitor/haptics (Taptic Engine / vibratsiya) — plagin ilovada bo'lmasa jimgina o'tkaziladi.
+ *  • Android brauzer: navigator.vibrate (iOS Safari qo'llamaydi).
  */
 let native;
 function nativeHaptics() {
@@ -22,7 +22,7 @@ function nativeHaptics() {
 let last = 0;
 export function tapHaptic(kind = 'tap') {
   const now = Date.now();
-  if (now - last < 120) return; // linza surilganda va tab bosilganda qŏş tebranmasin
+  if (now - last < 120) return; // linza surilganda va tab bosilganda qo'sh tebranmasin
   last = now;
   const hf = getTelegram()?.HapticFeedback;
   if (hf) {

@@ -39,7 +39,7 @@
   border: 2px solid var(--surface);
 }
 
-/* Kategoriyalar — tez tanlaş */
+/* Kategoriyalar — tez tanlash */
 .search-cats {
   display: flex; gap: 12px;
   padding: 6px 16px 12px;
@@ -100,7 +100,7 @@
 }
 .search-restaurants { display: flex; flex-direction: column; gap: 12px; padding-bottom: 16px; }
 
-/* Bŏş holat */
+/* Bo'sh holat */
 .search-empty { text-align: center; padding: 48px 24px; }
 .search-empty__title { font-size: 17px; font-weight: 700; color: var(--ink); margin: 14px 0 6px; }
 .search-empty__hint { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
@@ -156,7 +156,7 @@
 }
 .filter-special.is-active { border-color: var(--brand); background: var(--brand-tint); }
 
-/* Yetkaziş vaqti */
+/* Yetkazish vaqti */
 .filter-times {
   display: flex; gap: 6px;
   background: var(--surface-2); border-radius: 16px; padding: 5px;

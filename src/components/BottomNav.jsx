@@ -1,2 +1,2 @@
-// Eski import yŏlini yañi joyga yŏnaltiramiz (migratsiya davomida)
+// Eski import yo'lini yangi joyga yo'naltiramiz (migratsiya davomida)
 export { BottomNav } from './BottomNav/BottomNav';

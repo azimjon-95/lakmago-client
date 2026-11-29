@@ -9,54 +9,54 @@ import './AddressFlow.css';
 
 /*
  * ═══════════════════════════════════════════════════════════
- * MANZIL QŎŞIŞ OQIMI
+ * MANZIL QO'SHISH OQIMI
  * ═══════════════════════════════════════════════════════════
  *
  *   permission ──(aniq joy)───────────────► details
  *        │     ──(taxminiy joy)──► map ───► details
- *        └────(qŏlda)────────────► map ───► details
+ *        └────(qo'lda)────────────► map ───► details
  *
- * SODDALAŞTIRILDI: avval "qŏlda" tugmasi alohida QIDIRUV
+ * SODDALASHTIRILDI: avval "qo'lda" tugmasi alohida QIDIRUV
  * sahifasiga olib borardi, u yerdan esa yana xaritaga. Mijoz
- * uçun bu ortiqça qadam edi: matn bŏyiça qidiruv kŏpinça
+ * uchun bu ortiqcha qadam edi: matn bo'yicha qidiruv ko'pincha
  * uyni topolmasdi (ayniqsa mahallalarda) va baribir xaritaga
- * ŏtişga tŏğri kelardi. Endi tŏğridan-tŏğri xarita.
+ * o'tishga to'g'ri kelardi. Endi to'g'ridan-to'g'ri xarita.
  *
  * TAXMINIY JOY: geolokatsiya faqat taxminan aniqlasa (masalan
- * Wi-Fi bŏyiça 500 m), mijoz tŏğridan-tŏğri tafsilotlarga
- * emas, XARITAGA ŏtadi — igna ŏşa joyda, mijoz uni uyiga
- * suradi. Aks holda kuryer notŏğri manzilga borardi.
+ * Wi-Fi bo'yicha 500 m), mijoz to'g'ridan-to'g'ri tafsilotlarga
+ * emas, XARITAGA o'tadi — igna o'sha joyda, mijoz uni uyiga
+ * suradi. Aks holda kuryer noto'g'ri manzilga borardi.
  */
 export function AddressFlow({ onSave, onClose, startStep = 'permission' }) {
-  // Eski 'search' qadami endi xaritaga yŏnaltiriladi
+  // Eski 'search' qadami endi xaritaga yo'naltiriladi
   const [step, setStep] = useState(startStep === 'search' ? 'map' : startStep);
   const [location, setLocation] = useState(null);
-  // Xarita qaysi nuqtadan boşlansin (taxminiy joy yoki tahrirlaş)
+  // Xarita qaysi nuqtadan boshlansin (taxminiy joy yoki tahrirlash)
   const [mapStart, setMapStart] = useState(null);
 
   /*
-   * ═══ XARITANI OLDINDAN ISINITIŞ ═══
+   * ═══ XARITANI OLDINDAN ISINITISH ═══
    *
-   * MUAMMO: mijoz "Kartadan tanlañ" bosgaç, ekranda bŏş
-   * aylanuvçi belgi uzoq turardi. Sabab — ketma-ket iş:
-   *   1) ŎZ SERVERIMIZDAN mapsKey sŏraladi;
-   *   2) ŞUNDAN KEYIN Yandex'niñ oğir JS skripti yuklanadi
+   * MUAMMO: mijoz "Kartadan tanlang" bosgach, ekranda bo'sh
+   * aylanuvchi belgi uzoq turardi. Sabab — ketma-ket ish:
+   *   1) O'Z SERVERIMIZDAN mapsKey so'raladi;
+   *   2) SHUNDAN KEYIN Yandex'ning og'ir JS skripti yuklanadi
    *      (tashqi, sekin tarmoqda ayniqsa sezilarli);
-   *   3) şundan keyiñina xarita çizila boshlaydi.
-   * Bu iş FAQAT mijoz xarita bosqiçiga YETGANDA boshlanardi.
+   *   3) shundan keyingina xarita chizila boshlaydi.
+   * Bu ish FAQAT mijoz xarita bosqichiga YETGANDA boshlanardi.
    *
-   * YEÇIM: şu ikki qadam (server sŏrovi + Yandex skripti) OQIM
-   * oçilişi bilan — ruxsat ekranida, mijoz hali "Kartadan
-   * tanlañ"ni kŏrmasdan — FONDA boshlanadi. Xarita bosqiçiga
-   * yetganda skript kŏpinça allaqaçon tayyor yoki deyarli
-   * tayyor bŏladi.
+   * YECHIM: shu ikki qadam (server so'rovi + Yandex skripti) OQIM
+   * ochilishi bilan — ruxsat ekranida, mijoz hali "Kartadan
+   * tanlang"ni ko'rmasdan — FONDA boshlanadi. Xarita bosqichiga
+   * yetganda skript ko'pincha allaqachon tayyor yoki deyarli
+   * tayyor bo'ladi.
    *
    * Xato jimgina yutiladi: haqiqiy xato xabari MapAddressPicker
-   * ŏzi xarita bosqiçida (mijozga kŏrinadigan joyda) kŏrsatadi
-   * — bu yerda faqat tezlik uçun oldindan urinish.
+   * o'zi xarita bosqichida (mijozga ko'rinadigan joyda) ko'rsatadi
+   * — bu yerda faqat tezlik uchun oldindan urinish.
    *
-   * getMapsConfig keşlañan (api/index.js) — RestaurantLocationMap
-   * (bron xaritasi) ham şu keşdan foydalanadi, qŏşimça sŏrov
+   * getMapsConfig keshlangan (api/index.js) — RestaurantLocationMap
+   * (bron xaritasi) ham shu keshdan foydalanadi, qo'shimcha so'rov
    * yubormaydi.
    */
   useEffect(() => {
@@ -81,11 +81,11 @@ export function AddressFlow({ onSave, onClose, startStep = 'permission' }) {
   };
 
   /*
-   * Orqaga tugmasi bosilganda — ŏz IÇIDAGI navigatsiya
-   * mantiği bilan bir xil: xarita bosqiçida oldiñi (ruxsat)
-   * bosqiçga, tafsilotlar bosqiçida xaritaga qaytadi. Faqat
-   * EÑ BOŞIDA (ruxsat bosqiçi) butun oqim yopiladi — xuddi
-   * şu bosqiçniñ ŏz "Yopiş" tugmasi (onClose) bilan bir xil.
+   * Orqaga tugmasi bosilganda — o'z ICHIDAGI navigatsiya
+   * mantig'i bilan bir xil: xarita bosqichida oldingi (ruxsat)
+   * bosqichga, tafsilotlar bosqichida xaritaga qaytadi. Faqat
+   * ENG BOSHIDA (ruxsat bosqichi) butun oqim yopiladi — xuddi
+   * shu bosqichning o'z "Yopish" tugmasi (onClose) bilan bir xil.
    */
   const handleBack = () => {
     if (step === 'map') { setStep('permission'); return; }
@@ -117,7 +117,7 @@ export function AddressFlow({ onSave, onClose, startStep = 'permission' }) {
         <AddressDetails
           location={location}
           onSave={handleSave}
-          // Orqaga — xaritaga, tanlañan nuqtadan davom etadi
+          // Orqaga — xaritaga, tanlangan nuqtadan davom etadi
           onBack={() => toMap({ lat: location.lat, lng: location.lng })}
         />
       )}

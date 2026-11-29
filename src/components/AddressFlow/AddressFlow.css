@@ -1,4 +1,4 @@
-/* ===== Manzil oqimi (3 bosqiç) ===== */
+/* ===== Manzil oqimi (3 bosqich) ===== */
 .addrflow-overlay {
   position: fixed; inset: 0; z-index: 200;
   background: var(--canvas);
@@ -10,9 +10,9 @@
 .addrflow { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 
 /* Sarlavha (2, 3 va 4-bosqich).
-   Telegram tŏliq ekranda "Закрыть / ⌄ / ⋯" tugmalari status
-   bar ostida turadi — ularniñ balandligi qurilma va ilova
-   holatiga qarab ŏzgaradi (--tg-content-top). Şu joy hisobga
+   Telegram to'liq ekranda "Закрыть / ⌄ / ⋯" tugmalari status
+   bar ostida turadi — ularning balandligi qurilma va ilova
+   holatiga qarab o'zgaradi (--tg-content-top). Shu joy hisobga
    olinmasa sarlavha soat/tugmalar bilan ustma-ust tushadi. */
 .addrflow__header {
   display: flex; align-items: center; gap: 12px;
@@ -124,12 +124,12 @@
 /*
  * ═══ MANZIL KARTASI ═══
  *
- * Xarita rasmi ŏñda, matn chapda. Rasm `position: absolute` —
- * matn uzun bŏlsa karta balandlaşadi, rasm esa ŏz joyida
+ * Xarita rasmi o'ngda, matn chapda. Rasm `position: absolute` —
+ * matn uzun bo'lsa karta balandlashadi, rasm esa o'z joyida
  * qoladi va matnni siqmaydi.
  *
- * Rasm `pointer-events: none`: ustiga bosilsa "Ŏzgartiriş"
- * tugmasi bosilişiga xalaqit qilmaydi.
+ * Rasm `pointer-events: none`: ustiga bosilsa "O'zgartirish"
+ * tugmasi bosilishiga xalaqit qilmaydi.
  */
 .addr-card {
   position: relative;
@@ -140,7 +140,7 @@
   margin-bottom: 18px;
   min-height: 132px;
 }
-/* Matn rasm USTIDA — rasm sŏnib borgani uçun ŏqilişi buzilmaydi */
+/* Matn rasm USTIDA — rasm so'nib borgani uchun o'qilishi buzilmaydi */
 .addr-card__body { position: relative; z-index: 2; max-width: 58%; }
 .addr-card__label {
   display: flex; align-items: center; gap: 6px;
@@ -152,12 +152,12 @@
 .addr-card__city { font-size: 13px; color: var(--muted); margin-top: 3px; }
 
 /*
- * Rasm karta ustiga ÇIQADI va çap tomoni asta-sekin
- * sŏnadi — fon rañi bilan qŏşilib ketadi.
+ * Rasm karta ustiga CHIQADI va chap tomoni asta-sekin
+ * so'nadi — fon rangi bilan qo'shilib ketadi.
  *
- * Avval rasm qat'iy çegara bilan turardi: karta ikkiga
- * bŏliñandek kŏrinar, rañli fon va rasm ŏrtasida keskin
- * çiziq bor edi. `mask-image` gradienti şu çiziqni yŏqotadi.
+ * Avval rasm qat'iy chegara bilan turardi: karta ikkiga
+ * bo'lingandek ko'rinar, rangli fon va rasm o'rtasida keskin
+ * chiziq bor edi. `mask-image` gradienti shu chiziqni yo'qotadi.
  */
 .addr-card__map {
   position: absolute;
@@ -191,8 +191,8 @@
 /*
  * ═══ KURYERGA IZOH ═══
  *
- * Uçta raqamli maydon (kirish/qavat/xonadon) ŏrniga bitta
- * erkin maydon: mijoz ŏz sŏzlari bilan yozadi.
+ * Uchta raqamli maydon (kirish/qavat/xonadon) o'rniga bitta
+ * erkin maydon: mijoz o'z so'zlari bilan yozadi.
  */
 .addr-note { margin-top: 20px; }
 .addr-note__head {
@@ -293,7 +293,7 @@
 .addr-search__current-icon--map { background: rgba(var(--brand-rgb),  0.12); }
 
 /* ═══════════════════════════════════════════
-   Karta orqali manzil tanlaş
+   Karta orqali manzil tanlash
    ═══════════════════════════════════════════ */
 .addrflow--map { background: var(--canvas); }
 
@@ -305,7 +305,7 @@
 }
 .map-picker__box { position: absolute; inset: 0; }
 
-/* Yandex logotipi va boşqa elementlar dizayña mos bŏlsin */
+/* Yandex logotipi va boshqa elementlar dizaynga mos bo'lsin */
 .map-picker__box :global(ymaps),
 .map-picker :where([class*="ymaps"]) { font-family: inherit; }
 
@@ -321,9 +321,9 @@
 }
 
 /*
-  Qotib turuvçi igna — karta suriladi, igna doim ekran
-  markazida turadi (Yandex Taxi / Uber uslubi). Uçi aynan
-  markazga tŏğri kelişi uçun pastga suriladi.
+  Qotib turuvchi igna — karta suriladi, igna doim ekran
+  markazida turadi (Yandex Taxi / Uber uslubi). Uchi aynan
+  markazga to'g'ri kelishi uchun pastga suriladi.
 */
 .map-picker__pin {
   position: absolute;
@@ -373,11 +373,11 @@
 
 
 /*
- * ═══ MANZILNI TŎĞRILAŞ OYNASI ═══
+ * ═══ MANZILNI TO'G'RILASH OYNASI ═══
  *
- * Pastdan çiqadigan varaq: telefonda barmoq pastda bŏladi,
- * markazdagi oynaga qaraganda qulayroq. Klaviatura oçilganda
- * ham maydonlar kŏrinib turadi.
+ * Pastdan chiqadigan varaq: telefonda barmoq pastda bo'ladi,
+ * markazdagi oynaga qaraganda qulayroq. Klaviatura ochilganda
+ * ham maydonlar ko'rinib turadi.
  */
 .addr-edit {
   position: fixed; inset: 0; z-index: 60;
@@ -437,9 +437,9 @@
 
 
 /*
- * ═══ XARITA: TAXMINIY JOY OGOHLANTIRIŞI ═══
+ * ═══ XARITA: TAXMINIY JOY OGOHLANTIRISHI ═══
  * Yuqorida, xaritani yopmaydigan yupqa panel. Mijoz kartani
- * surişi bilan yŏqoladi — vazifasini bajargan bŏladi.
+ * surishi bilan yo'qoladi — vazifasini bajargan bo'ladi.
  */
 .map-picker__approx {
   position: absolute; left: 12px; right: 12px; top: 12px; z-index: 5;
@@ -451,8 +451,8 @@
 }
 
 /*
- * ═══ TAŞQI XARITA TANLOVI ═══
- * Çap pastki burçak — Yandex'niñ ŏz bloki turgan joy.
+ * ═══ TASHQI XARITA TANLOVI ═══
+ * Chap pastki burchak — Yandex'ning o'z bloki turgan joy.
  */
 .map-picker__apps {
   position: absolute; left: 12px; bottom: 12px; z-index: 5;
@@ -487,14 +487,14 @@
 
 /*
  * ═══════════════════════════════════════════════════════════
- * "QAYERGA YETKAZIB BERILSIN?" — YAÑI DIZAYN
+ * "QAYERGA YETKAZIB BERILSIN?" — YANGI DIZAYN
  * ═══════════════════════════════════════════════════════════
  *
- * Hammasi `.locperm` içida: boşqa manzil sahifalariga
+ * Hammasi `.locperm` ichida: boshqa manzil sahifalariga
  * (xarita, tafsilotlar) ta'sir qilmaydi.
  *
- * Fon: yuqorida deyarli oq, pastda oç şaftoli — dizayndagi
- * rañlar (#FEFDFB → #FFF3E5) aynan ŏlçab olingan.
+ * Fon: yuqorida deyarli oq, pastda och shaftoli — dizayndagi
+ * ranglar (#FEFDFB → #FFF3E5) aynan o'lchab olingan.
  */
 .locperm {
   position: relative;
@@ -502,15 +502,15 @@
   height: 100%;
   display: flex; flex-direction: column;
   /*
-   * Yuqori çekiniş `--tg-top-offset` orqali (theme.css).
+   * Yuqori chekinish `--tg-top-offset` orqali (theme.css).
    *
    * XATO TUZATILDI: avval faqat `env(safe-area-inset-top)` edi —
-   * u iPhone "çelak" qismini hisobga oladi, lekin Telegram'niñ
-   * tŏliq ekran rejimidagi "Закрыть" va "···" tugmalarini EMAS.
-   * Natijada yopiş tugmasi ularniñ ORQASIGA tuşib qolardi.
+   * u iPhone "chelak" qismini hisobga oladi, lekin Telegram'ning
+   * to'liq ekran rejimidagi "Закрыть" va "···" tugmalarini EMAS.
+   * Natijada yopish tugmasi ularning ORQASIGA tushib qolardi.
    *
-   * `--tg-top-offset` ikkalasini birga hisoblaydi va barça
-   * sahifalarda işlatiladi — oddiy brauzerda 0, Telegram'da
+   * `--tg-top-offset` ikkalasini birga hisoblaydi va barcha
+   * sahifalarda ishlatiladi — oddiy brauzerda 0, Telegram'da
    * aynan tugmalar balandligi.
    */
   padding: calc(16px + var(--tg-top-offset, 0px)) 24px
@@ -546,8 +546,8 @@
 }
 
 /*
- * Sarlavha — serif şrift, dizayndagidek. Tizim serif
- * şriftlaridan foydalaniladi, qŏşimça yuklanmaydi.
+ * Sarlavha — serif shrift, dizayndagidek. Tizim serif
+ * shriftlaridan foydalaniladi, qo'shimcha yuklanmaydi.
  */
 .locperm__title {
   margin: 0;
@@ -568,9 +568,9 @@
 }
 
 /*
- * Uy rasmi — qolgan bŏş joyni egallaydi va markazda turadi.
- * Rasm çetlari şaffof, şuniñ uçun soyani `drop-shadow`
- * beradi: u şakl bŏylab tuşadi, tŏrtburçak quti bŏylab emas.
+ * Uy rasmi — qolgan bo'sh joyni egallaydi va markazda turadi.
+ * Rasm chetlari shaffof, shuning uchun soyani `drop-shadow`
+ * beradi: u shakl bo'ylab tushadi, to'rtburchak quti bo'ylab emas.
  */
 .locperm__hero {
   flex: 1;
@@ -605,7 +605,7 @@
   display: flex; flex-direction: column; align-items: stretch; gap: 6px;
 }
 
-/* Asosiy tugma — dizayndagi rañ (#FC8213) va issiq soya */
+/* Asosiy tugma — dizayndagi rang (#FC8213) va issiq soya */
 .locperm__btn {
   display: flex; align-items: center; justify-content: center; gap: 10px;
   min-height: 60px;
@@ -630,7 +630,7 @@
   font-size: 16px; font-weight: 600;
 }
 
-/* Pastdagi iñiçka çiziq va nuqta */
+/* Pastdagi ingichka chiziq va nuqta */
 .locperm__divider {
   display: flex; align-items: center; justify-content: center;
   margin: 2px auto 0; width: 60%;

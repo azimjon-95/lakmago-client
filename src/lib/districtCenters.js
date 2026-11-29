@@ -1,8 +1,8 @@
 /*
- * Tuman markazlari (shahar/posyolka) — xarita GPS kutmasdan DARHOL oçilişi uçun boşlanğiç kŏrinish.
- * Har bir nuqta server çegaralari (data/uzbekistan/namangan-districts.geojson) bŏyiça ŏz tumani içida ekani
- * tekşirilgan (resolveDistrict → matched). Bu faqat "qayerdan kŏrsatib boşlaş" — manzil sifatida ishlatilmaydi.
- * Poligonsiz Davlatobod / Yañi Namañan — Namañan şahri ichida.
+ * Tuman markazlari (shahar/posyolka) — xarita GPS kutmasdan DARHOL ochilishi uchun boshlang'ich ko'rinish.
+ * Har bir nuqta server chegaralari (data/uzbekistan/namangan-districts.geojson) bo'yicha o'z tumani ichida ekani
+ * tekshirilgan (resolveDistrict → matched). Bu faqat "qayerdan ko'rsatib boshlash" — manzil sifatida ishlatilmaydi.
+ * Poligonsiz Davlatobod / Yangi Namangan — Namangan shahri ichida.
  */
 const CENTERS = {
   namangan_sh: [40.9983, 71.6726],
@@ -21,7 +21,7 @@ const CENTERS = {
   yangiqorgon: [41.192, 71.72],
 };
 
-/** Viloyat markazi — heç narsa ma'lum bŏlmasa (avval Toşkent edi — mijozlarimiz Namañanda). */
+/** Viloyat markazi — hech narsa ma'lum bo'lmasa (avval Toshkent edi — mijozlarimiz Namanganda). */
 export const REGION_CENTER = CENTERS.namangan_sh;
 
 export function districtCenter(id) {

@@ -2,25 +2,25 @@ import { create } from 'zustand';
 
 /*
  * ═══════════════════════════════════════════════════════════
- * MODAL STEKI — Android / Telegram "orqaga" tugmasi uçun
+ * MODAL STEKI — Android / Telegram "orqaga" tugmasi uchun
  * ═══════════════════════════════════════════════════════════
  *
- * Oddiy HISOBLAGIÇ (faqat son) YETARLI EMAS: u "neçta modal
- * oçiq" degan savolga javob beradi, lekin "orqaga bosilganda
- * QAYSI modalni yopiş kerak" degan savolga javob BERA OLMAYDI.
- * Ikkita modal ustma-ust oçilganda (masalan AuthGateModal
- * ustiga DishModal), hisoblagiç ikkalasini ham bir xil
- * kŏradi — qaysi biri "tepada" ekanini bilolmaydi.
+ * Oddiy HISOBLAGICH (faqat son) YETARLI EMAS: u "nechta modal
+ * ochiq" degan savolga javob beradi, lekin "orqaga bosilganda
+ * QAYSI modalni yopish kerak" degan savolga javob BERA OLMAYDI.
+ * Ikkita modal ustma-ust ochilganda (masalan AuthGateModal
+ * ustiga DishModal), hisoblagich ikkalasini ham bir xil
+ * ko'radi — qaysi biri "tepada" ekanini bilolmaydi.
  *
- * Şuniñ uçun STEK: har bir oçiq modal ŏziniñ yopiş
- * funksiyasini (`ref` — har render yañilanadigan, doim
- * SŎÑGI holatni kŏrsatuvçi ob'ekt) şu yerga navbatga
- * qŏyadi. Orqaga bosilganda FAQAT EÑ YUQORIDAGI modalniñ
- * ŏz (haqiqiy, UI holatini ŏzgartiradigan) funksiyasi
- * çaqiriladi — modal çindan ham ekrandan yŏqoladi, şunçaki
- * hisoblagiç kamaymaydi.
+ * Shuning uchun STEK: har bir ochiq modal o'zining yopish
+ * funksiyasini (`ref` — har render yangilanadigan, doim
+ * SO'NGGI holatni ko'rsatuvchi ob'ekt) shu yerga navbatga
+ * qo'yadi. Orqaga bosilganda FAQAT ENG YUQORIDAGI modalning
+ * o'z (haqiqiy, UI holatini o'zgartiradigan) funksiyasi
+ * chaqiriladi — modal chindan ham ekrandan yo'qoladi, shunchaki
+ * hisoblagich kamaymaydi.
  *
- * Işlatiş uçun tŏğridan-tŏğri emas — src/hooks/
+ * Ishlatish uchun to'g'ridan-to'g'ri emas — src/hooks/
  * useModalBackClose.js orqali.
  */
 export const useUI = create((set, get) => ({
@@ -28,12 +28,12 @@ export const useUI = create((set, get) => ({
   modalCount: 0,
 
   /**
-   * Modal oçilganda rŏyxatga qŏshadi.
-   * @param {{ current: () => void }} ref — modalniñ joriy
-   *   yopiş funksiyasini uşlab turuvçi ob'ekt (har render
-   *   yañilanadi, şuniñ uçun har doim sŏñgi holatni oladi)
-   * @returns {() => void} tozalaş funksiyasi — modal
-   *   yopilganda/unmount bŏlganda albatta çaqirilişi kerak
+   * Modal ochilganda ro'yxatga qo'shadi.
+   * @param {{ current: () => void }} ref — modalning joriy
+   *   yopish funksiyasini ushlab turuvchi ob'ekt (har render
+   *   yangilanadi, shuning uchun har doim so'nggi holatni oladi)
+   * @returns {() => void} tozalash funksiyasi — modal
+   *   yopilganda/unmount bo'lganda albatta chaqirilishi kerak
    */
   pushModal: (ref) => {
     set((s) => {
@@ -46,7 +46,7 @@ export const useUI = create((set, get) => ({
     });
   },
 
-  /** Orqaga tugmasi bosilganda — EÑ YUQORI modalni yopadi. */
+  /** Orqaga tugmasi bosilganda — ENG YUQORI modalni yopadi. */
   closeTopModal: () => {
     const { modalStack } = get();
     modalStack[modalStack.length - 1]?.current?.();

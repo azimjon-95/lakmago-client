@@ -1,17 +1,17 @@
 /**
- * Ŏzbekiston (Toshkent) vaqti — QURILMA vaqtidan MUSTAQIL.
+ * O'zbekiston (Toshkent) vaqti — QURILMA vaqtidan MUSTAQIL.
  *
- * Nima uçun kerak: restoran iş vaqti, bron slotlari va h.k.
- * doim Toşkent vaqtiga boğliq. Agar `new Date().getHours()`
- * kabi qurilmaniñ ŎZ (mahalliy) vaqtidan foydalanilsa,
- * boşqa mamlakatdan kirgan foydalanuvçi uçun notŏğri
- * natija çiqadi — masalan Toşkentda 23:51 bŏlsa-yu, Moskva
- * (UTC+3) dan kirgan foydalanuvçi hali 21:51 kŏrib, restoran
- * "oçiq" bŏlib qolaveradi.
+ * Nima uchun kerak: restoran ish vaqti, bron slotlari va h.k.
+ * doim Toshkent vaqtiga bog'liq. Agar `new Date().getHours()`
+ * kabi qurilmaning O'Z (mahalliy) vaqtidan foydalanilsa,
+ * boshqa mamlakatdan kirgan foydalanuvchi uchun noto'g'ri
+ * natija chiqadi — masalan Toshkentda 23:51 bo'lsa-yu, Moskva
+ * (UTC+3) dan kirgan foydalanuvchi hali 21:51 ko'rib, restoran
+ * "ochiq" bo'lib qolaveradi.
  *
- * Intl.DateTimeFormat orqali — taşqi kutubxonasiz, har doim
- * tŏğri (Ŏzbekiston DST qŏllamaydi, doim UTC+5; IANA nomi
- * orqali hisoblañani uçun kelajakda ŏzgarsa ham işlayveradi).
+ * Intl.DateTimeFormat orqali — tashqi kutubxonasiz, har doim
+ * to'g'ri (O'zbekiston DST qo'llamaydi, doim UTC+5; IANA nomi
+ * orqali hisoblangani uchun kelajakda o'zgarsa ham ishlayveradi).
  */
 
 const TZ = 'Asia/Tashkent';
@@ -31,13 +31,13 @@ export function tashkentParts(date = new Date()) {
     year: get('year'),
     month: get('month'),
     day: get('day'),
-    hour: get('hour') % 24, // ba'zi brauzerlarda "24:00" qaytişi mumkin
+    hour: get('hour') % 24, // ba'zi brauzerlarda "24:00" qaytishi mumkin
     minute: get('minute'),
     second: get('second'),
   };
 }
 
-/** Toşkent vaqtida kun boşidan neça daqiqa ŏtgani (0–1439). */
+/** Toshkent vaqtida kun boshidan necha daqiqa o'tgani (0–1439). */
 export function tashkentMinutesOfDay(date = new Date()) {
   const p = tashkentParts(date);
   return p.hour * 60 + p.minute;
@@ -51,14 +51,14 @@ export function isSameTashkentDay(a, b) {
 }
 
 /**
- * "Bugun" ni Toşkent bŏyiça JS Date obyektiga aylantiradi.
+ * "Bugun" ni Toshkent bo'yicha JS Date obyektiga aylantiradi.
  *
  * Muhim: natija LOKAL konstruktor bilan yaratiladi (vaqti
- * mahalliy yarim tun), lekin Y/O/K raqamlari TOŞKENT
- * kalendaridan oliñan — şuniñ uçun getFullYear()/getMonth()/
- * getDate() kabi mahalliy ŏquvçilar bilan ŏqilganda ham
- * tŏğri Toşkent kunini beradi. Sana tanlagiç ("Bugun, Ertaga
- * ...") şu asosda quriladi.
+ * mahalliy yarim tun), lekin Y/O/K raqamlari TOSHKENT
+ * kalendaridan olingan — shuning uchun getFullYear()/getMonth()/
+ * getDate() kabi mahalliy o'quvchilar bilan o'qilganda ham
+ * to'g'ri Toshkent kunini beradi. Sana tanlagich ("Bugun, Ertaga
+ * ...") shu asosda quriladi.
  */
 export function tashkentTodayAsLocalDate(now = new Date()) {
   const p = tashkentParts(now);

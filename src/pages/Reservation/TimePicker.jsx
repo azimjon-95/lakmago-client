@@ -6,17 +6,17 @@ import { useT } from '@/i18n';
 const ITEM_H = 44;
 
 /**
- * Vaqt tanlagiç — aylanuvçi baraban (wheel).
+ * Vaqt tanlagich — aylanuvchi baraban (wheel).
  *
- * Faqat MAVJUD vaqtlar (`slots`) rŏyxatga kiradi — soat va
- * daqiqa alohida ğildirak qilinmadi, çunki şunda mijoz
- * band bŏlmagan (masalan restoran yopilgandan keyiñi)
- * kombinatsiyani tanlab qŏyişi mumkin edi.
+ * Faqat MAVJUD vaqtlar (`slots`) ro'yxatga kiradi — soat va
+ * daqiqa alohida g'ildirak qilinmadi, chunki shunda mijoz
+ * band bo'lmagan (masalan restoran yopilgandan keyingi)
+ * kombinatsiyani tanlab qo'yishi mumkin edi.
  *
- * Amalga oşiriş: native CSS scroll-snap — yañi kutubxona
- * qŏshilmadi. Scroll tŏxtaganda markazdagi elementni topib,
- * şuni tanlañan deb belgilaydi; uzoqlaşgan qatorlar xiraroq
- * va kiçikroq kŏrinadi (haqiqiy baraban taassuroti).
+ * Amalga oshirish: native CSS scroll-snap — yangi kutubxona
+ * qo'shilmadi. Scroll to'xtaganda markazdagi elementni topib,
+ * shuni tanlangan deb belgilaydi; uzoqlashgan qatorlar xiraroq
+ * va kichikroq ko'rinadi (haqiqiy baraban taassuroti).
  */
 export function TimePicker({ value, slots, onChange, open, onOpen, onClose }) {
   const t = useT();
@@ -26,7 +26,7 @@ export function TimePicker({ value, slots, onChange, open, onOpen, onClose }) {
 
   const empty = slots.length === 0;
 
-  // Markazdagi qatorni hisoblaş va vizual effektni yañilaş
+  // Markazdagi qatorni hisoblash va vizual effektni yangilash
   const applyLook = useCallback(() => {
     const sc = scrollerRef.current;
     if (!sc) return null;
@@ -42,7 +42,7 @@ export function TimePicker({ value, slots, onChange, open, onOpen, onClose }) {
     return clamped;
   }, [slots.length]);
 
-  // Scroll paytida jonli çiziş, tŏxtaganda tanlovni belgilaş
+  // Scroll paytida jonli chizish, to'xtaganda tanlovni belgilash
   const onScroll = useCallback(() => {
     applyLook();
     if (settleTimer.current) clearTimeout(settleTimer.current);
@@ -55,13 +55,13 @@ export function TimePicker({ value, slots, onChange, open, onOpen, onClose }) {
     }, 120);
   }, [applyLook, slots, value, onChange]);
 
-  // Oyna oçilganda — tanlañan vaqtga tŏğridan-tŏğri suriladi
+  // Oyna ochilganda — tanlangan vaqtga to'g'ridan-to'g'ri suriladi
   useEffect(() => {
     if (!open || !scrollerRef.current) return;
     const idx = Math.max(0, slots.indexOf(value));
     scrollerRef.current.scrollTop = idx * ITEM_H;
     setCenterIdx(idx);
-    // Bir kadr kutib effektni çizamiz — DOM joylaşgan bŏlsin
+    // Bir kadr kutib effektni chizamiz — DOM joylashgan bo'lsin
     requestAnimationFrame(applyLook);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
@@ -102,7 +102,7 @@ export function TimePicker({ value, slots, onChange, open, onOpen, onClose }) {
             </div>
 
             <div className="resv-wheel-wrap">
-              {/* Markazni kŏrsatuvçi ramka — ğildirakniñ ŏzi emas,
+              {/* Markazni ko'rsatuvchi ramka — g'ildirakning o'zi emas,
                   fon qatlamida, bosilmaydi */}
               <div className="resv-wheel__frame" />
 

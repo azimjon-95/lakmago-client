@@ -23,7 +23,7 @@ export function formatDate(iso, lang) {
 const SUMMARY_ICONS = ['fileText', 'info', 'users', 'lock'];
 const RIGHTS_ICONS = ['edit', 'trash', 'bell', 'messageCircle'];
 
-/* Bŏlim kŏriñanda yumşoq paydo bŏladi (bir marta). IO yŏq muhitda darhol kŏrinadi. */
+/* Bo'lim ko'ringanda yumshoq paydo bo'ladi (bir marta). IO yo'q muhitda darhol ko'rinadi. */
 function useReveal() {
   const ref = useRef(null);
   const [seen, setSeen] = useState(false);
@@ -49,7 +49,7 @@ export function PrivacyPage() {
   const [active, setActive] = useState(c.sections[0].id);
   const tocRef = useRef(null);
 
-  // Mundarijada hozirgi bŏlim ajralib turadi
+  // Mundarijada hozirgi bo'lim ajralib turadi
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return undefined;
     const io = new IntersectionObserver((entries) => {

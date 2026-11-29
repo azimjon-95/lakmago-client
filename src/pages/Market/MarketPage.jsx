@@ -28,19 +28,19 @@ import { quickPosition as getCurrentPosition } from '@/lib/quickFix';
 import { DishGridCard } from '@/components/DishGridCard';
 import { MARKET_HOME_CATEGORIES, homeCatLabel } from '@/data/marketHomeCategories';
 import '@/pages/Home/Home.css';
-import './MarketProducts.css';   // ixçam mahsulot setkasi (.mpp-grid) — "Barçasi" sahifasi bilan bir xil dizayn
+import './MarketProducts.css';   // ixcham mahsulot setkasi (.mpp-grid) — "Barchasi" sahifasi bilan bir xil dizayn
 import './Market.css';
 
 /*
  * ═══ LOKMA MARKET ═══
  *
- * Boş sahifaniñ dŏkonlarga moslañan varianti: restoran va taomlar
- * ŎRNIGA dŏkonlar va ularniñ mahsulotlari. Qolgan hamma narsa —
- * dŏkon sahifasi (/restaurant/:id), mahsulot oynasi, savat, buyurtma,
- * tŏlov — restoranlar bilan bir xil komponentlar orqali ishlaydi.
+ * Bosh sahifaning do'konlarga moslangan varianti: restoran va taomlar
+ * O'RNIGA do'konlar va ularning mahsulotlari. Qolgan hamma narsa —
+ * do'kon sahifasi (/restaurant/:id), mahsulot oynasi, savat, buyurtma,
+ * to'lov — restoranlar bilan bir xil komponentlar orqali ishlaydi.
  *
- * Ma'lumot: /api/market/* (server faqat dŏkonlarni beradi). Bŏlim
- * yopiq bŏlsa (server .env ruxsati) — "mavjud emas" ekrani.
+ * Ma'lumot: /api/market/* (server faqat do'konlarni beradi). Bo'lim
+ * yopiq bo'lsa (server .env ruxsati) — "mavjud emas" ekrani.
  */
 const PAGE = 24;
 
@@ -67,16 +67,16 @@ export function MarketPage() {
   const allowed = Boolean(features?.market);
 
   /*
-   * MARKET RAÑI: sahifa oçiq turganda butun ilova brend rañlari
-   * (savat tugmasi, faol menyu, narx urğusi, "+" tugmalar, oynalar)
-   * yaşilga ŏtadi — :root[data-section="market"] (Market.css).
-   * <html> ga qŏyiladi, şunda portal orqali çiqadigan oynalar ham
-   * oladi. Sahifadan çiqilganda ŏziniñ oltin/tŏq sariq rañi qaytadi.
+   * MARKET RANGI: sahifa ochiq turganda butun ilova brend ranglari
+   * (savat tugmasi, faol menyu, narx urg'usi, "+" tugmalar, oynalar)
+   * yashilga o'tadi — :root[data-section="market"] (Market.css).
+   * <html> ga qo'yiladi, shunda portal orqali chiqadigan oynalar ham
+   * oladi. Sahifadan chiqilganda o'zining oltin/to'q sariq rangi qaytadi.
    */
   /*
-   * Bŏlim — Market. Sahifadan çiqqanda (Qidiruv, Buyurtmalar, Profil,
-   * savat...) ham Market'da qolinadi; Lokma Gŏga faqat boş sahifa
-   * oçilganda qaytiladi (HomePage → setSection('gŏ)). store/section.js
+   * Bo'lim — Market. Sahifadan chiqqanda (Qidiruv, Buyurtmalar, Profil,
+   * savat...) ham Market'da qolinadi; Lokma Go'ga faqat bosh sahifa
+   * ochilganda qaytiladi (HomePage → setSection('go')). store/section.js
    */
   const setSection = useSection((s) => s.setSection);
   useEffect(() => { setSection('market'); }, [setSection]);
@@ -86,31 +86,31 @@ export function MarketPage() {
   const { closedInfo, showClosed, hideClosed } = useClosedAlert();
 
   const { data: meta } = useMarketCategories();
-  // Market kategoriyalari — admin paneldagi rŏyxat (server). Yuklañunça — zaxira; yuklañaç faqat server rŏyxati.
+  // Market kategoriyalari — admin paneldagi ro'yxat (server). Yuklanguncha — zaxira; yuklangach faqat server ro'yxati.
   const catItems = useMemo(() => (meta ? (meta.catalogCategories || []) : MARKET_HOME_CATEGORIES), [meta]);
   // Market bannerlari — admin "Bannerlar"da joylashuvni "Lokma Market" qiladi
   const { data: banners = [] } = useMarketBanners(allowed);
   const { data: stores = [], isLoading: storesLoading, isError: storesError, refetch } = useMarketStores(allowed);
-  // `category` — katalog kaliti ('all' yoki 'çoy', 'konfetlar'...): Dŏkonlar, çegirmalar va mahsulotlar şu bŏyiça
+  // `category` — katalog kaliti ('all' yoki 'choy', 'konfetlar'...): Do'konlar, chegirmalar va mahsulotlar shu bo'yicha
   const discQ = useMarketProducts({ discounted: true, catalogCategory: category, enabled: allowed });
-  // Mahsulotlar: 'Barçasi' → hammasi; kategoriya → faqat şu kalitdagilar
+  // Mahsulotlar: 'Barchasi' → hammasi; kategoriya → faqat shu kalitdagilar
   const catQ = useMarketProducts({ catalogCategory: category === 'all' ? undefined : category, enabled: allowed });
 
   /*
-   * Mahsuloti BOR kategoriya kalitlari (dŏkonlar `productCatalogCategories` beradi). Mahsuloti yŏq kategoriyalar qatorda xira
-   * kŏrinadi. Server eski bŏlsa (maydon yŏq) — null: heç narsa xiralaşmaydi va dŏkonlar filtrlanmaydi.
+   * Mahsuloti BOR kategoriya kalitlari (do'konlar `productCatalogCategories` beradi). Mahsuloti yo'q kategoriyalar qatorda xira
+   * ko'rinadi. Server eski bo'lsa (maydon yo'q) — null: hech narsa xiralashmaydi va do'konlar filtrlanmaydi.
    */
   const available = useMemo(() => {
     const lists = stores.map((s) => s.productCatalogCategories).filter(Array.isArray);
     return lists.length ? new Set(lists.flat()) : null;
   }, [stores]);
 
-  // Kategoriya emojisi (rasmsiz mahsulot uçun slayderda)
+  // Kategoriya emojisi (rasmsiz mahsulot uchun slayderda)
   const catMap = useMemo(() => new Map((meta?.categories || []).map((c) => [c.value, c])), [meta]);
 
   /*
-   * Saralaş: "Sizga yaqin" (standart) / reytiñ / tez yetkazish. Joylaşuv: yañi GPS nuqta → asosiy manzil.
-   * Joylaşuv yŏq bŏlsa — heç narsa SŎRALMAYDI (asl tartib); faqat foydalanuvçi "Sizga yaqin" ni tanlasa GPS sŏraladi.
+   * Saralash: "Sizga yaqin" (standart) / reyting / tez yetkazish. Joylashuv: yangi GPS nuqta → asosiy manzil.
+   * Joylashuv yo'q bo'lsa — hech narsa SO'RALMAYDI (asl tartib); faqat foydalanuvchi "Sizga yaqin" ni tanlasa GPS so'raladi.
    */
   const [sortMode, setSortMode] = useState('near');
   const [locating, setLocating] = useState(false);
@@ -130,7 +130,7 @@ export function MarketPage() {
     setLocating(false);
   }, [origin, t]);
 
-  // Tanlañan kategoriya bŏyiça dŏkonlar; oçiqlari oldinda
+  // Tanlangan kategoriya bo'yicha do'konlar; ochiqlari oldinda
   const shownStores = useMemo(() => {
     const list = category === 'all' ? stores : stores.filter((s) => !Array.isArray(s.productCatalogCategories) || s.productCatalogCategories.includes(category));
     return list;
@@ -138,19 +138,19 @@ export function MarketPage() {
   const sortedStores = useMemo(() => sortStores(shownStores, sortMode, origin), [shownStores, sortMode, origin]);
   const recId = useMemo(() => recommendedStoreId(shownStores), [shownStores]);
 
-  // Çegirmadagi mahsulotlar (slayder) — oçiq dŏkonlar oldinda, yopiqlari oxirida
+  // Chegirmadagi mahsulotlar (slayder) — ochiq do'konlar oldinda, yopiqlari oxirida
   const discount = flat(discQ);
   const discParts = useOpenPartition(discount);
   const discShown = useMemo(() => [...discParts.open, ...discParts.closed], [discParts]);
   const closedIds = useMemo(() => new Set(discParts.closedIds), [discParts]);
 
-  // Tanlañan kategoriya mahsulotlari — oçiq dŏkonlar oldinda
+  // Tanlangan kategoriya mahsulotlari — ochiq do'konlar oldinda
   const catParts = useOpenPartition(flat(catQ));
   const catProducts = useMemo(() => [...catParts.open, ...catParts.closed], [catParts]);
   /*
-   * "Super narxlar": "Barçasi" da — çegirmadagilar birinçi, keyin BARÇA mahsulotlar.
-   * Kategoriya tanlañanda esa faqat şu kategoriyaniñ çegirmalilari (kategoriyaning barça mahsulotlari tepada alohida çiqadi,
-   * şuniñ uçun slayderda takrorlanmaydi).
+   * "Super narxlar": "Barchasi" da — chegirmadagilar birinchi, keyin BARCHA mahsulotlar.
+   * Kategoriya tanlanganda esa faqat shu kategoriyaning chegirmalilari (kategoriyaning barcha mahsulotlari tepada alohida chiqadi,
+   * shuning uchun slayderda takrorlanmaydi).
    */
   const sumarItems = useMemo(() => {
     if (category !== 'all') return discShown;
@@ -160,7 +160,7 @@ export function MarketPage() {
 
   const openModal = useCallback((d) => setModalDish(d), []);
 
-  // Sarlavha: çapda kiçik savat + nom, ŏñda katta bezakli savat (avvalgi bannerdagi savat tepaga kŏçdi)
+  // Sarlavha: chapda kichik savat + nom, o'ngda katta bezakli savat (avvalgi bannerdagi savat tepaga ko'chdi)
   const header = (
     <header className="market-header">
       <div className="market-header__title">
@@ -172,11 +172,11 @@ export function MarketPage() {
   );
 
   /*
-   * HOOK TARTIBI: bu useCallback erta `return`dan OLDIN turişi SHART. Avval u `return`dan keyin edi — funksiyalar yuklañaç
-   * (market ŏçiq / xato) hook'lar soni kamayib, React #300 "Nimadir notŏğri ketdi" çiqardi (sovuq oçilişda).
+   * HOOK TARTIBI: bu useCallback erta `return`dan OLDIN turishi SHART. Avval u `return`dan keyin edi — funksiyalar yuklangach
+   * (market o'chiq / xato) hook'lar soni kamayib, React #300 "Nimadir noto'g'ri ketdi" chiqardi (sovuq ochilishda).
    */
   const openAll = useCallback(() => navigate('/market/products'), [navigate]);
-  // Market mijozga mavjud bŏlmasa, "oxirgi bŏlim" xotirasi har oçilganda bŏş sahifaga olib kelmasin
+  // Market mijozga mavjud bo'lmasa, "oxirgi bo'lim" xotirasi har ochilganda bo'sh sahifaga olib kelmasin
   const unavailable = !featLoading && !allowed;
   useEffect(() => { if (unavailable) forgetHome('market'); }, [unavailable]);
 
@@ -195,15 +195,15 @@ export function MarketPage() {
   }
 
   const nothing = !storesLoading && !storesError && stores.length === 0;
-  // "Barçasi" — barça mahsulotlar alohida sahifada (openAll — yuqorida, hook tartibi uçun)
+  // "Barchasi" — barcha mahsulotlar alohida sahifada (openAll — yuqorida, hook tartibi uchun)
 
   return (
     <div className="app-shell market">
       {header}
 
       {/*
-        Banner: admin qŏşgan Market bannerlari (bosh sahifa bannerlari bilan bir xil
-        karusel). Hali qŏşilmagan bŏlsa — ŏrnatilgan bezakli banner.
+        Banner: admin qo'shgan Market bannerlari (bosh sahifa bannerlari bilan bir xil
+        karusel). Hali qo'shilmagan bo'lsa — o'rnatilgan bezakli banner.
       */}
       <div className="market-sheet">
         {banners.length > 0 ? (
@@ -216,13 +216,13 @@ export function MarketPage() {
       </div>
 
 
-      {/* Lokma Go va Lokma Tŏyxonalari — banner ostida */}
+      {/* Lokma Go va Lokma To'yxonalari — banner ostida */}
       <HomeSections current="market" wedding={Boolean(features?.wedding)} />
 
       {/* Kategoriyalar — yumaloq rasmlar (data/marketHomeCategories.js) */}
       {/*
-        Server hali yañilanmagan bŏlsa (dŏkonlarda productCatalogCategories yŏq) qator KŎRSATILMAYDI: aks holda kategoriya
-        bosilganda eski server `catalogCategory` ni tuşunmay, hamma mahsulotni kŏrsatardi. Server yañilañaç ŏzi paydo bŏladi.
+        Server hali yangilanmagan bo'lsa (do'konlarda productCatalogCategories yo'q) qator KO'RSATILMAYDI: aks holda kategoriya
+        bosilganda eski server `catalogCategory` ni tushunmay, hamma mahsulotni ko'rsatardi. Server yangilangach o'zi paydo bo'ladi.
       */}
       {catItems.length > 0 && (
         <MarketCategories items={catItems} value={category} onChange={setCategory} available={available} lang={lang}
@@ -236,7 +236,7 @@ export function MarketPage() {
         </div>
       ) : (
         <>
-          {/* Tanlañan kategoriya: 2 qatorli slayder — mahsulotlar BARÇA dŏkonlardan, "Super narxlar" TEPASIDA */}
+          {/* Tanlangan kategoriya: 2 qatorli slayder — mahsulotlar BARCHA do'konlardan, "Super narxlar" TEPASIDA */}
           {category !== 'all' && (() => {
             const cat = catItems.find((c) => c.key === category);
             return (
@@ -267,7 +267,7 @@ export function MarketPage() {
             );
           })()}
 
-          {/* Çegirmadagi mahsulotlar — ŏzi harakatlanuvçi slayder (Dŏkonlar tepasida). Kategoriya tanlañanda — ŏşa kategoriyanikilar */}
+          {/* Chegirmadagi mahsulotlar — o'zi harakatlanuvchi slayder (Do'konlar tepasida). Kategoriya tanlanganda — o'sha kategoriyanikilar */}
           <DiscountSlider
             title={t('marketDiscounts')}
             items={sumarItems}
@@ -279,7 +279,7 @@ export function MarketPage() {
             emojiOf={(d) => catMap.get(d.marketCategory)?.emoji}
           />
 
-          {/* Dŏkonlar: sarlavha + "Sizga yaqin dŏkonlar" (maketdagidek), sŏng bŏlimlar orasida ŏtiş kartalari */}
+          {/* Do'konlar: sarlavha + "Sizga yaqin do'konlar" (maketdagidek), so'ng bo'limlar orasida o'tish kartalari */}
           <div className="market-stores-head">
             <h2>{t('stores')}</h2>
             <MarketStoreSort mode={sortMode} onChange={chooseSort} locating={locating} />

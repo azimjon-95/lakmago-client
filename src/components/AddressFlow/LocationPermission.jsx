@@ -5,8 +5,8 @@ import { quickPosition, warmPosition } from '@/lib/quickFix';
 import { haptic } from '@/lib/telegram';
 import { useT } from '@/i18n';
 
-// 1-bosqich: joylaşuvга ruxsat sŏraş yoki qŏlda kiritiş
-// Xato sababi → tarjima kaliti (foydalanuvchiga nima qiliş kerakligi aytiladi)
+// 1-bosqich: joylashuvга ruxsat so'rash yoki qo'lda kiritish
+// Xato sababi → tarjima kaliti (foydalanuvchiga nima qilish kerakligi aytiladi)
 const ERR_KEY = {
   denied: 'locErrDenied',
   timeout: 'locErrTimeout',
@@ -21,8 +21,8 @@ export function LocationPermission({ onDetected, onApproximate, onManual, onClos
   const [errCode, setErrCode] = useState(null);
 
   /*
-   * TEZLIK: ruxsat ALLAQAÇON berilgan bŏlsa (oyna kŏrsatilmaydi), joy şu ekran oçilişi bilan fonda olinadi —
-   * mijoz tugmani bosgunça kŏpinça tayyor. Ruxsat berilmagan bŏlsa heç narsa sŏralmaydi (faqat tugma bosilganda).
+   * TEZLIK: ruxsat ALLAQACHON berilgan bo'lsa (oyna ko'rsatilmaydi), joy shu ekran ochilishi bilan fonda olinadi —
+   * mijoz tugmani bosguncha ko'pincha tayyor. Ruxsat berilmagan bo'lsa hech narsa so'ralmaydi (faqat tugma bosilganda).
    */
   useEffect(() => { warmPosition(); }, []);
 
@@ -35,17 +35,17 @@ export function LocationPermission({ onDetected, onApproximate, onManual, onClos
       const pos = await quickPosition();
 
       /*
-       * Joy faqat TAXMINAN aniqlañan bŏlsa (Wi-Fi/tarmoq),
-       * mijozni xaritaga yuboramiz — igna ŏşa nuqtada turadi,
-       * u uni aniq uyiga suradi. Aniq bŏlsa (GPS) — darhol
-       * tafsilotlarga, ortiqça qadamsiz.
+       * Joy faqat TAXMINAN aniqlangan bo'lsa (Wi-Fi/tarmoq),
+       * mijozni xaritaga yuboramiz — igna o'sha nuqtada turadi,
+       * u uni aniq uyiga suradi. Aniq bo'lsa (GPS) — darhol
+       * tafsilotlarga, ortiqcha qadamsiz.
        */
       if (!isPrecise(pos) && onApproximate) {
         onApproximate(pos);
         return;
       }
 
-      // Yandex (server proksi) — Ŏzbekiston manzillarini aniqroq va tezroq biladi; işlamasa ŏzi Nominatim'ga ŏtadi
+      // Yandex (server proksi) — O'zbekiston manzillarini aniqroq va tezroq biladi; ishlamasa o'zi Nominatim'ga o'tadi
       const addr = await reverseGeocodeViaYandex(pos.lat, pos.lng);
       onDetected({ lat: pos.lat, lng: pos.lng, ...addr });
     } catch (e) {
@@ -60,16 +60,16 @@ export function LocationPermission({ onDetected, onApproximate, onManual, onClos
    * ═══ DIZAYN ═══
    *
    * Yuqorida sarlavha, markazda uy rasmi, pastda tugmalar.
-   * Rasm çetlari ŞAFFOF (location-hero.webp) — sahifa foni
-   * ostidan kŏrinib turadi va rasm alohida "quti" bŏlib
+   * Rasm chetlari SHAFFOF (location-hero.webp) — sahifa foni
+   * ostidan ko'rinib turadi va rasm alohida "quti" bo'lib
    * ajralib qolmaydi.
    *
-   * Uslublar `.locperm` içida — boşqa manzil sahifalariga
+   * Uslublar `.locperm` ichida — boshqa manzil sahifalariga
    * ta'sir qilmaydi.
    */
   return (
     <div className="locperm">
-      {/* Fondagi xira xarita çiziqlari — sahifa bŏşligini tŏldiradi */}
+      {/* Fondagi xira xarita chiziqlari — sahifa bo'shligini to'ldiradi */}
       <div className="locperm__bg" aria-hidden="true" />
 
       {onClose && (
@@ -96,7 +96,7 @@ export function LocationPermission({ onDetected, onApproximate, onManual, onClos
       {err && (
         <div className="locperm__error" role="alert" data-testid="locperm-error">
           {err}
-          {/* Ruxsat rad etilgan: Telegram sozlamalarini oçiş — mijoz ŏzi izlab yurmasin */}
+          {/* Ruxsat rad etilgan: Telegram sozlamalarini ochish — mijoz o'zi izlab yurmasin */}
           {errCode === 'denied' && canOpenLocationSettings() && (
             <button type="button" onClick={openLocationSettings} className="locperm__error-btn" data-testid="locperm-settings">
               {t('openLocationSettings')}
@@ -116,7 +116,7 @@ export function LocationPermission({ onDetected, onApproximate, onManual, onClos
         <button onClick={onManual} className="locperm__link">
           {t('enterManually')}
         </button>
-        {/* Pastdagi bezak çiziği */}
+        {/* Pastdagi bezak chizig'i */}
         <div className="locperm__divider" aria-hidden="true"><span /></div>
       </div>
     </div>

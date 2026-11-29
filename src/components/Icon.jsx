@@ -9,7 +9,7 @@ import { ICONS } from './icons-data';
 
 
 
-// Barça ikonlar Lucide (lucide.dev) oçiq kutubxonasidan oliñan haqiqiy SVG path'lar —
+// Barcha ikonlar Lucide (lucide.dev) ochiq kutubxonasidan olingan haqiqiy SVG path'lar —
 // bir xil chiziq uslubi (strokeWidth=2, round cap/join), professional dizayn tizimi kabi izchil.
 export function Icon({ name, size = 20, color = 'currentColor', strokeWidth = 2, className, style }) {
   const elements = ICONS[name];
@@ -21,10 +21,10 @@ export function Icon({ name, size = 20, color = 'currentColor', strokeWidth = 2,
       viewBox="0 0 24 24"
       fill="none"
       // currentColor — CSS `color` orqali beriladi (pastda). Bu
-      // color="var(--ink)" kabi CSS ŏzgaruvçilarini xavfsiz
+      // color="var(--ink)" kabi CSS o'zgaruvchilarini xavfsiz
       // qabul qiladi: xom SVG atributi sifatida var() har doim
-      // ham işlay bermaydi, lekin CSS `style.color` orqali
-      // ALBATTA tŏğri hisoblanadi.
+      // ham ishlay bermaydi, lekin CSS `style.color` orqali
+      // ALBATTA to'g'ri hisoblanadi.
       stroke="currentColor"
       strokeWidth={strokeWidth}
       strokeLinecap="round"

@@ -2,30 +2,30 @@ import { isDishOpen } from '@/hooks/useOpenStatus';
 
 /*
  * ═══════════════════════════════════════════════════════════
- * TAOMLARNI RESTORANLAR BŎYIÇA ARALAŞTIRIŞ
+ * TAOMLARNI RESTORANLAR BO'YICHA ARALASHTIRISH
  * ═══════════════════════════════════════════════════════════
  *
- * Server taomlarni yaratilgan vaqti bŏyiça beradi. Restoran
- * menyusini bir martada import qilgan bŏlsa, uniñ 60 ta taomi
+ * Server taomlarni yaratilgan vaqti bo'yicha beradi. Restoran
+ * menyusini bir martada import qilgan bo'lsa, uning 60 ta taomi
  * ketma-ket keladi — bitta sahifa deyarli butunlay bitta restoran.
- * Faqat sahifa IÇIDA aralaştiriş buni tuzatmaydi: qatorda baribir
+ * Faqat sahifa ICHIDA aralashtirish buni tuzatmaydi: qatorda baribir
  * 20-30 ta bir xil restoran taomi ketma-ket chiqardi.
  *
- * YEÇIM — KUTIŞ HAVZASI (pool) + TEKIS TAQSIMLAŞ:
+ * YECHIM — KUTISH HAVZASI (pool) + TEKIS TAQSIMLASH:
  * Kelgan taomlar havzaga tushadi. Qatorga restoranlar mutanosib
- * aralaşgan qism çiqariladi (bitta restoran ketma-ket 2 tadan
- * oşmaydi). Katta restoranniñ ortiqçasi havzada KUTADI va
- * keyiñi sahifadagi boşqa restoranlar bilan aralashadi. Ma'lumot tugaganda
- * (final) havza tŏliq bŏşatiladi — heç bir taom yŏqolmaydi.
+ * aralashgan qism chiqariladi (bitta restoran ketma-ket 2 tadan
+ * oshmaydi). Katta restoranning ortiqchasi havzada KUTADI va
+ * keyingi sahifadagi boshqa restoranlar bilan aralashadi. Ma'lumot tugaganda
+ * (final) havza to'liq bo'shatiladi — hech bir taom yo'qolmaydi.
  *
- * OÇIQ restoranlar taomlari oldin, YOPIQLARI — tasmaniñ eñ
+ * OCHIQ restoranlar taomlari oldin, YOPIQLARI — tasmaning eng
  * oxirida (bosh sahifadagi eski qator qoidasi bilan bir xil).
  *
- * Aralaştiriş uruğli (seed) — sessiya davomida barqaror.
- * Boş sahifadagi pickMixed'dan mustaqil: eski kodga tegilmaydi.
+ * Aralashtirish urug'li (seed) — sessiya davomida barqaror.
+ * Bosh sahifadagi pickMixed'dan mustaqil: eski kodga tegilmaydi.
  */
 
-/** Uruğli tasodifiy son generatori (mulberry32). */
+/** Urug'li tasodifiy son generatori (mulberry32). */
 function rng(seed) {
   let a = Math.floor((Number(seed) || 0.5) * 2 ** 31) >>> 0;
   return () => {
@@ -50,27 +50,27 @@ function shuffle(list, seed) {
 const restKey = (d) => String(d.restaurantId || d.restaurant?._id || d.restaurant?.id || '');
 
 /**
- * Havzadan qatorga çiqadigan qismni tanlaydi.
+ * Havzadan qatorga chiqadigan qismni tanlaydi.
  *
- * KAFOLATLAÑAN ARALAŞTIRIŞ (ochkŏz algoritm): har qadamda EÑ
- * KŎP taomi qolgan restoran tanlanadi, lekin u oxirgi IKKI kartani
- * bergan bŏlsa — navbat boşqasiga ŏtadi. Natija:
- *   • bitta restoran ketma-ket 2 tadan HEÇ QAÇON oşmaydi;
+ * KAFOLATLANGAN ARALASHTIRISH (ochko'z algoritm): har qadamda ENG
+ * KO'P taomi qolgan restoran tanlanadi, lekin u oxirgi IKKI kartani
+ * bergan bo'lsa — navbat boshqasiga o'tadi. Natija:
+ *   • bitta restoran ketma-ket 2 tadan HECH QACHON oshmaydi;
  *   • katta menyuli restoran imkon qadar erta va tekis tarqaladi —
- *     oxirida bir tŏda bŏlib qolmaydi;
- *   • teñ sonlilar ŏzaro A, B, C, A, B, C... navbatlashadi.
- * Qat'iy navbat (har raundda 1 tadan) buni qila olmasdi: 30% uluşli
- * restoran 1/7 uluş olib, ortiqçasi oxirida tŏda bŏlib chiqardi.
+ *     oxirida bir to'da bo'lib qolmaydi;
+ *   • teng sonlilar o'zaro A, B, C, A, B, C... navbatlashadi.
+ * Qat'iy navbat (har raundda 1 tadan) buni qila olmasdi: 30% ulushli
+ * restoran 1/7 ulush olib, ortiqchasi oxirida to'da bo'lib chiqardi.
  *
- * Faqat bitta restoran qolsa va davomi kutilayotgan bŏlsa (final
- * emas) — qolgani havzada KUTADI va keyiñi sahifa bilan aralashadi.
+ * Faqat bitta restoran qolsa va davomi kutilayotgan bo'lsa (final
+ * emas) — qolgani havzada KUTADI va keyingi sahifa bilan aralashadi.
  *
- * `tail` — oldiñi tŏplamniñ oxirgi 2 kartasiniñ restorani:
- * çeklov tŏplamlar ÇEGARASIDA ham ishlaydi.
+ * `tail` — oldingi to'plamning oxirgi 2 kartasining restorani:
+ * cheklov to'plamlar CHEGARASIDA ham ishlaydi.
  *
  * @param {Array} pool
  * @param {number} seed
- * @param {boolean} final — ma'lumot tugadi: hammasini çiqar
+ * @param {boolean} final — ma'lumot tugadi: hammasini chiqar
  * @param {string[]} [tail]
  * @returns {{ out: Array, rest: Array, tail: string[] }}
  */
@@ -95,9 +95,9 @@ export function takeBalanced(pool, seed, final, tail = []) {
     if (cand.length) {
       pick = cand.reduce((best, q) => (q.items.length > best.items.length ? q : best));
     } else if (final) {
-      pick = live[0]; // boşqa heç narsa qolmadi — majburan
+      pick = live[0]; // boshqa hech narsa qolmadi — majburan
     } else {
-      break; // kutadi — keyiñi sahifa bilan aralaşadi
+      break; // kutadi — keyingi sahifa bilan aralashadi
     }
     out.push(pick.items.shift());
     t = [...t, pick.key].slice(-2);
@@ -105,18 +105,18 @@ export function takeBalanced(pool, seed, final, tail = []) {
   return { out, rest: queues.flatMap((q) => q.items), tail: t };
 }
 
-/** Rŏyxat oxirgi 2 kartasiniñ restorani (tŏplamlar çegarasi uçun). */
+/** Ro'yxat oxirgi 2 kartasining restorani (to'plamlar chegarasi uchun). */
 export function tailOf(list) {
   return list.slice(-2).map(restKey);
 }
 
-/** Bitta rŏyxatni tŏliq, aralaştirib qaytaradi. */
+/** Bitta ro'yxatni to'liq, aralashtirib qaytaradi. */
 export function interleaveByRestaurant(list, seed) {
   return takeBalanced(list, seed, true).out;
 }
 
 /**
- * Havzaga yañi taomlarni qŏşib, qatorga çiqadigan qismini qaytaradi.
+ * Havzaga yangi taomlarni qo'shib, qatorga chiqadigan qismini qaytaradi.
  * `pool` — { open: [], closed: [], tail: [] }, joyida yangilanadi.
  */
 export function drainPool(pool, fresh, seed, final) {

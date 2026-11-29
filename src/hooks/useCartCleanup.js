@@ -7,12 +7,12 @@ import { api } from '@/api';
 /**
  * Savatni avtomatik tozalaydi.
  *
- * Mijoz taom qŏşib ketib, ança vaqtdan keyin qaytişi
- * mumkin — bu vaqtda restoran yopilgan bŏlişi mumkin.
+ * Mijoz taom qo'shib ketib, ancha vaqtdan keyin qaytishi
+ * mumkin — bu vaqtda restoran yopilgan bo'lishi mumkin.
  *
- * Ikki bosqiç:
- *  1. Savatdagi iş vaqtiga qarab (darhol, sŏrovsiz)
- *  2. Serverdan tekşiriş (ish vaqti ŏzgargan bŏlişi mumkin)
+ * Ikki bosqich:
+ *  1. Savatdagi ish vaqtiga qarab (darhol, so'rovsiz)
+ *  2. Serverdan tekshirish (ish vaqti o'zgargan bo'lishi mumkin)
  */
 export function useCartCleanup(onRemoved) {
   const items = useCart((s) => s.items);
@@ -30,7 +30,7 @@ export function useCartCleanup(onRemoved) {
     const groups = restaurantGroups();
     const closed = groups.filter((g) => {
       const { openTime, closeTime, workingDays } = g.restaurant;
-      // Iş vaqti yoki iş kunlari ma'lum bŏlsa tekşiramiz
+      // Ish vaqti yoki ish kunlari ma'lum bo'lsa tekshiramiz
       const hasDays = Array.isArray(workingDays) && workingDays.length > 0;
       if ((!openTime || !closeTime) && !hasDays) return false;
       return !isOpenNow({ openTime, closeTime, workingDays });
@@ -44,7 +44,7 @@ export function useCartCleanup(onRemoved) {
   }, [items, _tick]);
 
   // ─── 2. Serverdan tekshirish ───
-  // Iş vaqti admin tomonidan ŏzgartirilgan bŏlişi mumkin
+  // Ish vaqti admin tomonidan o'zgartirilgan bo'lishi mumkin
   useEffect(() => {
     if (!items.length) return;
 
@@ -62,7 +62,7 @@ export function useCartCleanup(onRemoved) {
         .then((r) => {
           if (!r) return;
 
-          // Restoran ŏçirilgan yoki bloklañan
+          // Restoran o'chirilgan yoki bloklangan
           const unavailable = r.isActive === false || r.isBlocked === true;
           // Server tayyor isOpen beradi (ish kunlari + vaqt zonasi bilan)
           const closed = r.isOpen === false
@@ -74,7 +74,7 @@ export function useCartCleanup(onRemoved) {
           }
         })
         .catch(() => {
-          // Restoran topilmadi — savatdan olib taşlaymiz
+          // Restoran topilmadi — savatdan olib tashlaymiz
           removeRestaurant(id);
         });
     }

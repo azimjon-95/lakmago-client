@@ -22,9 +22,9 @@ function buildKey(dishId, options) {
 
 /*
  * Narx YAGONA manbadan (lib/dishPricing.js): hajm/razmer tanlansa
- * uniñ narxi taom narxini ALMAŞTIRADI, qŏşimçalar QŎSHILADI.
- * Avval hamma tanlov qŏşilardi — hajmlarda narx ikki-uch barobar
- * oşib ketardi.
+ * uning narxi taom narxini ALMASHTIRADI, qo'shimchalar QO'SHILADI.
+ * Avval hamma tanlov qo'shilardi — hajmlarda narx ikki-uch barobar
+ * oshib ketardi.
  */
 function unitPrice(dish, options) {
   return dishUnitPrice(dish, options || []);
@@ -82,13 +82,13 @@ export const useCart = create(
 
   totalPrice: () => get().items.reduce((sum, i) => sum + i.unitPrice * i.quantity, 0),
 
-  // Savatçani restoranlar bŏyiça guruhlaş — checkout va kŏp-restoranli
-  // buyurtma yaratişda işlatiladi (har restoran ŏz sub-buyurtmasini oladi)
-  // Restoran ma'lumoti taomniñ ŏzidan olinadi (mock'ga boğliq emas)
+  // Savatchani restoranlar bo'yicha guruhlash — checkout va ko'p-restoranli
+  // buyurtma yaratishda ishlatiladi (har restoran o'z sub-buyurtmasini oladi)
+  // Restoran ma'lumoti taomning o'zidan olinadi (mock'ga bog'liq emas)
   restaurantGroups: () => {
     const map = new Map();
-    // Buzuq element bŏlsa ŏtkazib yuboramiz — eski
-    // localStorage ma'lumoti tŏliq bŏlmasligi mumkin
+    // Buzuq element bo'lsa o'tkazib yuboramiz — eski
+    // localStorage ma'lumoti to'liq bo'lmasligi mumkin
     get().items.forEach((item) => {
       if (!item?.dish?.restaurantId) return;
       const rid = item.dish.restaurantId;
@@ -105,28 +105,28 @@ export const useCart = create(
         deliveryMax: meta.restaurantDeliveryMax ?? meta.restaurant?.deliveryMax ?? 40,
         deliveryFee: meta.restaurantDeliveryFee ?? meta.restaurant?.deliveryFee ?? 0,
         /*
-         * Naqd qabul qilinadimi. `undefined` bŏlsa (eski savat
+         * Naqd qabul qilinadimi. `undefined` bo'lsa (eski savat
          * yoki eski server) — ruxsat deb qaraladi, ya'ni avvalgi
-         * xatti-harakat saqlanadi. Faqat aniq `false` bŏlsagina
+         * xatti-harakat saqlanadi. Faqat aniq `false` bo'lsagina
          * naqd tanlovi yashiriladi.
          */
         cashEnabled: meta.restaurantCashEnabled ?? meta.restaurant?.cashEnabled ?? true,
-        // Yetkaziş şartlari — savatda hisob uçun
+        // Yetkazish shartlari — savatda hisob uchun
         freeDeliveryThreshold:
           meta.restaurantFreeDeliveryThreshold ?? meta.restaurant?.freeDeliveryThreshold ?? 0,
         minOrderAmount:
           meta.restaurantMinOrderAmount ?? meta.restaurant?.minOrderAmount ?? 0,
         prepMinutes: meta.restaurantPrepMinutes ?? meta.restaurant?.prepMinutes ?? 20,
-        // Xizmat haqi — savatda kŏrsatiş uçun
+        // Xizmat haqi — savatda ko'rsatish uchun
         serviceFeePercent:
           meta.restaurantServiceFeePercent ?? meta.restaurant?.serviceFeePercent ?? 0,
-        // Ŏzi olib ketiş çegirmasi
+        // O'zi olib ketish chegirmasi
         pickupDiscountPercent:
           meta.restaurantPickupDiscountPercent ?? meta.restaurant?.pickupDiscountPercent ?? 0,
-        // Iş vaqti — yopiq restoran taomlari savatdan çiqadi
+        // Ish vaqti — yopiq restoran taomlari savatdan chiqadi
         openTime: meta.restaurantOpenTime ?? meta.restaurant?.openTime ?? '',
         closeTime: meta.restaurantCloseTime ?? meta.restaurant?.closeTime ?? '',
-        // Iş kunlari — dam oliş kunida savatdan çiqadi / buyurtma berilmaydi
+        // Ish kunlari — dam olish kunida savatdan chiqadi / buyurtma berilmaydi
         workingDays: meta.restaurantWorkingDays ?? meta.restaurant?.workingDays ?? [],
       },
       items,
@@ -140,15 +140,15 @@ export const useCart = create(
       // Faqat taomlar saqlanadi — funksiyalar emas
       partialize: (state) => ({ items: state.items }),
 
-      // Saqlañan ma'lumot tuzilmasi ŏzgarsa eskisi taşlanadi
+      // Saqlangan ma'lumot tuzilmasi o'zgarsa eskisi tashlanadi
       version: 2,
       migrate: () => ({ items: [] }),
 
       /**
-       * Yuklañandan keyin buzuq elementlarni tozalaymiz.
+       * Yuklangandan keyin buzuq elementlarni tozalaymiz.
        *
-       * Eski versiyada saqlañan yoki yarim yozilgan element
-       * butun savatni buzişi mumkin.
+       * Eski versiyada saqlangan yoki yarim yozilgan element
+       * butun savatni buzishi mumkin.
        */
       onRehydrateStorage: () => (state) => {
         if (!state?.items?.length) return;

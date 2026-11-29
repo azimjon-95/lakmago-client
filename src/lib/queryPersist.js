@@ -2,40 +2,40 @@ import { dehydrate, hydrate } from '@tanstack/react-query';
 
 /*
  * ═══════════════════════════════════════════════════════════
- * KATALOG KEŞINI QURILMADA SAQLAŞ (restoran / dŏkon sahifasi)
+ * KATALOG KESHINI QURILMADA SAQLASH (restoran / do'kon sahifasi)
  * ═══════════════════════════════════════════════════════════
  *
- * Muammo: ilova har oçilganda xotiradagi keş bŏş — restoran yoki
- * market sahifasiga birinçi kirişda hamma narsa tarmoqdan, ketma-ket
- * keladi. Sekin internetda bu bir neça soniya bŏş ekran.
+ * Muammo: ilova har ochilganda xotiradagi kesh bo'sh — restoran yoki
+ * market sahifasiga birinchi kirishda hamma narsa tarmoqdan, ketma-ket
+ * keladi. Sekin internetda bu bir necha soniya bo'sh ekran.
  *
- * Yeçim: faqat OMMAVIY katalog sŏrovlari (restoran ma'lumoti, menyu,
- * dŏkon bŏlimlari, market kategoriyalari) localStorage'ga yoziladi va
- * keyiñi oçilişda darhol kŏrsatiladi. Ma'lumot "eskirgan" hisoblanadi
- * (asl vaqti saqlanadi), şuniñ uçun sahifa oçilişi bilan fonda
- * serverdan yañilanadi — mijoz kutmaydi, lekin eski narx qolib ketmaydi.
+ * Yechim: faqat OMMAVIY katalog so'rovlari (restoran ma'lumoti, menyu,
+ * do'kon bo'limlari, market kategoriyalari) localStorage'ga yoziladi va
+ * keyingi ochilishda darhol ko'rsatiladi. Ma'lumot "eskirgan" hisoblanadi
+ * (asl vaqti saqlanadi), shuning uchun sahifa ochilishi bilan fonda
+ * serverdan yangilanadi — mijoz kutmaydi, lekin eski narx qolib ketmaydi.
  * Narx baribir serverda qayta hisoblanadi (server CLAUDE.md 5-qoida).
  *
- * SAQLANMAYDI: foydalanuvçiga tegişli heç narsa (buyurtma, savat,
- * profil, manzil, tŏlov) — faqat quyidagi kalitlar.
+ * SAQLANMAYDI: foydalanuvchiga tegishli hech narsa (buyurtma, savat,
+ * profil, manzil, to'lov) — faqat quyidagi kalitlar.
  */
 const STORAGE_KEY = 'lokma_qc_catalog_v1';
 const MAX_AGE_MS = 24 * 60 * 60_000;        // 1 sutkadan eski — tashlanadi
 const MAX_BYTES = 1_500_000;                 // localStorage (~5 MB) ning kichik qismi
 const WRITE_DELAY_MS = 1500;
 
-/** Saqlanadigan sŏrovlar — faqat ommaviy katalog. */
+/** Saqlanadigan so'rovlar — faqat ommaviy katalog. */
 const PERSIST_ROOTS = new Set(['restaurant', 'dishes', 'store-menu', 'market']);
 
 export function isPersistedKey(queryKey) {
   if (!Array.isArray(queryKey) || !PERSIST_ROOTS.has(queryKey[0])) return false;
-  // ['dishes', 'trendinğ | 'feed' | 'all' ...] — boş sahifa tasmalari (tez ŏzgaradi, katta) saqlanmaydi
+  // ['dishes', 'trending' | 'feed' | 'all' ...] — bosh sahifa tasmalari (tez o'zgaradi, katta) saqlanmaydi
   if (queryKey[0] === 'dishes' && !/^[a-f\d]{24}$/i.test(String(queryKey[1] || ''))) return false;
   if (queryKey[0] === 'market' && queryKey[1] !== 'categories') return false;
   return true;
 }
 
-// Har deploy'da yañi build — ma'lumot şakli ŏzgargan bŏlsa eski keş işlatilmaydi
+// Har deploy'da yangi build — ma'lumot shakli o'zgargan bo'lsa eski kesh ishlatilmaydi
 const BUSTER = typeof __APP_BUILD__ !== 'undefined' ? __APP_BUILD__ : 'dev';
 
 function storage() {
@@ -71,7 +71,7 @@ export function snapshot(queryClient, now = Date.now()) {
   let bytes = 0;
   for (const q of queries) {
     const size = JSON.stringify(q).length;
-    if (bytes + size > MAX_BYTES) continue; // katta dŏkon sahifalari kŏp bŏlsa — eñ yañilari qoladi
+    if (bytes + size > MAX_BYTES) continue; // katta do'kon sahifalari ko'p bo'lsa — eng yangilari qoladi
     kept.push(q);
     bytes += size;
   }
@@ -87,7 +87,7 @@ export function persistQueries(queryClient) {
     try {
       ls.setItem(STORAGE_KEY, JSON.stringify(snapshot(queryClient)));
     } catch {
-      // Joy tugadi yoki bloklañan — saqlaş şart emas, ilova işlayveradi
+      // Joy tugadi yoki bloklangan — saqlash shart emas, ilova ishlayveradi
       try { ls.removeItem(STORAGE_KEY); } catch { /* */ }
     }
   };
@@ -95,7 +95,7 @@ export function persistQueries(queryClient) {
     if (e?.type !== 'updated' || e.action?.type !== 'success' || !isPersistedKey(e.query.queryKey)) return;
     if (!timer) timer = setTimeout(write, WRITE_DELAY_MS);
   });
-  // Ilova foña ketganda (Telegram yopilganda) kutayotgan yozuv darhol bajariladi
+  // Ilova fonga ketganda (Telegram yopilganda) kutayotgan yozuv darhol bajariladi
   const flush = () => { if (timer) { clearTimeout(timer); write(); } };
   try { document.addEventListener('visibilitychange', flush); } catch { /* */ }
   return () => { unsub(); clearTimeout(timer); try { document.removeEventListener('visibilitychange', flush); } catch { /* */ } };

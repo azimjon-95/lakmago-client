@@ -1,4 +1,4 @@
-/* Market dŏkonlarini saralaş, "Tavsiya etamiz", joylaşuv manbai (src/lib/marketSort.js). npm run test:marketsort */
+/* Market do'konlarini saralash, "Tavsiya etamiz", joylashuv manbai (src/lib/marketSort.js). npm run test:marketsort */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { sortStores, recommendedStoreId, marketOrigin } from '../src/lib/marketSort.js';
@@ -13,30 +13,30 @@ const stores = [
 ];
 const ids = (rows) => rows.map((r) => r.store._id);
 
-test('Sizga yaqin: oçiqlar oldinda, masofa bŏyiça; koordinatasizlar oxirida; masofa km', () => {
+test('Sizga yaqin: ochiqlar oldinda, masofa bo\'yicha; koordinatasizlar oxirida; masofa km', () => {
   const r = sortStores(stores, 'near', me);
   assert.deepEqual(ids(r), ['yaqin', 'uzoq', 'koordsiz', 'yopiq']);
   assert.ok(Math.abs(r[0].distanceKm - 0.33) < 0.05 && Math.abs(r[1].distanceKm - 22.2) < 0.3);
   assert.equal(r[2].distanceKm, null);
 });
 
-test('joylaşuv yŏq — "Sizga yaqin" asl tartibni saqlaydi (faqat oçiqlar oldinda), heç narsa sŏramaydi', () => {
+test('joylashuv yo\'q — "Sizga yaqin" asl tartibni saqlaydi (faqat ochiqlar oldinda), hech narsa so\'ramaydi', () => {
   assert.deepEqual(ids(sortStores(stores, 'near', null)), ['uzoq', 'yaqin', 'koordsiz', 'yopiq']);
 });
 
-test('reytiñ va tez yetkaziş bŏyiça', () => {
+test('reyting va tez yetkazish bo\'yicha', () => {
   assert.deepEqual(ids(sortStores(stores, 'rating', me)), ['uzoq', 'koordsiz', 'yaqin', 'yopiq']);
   assert.deepEqual(ids(sortStores(stores, 'fast', me)), ['uzoq', 'yaqin', 'koordsiz', 'yopiq']);
   assert.deepEqual(ids(sortStores([], 'near', me)), []);
 });
 
-test('Tavsiya etamiz: eñ yuqori reytiñli OÇIQ (≥ 4.5); yŏq bŏlsa — belgi yŏq', () => {
+test('Tavsiya etamiz: eng yuqori reytingli OCHIQ (≥ 4.5); yo\'q bo\'lsa — belgi yo\'q', () => {
   assert.equal(recommendedStoreId(stores), 'uzoq', 'yopiq 5.0 hisobga olinmaydi');
   assert.equal(recommendedStoreId([S('a', { rating: 4.4 })]), null);
-  assert.equal(recommendedStoreId([S('a', { rating: 4.8, reviewCount: 2 }), S('b', { rating: 4.8, reviewCount: 9 })]), 'b', 'teñ bŏlsa şarhlari kŏpi');
+  assert.equal(recommendedStoreId([S('a', { rating: 4.8, reviewCount: 2 }), S('b', { rating: 4.8, reviewCount: 9 })]), 'b', 'teng bo\'lsa sharhlari ko\'pi');
 });
 
-test('joylaşuv manbai: yañi GPS (≤15 daq) → asosiy manzil → null', () => {
+test('joylashuv manbai: yangi GPS (≤15 daq) → asosiy manzil → null', () => {
   const now = Date.now();
   const user = { defaultAddressId: 'a2', addresses: [{ id: 'a1', lat: 40, lng: 70 }, { id: 'a2', lat: 41.1, lng: 71.6 }] };
   assert.deepEqual(marketOrigin({ fix: { lat: 41, lng: 71, at: now - 60_000 }, user, now }), { lat: 41, lng: 71, source: 'gps' });

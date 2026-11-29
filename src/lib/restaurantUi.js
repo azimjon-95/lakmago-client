@@ -1,6 +1,6 @@
-/* Restoran sahifasi — sof yordamçilar (hech narsaga boğliq emas; node --test bilan sinaladi) */
+/* Restoran sahifasi — sof yordamchilar (hech narsaga bog'liq emas; node --test bilan sinaladi) */
 
-/** Boş harflar (logotip yŏq bŏlganda belgi uçun): "Ziynat Restaurant" → "ZR", "Çoyxona" → "Ç", "Tutti" → "TU" */
+/** Bosh harflar (logotip yo'q bo'lganda belgi uchun): "Ziynat Restaurant" → "ZR", "Choyxona" → "CH", "Tutti" → "TU" */
 export function monogram(name) {
   const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
   if (!parts.length) return '🍽';
@@ -9,16 +9,16 @@ export function monogram(name) {
   return (a + b).toLocaleUpperCase();
 }
 
-/** Restoran brend rañi: faqat tŏğri #RRGGBB qabul qilinadi (aks holda '' — standart yaşil). TOTLI, LORUS, ZIYNAT: bir komponent, farq — rang/logo/banner/kontent */
+/** Restoran brend rangi: faqat to'g'ri #RRGGBB qabul qilinadi (aks holda '' — standart yashil). TOTLI, LORUS, ZIYNAT: bir komponent, farq — rang/logo/banner/kontent */
 export function brandHex(v) {
   const s = String(v || '').trim();
   return /^#[0-9a-fA-F]{6}$/.test(s) ? s : '';
 }
 
 /**
- * Brend rañidan CSS ŏzgaruvçilari (JS da hisoblanadi — `color-mix` eski iOS/Android WebView'da bŏlmasligi mumkin).
- * Rañ yŏq/notŏğri bŏlsa — bŏş obyekt (CSS dagi standart yaşil işlaydi).
- * accent — asosiy; dark — faol chip, logotip, bron banneri (tŏq); deep — banner boşlanişi; soft — oç fon; rgb — soyalar uchun.
+ * Brend rangidan CSS o'zgaruvchilari (JS da hisoblanadi — `color-mix` eski iOS/Android WebView'da bo'lmasligi mumkin).
+ * Rang yo'q/noto'g'ri bo'lsa — bo'sh obyekt (CSS dagi standart yashil ishlaydi).
+ * accent — asosiy; dark — faol chip, logotip, bron banneri (to'q); deep — banner boshlanishi; soft — och fon; rgb — soyalar uchun.
  */
 export function brandVars(v) {
   const hex = brandHex(v);
@@ -35,10 +35,10 @@ export function brandVars(v) {
   };
 }
 
-/** Nom emoji bilan boşlansa (dŏkon bŏlimlari: "🥛 Sut mahsulotlari") ikonka KERAK EMAS — emojiniñ ŏzi ikonka */
+/** Nom emoji bilan boshlansa (do'kon bo'limlari: "🥛 Sut mahsulotlari") ikonka KERAK EMAS — emojining o'zi ikonka */
 export const startsWithEmoji = (name) => /^\p{Extended_Pictographic}/u.test(String(name || '').trim());
 
-// [ikonka, kalit sŏzlar] — tartib muhim (aniqroği oldin)
+// [ikonka, kalit so'zlar] — tartib muhim (aniqrog'i oldin)
 const RULES = [
   ['skewer', ['shashlik', 'kabob', 'kebab', 'kabab', 'lyulya', 'grill', 'mangal', 'шашлык', 'кебаб']],
   ['soup', ["sho'rva", 'shorva', "sho'rba", 'shurpa', 'sup', 'soup', 'mastava', "lag'mon", 'lagmon', 'суп', 'шурпа']],
@@ -50,12 +50,11 @@ const RULES = [
   ['bowl', ['milliy', 'osh', 'palov', 'plov', 'manti', 'national', 'плов', 'национ']],
 ];
 
-/** Bŏlim nomi → ikonka kaliti ('utensils' — mos kelmasa umumiy) */
+/** Bo'lim nomi → ikonka kaliti ('utensils' — mos kelmasa umumiy) */
 export function sectionIcon(name, kind) {
   if (kind === 'sale') return 'percent';
   if (kind === 'reviews') return 'star';
-  // Yangi alifbo (Ŏ Ğ Ş Ç Ñ) → eski ASCII kalitlar bilan solishtirish uchun
-  const n = String(name || '').toLowerCase().replace(/[‘’ʻʼ`´]/g, "'").replace(/ŏ/g, "o'").replace(/ğ/g, "g'").replace(/ş/g, "sh").replace(/ç/g, "ch").replace(/ñ/g, "ng");
+  const n = String(name || '').toLowerCase().replace(/[‘’ʻʼ`´]/g, "'");
   for (const [icon, keys] of RULES) if (keys.some((k) => n.includes(k))) return icon;
   return 'utensils';
 }

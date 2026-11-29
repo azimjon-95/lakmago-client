@@ -86,7 +86,7 @@
 }
 .ord-card__total { font-size: 14.5px; font-weight: 700; color: var(--brand-100); white-space: nowrap; }
 
-/* Bosqiç çiziği */
+/* Bosqich chizig'i */
 .ord-steps {
   display: flex; gap: 3px;
   padding: 0 14px 12px;
@@ -148,15 +148,15 @@
 }
 
 /*
- * ═══ BŎŞ EKRAN ═══
+ * ═══ BO'SH EKRAN ═══
  *
- * XATO TUZATILDI: faqat tugmaniñ uslubi bor edi, `.orders-empty`
- * va uniñ içidagi sarlavha/izoh esa UMUMAN uslubsiz qolgandi.
- * Natijada ikona çap çetga yopişib, matn qatorlari bir-biriga
- * tiqilib, butun ekran buzilgan kŏrinardi.
+ * XATO TUZATILDI: faqat tugmaning uslubi bor edi, `.orders-empty`
+ * va uning ichidagi sarlavha/izoh esa UMUMAN uslubsiz qolgandi.
+ * Natijada ikona chap chetga yopishib, matn qatorlari bir-biriga
+ * tiqilib, butun ekran buzilgan ko'rinardi.
  *
- * `flex: 1` — bŏş ekran qolgan balandlikni egallaydi va
- * mazmun MARKAZDA turadi, tepaga yopişib qolmaydi.
+ * `flex: 1` — bo'sh ekran qolgan balandlikni egallaydi va
+ * mazmun MARKAZDA turadi, tepaga yopishib qolmaydi.
  */
 .orders-empty {
   flex: 1;

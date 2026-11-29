@@ -15,20 +15,20 @@ import './cards/DishModal.css';
 
 export function DishModal({ dish, restaurant, onClose, onClosedAlert }) {
   const { t, lang } = useI18n();
-  // Dŏkon mahsuloti — narx birligi, qadoq, brend; tayyorlaniş vaqti kŏrsatilmaydi
+  // Do'kon mahsuloti — narx birligi, qadoq, brend; tayyorlanish vaqti ko'rsatilmaydi
   const market = isMarketProduct(dish);
   const addItem = useCart((s) => s.addItem);
   useLockScroll(true);
-  // Sevimlilar — selector primitiv qaytaradi (qayta render bŏlmasin)
+  // Sevimlilar — selector primitiv qaytaradi (qayta render bo'lmasin)
   const dishId = String(dish.id || dish._id || '');
   const toggleFavorite = useUser((st) => st.toggleFavorite);
   const isFav = useUser((st) =>
     Boolean(st.user.favorites?.dishes?.includes(dishId)));
   const [quantity, setQuantity] = useState(1);
   /*
-   * Hajm/razmer guruhi: BITTA tanlanadi, tanlaş ŞART va eñ
-   * arzon varianti oldindan belgilanadi — mijoz tugmani bosişi
-   * bilan tŏğri narxni kŏradi.
+   * Hajm/razmer guruhi: BITTA tanlanadi, tanlash SHART va eng
+   * arzon varianti oldindan belgilanadi — mijoz tugmani bosishi
+   * bilan to'g'ri narxni ko'radi.
    */
   const variantOf = (g) => isVariantGroup(g, dish.price);
 
@@ -42,12 +42,12 @@ export function DishModal({ dish, restaurant, onClose, onClosedAlert }) {
         init[g.id] = [g.options[0].id];
       } else {
         /*
-         * MAJBURIY QŎŞIMÇA: restoran belgilagan bŏlsa, taom
-         * oçilişi bilan avtomatik tanlañan holda keladi va
-         * mijoz uni OLIB TAŞLAY OLMAYDI — toggle() pastda ham
-         * himoyalañan (ikki joyda himoya — çunki checkbox
-         * ŏzi disabled bŏlsa ham, biror joydan dasturiy
-         * çaqiruv bŏlib qolişi mumkin).
+         * MAJBURIY QO'SHIMCHA: restoran belgilagan bo'lsa, taom
+         * ochilishi bilan avtomatik tanlangan holda keladi va
+         * mijoz uni OLIB TASHLAY OLMAYDI — toggle() pastda ham
+         * himoyalangan (ikki joyda himoya — chunki checkbox
+         * o'zi disabled bo'lsa ham, biror joydan dasturiy
+         * chaqiruv bo'lib qolishi mumkin).
          */
         init[g.id] = (g.options || []).filter((o) => o.mandatory).map((o) => o.id);
       }
@@ -71,13 +71,13 @@ export function DishModal({ dish, restaurant, onClose, onClosedAlert }) {
     setSelected((prev) => {
       const cur = prev[groupId] ?? [];
       /*
-       * Hajm guruhi baza ma'lumotida `multiple: true` bŏlib qolgan
-       * bŏlişi mumkin (import xatosi) — baribir BITTA tanlanadi.
+       * Hajm guruhi baza ma'lumotida `multiple: true` bo'lib qolgan
+       * bo'lishi mumkin (import xatosi) — baribir BITTA tanlanadi.
        */
       const group = dish.optionGroups?.find((g) => g.id === groupId);
       if (group && variantOf(group)) return { ...prev, [groupId]: [optId] };
-      // Majburiy qŏşimçani mijoz ŏçira olmaydi (checkbox
-      // ham disabled — bu qŏşimça himoya, dasturiy xato uçun).
+      // Majburiy qo'shimchani mijoz o'chira olmaydi (checkbox
+      // ham disabled — bu qo'shimcha himoya, dasturiy xato uchun).
       if (group?.options?.find((o) => o.id === optId)?.mandatory) return prev;
       if (multiple) {
         return { ...prev, [groupId]: cur.includes(optId) ? cur.filter((x) => x !== optId) : [...cur, optId] };
@@ -86,7 +86,7 @@ export function DishModal({ dish, restaurant, onClose, onClosedAlert }) {
     });
   }
 
-  // Restoran iş vaqti — yopiq bŏlsa qŏşib bŏlmaydi
+  // Restoran ish vaqti — yopiq bo'lsa qo'shib bo'lmaydi
   const { isOpen, alertInfo } = useOpenStatus(restaurant || dish);
 
   function handleAdd() {
@@ -99,8 +99,8 @@ export function DishModal({ dish, restaurant, onClose, onClosedAlert }) {
       return;
     }
     haptic();
-    // Restoran şartlarini taomga biriktiramiz — savatda
-    // yetkaziş va minimal summa hisoblanişi uçun kerak
+    // Restoran shartlarini taomga biriktiramiz — savatda
+    // yetkazish va minimal summa hisoblanishi uchun kerak
     const enriched = restaurant
       ? {
           ...dish,
@@ -110,7 +110,7 @@ export function DishModal({ dish, restaurant, onClose, onClosedAlert }) {
           restaurantDeliveryMin: restaurant.deliveryMin,
           restaurantDeliveryMax: restaurant.deliveryMax,
           restaurantDeliveryFee: restaurant.deliveryFee,
-          // Naqd qabul qilinadimi — savatda tŏlov tanlovi uçun
+          // Naqd qabul qilinadimi — savatda to'lov tanlovi uchun
           restaurantCashEnabled: restaurant?.cashEnabled,
           restaurantFreeDeliveryThreshold: restaurant.freeDeliveryThreshold,
           restaurantMinOrderAmount: restaurant.minOrderAmount,
@@ -127,7 +127,7 @@ export function DishModal({ dish, restaurant, onClose, onClosedAlert }) {
     onClose();
   }
 
-  // Pastga tortib yopiş
+  // Pastga tortib yopish
   const { dragProps, overlayStyle } = useSheetDrag(onClose);
 
   return (
@@ -162,9 +162,9 @@ export function DishModal({ dish, restaurant, onClose, onClosedAlert }) {
           <div className="dish-modal__head">
             <div className="dish-modal__name">{dish.name}</div>
             {/*
-              Tanlañan variant (masalan "6 Kişilik Set") narxi — pastdagi "Savatga" bilan BIR XIL hisob (dishUnitPrice).
-              Avval doim asosiy narx (dish.price) turardi va variant almaşganda tepada heç narsa ŏzgarmasdi.
-              key — narx ŏzgarganda yeñil "pulse" animatsiyasi qayta işlaydi (ŏzgarganini mijoz sezsin).
+              Tanlangan variant (masalan "6 Kishilik Set") narxi — pastdagi "Savatga" bilan BIR XIL hisob (dishUnitPrice).
+              Avval doim asosiy narx (dish.price) turardi va variant almashganda tepada hech narsa o'zgarmasdi.
+              key — narx o'zgarganda yengil "pulse" animatsiyasi qayta ishlaydi (o'zgarganini mijoz sezsin).
             */}
             <div className="dish-modal__price" key={unitPrice} aria-live="polite">
               {formatSom(unitPrice)}
@@ -174,9 +174,9 @@ export function DishModal({ dish, restaurant, onClose, onClosedAlert }) {
           {dish.description && <p className="dish-modal__desc">{dish.description}</p>}
 
           {/*
-            Oğirlik VA hajm — bor bŏlganlari kŏrsatiladi.
-            Içimlikda `weight` yŏq, `volume` bor ("0.5 l"),
-            şuniñ uçun ikkalasi ham tekshiriladi.
+            Og'irlik VA hajm — bor bo'lganlari ko'rsatiladi.
+            Ichimlikda `weight` yo'q, `volume` bor ("0.5 l"),
+            shuning uchun ikkalasi ham tekshiriladi.
           */}
           {market && dish.packSize && (
             <div className="dish-modal__nutrition">
@@ -212,7 +212,7 @@ export function DishModal({ dish, restaurant, onClose, onClosedAlert }) {
             </div>
           )}
 
-          {/* Ozuqaviy tarkib — kiritilgan bŏlsa */}
+          {/* Ozuqaviy tarkib — kiritilgan bo'lsa */}
           {(dish.protein > 0 || dish.fat > 0 || dish.carbs > 0) && (
             <div className="dish-nutri">
               {dish.protein > 0 && (
@@ -254,9 +254,9 @@ export function DishModal({ dish, restaurant, onClose, onClosedAlert }) {
                 {g.options.map((o) => {
                   const isSel = selected[g.id]?.includes(o.id);
                   /*
-                   * Hajm guruhida narx TŎLIQ kŏrsatiladi ("61 500"),
-                   * qŏşimçada esa farq ("+5 000"). Hajmda "+" belgisi
-                   * mijozni çalğitardi — gŏyo narx qŏshiladi.
+                   * Hajm guruhida narx TO'LIQ ko'rsatiladi ("61 500"),
+                   * qo'shimchada esa farq ("+5 000"). Hajmda "+" belgisi
+                   * mijozni chalg'itardi — go'yo narx qo'shiladi.
                    */
                   const isVariant = variantOf(g);
                   const isMandatory = !isVariant && Boolean(o.mandatory);

@@ -37,8 +37,8 @@
   background: var(--surface-2);
 }
 
-/* sub-gate__card asli "position: fixed" qobiq içida işlatilişi
-   uçun mŏljallañan — bu yerda faqat modalga moslashtiramiz. */
+/* sub-gate__card asli "position: fixed" qobiq ichida ishlatilishi
+   uchun mo'ljallangan — bu yerda faqat modalga moslashtiramiz. */
 .sgm-card.sub-gate__card {
   max-width: none;
   width: 100%;

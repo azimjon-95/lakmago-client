@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 
 // Bannerlar asosan real API'дан (useBannersQuery) keladi.
-// Bu store faqat local qŏşimça holatlar uçun (bŏsh boşlanadi — mock yŏq).
+// Bu store faqat local qo'shimcha holatlar uchun (bo'sh boshlanadi — mock yo'q).
 export const useBanners = create((set) => ({
   banners: [],
   smallBanners: [],

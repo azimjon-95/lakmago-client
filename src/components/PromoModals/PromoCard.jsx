@@ -1,25 +1,25 @@
 import { useLayoutEffect, useRef } from 'react';
-// Sarlavha şrifti — Inter Tight (plakatdagi qalin, ensiz şriftga eñ yaqini), ilovaniñ ŏzida:
-// Google Fonts'siz, Telegram içida tez. @font-face faqat e'lon qiladi — fayl oyna çiqqandagina yuklanadi.
+// Sarlavha shrifti — Inter Tight (plakatdagi qalin, ensiz shriftga eng yaqini), ilovaning o'zida:
+// Google Fonts'siz, Telegram ichida tez. @font-face faqat e'lon qiladi — fayl oyna chiqqandagina yuklanadi.
 import '@fontsource/inter-tight/800.css';
 import '@fontsource/inter-tight/900.css';
 import './PromoCard.css';
 
 /*
- * ═══ REKLAMA OYNASI KARTASI (mijoz ilovasi va admin oldindan kŏrişi — BIR XIL kod) ═══
- * Şablonlar:
- *   brush    — asosiy reklama plakati bilan AYNAN bir xil: ramka (chŏtka zarbalari va nuqtalar) plakatniñ
- *              ŏzidan ajratilgan (/promo/brush-frame.webp), sarlavha, rasm va lenta plakat ŏlçovlarida
+ * ═══ REKLAMA OYNASI KARTASI (mijoz ilovasi va admin oldindan ko'rishi — BIR XIL kod) ═══
+ * Shablonlar:
+ *   brush    — asosiy reklama plakati bilan AYNAN bir xil: ramka (cho'tka zarbalari va nuqtalar) plakatning
+ *              o'zidan ajratilgan (/promo/brush-frame.webp), sarlavha, rasm va lenta plakat o'lchovlarida
  *   image    — faqat rasm: matnsiz, ramkasiz, rasm oynani chetdan-chetgacha qoplaydi; pastda 0–2 ta tugma (nom + havola)
- *   coupon   — tŏq sariq kupon: teşikli çet, uzib olinadigan pastki qism
- *   sunburst — tŏq sariq nurlar, oq sarlavha, urğu qora stikerda
- * Matn: *yulduzça* içidagi qism urğu rangida. Matn har doim kartaga SIĞADI:
- * şrift ŏlçami karta eniga qarab hisoblanadi va siğmagunça kiçraytiriladi (dizayn buzilmaydi).
+ *   coupon   — to'q sariq kupon: teshikli chet, uzib olinadigan pastki qism
+ *   sunburst — to'q sariq nurlar, oq sarlavha, urg'u qora stikerda
+ * Matn: *yulduzcha* ichidagi qism urg'u rangida. Matn har doim kartaga SIG'ADI:
+ * shrift o'lchami karta eniga qarab hisoblanadi va sig'maguncha kichraytiriladi (dizayn buzilmaydi).
  */
-/** Eski çaqiruvlar uçun (shrift endi paket orqali keladi) — heç narsa qilmaydi */
+/** Eski chaqiruvlar uchun (shrift endi paket orqali keladi) — hech narsa qilmaydi */
 export function ensurePromoFont() {}
 
-/** "*sŏz*" → urğu bŏlaklari. Natija — React elementlari (HTML emas) */
+/** "*so'z*" → urg'u bo'laklari. Natija — React elementlari (HTML emas) */
 export function renderMarked(text = '') {
   return String(text).split(/(\*[^*]+\*)/g).filter(Boolean).map((part, i) => (
     part.startsWith('*') && part.endsWith('*') && part.length > 2
@@ -28,15 +28,15 @@ export function renderMarked(text = '') {
   ));
 }
 
-/** Cloudinary rasmi: avtomatik format (shaffoflik saqlanadi) va ŏlçam */
+/** Cloudinary rasmi: avtomatik format (shaffoflik saqlanadi) va o'lcham */
 export function promoImg(url = '') {
   if (!/res\.cloudinary\.com\/.+\/upload\//.test(url) || /\/upload\/[a-z]_/.test(url)) return url;
   return url.replace('/upload/', '/upload/f_auto,q_auto,w_800/');
 }
 
 /**
- * Matnni ŏz qutisiga siğdiradi: boşlanğiç ŏlçam = karta eni × ratio, siğmagunça 1px kichraytiriladi.
- * Şrift yuklañaç va karta ŏlçami ŏzgarganda qayta hisoblanadi.
+ * Matnni o'z qutisiga sig'diradi: boshlang'ich o'lcham = karta eni × ratio, sig'maguncha 1px kichraytiriladi.
+ * Shrift yuklangach va karta o'lchami o'zgarganda qayta hisoblanadi.
  */
 function Fit({ as: Tag = 'div', className, ratio, min, maxLines = 0, children, deps }) {
   const ref = useRef(null);
@@ -49,7 +49,7 @@ function Fit({ as: Tag = 'div', className, ratio, min, maxLines = 0, children, d
       const w = card?.clientWidth || 320;
       let size = Math.round(w * ratio);
       el.style.fontSize = `${size}px`;
-      // Qatorlar soni: balandlik / (shrift × qator oraliği). maxLines — kŏp qatorga bŏlinib ketmasin
+      // Qatorlar soni: balandlik / (shrift × qator oralig'i). maxLines — ko'p qatorga bo'linib ketmasin
       const lines = () => {
         const lh = parseFloat(getComputedStyle(el).lineHeight) || size * 1.1;
         return Math.round(el.scrollHeight / lh);
@@ -74,7 +74,7 @@ function Fit({ as: Tag = 'div', className, ratio, min, maxLines = 0, children, d
 export const PROMO_TEMPLATES = ['brush', 'coupon', 'sunburst', 'image'];
 
 export function PromoCard({ promo, onClose, onAction, onButton, preview = false }) {
-  // Kupon kesimlari karta eniga nisbatan (kichik kŏrinişda ham tŏğri)
+  // Kupon kesimlari karta eniga nisbatan (kichik ko'rinishda ham to'g'ri)
   const cardRef = useRef(null);
   useLayoutEffect(() => {
     const el = cardRef.current;
@@ -91,24 +91,24 @@ export function PromoCard({ promo, onClose, onAction, onButton, preview = false 
   const img = promoImg(promo?.imageUrl || '');
   const clickable = Boolean(promo?.link) && !preview;
   const Footer = clickable ? 'button' : 'div';
-  // Tugmalar faqat "Faqat rasm" şablonida (server ham şunday saqlaydi)
+  // Tugmalar faqat "Faqat rasm" shablonida (server ham shunday saqlaydi)
   const buttons = t === 'image' ? (promo?.buttons || []).filter((b) => b?.label).slice(0, 2) : [];
 
   const closeBtn = onClose && (
-    <button type="button" className="pm-close" onClick={onClose} aria-label="Yopiş">
+    <button type="button" className="pm-close" onClick={onClose} aria-label="Yopish">
       <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" /></svg>
     </button>
   );
 
-  /* Faqat rasm: butun kartani qoplaydi, ramka va matn yŏq; havola bŏlsa — butun rasm bosiladi */
+  /* Faqat rasm: butun kartani qoplaydi, ramka va matn yo'q; havola bo'lsa — butun rasm bosiladi */
   if (t === 'image') {
     const Cover = clickable ? 'button' : 'div';
     return (
       <div ref={cardRef} className={`pm-card pm-t-image${buttons.length ? ' pm-has-btns' : ''}${preview ? ' pm-preview' : ''}`} role="document">
-        <Cover type={clickable ? 'button' : undefined} className="pm-coverbtn" onClick={clickable ? onAction : undefined} aria-label={clickable ? 'Kŏriş' : undefined}>
-          {img ? <img className="pm-cover" src={img} alt="" draggable="false" /> : <span className="pm-cover pm-cover--empty" aria-hidden="true">Rasm yuklañ</span>}
+        <Cover type={clickable ? 'button' : undefined} className="pm-coverbtn" onClick={clickable ? onAction : undefined} aria-label={clickable ? 'Ko‘rish' : undefined}>
+          {img ? <img className="pm-cover" src={img} alt="" draggable="false" /> : <span className="pm-cover pm-cover--empty" aria-hidden="true">Rasm yuklang</span>}
         </Cover>
-        {/* Pastdagi tugmalar (0–2 ta): nom + havola. Birinçisi asosiy (tŏq sariq), ikkinçisi şişasimon */}
+        {/* Pastdagi tugmalar (0–2 ta): nom + havola. Birinchisi asosiy (to'q sariq), ikkinchisi shishasimon */}
         {buttons.length > 0 && (
           <div className="pm-btns" data-n={buttons.length}>
             {buttons.map((b, i) => (
@@ -152,12 +152,12 @@ export function PromoCard({ promo, onClose, onAction, onButton, preview = false 
           )}
         </Footer>
       )}
-      {!footer && clickable && <button type="button" className="pm-foot pm-foot--bare" onClick={onAction}><span className="pm-footbox"><span className="pm-foottext">{promo?.actionLabel || 'Kŏriş'}</span></span></button>}
+      {!footer && clickable && <button type="button" className="pm-foot pm-foot--bare" onClick={onAction}><span className="pm-footbox"><span className="pm-foottext">{promo?.actionLabel || 'Ko‘rish'}</span></span></button>}
     </div>
   );
 }
 
-/* Lenta içidagi tŏq sariq çŏtka çiziği (plakatdagi kabi ikkinçi qator ostida) */
+/* Lenta ichidagi to'q sariq cho'tka chizig'i (plakatdagi kabi ikkinchi qator ostida) */
 function Swoosh() {
   return (
     <svg className="pm-swoosh" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">

@@ -1,9 +1,9 @@
 import { create } from 'zustand';
 
 /*
- * Telefonniñ OXIRGI aniq joylaşuvi (faqat XOTIRADA, `persist` YŎQ): GPS tekşiruvi (useAddressGpsCheck), "Hozirgi joyim"
- * (useCurrentLocation) va ilova oçilganda jim oliñan nuqta (lib/sessionLocation.js) şu yerga yozadi.
- * Buyurtma yuborilganda server şu nuqta bilan yetkaziş manzili orasidagi masofani saqlaydi (restoran ogohlantiriladi).
+ * Telefonning OXIRGI aniq joylashuvi (faqat XOTIRADA, `persist` YO'Q): GPS tekshiruvi (useAddressGpsCheck), "Hozirgi joyim"
+ * (useCurrentLocation) va ilova ochilganda jim olingan nuqta (lib/sessionLocation.js) shu yerga yozadi.
+ * Buyurtma yuborilganda server shu nuqta bilan yetkazish manzili orasidagi masofani saqlaydi (restoran ogohlantiriladi).
  * { lat, lng, accuracy (m), at (ms) }
  */
 export const useDeviceLocation = create((set) => ({

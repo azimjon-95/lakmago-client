@@ -1,24 +1,24 @@
 // Telegram Login Widget — brauzer (Chrome/Safari) orqali kirish.
 //
 // Mini App'dagi Telegram.WebApp.initData BU YERDA MAVJUD EMAS
-// (brauzerda Telegram runtime umuman yŏq) — şuniñ uçun
-// butunlay boşqa mexanizm: https://core.telegram.org/widgets/login
-// Telegram ŏziniñ <script> vidjetini yuklaydi, u tugma çizadi,
+// (brauzerda Telegram runtime umuman yo'q) — shuning uchun
+// butunlay boshqa mexanizm: https://core.telegram.org/widgets/login
+// Telegram o'zining <script> vidjetini yuklaydi, u tugma chizadi,
 // foydalanuvchi Telegram orqali tasdiqlaganda global callback'ga
 // {id, first_name, ..., hash} beradi — server buni
-// verifyTelegramLoginWidget() bilan tekşiradi (initData'dan
-// TEXNIK JIHATDAN FARQLI algoritm, backendga qarañ).
+// verifyTelegramLoginWidget() bilan tekshiradi (initData'dan
+// TEXNIK JIHATDAN FARQLI algoritm, backendga qarang).
 
 import { API_BASE, setAuthToken, setRefreshToken } from '@/api';
 
 /*
  * MUHIM — `??` BU YERDA YETARLI EMAS EDI.
- * `??` faqat null/undefined'da zaxira qiymatga ŏtadi. Vercel'da
- * env ŏzgaruvçi YARATILGAN, lekin qiymati BŎŞ qoldirilsa,
- * import.meta.env.VITE_BOT_USERNAME === '' bŏladi — `??` buni
- * "qiymat bor" deb hisoblaydi va vidjetga bŏş username uzatiladi.
- * Telegram esa buña aynan "Username invalid" deb javob beradi.
- * Şuniñ uçun bŏsh/probel qiymat ham zaxiraga ŏtişi shart.
+ * `??` faqat null/undefined'da zaxira qiymatga o'tadi. Vercel'da
+ * env o'zgaruvchi YARATILGAN, lekin qiymati BO'SH qoldirilsa,
+ * import.meta.env.VITE_BOT_USERNAME === '' bo'ladi — `??` buni
+ * "qiymat bor" deb hisoblaydi va vidjetga bo'sh username uzatiladi.
+ * Telegram esa bunga aynan "Username invalid" deb javob beradi.
+ * Shuning uchun bo'sh/probel qiymat ham zaxiraga o'tishi shart.
  */
 const cleanName = (v, fallback = '') => {
   const cleaned = String(v ?? '').trim().replace(/^@/, '').replace(/^\/+|\/+$/g, '');
@@ -27,7 +27,7 @@ const cleanName = (v, fallback = '') => {
 
 /*
  * DIQQAT — bot username'i "lokma" (o harfi bilan), "lakma" EMAS.
- * Loyihada bu ikkalasi bir neça marta çalkaşgan: domen
+ * Loyihada bu ikkalasi bir necha marta chalkashgan: domen
  * (lakma.uz / lokma.uz) va deploy hujjatidagi "lakmagobot" ham
  * xato edi. Haqiqiy bot: @lokmaGobot
  */
@@ -49,29 +49,29 @@ export function getDeviceId() {
 /**
  * Telegram Login Widget scriptini konteynerga chizadi.
  *
- * @param {HTMLElement} container — vidjet tugmasi şu içiga çiziladi
+ * @param {HTMLElement} container — vidjet tugmasi shu ichiga chiziladi
  * @param {(profile) => void} onSuccess — muvaffaqiyatli login (server tasdiqlagandan keyin)
  * @param {(error: Error) => void} onError
- * @returns {() => void} cleanup — komponent unmount bŏlganda çaqiriş kerak
+ * @returns {() => void} cleanup — komponent unmount bo'lganda chaqirish kerak
  */
 /**
  * Telegram Login Widget'ni konteynerga chizadi.
  *
  * @param {HTMLElement} container
- * @param {(profile) => void} onSuccess - kiriş yakunlandi
+ * @param {(profile) => void} onSuccess - kirish yakunlandi
  * @param {(err) => void} onError
  * @param {object} [hooks]
- * @param {() => void} [hooks.onWidgetReady] - vidjet ekranda paydo bŏldi
+ * @param {() => void} [hooks.onWidgetReady] - vidjet ekranda paydo bo'ldi
  * @param {() => void} [hooks.onAuthStart]   - mijoz Telegram'da tasdiqladi,
- *   serverga sŏrov ketdi. Aynan şu paytdan "kirilmoqda" kŏrsatiladi.
+ *   serverga so'rov ketdi. Aynan shu paytdan "kirilmoqda" ko'rsatiladi.
  */
 export function renderTelegramLoginWidget(container, onSuccess, onError, hooks = {}) {
   const lang = hooks.lang;
   if (!container) return () => {};
 
   // Har bir Login Widget callback'i global window darajasida
-  // bŏlişi şart (Telegram scripti şunday çaqiradi) — nom
-  // tŏqnaşmasligi uçun bir martalik noyob nom yasaymiz.
+  // bo'lishi shart (Telegram scripti shunday chaqiradi) — nom
+  // to'qnashmasligi uchun bir martalik noyob nom yasaymiz.
   const callbackName = `__lokmagoTelegramAuth_${Date.now()}`;
 
   window[callbackName] = async (tgData) => {
@@ -117,24 +117,24 @@ export function renderTelegramLoginWidget(container, onSuccess, onError, hooks =
   script.setAttribute('data-request-access', 'write');
   /*
    * Tugma matni ilova tiliga moslashadi. Berilmasa Telegram
-   * brauzer tilini oladi va ŏzbek mijozga rusça "Войти через
-   * Telegram" kŏrsatiladi — ilovaniñ qolgan qismi ŏzbekça
-   * bŏlgani uçun bu ğalati kŏrinardi.
+   * brauzer tilini oladi va o'zbek mijozga ruscha "Войти через
+   * Telegram" ko'rsatiladi — ilovaning qolgan qismi o'zbekcha
+   * bo'lgani uchun bu g'alati ko'rinardi.
    */
   if (lang) script.setAttribute('data-lang', lang === 'ru' ? 'ru' : 'uz');
 
   /*
    * VIDJET TAYYORLIGINI KUZATISH.
    *
-   * ILGARI: komponent mount bŏlişi bilan "Yuklanmoqda..."
-   * yozuvi çiqarilardi va u FAQAT kiriş tugagaç ŏchardi.
-   * Vidjet çizilgani heç kim tekşirmasdi, şuniñ uçun
-   * yozuv vidjet allaqaçon ekranda turganda ham qolib
-   * ketardi — mijoz uçun ilova doim "yuklanayotgandek"
-   * kŏrinardi.
+   * ILGARI: komponent mount bo'lishi bilan "Yuklanmoqda..."
+   * yozuvi chiqarilardi va u FAQAT kirish tugagach o'chardi.
+   * Vidjet chizilgani hech kim tekshirmasdi, shuning uchun
+   * yozuv vidjet allaqachon ekranda turganda ham qolib
+   * ketardi — mijoz uchun ilova doim "yuklanayotgandek"
+   * ko'rinardi.
    *
-   * ENDI: Telegram scripti konteynerga <iframe> qŏşişini
-   * kuzatamiz va u paydo bŏlişi bilan yozuvni olib tashlaymiz.
+   * ENDI: Telegram scripti konteynerga <iframe> qo'shishini
+   * kuzatamiz va u paydo bo'lishi bilan yozuvni olib tashlaymiz.
    */
   const observer = new MutationObserver(() => {
     if (container.querySelector('iframe')) {

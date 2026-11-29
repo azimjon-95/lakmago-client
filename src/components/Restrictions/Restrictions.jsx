@@ -7,9 +7,9 @@ import './Restrictions.css';
 const fmtDate = (d) => (d ? new Date(d).toLocaleDateString('ru-RU', { timeZone: 'Asia/Tashkent' }) : '');
 
 /*
- * ═══ HISOB BLOKLAÑAN ═══
+ * ═══ HISOB BLOKLANGAN ═══
  * LokmaGo admini bloklagan mijoz ilovadan foydalana olmaydi: butun ekranli oyna,
- * admin yozgan sabab bilan. Server ham har sŏrovni rad etadi (USER_BLOCKED).
+ * admin yozgan sabab bilan. Server ham har so'rovni rad etadi (USER_BLOCKED).
  */
 export function BlockedGate() {
   const blocked = useRestrictions((s) => s.blocked);
@@ -37,7 +37,7 @@ function BlockedScreen({ blocked, t }) {
 }
 
 /*
- * ═══ NAQD TŎLOV ŎÇIRILGAN ═══ — mijoz "Naqd" ni bosganda sababi kŏrsatiladi.
+ * ═══ NAQD TO'LOV O'CHIRILGAN ═══ — mijoz "Naqd" ni bosganda sababi ko'rsatiladi.
  */
 export function CashLockedSheet({ info, onClose, onPickCard, cardAvailable }) {
   const t = useT();

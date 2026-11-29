@@ -17,35 +17,35 @@ import './OrderTrack.css';
 
 /*
  * ═══ BUYURTMA KUZATUVI ═══
- * Barça ma'lumot serverdan (GET /orders/:id/track — services/orderTrack.js):
- * vaqt çiziği, taxminiy vaqt (hisoblangan), kuryer (ŏzi kiritgan ma'lumot + jonli joylaşuv),
- * restoran va mijoz nuqtalari, taomlar. Soxta/tasodifiy qiymat YŎQ: ma'lumot bŏlmasa
- * tegişli blok kŏrsatilmaydi (masalan kuryer tayinlanmagan bŏlsa — kuryer kartasi yŏq).
+ * Barcha ma'lumot serverdan (GET /orders/:id/track — services/orderTrack.js):
+ * vaqt chizig'i, taxminiy vaqt (hisoblangan), kuryer (o'zi kiritgan ma'lumot + jonli joylashuv),
+ * restoran va mijoz nuqtalari, taomlar. Soxta/tasodifiy qiymat YO'Q: ma'lumot bo'lmasa
+ * tegishli blok ko'rsatilmaydi (masalan kuryer tayinlanmagan bo'lsa — kuryer kartasi yo'q).
  */
 const TXT = {
   uz: {
     back: 'Orqaga', close: 'Yopish', order: 'Buyurtma',
     pending: ['Tasdiq kutilmoqda', 'Restoran javobini kutmoqda…'],
-    accepted: ['Buyurtmañiz qabul qilindi', 'Tayyorlaş boşlanadi…'],
-    preparing: ['Buyurtmañiz tayyorlanmoqda', 'Restorandan olib çiqilişi kutilmoqda…'],
+    accepted: ['Buyurtmangiz qabul qilindi', 'Tayyorlash boshlanadi…'],
+    preparing: ['Buyurtmangiz tayyorlanmoqda', 'Restorandan olib chiqilishi kutilmoqda…'],
     ready: ['Buyurtma tayyor', 'Kuryer kutilmoqda'],
-    delivering: ['Kuryer yŏlda', 'Kuryer manziliñizga yetib bormoqda'],
-    arrived: ['Kuryer yetib keldi', 'Buyurtmani qabul qiliñ'],
-    delivered: ['Yetkazildi', 'Yoqimli iştaha!'],
-    readyPickup: ['Buyurtma tayyor', 'Restorandan olib ketişiñiz mumkin'],
+    delivering: ['Kuryer yo‘lda', 'Kuryer manzilingizga yetib bormoqda'],
+    arrived: ['Kuryer yetib keldi', 'Buyurtmani qabul qiling'],
+    delivered: ['Yetkazildi', 'Yoqimli ishtaha!'],
+    readyPickup: ['Buyurtma tayyor', 'Restorandan olib ketishingiz mumkin'],
     cancelled: ['Bekor qilindi', ''],
-    min: 'daqiqa', restaurant: 'Restoran', route: 'Yŏnaliş', you: 'Siz', courierOnWay: 'Kuryer yŏlda',
-    deliveries: 'ta yetkazib beriş', orders: 'buyurtma', live: 'Jonli kuzatiş', locWait: 'Joylaşuv kutilmoqda',
-    etaLine: 'Taxminiy yetib keliş vaqti', call: 'Qŏnğiroq', message: 'Xabar',
-    steps: { accepted: 'Qabul qilindi', preparing: 'Tayyorlanmoqda', delivering: 'Kuryer yŏlda', arrived: 'Yetib keldi', ready: 'Tayyor', delivered: 'Tugadi' },
-    delivery: 'Yetkazib beriş', total: 'Jami', ask: 'Savol beriş', callRest: 'Restoran bilan boğlaniş',
-    callAfterAccept: 'Restoran buyurtmani qabul qilgaç qŏnğiroq qilişiñiz mumkin', noPhone: 'Restoran telefoni kŏrsatilmagan',
-    callNow: 'Qŏnğiroq qiliş', callCopy: 'Nusxalaş', callToTg: 'Telegramga yuboriş', callCopied: 'Raqam nusxalandi', callCopyFail: 'Nusxalab bŏlmadi — raqamni qŏlda yozib oliñ',
-    callSentTg: 'Raqam Telegram botga yuborildi — botdagi kontaktni bosiñ', callSendFail: 'Yuborib bŏlmadi. Raqamni nusxalañ', callNoPhone: 'Restoran raqami',
-    callNoPhoneAlt: 'Savoliñiz bŏlsa, LokmaGo qŏllab-quvvatlash xizmati restoran bilan boğlanib yordam beradi.',
-    gotQ: 'Buyurtmañizni qabul qildiñizmi?', gotYes: 'Ha, oldim', gotWait: 'Kutyapman', gotThanks: 'Rahmat! Buyurtma yakunlandi', gotFail: 'Saqlanmadi, qayta urinib kŏriñ',
-    noOrder: 'Faol buyurtma yŏq', home: 'Boş sahifa', retry: 'Qayta uriniş', loadFail: 'Ma’lumot yuklanmadi', reason: 'Sabab', fit: 'Hammasi', noMap: 'Xarita ma’lumoti yŏq',
-    vehicles: { Skuter: 'Skuter', Velosiped: 'Velosiped', Mashina: 'Maşina', Piyoda: 'Piyoda' },
+    min: 'daqiqa', restaurant: 'Restoran', route: 'Yo‘nalish', you: 'Siz', courierOnWay: 'Kuryer yo‘lda',
+    deliveries: 'ta yetkazib berish', orders: 'buyurtma', live: 'Jonli kuzatish', locWait: 'Joylashuv kutilmoqda',
+    etaLine: 'Taxminiy yetib kelish vaqti', call: 'Qo‘ng‘iroq', message: 'Xabar',
+    steps: { accepted: 'Qabul qilindi', preparing: 'Tayyorlanmoqda', delivering: 'Kuryer yo‘lda', arrived: 'Yetib keldi', ready: 'Tayyor', delivered: 'Tugadi' },
+    delivery: 'Yetkazib berish', total: 'Jami', ask: 'Savol berish', callRest: 'Restoran bilan bog‘lanish',
+    callAfterAccept: 'Restoran buyurtmani qabul qilgach qo‘ng‘iroq qilishingiz mumkin', noPhone: 'Restoran telefoni ko‘rsatilmagan',
+    callNow: 'Qo‘ng‘iroq qilish', callCopy: 'Nusxalash', callToTg: 'Telegramga yuborish', callCopied: 'Raqam nusxalandi', callCopyFail: 'Nusxalab bo‘lmadi — raqamni qo‘lda yozib oling',
+    callSentTg: 'Raqam Telegram botga yuborildi — botdagi kontaktni bosing', callSendFail: 'Yuborib bo‘lmadi. Raqamni nusxalang', callNoPhone: 'Restoran raqami',
+    callNoPhoneAlt: 'Savolingiz bo‘lsa, LokmaGo qo‘llab-quvvatlash xizmati restoran bilan bog‘lanib yordam beradi.',
+    gotQ: 'Buyurtmangizni qabul qildingizmi?', gotYes: 'Ha, oldim', gotWait: 'Kutyapman', gotThanks: 'Rahmat! Buyurtma yakunlandi', gotFail: 'Saqlanmadi, qayta urinib ko‘ring',
+    noOrder: 'Faol buyurtma yo‘q', home: 'Bosh sahifa', retry: 'Qayta urinish', loadFail: 'Ma’lumot yuklanmadi', reason: 'Sabab', fit: 'Hammasi', noMap: 'Xarita ma’lumoti yo‘q',
+    vehicles: { Skuter: 'Skuter', Velosiped: 'Velosiped', Mashina: 'Mashina', Piyoda: 'Piyoda' },
   },
   uzc: {
     back: 'Орқага', close: 'Ёпиш', order: 'Буюртма',
@@ -98,11 +98,11 @@ const TXT = {
 };
 const STEP_ICON = { accepted: 'check', preparing: 'flame', delivering: 'scooter', arrived: 'pin', ready: 'bag', delivered: 'circleCheck' };
 
-// Reverse geocode ("Узбекистан, Ташкент, ...") → şahar nomi; ŏzbekça yozilişi
-const CITY_UZ = { 'Ташкент': 'Toşkent', 'Самарканд': 'Samarqand', 'Бухара': 'Buxoro', 'Андижан': 'Andijon', 'Наманган': 'Namañan', 'Фергана': 'Farğona', 'Нукус': 'Nukus', 'Карши': 'Qarşi', 'Навои': 'Navoiy', 'Джизак': 'Jizzax', 'Гулистан': 'Guliston', 'Термез': 'Termiz', 'Ургенч': 'Urganç', 'Коканд': 'Qŏqon', 'Чирчик': 'Çirçiq', 'Ангрен': 'Añren', 'Алмалык': 'Olmaliq' };
+// Reverse geocode ("Узбекистан, Ташкент, ...") → shahar nomi; o'zbekcha yozilishi
+const CITY_UZ = { 'Ташкент': 'Toshkent', 'Самарканд': 'Samarqand', 'Бухара': 'Buxoro', 'Андижан': 'Andijon', 'Наманган': 'Namangan', 'Фергана': 'Farg‘ona', 'Нукус': 'Nukus', 'Карши': 'Qarshi', 'Навои': 'Navoiy', 'Джизак': 'Jizzax', 'Гулистан': 'Guliston', 'Термез': 'Termiz', 'Ургенч': 'Urganch', 'Коканд': 'Qo‘qon', 'Чирчик': 'Chirchiq', 'Ангрен': 'Angren', 'Алмалык': 'Olmaliq' };
 function cityFrom(address, lang) {
   const parts = String(address || '').split(',').map((s) => s.trim()).filter(Boolean);
-  // "Узбекистан, Наманганская область, Наманган, ..." → mamlakat, viloyat, tumanni ŏtkazib, birinçi aholi punkti
+  // "Узбекистан, Наманганская область, Наманган, ..." → mamlakat, viloyat, tumanni o'tkazib, birinchi aholi punkti
   const skip = /Узбекистан|Oʻzbekiston|Uzbekistan|област|вилоят|viloyat|Республика|район|tuman|^улица|^проспект|массив|махалля/i;
   const city = parts.find((x) => !skip.test(x)) || '';
   if (!city || /\d/.test(city)) return '';
@@ -115,7 +115,7 @@ const fmtTime = (iso) => {
   const d = new Date(iso);
   return Number.isNaN(d.getTime()) ? '' : d.toLocaleTimeString('ru-RU', { timeZone: 'Asia/Tashkent', hour: '2-digit', minute: '2-digit', hour12: false });
 };
-/* Marker yozuvi uçun qisqa restoran nomi: 14 belgigaça, sŏzlar kesilmaydi */
+/* Marker yozuvi uchun qisqa restoran nomi: 14 belgigacha, so'zlar kesilmaydi */
 const shortName = (n = '') => {
   const clean = String(n).trim();
   if (clean.length <= 14) return clean;
@@ -138,16 +138,16 @@ export function OrderTrackPage() {
   useEffect(() => { if (params.orderId) setPickedId(params.orderId); }, [params.orderId]);
   const [full, setFull] = useState(false);
   const [city, setCity] = useState('');
-  // Telegram içida ŏziniñ "Назад" tugmasi bor (useTelegramBack) — sahifadagi "Orqaga" takrorlanmasin
+  // Telegram ichida o'zining "Назад" tugmasi bor (useTelegramBack) — sahifadagi "Orqaga" takrorlanmasin
   const inTelegram = Boolean(getTelegram()?.initData);
 
   useEffect(() => { if (!order) loadActive?.(); }, [order, loadActive]);
   useOrderTracking(order?.subOrders.map((s) => s.backendId).filter(Boolean) ?? [], (backendId, status) => applyBackendStatus(backendId, status));
 
   /*
-   * Qaysi buyurtma: URL'dagi ID (/order/track/:orderId — rŏyxat, nişon) yoki
-   * tanlañan tab; bŏlmasa faol guruhdagi birinçi yakunlanmagan buyurtma.
-   * URL'dagi buyurtma store'dagi faol guruhda bŏlmasa ham oçiladi (ma'lumot serverdan).
+   * Qaysi buyurtma: URL'dagi ID (/order/track/:orderId — ro'yxat, nishon) yoki
+   * tanlangan tab; bo'lmasa faol guruhdagi birinchi yakunlanmagan buyurtma.
+   * URL'dagi buyurtma store'dagi faol guruhda bo'lmasa ham ochiladi (ma'lumot serverdan).
    */
   const subs = order?.subOrders || [];
   const storeSub = subs.find((s) => s.backendId === pickedId)
@@ -156,8 +156,8 @@ export function OrderTrackPage() {
   const { data: tr, error, etaMinutes, refresh } = useOrderTrack(trackId);
   const sub = storeSub || (tr ? { backendId: tr.id, status: tr.status, orderNumber: tr.label, items: [] } : null);
 
-  // Xaritani yopib turgan qatlamlar balandligi (yuqori kartalar, pastki varaq) — ŏlchanadi.
-  // Callback-ref + bitta ResizeObserver; ŏlçaş keyiñi kadrda (sinxron setState sikli bŏlmasin).
+  // Xaritani yopib turgan qatlamlar balandligi (yuqori kartalar, pastki varaq) — o'lchanadi.
+  // Callback-ref + bitta ResizeObserver; o'lchash keyingi kadrda (sinxron setState sikli bo'lmasin).
   const topEl = useRef(null);
   const sheetEl = useRef(null);
   const roRef = useRef(null);
@@ -184,7 +184,7 @@ export function OrderTrackPage() {
     return () => { window.removeEventListener('resize', measure); roRef.current?.disconnect(); cancelAnimationFrame(rafRef.current); };
   }, [measure]);
   const [hint, setHint] = useState('');
-  const [callInfo, setCallInfo] = useState(null);   // qŏnğiroq oynasi: { name, phone, orderId, restaurant }
+  const [callInfo, setCallInfo] = useState(null);   // qo'ng'iroq oynasi: { name, phone, orderId, restaurant }
   const [answering, setAnswering] = useState(false);
   const applyBackendStatus2 = useOrders((s) => s.applyBackendStatus);
   useEffect(() => { if (!hint) return undefined; const id = setTimeout(() => setHint(''), 3500); return () => clearTimeout(id); }, [hint]);
@@ -223,16 +223,16 @@ export function OrderTrackPage() {
   const rest = tr?.restaurant;
   const courier = tr?.courier;
   const finished = status === 'delivered' || status === 'cancelled';
-  // Restoraña qŏnğiroq — restoran buyurtmani QABUL QILGANIDAN keyin (naqd buyurtmani u ŏzi tasdiqlaydi)
-  // Restoran buyurtmani QABUL QILGANIDAN keyin faol (naqd buyurtmani u ŏzi tasdiqlaydi).
-  // Raqam bŏlmasa ham faol: u holda boşqa oyna (qŏllab-quvvatlash orqali boğlaniş) ochiladi.
+  // Restoranga qo'ng'iroq — restoran buyurtmani QABUL QILGANIDAN keyin (naqd buyurtmani u o'zi tasdiqlaydi)
+  // Restoran buyurtmani QABUL QILGANIDAN keyin faol (naqd buyurtmani u o'zi tasdiqlaydi).
+  // Raqam bo'lmasa ham faol: u holda boshqa oyna (qo'llab-quvvatlash orqali bog'lanish) ochiladi.
   const canCallRest = !finished && status !== 'pending';
   const openSupport = () => window.dispatchEvent(new Event('lokma:open-support'));
   const startCall = (who) => {
     haptic();
     const info = { ...who, phone: normPhone(who.phone) };
-    if (!info.phone) { setCallInfo(info); return; }          // raqam yŏq — boşqa holat
-    // Avval tŏğridan-tŏğri qŏnğiroq; oçilmasa (Mini App jim bloklaydi) — oyna çiqadi
+    if (!info.phone) { setCallInfo(info); return; }          // raqam yo'q — boshqa holat
+    // Avval to'g'ridan-to'g'ri qo'ng'iroq; ochilmasa (Mini App jim bloklaydi) — oyna chiqadi
     tryDial(info.phone, () => setCallInfo(info));
   };
   // 1 soatdan keyin: "Qabul qildingizmi?" — server hisoblaydi (track.confirm)
@@ -242,9 +242,9 @@ export function OrderTrackPage() {
     if (answering) return;
     setAnswering(true); haptic();
     try {
-      // Yagona yakunlaş yŏli: pul hisobi, restoran, admin, bot — hammasi serverda
+      // Yagona yakunlash yo'li: pul hisobi, restoran, admin, bot — hammasi serverda
       await api.confirmDelivery(tr.id);
-      applyBackendStatus2(tr.id, 'delivered');   // nişon darhol yŏqoladi
+      applyBackendStatus2(tr.id, 'delivered');   // nishon darhol yo'qoladi
       setHint(T.gotThanks);
       await refresh();
       useOrders.getState().loadActive?.();
@@ -287,7 +287,7 @@ export function OrderTrackPage() {
         insets={insets}
       />
 
-      {/* Yuqoridagi yozuvlar xarita ustida ŏqilişi uçun yeñil oq tuman */}
+      {/* Yuqoridagi yozuvlar xarita ustida o'qilishi uchun yengil oq tuman */}
       <div className="ot-fade" aria-hidden="true" />
 
       <div className="ot-top" ref={topRef}>
@@ -394,7 +394,7 @@ export function OrderTrackPage() {
                 </div>
               )}
 
-              {/* Vaqt çiziği — haqiqiy vaqt belgilari */}
+              {/* Vaqt chizig'i — haqiqiy vaqt belgilari */}
               <div className="ot-steps">
                 {tr.steps.map((s, i) => (
                   <div key={s.key} className={`ot-step${s.done ? ' is-done' : ''}${s.active ? ' is-active' : ''}`}>
@@ -463,7 +463,7 @@ export function OrderTrackPage() {
 
       {callInfo && <CallSheet info={callInfo} T={T} onClose={() => setCallInfo(null)} onSupport={openSupport} />}
 
-      {/* Savol beriş — qŏllab-quvvatlash çati (suzuvchi tugmasiz) */}
+      {/* Savol berish — qo'llab-quvvatlash chati (suzuvchi tugmasiz) */}
       <SupportChat hideFab />
     </div>
   );

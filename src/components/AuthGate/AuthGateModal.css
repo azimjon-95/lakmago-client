@@ -44,9 +44,9 @@
 }
 
 /*
- * TelegramLoginCard ŏziniñ .tg-only__card qadoqlaşiga ega —
- * bu yerda faqat modal içida tŏğri markazlaşişi uçun ozgina
- * moslaş, TelegramOnly.css'niñ ŏziga tegilmagan.
+ * TelegramLoginCard o'zining .tg-only__card qadoqlashiga ega —
+ * bu yerda faqat modal ichida to'g'ri markazlashishi uchun ozgina
+ * moslash, TelegramOnly.css'ning o'ziga tegilmagan.
  */
 .authgate-body .tg-only__card {
   max-width: none;
@@ -56,7 +56,7 @@
   animation: none;
 }
 
-/* ===== Telegram içidagi holat (silent auth kutish/qayta uriniş) ===== */
+/* ===== Telegram ichidagi holat (silent auth kutish/qayta urinish) ===== */
 .authgate-telegram {
   display: flex; flex-direction: column; align-items: center;
   text-align: center;

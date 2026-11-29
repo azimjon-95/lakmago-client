@@ -8,32 +8,32 @@ import { CATEGORIES } from '@/data/categories';
 import { ReservationConfirmSheet } from './ReservationConfirmSheet';
 
 /**
- * Broña taom oldindan tanlash.
+ * Bronga taom oldindan tanlash.
  *
- * Taomlar platformaniñ yagona kategoriyalari bŏyiça
- * guruhlanadi (restoran ŏzi yozgan erkin matn bŏyiça emas) —
+ * Taomlar platformaning yagona kategoriyalari bo'yicha
+ * guruhlanadi (restoran o'zi yozgan erkin matn bo'yicha emas) —
  * restoran sahifasidagi bilan bir xil tartib.
  *
- * Tasdiqlaşdan oldin mijoz tanlaganini aniq kŏradi: nomi,
+ * Tasdiqlashdan oldin mijoz tanlaganini aniq ko'radi: nomi,
  * soni, qatordagi summa va jami.
  */
 export function PreOrderScreen({
   restaurant, reservationInfo, onCancelAll, onConfirm, onBack, saving, saveError, t,
-  // Tasdiqlaş oynasi uçun: kim nomiga, izoh va tanlañan taomlar (formaga qaytganda ham saqlanadi)
+  // Tasdiqlash oynasi uchun: kim nomiga, izoh va tanlangan taomlar (formaga qaytganda ham saqlanadi)
   contact = { name: '', phone: '' }, note = '', onNoteChange = () => {},
   initialSelections = {}, onSelectionsChange = () => {},
 }) {
   /*
-   * BAZA narx — restoranniñ ŏzi kŏrgan narxi. Mehmon zalga
-   * kelib yeydi, yetkaziş emas — şuniñ uçun bu yerda
-   * yetkaziş ustamasi ham, mijoz xizmat haqi ham qŏllanmaydi.
+   * BAZA narx — restoranning o'zi ko'rgan narxi. Mehmon zalga
+   * kelib yeydi, yetkazish emas — shuning uchun bu yerda
+   * yetkazish ustamasi ham, mijoz xizmat haqi ham qo'llanmaydi.
    */
   const {
     data: dishes = [], isLoading, isError, error, refetch,
   } = usePreOrderMenu(restaurant.id);
   const [selections, setSelections] = useState(initialSelections);
   const [summaryOpen, setSummaryOpen] = useState(false);
-  // "Tasdiqlaş" serverga DARHOL yubormaydi — avval tekşiruv oynasi oçiladi
+  // "Tasdiqlash" serverga DARHOL yubormaydi — avval tekshiruv oynasi ochiladi
   const [confirmOpen, setConfirmOpen] = useState(false);
 
   const sections = useMemo(() => {
@@ -50,10 +50,10 @@ export function PreOrderScreen({
       if (items?.length) { out.push([label, items]); byId.delete(id); }
     });
 
-    // Kategoriyasi yŏq taomlar yŏqolmasin
+    // Kategoriyasi yo'q taomlar yo'qolmasin
     const rest = [];
     byId.forEach((items) => rest.push(...items));
-    if (rest.length) out.push(['Boşqa', rest]);
+    if (rest.length) out.push(['Boshqa', rest]);
 
     return out;
   }, [dishes]);
@@ -82,10 +82,10 @@ export function PreOrderScreen({
     <div className="app-shell reservation">
       {/*
         Sarlavha va bron eslatmasi BITTA qattiq (sticky) blok —
-        alohida bŏlganda rŏyxat surilganda ular orasida
-        oraliq holat paydo bŏlib, tepa qism kesilib qolgandek
-        kŏrinardi (Telegram'niñ ŏz boşqaruvlari bilan
-        ustma-ust tuşib). Endi ikkalasi birga suriladi/qotadi.
+        alohida bo'lganda ro'yxat surilganda ular orasida
+        oraliq holat paydo bo'lib, tepa qism kesilib qolgandek
+        ko'rinardi (Telegram'ning o'z boshqaruvlari bilan
+        ustma-ust tushib). Endi ikkalasi birga suriladi/qotadi.
       */}
       <div className="resv-preorder-sticky">
         <header className="page-header">
@@ -173,7 +173,7 @@ export function PreOrderScreen({
       <div className="resv-preorder-footer">
         {saveError && !confirmOpen && <div className="resv-error">{saveError}</div>}
 
-        {/* Tanlañanlar — tasdiqlaşdan oldiñi aniq xulosa */}
+        {/* Tanlanganlar — tasdiqlashdan oldingi aniq xulosa */}
         {count > 0 && (
           <div className="resv-basket">
             <button
@@ -212,18 +212,18 @@ export function PreOrderScreen({
         )}
 
         <div className="resv-preorder-actions">
-          {/* Bekor qiliş — butun bron jarayoni tŏxtaydi */}
+          {/* Bekor qilish — butun bron jarayoni to'xtaydi */}
           <button onClick={onCancelAll} className="btn-secondary" style={{ flex: 1 }}>
-            Bekor qiliş
+            Bekor qilish
           </button>
-          {/* Taom tanlaş ixtiyoriy — tugma doim faol */}
+          {/* Taom tanlash ixtiyoriy — tugma doim faol */}
           <button
             onClick={() => { haptic(); setConfirmOpen(true); }}
             disabled={saving}
             className="btn-primary"
             style={{ flex: 1.4 }}
           >
-            {count > 0 ? `Tasdiqlash · ${formatSom(total)}` : 'Tasdiqlaş'}
+            {count > 0 ? `Tasdiqlash · ${formatSom(total)}` : 'Tasdiqlash'}
           </button>
         </div>
       </div>

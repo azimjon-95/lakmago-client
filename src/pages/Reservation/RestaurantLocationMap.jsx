@@ -6,14 +6,14 @@ import { useT } from '@/i18n';
 import { useModalBackClose } from '@/hooks/useModalBackClose';
 
 /**
- * Restoran joylaşuvi — kiçik preview, bosilsa katta xarita.
+ * Restoran joylashuvi — kichik preview, bosilsa katta xarita.
  *
- * Formadan ALOHIDA sahifaga ŏtmaydi: bir xil komponent daraxti
- * içida overlay sifatida oçiladi, şuniñ uçun forma
- * maydonlari (ism, telefon, sana, vaqt) heç qaçon yŏqolmaydi.
+ * Formadan ALOHIDA sahifaga o'tmaydi: bir xil komponent daraxti
+ * ichida overlay sifatida ochiladi, shuning uchun forma
+ * maydonlari (ism, telefon, sana, vaqt) hech qachon yo'qolmaydi.
  *
- * restaurant.lat/lng bŏlmasa — heç narsa çizilmaydi (xato
- * emas, şunçaki bŏlim kŏrinmaydi).
+ * restaurant.lat/lng bo'lmasa — hech narsa chizilmaydi (xato
+ * emas, shunchaki bo'lim ko'rinmaydi).
  */
 export function RestaurantLocationMap({ restaurant }) {
   const t = useT();
@@ -63,12 +63,12 @@ export function RestaurantLocationMap({ restaurant }) {
 }
 
 /**
- * Yandex xaritaniñ ŏzi.
+ * Yandex xaritaning o'zi.
  *
- * Preview holatida bosilganda kattalaşadi (onExpand), ŏzi
- * suriladigan/kattalashadigan emas — çunki bu FIXED joylaşuv,
- * mijoz nuqta tanlamayapti, restoran qayerdaligini kŏrmoqda.
- * Fullscreen holatida esa zoom bilan aylaniş mumkin.
+ * Preview holatida bosilganda kattalashadi (onExpand), o'zi
+ * suriladigan/kattalashadigan emas — chunki bu FIXED joylashuv,
+ * mijoz nuqta tanlamayapti, restoran qayerdaligini ko'rmoqda.
+ * Fullscreen holatida esa zoom bilan aylanish mumkin.
  */
 function MapBox({ lat, lng, name, height, interactive = false, onExpand, t }) {
   const boxRef = useRef(null);
@@ -93,7 +93,7 @@ function MapBox({ lat, lng, name, height, interactive = false, onExpand, t }) {
           controls: interactive ? ['zoomControl'] : [],
         });
         // Preview'da imo-ishora kartani surmasin — faqat bosish
-        // orqali katta xaritaga ŏtadi
+        // orqali katta xaritaga o'tadi
         if (!interactive) {
           map.behaviors.disable(['scrollZoom', 'drag', 'multiTouch']);
         }
@@ -116,11 +116,11 @@ function MapBox({ lat, lng, name, height, interactive = false, onExpand, t }) {
   }, [lat, lng, interactive]);
 
   /*
-   * onExpand bŏlganda (preview) — xarita ŏzi drag/zoomga
-   * boğlanmagan, şuniñ uçun ustiga şaffof <button> qŏyib
-   * bosişni ushlaymiz. Fullscreen holatida (interactive) bunday
-   * qatlam YŎQ — aks holda u xaritaniñ ŏz surish-kattalashtirish
-   * imo-ishoralarini tŏsib qŏyardi.
+   * onExpand bo'lganda (preview) — xarita o'zi drag/zoomga
+   * bog'lanmagan, shuning uchun ustiga shaffof <button> qo'yib
+   * bosishni ushlaymiz. Fullscreen holatida (interactive) bunday
+   * qatlam YO'Q — aks holda u xaritaning o'z surish-kattalashtirish
+   * imo-ishoralarini to'sib qo'yardi.
    */
   return (
     <div className="resv-map-preview" style={{ height }}>

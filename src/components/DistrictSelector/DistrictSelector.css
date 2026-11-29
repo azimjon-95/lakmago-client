@@ -1,5 +1,5 @@
-/* Header tuman tanlagiçi — manzil va til orasida, bitta qatorda ixçam "Pop tumani ▼".
-   Joy yetmasa nomi qisqaradi (…), ikonkalar siqilmaydi; manzil esa ŏzi kŏproq qisqaradi (flex: 1 1 0). */
+/* Header tuman tanlagichi — manzil va til orasida, bitta qatorda ixcham "Pop tumani ▼".
+   Joy yetmasa nomi qisqaradi (…), ikonkalar siqilmaydi; manzil esa o'zi ko'proq qisqaradi (flex: 1 1 0). */
 .dsel-chip {
   display: inline-flex; align-items: center; gap: 5px;
   flex: 0 1 auto; min-width: 74px; max-width: 46%; margin: 0; padding: 7px 10px; border-radius: 999px;
@@ -39,7 +39,7 @@
 .dsel-item.is-selected { font-weight: 700; color: var(--brand); }
 .dsel-empty { padding: 24px 0; text-align: center; color: var(--muted, #7a7a74); font-size: 14px; }
 
-/* Manzil ↔ tuman eslatmasi (header ostida, ixçam) */
+/* Manzil ↔ tuman eslatmasi (header ostida, ixcham) */
 .dsel-hint {
   display: flex; align-items: center; gap: 6px; margin: 0 16px 6px; padding: 7px 8px 7px 10px;
   border-radius: 12px; background: var(--brand-tint, #fff6f0); border: 1px solid #fbe0cf;

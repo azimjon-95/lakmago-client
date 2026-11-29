@@ -1,6 +1,6 @@
-/* ═══ Reklama oynasi kartasi — mijoz ilovasi va admin oldindan kŏrişi uçun umumiy ═══
- * Ŏlçamlar karta eniga nisbatan (%) — har qanday ekranda bir xil kompozitsiya.
- * Rañlar LokmaGo brendi: tŏq sariq #F2661A, qora, oq.
+/* ═══ Reklama oynasi kartasi — mijoz ilovasi va admin oldindan ko'rishi uchun umumiy ═══
+ * O'lchamlar karta eniga nisbatan (%) — har qanday ekranda bir xil kompozitsiya.
+ * Ranglar LokmaGo brendi: to'q sariq #F2661A, qora, oq.
  */
 .pm-card {
   --pm-orange: #F2661A;
@@ -10,7 +10,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 2 / 3;
-  container-type: inline-size; /* cqw — kesim va naqşlar karta eniga nisbatan */
+  container-type: inline-size; /* cqw — kesim va naqshlar karta eniga nisbatan */
   border-radius: 28px;
   overflow: hidden;
   isolation: isolate;
@@ -63,15 +63,15 @@ button.pm-foot:active { transform: scale(0.98) rotate(var(--pm-tilt, 0deg)); }
 .pm-close:active { transform: scale(0.88); }
 .pm-close:focus-visible, button.pm-foot:focus-visible { outline: 3px solid #4C8DFF; outline-offset: 2px; }
 
-/* nuqtali (halftone) naqş — çap va ŏñ çetda */
+/* nuqtali (halftone) naqsh — chap va o'ng chetda */
 .pm-dots { position: absolute; top: 34%; width: 16%; height: 26%; z-index: 0; opacity: 0.55;
   background-image: radial-gradient(currentColor 0.32cqw, transparent 0.38cqw); background-size: 2cqw 2cqw; }
 .pm-dots--l { left: 0; -webkit-mask-image: linear-gradient(90deg, #000, transparent); mask-image: linear-gradient(90deg, #000, transparent); }
 .pm-dots--r { right: 0; -webkit-mask-image: linear-gradient(270deg, #000, transparent); mask-image: linear-gradient(270deg, #000, transparent); }
 
 /* ══ 1. BRUSH — asosiy plakat bilan AYNAN bir xil ══
- * Barça ŏlçamlar plakatdan (832×1248) ŏlçañan: sarlavha y 10.2–32.2%, maskot (50,429)–(828,1071),
- * qora lenta (88,1043)–(742,1241), radius 30px. Ramka — plakatniñ ŏzidan ajratilgan şaffof rasm.
+ * Barcha o'lchamlar plakatdan (832×1248) o'lchangan: sarlavha y 10.2–32.2%, maskot (50,429)–(828,1071),
+ * qora lenta (88,1043)–(742,1241), radius 30px. Ramka — plakatning o'zidan ajratilgan shaffof rasm.
  */
 .pm-t-brush { background: #fff; }
 .pm-frame {
@@ -88,7 +88,7 @@ button.pm-foot:active { transform: scale(0.98) rotate(var(--pm-tilt, 0deg)); }
 .pm-t-brush .pm-img { object-position: center bottom; filter: none; }
 .pm-t-brush .pm-foot {
   --pm-tilt: -0.4deg;
-  /* ramkadagi lenta ŏrnidan ~3px katta — çetida oq halqa qolmasin */
+  /* ramkadagi lenta o'rnidan ~3px katta — chetida oq halqa qolmasin */
   left: 10.2%; width: 79.4%; right: auto; top: 83.4%; height: 16.2%; bottom: auto;
   padding: 0 5% 2.6%; border-radius: 3.6cqw;
   background: var(--pm-black); color: #fff; transform: rotate(var(--pm-tilt));
@@ -113,8 +113,8 @@ button.pm-coverbtn:active .pm-cover { transform: scale(0.99); }
   background:
     linear-gradient(170deg, #FF7B2C 0%, var(--pm-orange) 48%, var(--pm-orange-deep) 100%);
   color: #fff;
-  /* Teşik (perforatsiya) çiziği yonidagi yarim doira kesimlar */
-  /* Kesim radiusi karta eniga nisbatan — PromoCard JS orqali ŏrnatadi (cqw elementniñ ŏzida işlamaydi) */
+  /* Teshik (perforatsiya) chizig'i yonidagi yarim doira kesimlar */
+  /* Kesim radiusi karta eniga nisbatan — PromoCard JS orqali o'rnatadi (cqw elementning o'zida ishlamaydi) */
   --pm-notch: 16px;
   -webkit-mask: radial-gradient(circle var(--pm-notch) at 0 79%, transparent calc(var(--pm-notch) - 0.5px), #000 var(--pm-notch)) left / 51% 100% no-repeat,
                 radial-gradient(circle var(--pm-notch) at 100% 79%, transparent calc(var(--pm-notch) - 0.5px), #000 var(--pm-notch)) right / 51% 100% no-repeat;
@@ -149,7 +149,7 @@ button.pm-coverbtn:active .pm-cover { transform: scale(0.99); }
 
 @media (prefers-reduced-motion: reduce) { .pm-rays { animation: none; } }
 
-/* "Faqat rasm": pastdagi tugmalar — rasm ustida yumşoq qoronği qatlam, şu qatlamda 1–2 ta tugma */
+/* "Faqat rasm": pastdagi tugmalar — rasm ustida yumshoq qorong'i qatlam, shu qatlamda 1–2 ta tugma */
 .pm-t-image.pm-has-btns::after {
   content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 44%; z-index: 2; pointer-events: none;
   background: linear-gradient(to top, rgba(8, 4, 1, 0.78) 0%, rgba(8, 4, 1, 0.5) 42%, rgba(8, 4, 1, 0) 100%);

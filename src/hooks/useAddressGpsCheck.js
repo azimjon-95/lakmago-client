@@ -4,25 +4,25 @@ import { createFixSource } from '@/lib/gpsSource';
 import { useDeviceLocation } from '@/store/deviceLocation';
 
 /*
- * ═══ JORIY GPS ↔ SAQLAÑAN MANZIL (yumshoq tekşiruv) ═══
+ * ═══ JORIY GPS ↔ SAQLANGAN MANZIL (yumshoq tekshiruv) ═══
  *
- * Mantiq — lib/gpsCheck.js (takroriy ŏlçovlar, xato hisobga olinadi, barqarorlaşişni kutadi, 30–50 m tebraniş
+ * Mantiq — lib/gpsCheck.js (takroriy o'lchovlar, xato hisobga olinadi, barqarorlashishni kutadi, 30–50 m tebranish
  * ogohlantirmaydi). Bu hook faqat uni interfeysga ulaydi va quyidagilarni KAFOLATLAYDI:
  *
- *  • Interfeys HEÇ QAÇON qotmaydi: tekşiruv fonda; har bir holat çeklañan vaqtda yakunlanadi
- *    (birinchi ŏlçovga FIRST_FIX_CAP_MS, sŏng barqarorlaşga BUDGET_MS).
- *  • 8 s dan kŏp GPS topilmasa — `slow: true` (karta "qŏlda tanlañ" ni taklif qiladi).
- *  • Bekor qiliş / qayta uriniş / oyna yopilişi — eskirgan javob holatni buzmaydi, GPS oqimi YOPILADI (batareya).
+ *  • Interfeys HECH QACHON qotmaydi: tekshiruv fonda; har bir holat cheklangan vaqtda yakunlanadi
+ *    (birinchi o'lchovga FIRST_FIX_CAP_MS, so'ng barqarorlashga BUDGET_MS).
+ *  • 8 s dan ko'p GPS topilmasa — `slow: true` (karta "qo'lda tanlang" ni taklif qiladi).
+ *  • Bekor qilish / qayta urinish / oyna yopilishi — eskirgan javob holatni buzmaydi, GPS oqimi YOPILADI (batareya).
  *
  * Holatlar (state):
- *   checking    — ŏlçanmoqda (pos/U/n — joriy baho; slow — uzoq kutilmoqda)
- *   ok          — manzilda            near — xato hisobga oliñanda ham ogohlantirişga yetmaydi (yumshoq)
- *   far         — sezilarli uzoqda (xatodan keyin ham ≥ 100 m, ≥ 2 ŏlçov)
- *   lowacc      — barqarorlaşmadi (aniqlik past) — ogohlantiriş EMAS
- *   denied / unsupported / unavailable — ruxsat yŏq / qŏllanmaydi / signal yŏq (vaqt tugadi)
- *   nopoint     — saqlañan manzilda koordinata yŏq
+ *   checking    — o'lchanmoqda (pos/U/n — joriy baho; slow — uzoq kutilmoqda)
+ *   ok          — manzilda            near — xato hisobga olinganda ham ogohlantirishga yetmaydi (yumshoq)
+ *   far         — sezilarli uzoqda (xatodan keyin ham ≥ 100 m, ≥ 2 o'lchov)
+ *   lowacc      — barqarorlashmadi (aniqlik past) — ogohlantirish EMAS
+ *   denied / unsupported / unavailable — ruxsat yo'q / qo'llanmaydi / signal yo'q (vaqt tugadi)
+ *   nopoint     — saqlangan manzilda koordinata yo'q
  */
-export const FIRST_FIX_CAP_MS = 36000; // Telegram ruxsat oynasini ŏqiş vaqti (30 s) + zaxira
+export const FIRST_FIX_CAP_MS = 36000; // Telegram ruxsat oynasini o'qish vaqti (30 s) + zaxira
 export const SLOW_MS = 8000;
 
 const capped = (promise, ms) => new Promise((resolve, reject) => {
@@ -50,7 +50,7 @@ export function useAddressGpsCheck(address, active) {
 
     const source = createFixSource();
     run.current.source = source;
-    // Qayta urinişda oldiñi marker yŏqolib qolmasin
+    // Qayta urinishda oldingi marker yo'qolib qolmasin
     setRes((r) => ({ state: 'checking', pos: r.pos, U: r.U, d: r.d }));
     run.current.slow = setTimeout(() => {
       if (!cancelled()) setRes((r) => (r.state === 'checking' && !r.pos ? { ...r, slow: true } : r));
@@ -64,7 +64,7 @@ export function useAddressGpsCheck(address, active) {
         onUpdate: (u) => { if (!cancelled()) setRes({ state: 'checking', pos: { ...u.pos, accuracy: u.U }, U: u.U, d: u.d, n: u.n }); },
       });
       if (!out || cancelled()) return;
-      // pos.accuracy — BARQARORLAŞGAN xato: xaritadagi aniqlik doirasi şuni kŏrsatadi
+      // pos.accuracy — BARQARORLASHGAN xato: xaritadagi aniqlik doirasi shuni ko'rsatadi
       setRes({ state: out.state, pos: { ...out.pos, accuracy: out.U }, d: out.d, acc: out.U, n: out.n });
       // Qurilma qayerda ekani buyurtma bilan serverga ketadi (lib/deviceFix.js)
       if (out.pos) useDeviceLocation.getState().set({ lat: out.pos.lat, lng: out.pos.lng, accuracy: out.U, at: Date.now() });

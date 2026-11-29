@@ -10,8 +10,8 @@ import { freeDeliveryPromo } from '@/lib/freeDeliveryPromo';
 import './cards/CartBar.css';
 
 /*
- * Savat paneli — BIR XIL dizayn barça bŏlimlarda (Lokma Go, Lokma Market, ...). Rañ bŏlimga qarab: CartBar.css
- * (--cb-accent / --cb-soft, :root[data-section]). Içki tuzilma va ŏlçam hamma joyda aynan bir xil.
+ * Savat paneli — BIR XIL dizayn barcha bo'limlarda (Lokma Go, Lokma Market, ...). Rang bo'limga qarab: CartBar.css
+ * (--cb-accent / --cb-soft, :root[data-section]). Ichki tuzilma va o'lcham hamma joyda aynan bir xil.
  */
 export function CartBar() {
   const navigate = useNavigate();
@@ -22,7 +22,7 @@ export function CartBar() {
   const restaurantGroups = useCart((s) => s.restaurantGroups);
   const visible = count > 0;
 
-  // Savat paneli kŏriñanda yordam tugmasi yuqoriga kŏçsin (tŏqnashmasin).
+  // Savat paneli ko'ringanda yordam tugmasi yuqoriga ko'chsin (to'qnashmasin).
   // MUHIM: hook har doim chaqiriladi (early return'dan oldin) — Rules of Hooks.
   useEffect(() => {
     const root = document.documentElement;
@@ -31,15 +31,15 @@ export function CartBar() {
   }, [visible]);
 
   /*
-   * Bepul yetkaziş çegarasi — HAR RESTORANNIÑ ŎZ sozlamasi (admin: "Bepul yetkaziş
-   * çegarasi"). Avval hamma uçun 100 000 qattiq yozilgan edi: çegarasi yŏq restoranda ham
-   * "qŏlga kiritildi" chiqardi. Çegara 0/yŏq bŏlsa panel umuman kŏrinmaydi.
+   * Bepul yetkazish chegarasi — HAR RESTORANNING O'Z sozlamasi (admin: "Bepul yetkazish
+   * chegarasi"). Avval hamma uchun 100 000 qattiq yozilgan edi: chegarasi yo'q restoranda ham
+   * "qo'lga kiritildi" chiqardi. Chegara 0/yo'q bo'lsa panel umuman ko'rinmaydi.
    *
-   * Savatdagi nusxa eskirgan bŏlişi mumkin va u kilometrli rejim ma'lumotini saqlamaydi —
-   * şuniñ uçun jonli restoran sŏraladi (kalit restoran sahifasi bilan bir xil: keş, ortiqça
-   * sŏrov yŏq). Javob kelgunça savatdagi nusxa işlatiladi (standart: çegara yŏq → panel yŏq).
+   * Savatdagi nusxa eskirgan bo'lishi mumkin va u kilometrli rejim ma'lumotini saqlamaydi —
+   * shuning uchun jonli restoran so'raladi (kalit restoran sahifasi bilan bir xil: kesh, ortiqcha
+   * so'rov yo'q). Javob kelguncha savatdagi nusxa ishlatiladi (standart: chegara yo'q → panel yo'q).
    */
-  // `items` boğliqligi ATAYLAB: restaurantGroups() store içidan get().items ni ŏqiydi (CartPage ham şunday)
+  // `items` bog'liqligi ATAYLAB: restaurantGroups() store ichidan get().items ni o'qiydi (CartPage ham shunday)
   const groups = useMemo(() => restaurantGroups(), [items, restaurantGroups]); // eslint-disable-line react-hooks/exhaustive-deps
   const ids = useMemo(() => [...new Set(groups.map((g) => g.restaurant.id))], [groups]);
   const live = useQueries({
@@ -47,7 +47,7 @@ export function CartBar() {
       queryKey: ['restaurant', id],
       queryFn: ({ signal }) => api.getRestaurant(id, { signal }),
       enabled: visible,
-      staleTime: 60_000,   // savat paneli har sahifada turadi — har safar qayta sŏramaydi
+      staleTime: 60_000,   // savat paneli har sahifada turadi — har safar qayta so'ramaydi
     })),
   });
   const fresh = useMemo(() => {
@@ -61,10 +61,10 @@ export function CartBar() {
 
   return (
     <>
-      {/* Fixed panel kontentni yopmasligi uçun joy egallovçi bŏşliq */}
+      {/* Fixed panel kontentni yopmasligi uchun joy egallovchi bo'shliq */}
       <div className="cart-bar-spacer" aria-hidden="true" />
       <div className="cart-bar-wrap">
-      {/* Bepul yetkaziş progress — FAQAT restoranda çegara belgilañan bŏlsa */}
+      {/* Bepul yetkazish progress — FAQAT restoranda chegara belgilangan bo'lsa */}
       {promo && (
         <div className="cart-bar-promo" data-testid="free-delivery-promo">
           {promo.reached ? (
