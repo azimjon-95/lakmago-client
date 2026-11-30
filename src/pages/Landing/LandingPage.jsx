@@ -1,26 +1,28 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { latinToCyrillic } from '@/lib/translitUz';
 import { LEGAL } from '@/config/legal';
 import { LANDING } from '@/config/landing';
 import { TEXT } from './landingText';
 import {
-  IconApple, IconPlay, IconTelegram, IconGlobe, IconArrow, IconChevron, IconMenu, IconClose,
-  IconBolt, IconShield, IconPin, IconGift, IconFood, IconBasket, IconTable, IconTrack,
-  IconPhone, IconCard, IconScooter,
+  LandingDefs, IcBolt, IcShield, IcPin, IcGift, IcDish, IcBasket, IcRings, IcArea, IcStore,
+  IcArrow, IcChevron, IcChevronR, IcDownload, IcMenu, IcClose, IcGlobe, IcApple, IcPlay, IcTelegram,
+  IllPhone, IllPot, IllCourier, IllTablet,
 } from './icons';
 import './Landing.css';
 
 /*
  * Brauzerdagi oddiy mehmon uchun landing (lib/surface.js). Ilova (Telegram, iOS, Android) bu sahifani ko'rmaydi.
  *
- * Faqat haqiqiy ma'lumot: do'kon havolalari, hamkorlik havolasi, raqamlar va sharhlar config/landing.js dan —
- * bo'sh bo'lsa ko'rsatilmaydi / «Tez orada» turadi (taxminiy statistika va yozilgan sharh YO'Q).
+ * Faqat haqiqiy ma'lumot: do'kon/hamkorlik havolalari va raqamlar config/landing.js dan —
+ * bo'sh bo'lsa ko'rsatilmaydi yoki «Tez orada» turadi (taxminiy statistika YO'Q).
  * Tillar: UZ (lotin), ЎЗ (kirill — uz'dan avtomatik), RU.
+ * Fon: position:fixed to'lqinli qatlam — skrollda ham to'liq rangli qoladi (iOS'da background-attachment:fixed ishlamaydi).
  */
 const LANG_KEY = 'lgo_landing_lang';
 const LANGS = ['uz', 'uzc', 'ru'];
 const HTML_LANG = { uz: 'uz', uzc: 'uz-Cyrl', ru: 'ru' };
 const PAYMENTS = 'Click, Payme, Paynet'; // brend nomlari — tarjima qilinmaydi
+const NAV = [['top', 'navHome'], ['imkoniyatlar', 'navFeatures'], ['restoranlar', 'navRestaurants'], ['biz-haqimizda', 'navAbout']];
 
 function initialLang() {
   try {
@@ -30,7 +32,7 @@ function initialLang() {
   return String(navigator.language || '').toLowerCase().startsWith('ru') ? 'ru' : 'uz';
 }
 
-/** Matn tanlash: kirill — uz'dan avtomatik; boshqa tilda kalit bo'lmasa uz'ga qaytadi */
+/** Matn: kirill — uz'dan avtomatik; boshqa tilda kalit bo'lmasa uz'ga qaytadi */
 function makeT(lang) {
   return (key) => {
     if (lang === 'ru') return TEXT.ru[key] ?? TEXT.uz[key] ?? key;
@@ -39,10 +41,27 @@ function makeT(lang) {
   };
 }
 
-/** Ko'p tilli maydon ({uz, ru}) — config'dagi statistika/sharhlar uchun */
+/** Ko'p tilli config maydoni ({uz, ru}) */
 const pick = (obj, lang) => (obj && typeof obj === 'object' ? (obj[lang === 'uzc' ? 'uz' : lang] ?? obj.uz ?? '') : String(obj ?? ''));
 
-function Store({ href, icon, title, sub, soon, soonLabel, external = true, tone = 'light' }) {
+/** Skrollda yumshoq paydo bo'lish: [data-reveal] → .is-in (bir marta). Harakat kamaytirilgan bo'lsa — hech narsa yashirilmaydi */
+function useReveal(rootRef) {
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || typeof IntersectionObserver === 'undefined') return undefined;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
+    root.classList.add('has-reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    root.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [rootRef]);
+}
+
+function Store({ href, icon, title, sub, soon, soonLabel, wide, chevron }) {
   const inner = (
     <>
       <span className="lnd-store__icon">{icon}</span>
@@ -50,51 +69,29 @@ function Store({ href, icon, title, sub, soon, soonLabel, external = true, tone 
         <strong>{title}</strong>
         <small>{soon ? soonLabel : sub}</small>
       </span>
-      {!soon && <IconArrow className="lnd-store__go" />}
+      {chevron && !soon && <IcChevronR className="lnd-store__chev" />}
     </>
   );
-  if (soon) {
-    return <span className={`lnd-store lnd-store--${tone} is-soon`} role="link" aria-disabled="true">{inner}</span>;
+  const cls = `lnd-store${wide ? ' lnd-store--wide' : ''}`;
+  if (soon || !href) {
+    return <span className={`${cls} is-soon`} role="link" aria-disabled="true">{inner}</span>;
   }
-  return (
-    <a
-      className={`lnd-store lnd-store--${tone}`}
-      href={href}
-      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-    >
-      {inner}
-    </a>
-  );
-}
-
-function Downloads({ t, variant }) {
-  // hero: to'rttasi ham och; yakuniy blok: ikkitasi to'q, ikkitasi och (dizayn bo'yicha)
-  const tones = variant === 'cta' ? ['dark', 'dark', 'light'] : ['light', 'light', 'light'];
-  return (
-    <div className={`lnd-dl lnd-dl--${variant}`}>
-      <Store
-        tone={tones[0]} icon={<IconApple />} title="App Store" sub={t('dlDownload')}
-        href={LANDING.appStoreUrl} soon={!LANDING.appStoreUrl} soonLabel={t('dlSoon')}
-      />
-      <Store
-        tone={tones[1]} icon={<IconPlay />} title="Google Play" sub={t('dlDownload')}
-        href={LANDING.googlePlayUrl} soon={!LANDING.googlePlayUrl} soonLabel={t('dlSoon')}
-      />
-      <Store tone={tones[2]} icon={<IconTelegram />} title="Telegram" sub={t('dlTg')} href={LANDING.telegramUrl} />
-    </div>
-  );
+  return <a className={cls} href={href} target="_blank" rel="noopener noreferrer">{inner}</a>;
 }
 
 export default function LandingPage() {
+  const rootRef = useRef(null);
   const [lang, setLang] = useState(initialLang);
   const [menu, setMenu] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const t = makeT(lang);
+  useReveal(rootRef);
 
-  // Sarlavha shriftlari (700/800) faqat landing uchun — ilova bundle'iga tegmaydi
+  // Shrift faqat landing uchun (kirill ham bor) — ilova bundle'iga tegmaydi
   useEffect(() => {
     const link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap';
+    link.href = 'https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap';
     document.head.appendChild(link);
     return () => link.remove();
   }, []);
@@ -107,6 +104,13 @@ export default function LandingPage() {
   }, [lang]);
 
   useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
     if (!menu) return undefined;
     const onKey = (e) => { if (e.key === 'Escape') setMenu(false); };
     window.addEventListener('keydown', onKey);
@@ -114,27 +118,48 @@ export default function LandingPage() {
   }, [menu]);
 
   const year = new Date().getFullYear();
-  const steps = [
-    { icon: <IconPhone />, label: t('h1s') },
-    { icon: <IconFood />, label: t('h2s') },
-    { icon: <IconCard />, label: t('h3s') },
-    { icon: <IconScooter />, label: t('h4s') },
-  ];
   const features = [
-    { icon: <IconBolt />, title: t('s1t'), sub: t('s1d') },
-    { icon: <IconShield />, title: t('s2t'), sub: PAYMENTS },
-    { icon: <IconPin />, title: t('s3t'), sub: t('s3d') },
-    { icon: <IconGift />, title: t('s4t'), sub: t('s4d') },
+    { icon: <IcBolt />, title: t('s1t'), sub: t('s1d') },
+    { icon: <IcShield />, title: t('s2t'), sub: `${PAYMENTS} ${t('s2d')}` },
+    { icon: <IcPin />, title: t('s3t'), sub: t('s3d') },
+    { icon: <IcGift />, title: t('s4t'), sub: t('s4d') },
   ];
-  const cards = [
-    { key: 'food', icon: <IconFood />, title: t('c1t'), sub: t('c1d') },
-    { key: 'market', icon: <IconBasket />, title: t('c2t'), sub: t('c2d') },
-    { key: 'dine', icon: <IconTable />, title: t('c3t'), sub: t('c3d') },
-    { key: 'track', icon: <IconTrack />, title: t('c4t'), sub: t('c4d') },
+  const steps = [
+    { ill: <IllPhone />, title: t('st1t'), sub: t('st1d') },
+    { ill: <IllPot />, title: t('st2t'), sub: t('st2d') },
+    { ill: <IllCourier />, title: t('st3t'), sub: t('st3d') },
   ];
+  // «Biz haqimizda» qatori: config'da haqiqiy raqam bo'lsa — o'sha (3 tagacha), bo'lmasa — xizmatlar
+  const aboutIcons = [<IcDish key="d" />, <IcBasket key="b" />, <IcRings key="r" />];
+  const about = LANDING.stats.length
+    ? LANDING.stats.slice(0, 3).map((s, i) => ({ icon: aboutIcons[i], title: s.value, sub: pick(s.label, lang) }))
+    : [
+        { icon: aboutIcons[0], title: t('ab1t'), sub: t('ab1d') },
+        { icon: aboutIcons[1], title: t('ab2t'), sub: t('ab2d') },
+        { icon: aboutIcons[2], title: t('ab3t'), sub: t('ab3d') },
+      ];
+  about.push({ icon: <IcArea />, title: t('covT'), sub: t('covD') });
 
   return (
-    <div className="lnd" id="top">
+    <div className={`lnd${scrolled ? ' is-scrolled' : ''}`} id="top" ref={rootRef}>
+      <LandingDefs />
+
+      {/* To'lqinli fon — ekranga qadalgan, skrollda ham to'liq rangli */}
+      <div className="lnd-bg" aria-hidden="true">
+        <div className="lnd-bg__blob lnd-bg__blob--a" />
+        <div className="lnd-bg__blob lnd-bg__blob--b" />
+        <svg className="lnd-bg__wave lnd-bg__wave--top" viewBox="0 0 2880 320" preserveAspectRatio="none">
+          <path d="M0 180C240 80 480 280 720 180S1200 80 1440 180s480 100 720 0 480-100 720 0V0H0z" />
+        </svg>
+        <svg className="lnd-bg__wave lnd-bg__wave--bottom" viewBox="0 0 2880 320" preserveAspectRatio="none">
+          <path d="M0 140c240 100 480-100 720 0s480 100 720 0 480-100 720 0 480 100 720 0v180H0z" />
+        </svg>
+        <svg className="lnd-bg__ribbons" viewBox="0 0 1440 900" preserveAspectRatio="none">
+          <path d="M-40 640C260 520 420 760 720 620s520-300 760-180" />
+          <path d="M-40 700C300 600 460 820 760 680s500-260 720-160" />
+        </svg>
+      </div>
+
       <a className="lnd-skip" href="#asosiy">Skip to content</a>
 
       <header className="lnd-head">
@@ -144,24 +169,24 @@ export default function LandingPage() {
             <span>Lokma Go</span>
           </a>
 
-          <nav className="lnd-nav" aria-label="Asosiy">
-            <a href="#xizmatlar">{t('navServices')}</a>
-            <a href="#qanday-ishlaydi">{t('navHow')}</a>
-            <a href="#hamkorlik">{t('navPartner')}</a>
-            <a href="#yuklab-olish">{t('navDownload')}</a>
+          <nav className="lnd-nav" aria-label={t('menu')}>
+            {NAV.map(([id, k]) => <a key={id} href={`#${id}`}>{t(k)}</a>)}
           </nav>
 
           <div className="lnd-head__tools">
             <label className="lnd-lang">
               <span className="lnd-sr">{t('langLabel')}</span>
-              <IconGlobe className="lnd-lang__globe" />
+              <IcGlobe className="lnd-lang__globe" />
               <select value={lang} onChange={(e) => setLang(e.target.value)}>
                 <option value="uz">UZ</option>
                 <option value="uzc">ЎЗ</option>
                 <option value="ru">RU</option>
               </select>
-              <IconChevron className="lnd-lang__chev" />
+              <IcChevron className="lnd-lang__chev" />
             </label>
+            <a className="lnd-cta-btn" href="#yuklab-olish">
+              {t('navCta')} <IcDownload />
+            </a>
             <button
               type="button"
               className="lnd-burger"
@@ -170,18 +195,19 @@ export default function LandingPage() {
               aria-label={t('menu')}
               onClick={() => setMenu((v) => !v)}
             >
-              {menu ? <IconClose /> : <IconMenu />}
+              {menu ? <IcClose /> : <IcMenu />}
             </button>
           </div>
         </div>
 
-        {menu && (
-          <nav id="lnd-menu" className="lnd-menu" aria-label={t('menu')}>
-            {[['xizmatlar', 'navServices'], ['qanday-ishlaydi', 'navHow'], ['hamkorlik', 'navPartner'], ['yuklab-olish', 'navDownload']].map(([id, k]) => (
-              <a key={id} href={`#${id}`} onClick={() => setMenu(false)}>{t(k)}</a>
-            ))}
-          </nav>
-        )}
+        <nav id="lnd-menu" className={`lnd-menu${menu ? ' is-open' : ''}`} aria-label={t('menu')} hidden={!menu}>
+          {NAV.map(([id, k]) => (
+            <a key={id} href={`#${id}`} onClick={() => setMenu(false)}>{t(k)} <IcChevronR /></a>
+          ))}
+          <a className="lnd-menu__cta" href="#yuklab-olish" onClick={() => setMenu(false)}>
+            {t('navCta')} <IcDownload />
+          </a>
+        </nav>
       </header>
 
       <main id="asosiy">
@@ -189,22 +215,36 @@ export default function LandingPage() {
         <section className="lnd-hero">
           <div className="lnd-wrap lnd-hero__grid">
             <div className="lnd-hero__copy">
-              <p className="lnd-badge"><IconBolt /> {t('badge')}</p>
+              <p className="lnd-badge"><IcBolt /> {t('badge')}</p>
               <h1 className="lnd-h1">
-                {t('h1a')} <span className="lnd-h1__accent">{t('h1b')}</span>
+                {t('h1a')} <span className="lnd-swoosh">{t('h1b')}</span>
               </h1>
               <p className="lnd-lead">{t('lead')}</p>
-              <Downloads t={t} variant="hero" />
+
+              <div className="lnd-dl" id="yuklab-olish">
+                <Store
+                  icon={<IcApple />} title="App Store" sub={t('dlDownload')}
+                  href={LANDING.appStoreUrl} soon={!LANDING.appStoreUrl} soonLabel={t('dlSoon')}
+                />
+                <Store
+                  icon={<IcPlay />} title="Google Play" sub={t('dlDownload')}
+                  href={LANDING.googlePlayUrl} soon={!LANDING.googlePlayUrl} soonLabel={t('dlSoon')}
+                />
+                <Store
+                  wide chevron icon={<IcTelegram />} title={`Telegram — ${t('tgT')}`} sub={t('tgD')}
+                  href={LANDING.telegramUrl}
+                />
+              </div>
             </div>
 
             <div className="lnd-hero__visual">
               <img
                 className="lnd-phone"
-                src="/landing/hero-phone-800.webp"
-                srcSet="/landing/hero-phone-800.webp 800w, /landing/hero-phone-1334.webp 1334w"
-                sizes="(min-width: 1024px) 46vw, 92vw"
-                width="1334"
-                height="1179"
+                src="/landing/hero-app-800.webp"
+                srcSet="/landing/hero-app-800.webp 800w, /landing/hero-app-1293.webp 1293w"
+                sizes="(min-width: 1024px) 50vw, 94vw"
+                width="1293"
+                height="1146"
                 alt="Lokma Go ilovasi"
                 fetchpriority="high"
                 decoding="async"
@@ -213,120 +253,88 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* ═══ AFZALLIKLAR ═══ */}
-        <section className="lnd-wrap lnd-feats" aria-label="Afzalliklar">
-          <ul>
+        {/* ═══ IMKONIYATLAR ═══ */}
+        <section className="lnd-wrap lnd-sec" id="imkoniyatlar">
+          <ul className="lnd-panel lnd-feats" data-reveal>
             {features.map((f) => (
               <li key={f.title}>
-                <span className="lnd-feats__icon">{f.icon}</span>
-                <strong>{f.title}</strong>
-                <small>{f.sub}</small>
+                <span className="lnd-ico">{f.icon}</span>
+                <span className="lnd-feats__text">
+                  <strong>{f.title}</strong>
+                  <small>{f.sub}</small>
+                </span>
               </li>
             ))}
           </ul>
-        </section>
-
-        {/* ═══ EKOTIZIM ═══ */}
-        <section className="lnd-wrap lnd-eco" id="xizmatlar">
-          <h2 className="lnd-h2">{t('ecoA')} <span className="lnd-h2__accent">{t('ecoB')}</span></h2>
-          <p className="lnd-sub">{t('ecoSub')}</p>
-          <ul className="lnd-eco__grid">
-            {cards.map((c) => (
-              <li key={c.key} className={`lnd-card lnd-card--${c.key}`}>
-                <span className="lnd-card__icon">{c.icon}</span>
-                <h3>{c.title}</h3>
-                <p>{c.sub}</p>
-                <span className="lnd-card__go" aria-hidden="true"><IconArrow /></span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* ═══ HAMKORLIK ═══ */}
-        <section className="lnd-wrap lnd-partner" id="hamkorlik">
-          <div className="lnd-partner__box">
-            <div className="lnd-partner__copy">
-              <h2 className="lnd-partner__title">
-                {t('pA')} <span className="lnd-partner__accent">{t('pB')}</span>
-              </h2>
-              <p>{t('pD')}</p>
-              {LANDING.partnerUrl && (
-                <a className="lnd-btn" href={LANDING.partnerUrl} target="_blank" rel="noopener noreferrer">
-                  {t('pBtn')} <IconArrow />
-                </a>
-              )}
-            </div>
-
-            {/* Dekorativ panel (raqamsiz — haqiqiy ma'lumot emas, faqat tasvir) */}
-            <div className="lnd-laptop" aria-hidden="true">
-              <div className="lnd-laptop__screen">
-                <div className="lnd-laptop__side">
-                  <i /><i /><i /><i />
-                </div>
-                <div className="lnd-laptop__main">
-                  <b>{t('pPanel')}</b>
-                  <div className="lnd-laptop__bars">
-                    {[38, 52, 44, 66, 58, 80, 92].map((h, i) => <span key={i} style={{ height: `${h}%` }} />)}
-                  </div>
-                </div>
-              </div>
-              <div className="lnd-laptop__base" />
-            </div>
-          </div>
         </section>
 
         {/* ═══ QANDAY ISHLAYDI ═══ */}
-        <section className="lnd-wrap lnd-how" id="qanday-ishlaydi">
-          <h2 className="lnd-h2 lnd-h2--left">{t('howT')}</h2>
-          <ol className="lnd-steps">
-            {steps.map((s, i) => (
-              <li key={s.label}>
-                <span className="lnd-steps__icon">{s.icon}</span>
-                <span className="lnd-steps__label">{s.label}</span>
-                {i < steps.length - 1 && <IconArrow className="lnd-steps__arrow" />}
-              </li>
-            ))}
-          </ol>
+        <section className="lnd-wrap lnd-sec">
+          <div className="lnd-panel lnd-how" data-reveal>
+            <h2 className="lnd-h2"><span className="lnd-swoosh lnd-swoosh--plain">{t('howT')}</span></h2>
+            <ol className="lnd-steps">
+              {steps.map((s, i) => (
+                <li key={s.title} data-reveal style={{ '--d': `${120 + i * 120}ms` }}>
+                  <span className="lnd-steps__ill">{s.ill}</span>
+                  <span className="lnd-steps__text">
+                    <strong><b className="lnd-steps__num">{i + 1}</b>{s.title}</strong>
+                    <small>{s.sub}</small>
+                  </span>
+                  {i < steps.length - 1 && <IcArrow className="lnd-steps__arrow" />}
+                </li>
+              ))}
+            </ol>
+          </div>
         </section>
 
-        {/* ═══ RAQAMLAR — faqat config'da haqiqiy qiymat bo'lsa ═══ */}
-        {LANDING.stats.length > 0 && (
-          <section className="lnd-wrap lnd-stats" aria-label={t('statsT')}>
-            <ul>
-              {LANDING.stats.map((s) => (
-                <li key={s.value + pick(s.label, lang)}>
-                  <strong>{s.value}</strong>
-                  <small>{pick(s.label, lang)}</small>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-
-        {/* ═══ SHARHLAR — faqat config'da haqiqiy sharh bo'lsa ═══ */}
-        {LANDING.reviews.length > 0 && (
-          <section className="lnd-wrap lnd-reviews" aria-label={t('revT')}>
-            <h2 className="lnd-h2 lnd-h2--left">{t('revT')}</h2>
-            <ul>
-              {LANDING.reviews.map((r) => (
-                <li key={r.name}>
-                  <blockquote>{pick(r.text, lang)}</blockquote>
-                  <cite>{r.name}</cite>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-
-        {/* ═══ YAKUNIY CTA ═══ */}
-        <section className="lnd-wrap lnd-cta" id="yuklab-olish">
-          <div className="lnd-cta__box">
-            <div className="lnd-cta__copy">
-              <h2>{t('ctaT')}</h2>
-              <p>{t('ctaD')}</p>
-              <Downloads t={t} variant="cta" />
+        {/* ═══ RESTORANLAR UCHUN ═══ */}
+        <section className="lnd-wrap lnd-sec" id="restoranlar">
+          <div className="lnd-partner" data-reveal>
+            <span className="lnd-partner__awning" aria-hidden="true" />
+            <span className="lnd-partner__bokeh" aria-hidden="true" />
+            <div className="lnd-partner__copy">
+              <p className="lnd-tag"><span className="lnd-ico lnd-ico--sm"><IcStore /></span>{t('pTag')}</p>
+              <h2 className="lnd-partner__title">
+                {t('pA')} <span>{t('pB')}</span>
+              </h2>
+              <p className="lnd-partner__desc">{t('pD')}</p>
+              {LANDING.partnerUrl && (
+                <a className="lnd-btn" href={LANDING.partnerUrl} target="_blank" rel="noopener noreferrer">
+                  {t('pBtn')} <IcArrow />
+                </a>
+              )}
+            </div>
+            <div className="lnd-partner__visual">
+              <IllTablet label={t('panelT')} />
             </div>
           </div>
+        </section>
+
+        {/* ═══ BIZ HAQIMIZDA ═══ */}
+        <section className="lnd-wrap lnd-sec" id="biz-haqimizda">
+          <ul className="lnd-panel lnd-about" data-reveal>
+            {about.map((a) => (
+              <li key={a.title}>
+                <span className="lnd-ico">{a.icon}</span>
+                <span>
+                  <strong>{a.title}</strong>
+                  <small>{a.sub}</small>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* ═══ YAKUNIY BANNER ═══ */}
+        <section className="lnd-wrap lnd-sec">
+          <a className="lnd-band" href="#yuklab-olish" data-reveal aria-label={t('navCta')}>
+            <span className="lnd-band__city" aria-hidden="true" />
+            <IllCourier className="lnd-band__courier" />
+            <span className="lnd-band__text">
+              {t('ctaA')}<br />{t('ctaB')}
+            </span>
+            <span className="lnd-band__go"><IcArrow /></span>
+          </a>
         </section>
       </main>
 

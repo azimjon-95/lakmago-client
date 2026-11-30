@@ -2,7 +2,7 @@
  * Landing sahifa (lokma.uz / lokmago.uz — brauzerdagi mehmon) uchun TASDIQLANGAN qiymatlar.
  *
  * Qoida (legal.js bilan bir xil): faqat HAQIQIY qiymat yoziladi. Bo'sh qoldirilgan narsa sahifada ko'rsatilmaydi
- * yoki «Tez orada» holatida turadi — taxminiy havola, soxta statistika va yozilgan sharh YOZILMAYDI.
+ * yoki «Tez orada» holatida turadi — taxminiy havola va soxta statistika YOZILMAYDI.
  *
  * To'ldirish: shu fayl yoki Vercel env (VITE_*). Kod o'zgartirish shart emas.
  */
@@ -10,8 +10,8 @@ const env = (k) => String(import.meta.env[k] ?? '').trim();
 
 export const LANDING = {
   // Do'kon havolalari. Bo'sh bo'lsa — tugma «Tez orada» bo'lib turadi (bosilmaydi).
-  appStoreUrl: env('VITE_APP_STORE_URL') || 'https://apps.apple.com/uz/app/lokma-go/id6824279044?l=ru',     // https://apps.apple.com/uz/app/...
-  googlePlayUrl: env('VITE_GOOGLE_PLAY_URL'), // https://play.google.com/store/apps/details?id=uz.lokma.go
+  appStoreUrl: env('VITE_APP_STORE_URL') || 'https://apps.apple.com/uz/app/lokma-go/id6824279044?l=ru',
+  googlePlayUrl: env('VITE_GOOGLE_PLAY_URL'), // https://play.google.com/store/apps/details?id=...
 
   // Telegram mini ilova (egasi bergan havola)
   telegramUrl: 'https://t.me/lokmagobot?startapp',
@@ -20,14 +20,8 @@ export const LANDING = {
   partnerUrl: env('VITE_PARTNER_URL'),
 
   /*
-   * Raqamlar (faqat HAQIQIY, tekshirilgan). Bo'sh massiv — bo'lim ko'rinmaydi.
-   * Misol: [{ value: '120+', label: { uz: 'Hamkor restoranlar', ru: 'Партнёров-ресторанов' } }]
+   * «Biz haqimizda» qatoridagi raqamlar (faqat HAQIQIY, tekshirilgan; 3 tagacha). Bo'sh bo'lsa — o'rnida xizmatlar turadi.
+   * Misol: [{ value: '500+', label: { uz: 'Hamkor restoran', ru: 'Ресторанов-партнёров' } }]
    */
   stats: [],
-
-  /*
-   * Mijoz sharhlari (faqat HAQIQIY, ruxsat bilan). Bo'sh massiv — bo'lim ko'rinmaydi.
-   * Misol: [{ name: 'Ism F.', text: { uz: '...', ru: '...' } }]
-   */
-  reviews: [],
 };
