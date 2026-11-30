@@ -6,7 +6,7 @@ import { TEXT } from './landingText';
 import {
   LandingDefs, IcBolt, IcShield, IcPin, IcGift, IcDish, IcBasket, IcRings, IcArea, IcStore,
   IcArrow, IcChevron, IcChevronR, IcDownload, IcMenu, IcClose, IcGlobe, IcApple, IcPlay, IcTelegram,
-  IllPhone, IllPot, IllCourier, IllTablet,
+  IllCourier, IllTablet,
 } from './icons';
 import './Landing.css';
 
@@ -125,9 +125,9 @@ export default function LandingPage() {
     { icon: <IcGift />, title: t('s4t'), sub: t('s4d') },
   ];
   const steps = [
-    { ill: <IllPhone />, title: t('st1t'), sub: t('st1d') },
-    { ill: <IllPot />, title: t('st2t'), sub: t('st2d') },
-    { ill: <IllCourier />, title: t('st3t'), sub: t('st3d') },
+    { key: 'order', title: t('st1t'), sub: t('st1d'), img: 'phone', w: [440, 760], alt: '' },
+    { key: 'cook', title: t('st2t'), sub: t('st2d'), img: 'chef', w: [560, 960], alt: '' },
+    { key: 'ship', title: t('st3t'), sub: t('st3d'), img: 'courier', w: [560, 960], alt: '' },
   ];
   // «Biz haqimizda» qatori: config'da haqiqiy raqam bo'lsa — o'sha (3 tagacha), bo'lmasa — xizmatlar
   const aboutIcons = [<IcDish key="d" />, <IcBasket key="b" />, <IcRings key="r" />];
@@ -269,22 +269,35 @@ export default function LandingPage() {
         </section>
 
         {/* ═══ QANDAY ISHLAYDI ═══ */}
-        <section className="lnd-wrap lnd-sec">
-          <div className="lnd-panel lnd-how" data-reveal>
-            <h2 className="lnd-h2"><span className="lnd-swoosh lnd-swoosh--plain">{t('howT')}</span></h2>
-            <ol className="lnd-steps">
-              {steps.map((s, i) => (
-                <li key={s.title} data-reveal style={{ '--d': `${120 + i * 120}ms` }}>
-                  <span className="lnd-steps__ill">{s.ill}</span>
-                  <span className="lnd-steps__text">
-                    <strong><b className="lnd-steps__num">{i + 1}</b>{s.title}</strong>
-                    <small>{s.sub}</small>
-                  </span>
-                  {i < steps.length - 1 && <IcArrow className="lnd-steps__arrow" />}
-                </li>
-              ))}
-            </ol>
+        <section className="lnd-wrap lnd-sec lnd-how" id="qanday-ishlaydi">
+          <div className="lnd-how__head" data-reveal>
+            <p className="lnd-pill"><IcBolt />{t('howT')}</p>
+            <h2 className="lnd-how__title">
+              {t('howA')} <span className="lnd-swoosh">{t('howB')}</span>
+            </h2>
           </div>
+          <ol className="lnd-flow">
+            {steps.map((s, i) => (
+              <li key={s.key} className={`lnd-fc lnd-fc--${s.key}`} data-reveal style={{ '--d': `${i * 130}ms` }}>
+                <span className="lnd-fc__media">
+                  <img
+                    src={`/landing/how-${s.img}-${s.w[1]}.webp`}
+                    srcSet={`/landing/how-${s.img}-${s.w[0]}.webp ${s.w[0]}w, /landing/how-${s.img}-${s.w[1]}.webp ${s.w[1]}w`}
+                    sizes="(min-width: 1024px) 34vw, (min-width: 640px) 60vw, 94vw"
+                    alt={s.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+                <span className="lnd-fc__text">
+                  <b className="lnd-fc__num">{i + 1}</b>
+                  <strong>{s.title}</strong>
+                  <small>{s.sub}</small>
+                </span>
+                {i < steps.length - 1 && <span className="lnd-fc__next" aria-hidden="true"><IcArrow /></span>}
+              </li>
+            ))}
+          </ol>
         </section>
 
         {/* ═══ RESTORANLAR UCHUN ═══ */}

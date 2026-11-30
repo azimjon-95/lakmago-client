@@ -180,18 +180,41 @@ html:has(.lnd) { scroll-behavior: smooth; background: #fff9f3; }
 .lnd-feats small { color: var(--muted); font-size: 0.8rem; font-weight: 500; line-height: 1.35; }
 
 /* ═══ QANDAY ISHLAYDI ═══ */
-.lnd-h2 { color: var(--ink); font-size: var(--h2); font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; text-align: center; }
-.lnd-how { padding: 28px 16px 12px; }
-.lnd-steps { display: grid; gap: 4px; margin-top: 26px; }
-.lnd-steps li { position: relative; display: grid; grid-template-columns: 118px 1fr; align-items: center; gap: 12px; padding: 4px 0 18px; }
-.lnd-steps__ill { display: block; width: 118px; }
-.lnd-steps__ill svg { width: 100%; height: auto; }
-.lnd-steps__text { display: grid; gap: 4px; }
-.lnd-steps strong { display: flex; align-items: center; gap: 9px; color: var(--ink); font-size: 1.02rem; font-weight: 800; }
-.lnd-steps__num { flex: none; display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; background: linear-gradient(135deg, var(--orange-2), var(--orange)); color: #fff; font-size: 0.8rem; box-shadow: 0 6px 12px -6px rgba(255, 106, 0, 0.8); }
-.lnd-steps small { color: var(--muted); font-size: 0.84rem; font-weight: 500; line-height: 1.35; }
-/* telefonda: strelka pastga, rasm ostida */
-.lnd-steps__arrow { position: absolute; left: 47px; bottom: -6px; font-size: 22px; color: var(--orange); rotate: 90deg; }
+.lnd-how__head { display: grid; justify-items: center; gap: 14px; text-align: center; }
+.lnd-pill { display: inline-flex; align-items: center; gap: 9px; padding: 8px 18px 8px 10px; border-radius: 999px; background: linear-gradient(135deg, #fff7ec, #ffe9d2); color: var(--ink); font-size: 0.9rem; font-weight: 800; box-shadow: 0 8px 18px -12px rgba(255, 106, 0, 0.7), inset 0 1px 0 #fff; }
+.lnd-pill svg path { fill: #fff; }
+.lnd-pill svg { box-sizing: content-box; padding: 5px; width: 18px; height: 18px; border-radius: 50%; background: linear-gradient(135deg, var(--orange-2), var(--orange)); color: #fff; }
+.lnd-how__title { color: var(--ink); font-size: clamp(1.6rem, 7.2vw, 2.1rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.035em; text-wrap: balance; }
+.lnd-how__title .lnd-swoosh { white-space: normal; }
+
+.lnd-flow { display: grid; gap: 44px; margin-top: 26px; }
+.lnd-fc {
+  position: relative; display: grid; overflow: visible; border-radius: var(--r-xl);
+  background: linear-gradient(165deg, #fffdfa, #fff1e2);
+  border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: var(--shadow);
+}
+.lnd-fc__media { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--r-xl) var(--r-xl) 0 0; }
+.lnd-fc__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* rasm pastga qarab kartaning rangiga o'tadi — matn o'qiladi */
+.lnd-fc__media::after { content: ''; position: absolute; inset: auto 0 0 0; height: 46%; background: linear-gradient(to top, #fff6ec, rgba(255, 246, 236, 0)); }
+.lnd-fc__text { position: relative; display: grid; gap: 6px; padding: 0 20px 22px; margin-top: -34px; }
+.lnd-fc__num {
+  display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 4px; border-radius: 50%;
+  background: linear-gradient(145deg, var(--orange-2), var(--orange)); color: #fff; font-size: 1.5rem; font-weight: 800;
+  box-shadow: 0 12px 20px -10px rgba(255, 106, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.lnd-fc__text strong { color: var(--ink); font-size: 1.4rem; font-weight: 800; line-height: 1.12; letter-spacing: -0.03em; }
+.lnd-fc__text small { color: var(--muted); font-size: 0.96rem; font-weight: 500; line-height: 1.4; max-width: 30ch; }
+/* 1-karta: telefon (shaffof rasm) — to'q sariq nur ustida */
+.lnd-fc--order .lnd-fc__media { background: radial-gradient(60% 70% at 60% 45%, rgba(255, 150, 60, 0.4), rgba(255, 150, 60, 0) 70%); }
+.lnd-fc--order .lnd-fc__media img { object-fit: contain; object-position: 50% 60%; padding: 14px 18px 0; }
+.lnd-fc--order .lnd-fc__media::after { height: 30%; }
+/* strelka: telefonda kartalar orasida pastga qaragan doira */
+.lnd-fc__next {
+  position: absolute; z-index: 3; left: 50%; bottom: -38px; display: grid; place-items: center; width: 54px; height: 54px; translate: -50% 0;
+  rotate: 90deg; font-size: 24px; border-radius: 50%; background: #fffdfa; color: var(--ink); border: 1px solid rgba(255, 150, 70, 0.3);
+  box-shadow: 0 12px 24px -12px rgba(150, 70, 10, 0.55);
+}
 
 /* ═══ RESTORANLAR UCHUN ═══ */
 .lnd-partner {
@@ -268,9 +291,6 @@ html:has(.lnd) { scroll-behavior: smooth; background: #fff9f3; }
   .lnd-store__text strong { font-size: 0.84rem; }
   .lnd-feats li, .lnd-about li { padding: 14px 9px; }
   .lnd-ico { width: 44px; height: 44px; font-size: 24px; border-radius: 13px; }
-  .lnd-steps li { grid-template-columns: 96px 1fr; }
-  .lnd-steps__ill { width: 96px; }
-  .lnd-steps__arrow { left: 37px; }
   .lnd-band { grid-template-columns: 92px 1fr auto; }
   .lnd-band__courier { width: 92px; }
   .lnd-band__go { width: 42px; height: 42px; }
@@ -282,10 +302,19 @@ html:has(.lnd) { scroll-behavior: smooth; background: #fff9f3; }
   .lnd-lead { font-size: 1.08rem; }
   .lnd-store__text strong { font-size: 0.98rem; }
   .lnd-feats li, .lnd-about li { padding: 18px 16px; }
-  .lnd-how { padding: 32px 24px 14px; }
   .lnd-partner__copy { padding-inline: 28px; }
   .lnd-band { grid-template-columns: 150px 1fr auto; padding-right: 24px; }
   .lnd-band__courier { width: 150px; }
+}
+
+/* Katta telefon landshaft / kichik planshet: karta gorizontal (matn chapda, rasm o'ngda) */
+@media (min-width: 640px) {
+  .lnd-fc { grid-template-columns: 1fr 1fr; min-height: 270px; }
+  .lnd-fc__media { position: absolute; inset: 0 0 0 42%; aspect-ratio: auto; border-radius: 0 var(--r-xl) var(--r-xl) 0; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 30%); mask-image: linear-gradient(90deg, transparent 0, #000 30%); }
+  .lnd-fc__media::after { display: none; }
+  .lnd-fc__text { align-content: center; margin: 0; padding: 28px 0 28px 30px; z-index: 1; grid-column: 1; max-width: 90%; }
+  .lnd-fc__text small { max-width: 22ch; }
+  .lnd-fc--order .lnd-fc__media img { object-position: 70% 55%; padding: 16px 12px 0 0; }
 }
 
 /* Planshet */
@@ -305,12 +334,6 @@ html:has(.lnd) { scroll-behavior: smooth; background: #fff9f3; }
   .lnd-feats li, .lnd-about li { padding: 18px 20px; border: 0 !important; }
   .lnd-feats li + li, .lnd-about li + li { border-left: 1px solid var(--line) !important; }
 
-  .lnd-how { padding: 38px 28px 26px; }
-  .lnd-steps { grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 34px; }
-  .lnd-steps li { grid-template-columns: 1fr; justify-items: center; gap: 10px; padding: 0; text-align: center; }
-  .lnd-steps__ill { width: min(100%, 170px); }
-  .lnd-steps strong { justify-content: center; }
-  .lnd-steps__arrow { left: auto; right: -22px; top: 30%; bottom: auto; rotate: 0deg; font-size: 24px; }
 
   .lnd-partner { grid-template-columns: 1fr 1fr; align-items: center; min-height: 400px; }
   .lnd-partner__awning { left: 46%; --sw: 40px; }
@@ -339,10 +362,6 @@ html:has(.lnd) { scroll-behavior: smooth; background: #fff9f3; }
   .lnd-feats li, .lnd-about li { padding: 22px 26px; }
   .lnd-about li { flex-direction: row; align-items: center; gap: 14px; }
   .lnd-ico { width: 56px; height: 56px; font-size: 30px; border-radius: 17px; }
-  .lnd-steps li { grid-template-columns: 150px 1fr; justify-items: start; text-align: left; gap: 8px; }
-  .lnd-steps__ill { width: 150px; }
-  .lnd-steps strong { justify-content: flex-start; }
-  .lnd-steps__arrow { right: -18px; top: 42%; }
   .lnd-partner { min-height: 460px; }
   .lnd-partner__copy { padding-left: 56px; }
   .lnd-partner__title { font-size: 2.8rem; }
@@ -352,11 +371,26 @@ html:has(.lnd) { scroll-behavior: smooth; background: #fff9f3; }
   .lnd-band__text { font-size: 2.5rem; }
 }
 
+/* Keng laptop / MacBook: Qanday ishlaydi — uch ustun, strelkalar bilan */
+@media (min-width: 1200px) {
+  .lnd-flow { grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 34px; }
+  .lnd-fc { grid-template-columns: 1fr; min-height: 420px; align-content: start; }
+  .lnd-fc__media { inset: 0; border-radius: var(--r-xl); -webkit-mask-image: none; mask-image: none; }
+  .lnd-fc__media::after { display: block; inset: 0; height: auto; background: linear-gradient(90deg, #fff6ec 0%, #fff6ec 24%, rgba(255, 246, 236, 0.7) 40%, rgba(255, 246, 236, 0) 58%); }
+  .lnd-fc--order .lnd-fc__media::after { display: none; }
+  .lnd-fc__text { align-content: start; padding: 34px 0 0 26px; max-width: 48%; }
+  .lnd-fc__num { width: 62px; height: 62px; font-size: 1.9rem; margin-bottom: 8px; }
+  .lnd-fc__text strong { font-size: 1.65rem; }
+  .lnd-fc__text small { font-size: 1.02rem; }
+  .lnd-fc--order .lnd-fc__media img { object-position: 100% 92%; padding: 0 0 0 36px; }
+  .lnd-fc--cook .lnd-fc__media img { object-position: 72% 50%; }
+  .lnd-fc--ship .lnd-fc__media img { object-position: 28% 50%; }
+  .lnd-fc__next { left: auto; right: -44px; bottom: auto; top: 50%; translate: 0 -50%; rotate: 0deg; width: 58px; height: 58px; }
+}
+
 /* MacBook (13–16") */
 @media (min-width: 1280px) {
   .lnd { --maxw: 1240px; --gutter: 40px; --h1: 4.1rem; --h2: 2.8rem; }
-  .lnd-steps li { grid-template-columns: 170px 1fr; }
-  .lnd-steps__ill { width: 170px; }
 }
 @media (min-width: 1440px) {
   .lnd { --maxw: 1320px; --h1: 4.4rem; }
@@ -394,9 +428,6 @@ html:has(.lnd) { scroll-behavior: smooth; background: #fff9f3; }
   .lnd-hero__copy > :nth-child(3) { animation-delay: 0.16s; }
   .lnd-hero__copy > :nth-child(4) { animation-delay: 0.24s; }
   .lnd-phone { animation: lnd-rise 1s 0.12s var(--ease) both, lnd-float 7s 1.2s ease-in-out infinite; }
-  .lnd-steam path { animation: lnd-steam 3.2s ease-in-out infinite; }
-  .lnd-steam path:nth-child(2) { animation-delay: 0.6s; }
-  .lnd-steam path:nth-child(3) { animation-delay: 1.2s; }
 
   /* skrollda paydo bo'lish (JS .has-reveal qo'ygandagina yashiriladi) */
   .lnd.has-reveal [data-reveal] {
@@ -409,7 +440,6 @@ html:has(.lnd) { scroll-behavior: smooth; background: #fff9f3; }
 @keyframes lnd-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 @keyframes lnd-drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes lnd-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
-@keyframes lnd-steam { 0%, 100% { opacity: 0.2; transform: translateY(4px); } 50% { opacity: 0.85; transform: translateY(-4px); } }
 
 @media (prefers-reduced-motion: reduce) {
   html:has(.lnd) { scroll-behavior: auto; }
