@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { botOpenLink } from '@/lib/telegram';
 import { latinToCyrillic } from '@/lib/translitUz';
 import { LEGAL } from '@/config/legal';
 import { LANDING } from '@/config/landing';
@@ -70,7 +69,7 @@ function Store({ href, icon, title, sub, soon, soonLabel, external = true, tone 
 
 function Downloads({ t, variant }) {
   // hero: to'rttasi ham och; yakuniy blok: ikkitasi to'q, ikkitasi och (dizayn bo'yicha)
-  const tones = variant === 'cta' ? ['dark', 'dark', 'light', 'light'] : ['light', 'light', 'light', 'light'];
+  const tones = variant === 'cta' ? ['dark', 'dark', 'light'] : ['light', 'light', 'light'];
   return (
     <div className={`lnd-dl lnd-dl--${variant}`}>
       <Store
@@ -81,8 +80,7 @@ function Downloads({ t, variant }) {
         tone={tones[1]} icon={<IconPlay />} title="Google Play" sub={t('dlDownload')}
         href={LANDING.googlePlayUrl} soon={!LANDING.googlePlayUrl} soonLabel={t('dlSoon')}
       />
-      <Store tone={tones[2]} icon={<IconGlobe />} title={t('dlWeb')} sub={t('dlWebSub')} href="/?app=1" external={false} />
-      <Store tone={tones[3]} icon={<IconTelegram />} title="Telegram" sub={t('dlTg')} href={botOpenLink()} />
+      <Store tone={tones[2]} icon={<IconTelegram />} title="Telegram" sub={t('dlTg')} href={LANDING.telegramUrl} />
     </div>
   );
 }

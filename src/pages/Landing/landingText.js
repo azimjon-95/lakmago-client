@@ -20,8 +20,6 @@ export const TEXT = {
     lead: 'Taom yetkazish, kundalik xaridlar va restoranda stol bron — barchasi Lokma Go’da.',
 
     dlDownload: 'Yuklab olish',
-    dlWeb: 'Web-ilova',
-    dlWebSub: 'Brauzerda ochish',
     dlTg: 'Mini ilova',
     dlSoon: 'Tez orada',
 
@@ -80,8 +78,6 @@ export const TEXT = {
     lead: 'Доставка еды, ежедневные покупки и бронирование столика в ресторане — всё в Lokma Go.',
 
     dlDownload: 'Скачать',
-    dlWeb: 'Веб-версия',
-    dlWebSub: 'Открыть в браузере',
     dlTg: 'Мини-приложение',
     dlSoon: 'Скоро',
 
