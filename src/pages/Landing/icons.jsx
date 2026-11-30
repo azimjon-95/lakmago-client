@@ -150,60 +150,7 @@ export const IcTelegram = (p) => (
 const ill = (vb) => ({ viewBox: vb, 'aria-hidden': true, focusable: 'false', preserveAspectRatio: 'xMidYMid meet' });
 const Shadow = ({ cx, cy, rx }) => <ellipse cx={cx} cy={cy} rx={rx} ry={rx * 0.12} fill="#C2540A" opacity=".16" />;
 
-/** 1-qadam: telefonda buyurtma */
-export const IllPhone = (p) => (
-  <svg {...ill('0 0 200 160')} {...p}>
-    <ellipse cx="100" cy="80" rx="74" ry="62" fill="url(#lg-glow)" />
-    <Shadow cx={100} cy={150} rx={54} />
-    <g transform="rotate(-14 100 80)">
-      <rect x="62" y="12" width="76" height="134" rx="15" fill="url(#lg-dark)" />
-      <rect x="66.5" y="17" width="67" height="124" rx="11" fill="#FFF8F1" />
-      <rect x="88" y="20" width="24" height="5.5" rx="2.75" fill="#1C1410" />
-      <rect x="73" y="31" width="30" height="4" rx="2" fill="#FFB25C" />
-      <rect x="73" y="38" width="20" height="3" rx="1.5" fill="#E8D8CA" />
-      {/* burger */}
-      <path fill="url(#lg-bun)" d="M78 70c0-10 9.8-17 22-17s22 7 22 17z" />
-      <g fill="#FFF3D9"><ellipse cx="92" cy="60" rx="1.6" ry="1" /><ellipse cx="101" cy="57" rx="1.6" ry="1" /><ellipse cx="109" cy="61" rx="1.6" ry="1" /><ellipse cx="98" cy="64" rx="1.6" ry="1" /></g>
-      <path fill="#3DBA4E" d="M76 72c3-2 5 2 8 0s5 2 8 0 5 2 8 0 5 2 8 0 5 2 8 0 5 2 8 0v3H76z" />
-      <path fill="#FFC824" d="M78 74h44l-6 6-4-3z" />
-      <rect x="77" y="76" width="46" height="8" rx="4" fill="#7A3B17" />
-      <path fill="url(#lg-bun)" d="M78 85h44c0 4-3 7-7 7H85c-4 0-7-3-7-7z" />
-      <rect x="73" y="100" width="54" height="4" rx="2" fill="#E8D8CA" />
-      <rect x="73" y="107" width="34" height="3" rx="1.5" fill="#EFE3D8" />
-      <rect x="73" y="118" width="54" height="13" rx="6.5" fill="url(#lg-or)" />
-      <rect x="88" y="123" width="24" height="3" rx="1.5" fill="#fff" />
-      <path fill="#fff" opacity=".22" d="M66.5 28c0-6 5-11 11-11h20L66.5 96z" />
-    </g>
-  </svg>
-);
-
-/** 2-qadam: qozonda tayyorlanadi (bug' — sekin animatsiya) */
-export const IllPot = (p) => (
-  <svg {...ill('0 0 200 160')} {...p}>
-    <ellipse cx="100" cy="96" rx="80" ry="50" fill="url(#lg-glow)" />
-    <Shadow cx={100} cy={148} rx={60} />
-    <g className="lnd-steam" fill="none" stroke="#FFB070" strokeWidth="4" strokeLinecap="round" opacity=".75">
-      <path d="M80 58c-6-8 6-12 0-20s4-12 0-18" />
-      <path d="M100 54c-6-8 6-12 0-20s4-12 0-18" />
-      <path d="M120 58c-6-8 6-12 0-20s4-12 0-18" />
-    </g>
-    <rect x="30" y="92" width="22" height="10" rx="5" fill="#2F2420" />
-    <rect x="148" y="92" width="22" height="10" rx="5" fill="#2F2420" />
-    <path fill="url(#lg-metal)" d="M46 80h108v36c0 18-15 30-33 30H79c-18 0-33-12-33-30z" />
-    <path fill="#fff" opacity=".16" d="M58 86h10v44c-6-4-10-9-10-15z" />
-    <ellipse cx="100" cy="80" rx="56" ry="11" fill="#4A3C35" />
-    <ellipse cx="100" cy="80" rx="50" ry="8.5" fill="url(#lg-or)" />
-    <g>
-      <ellipse cx="84" cy="78" rx="5" ry="2.4" fill="#C9481A" />
-      <ellipse cx="104" cy="76" rx="5.5" ry="2.6" fill="#8E3E1A" />
-      <ellipse cx="120" cy="80" rx="5" ry="2.4" fill="#C9481A" />
-      <path d="M92 82l4-2M110 83l4-2M74 81l4-1M128 77l4-1" stroke="#3DBA4E" strokeWidth="2" strokeLinecap="round" />
-      <path d="M96 79l5-1M116 76l4 1" stroke="#FFE08A" strokeWidth="2" strokeLinecap="round" />
-    </g>
-  </svg>
-);
-
-/** 3-qadam / CTA: skuterdagi kuryer */
+/** Yakuniy banner: skuterdagi kuryer */
 export const IllCourier = (p) => (
   <svg {...ill('0 0 200 160')} {...p}>
     <ellipse cx="104" cy="96" rx="82" ry="52" fill="url(#lg-glow)" />
