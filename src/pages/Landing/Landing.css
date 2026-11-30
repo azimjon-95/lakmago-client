@@ -115,6 +115,8 @@ html:has(.lnd) { scroll-behavior: smooth; }
 .lnd-store.is-soon { cursor: not-allowed; opacity: 0.6; }
 .lnd-store.is-soon .lnd-store__text small { color: var(--orange); opacity: 1; font-weight: 700; }
 
+.lnd-dl > :last-child { grid-column: 1 / -1; }
+
 .lnd-hero__visual { position: relative; display: grid; place-items: center; margin-top: 8px; }
 .lnd-hero__visual::before {
   content: ''; position: absolute; inset: 14% 8% 6%; z-index: 0; border-radius: 50%;
@@ -269,7 +271,10 @@ html:has(.lnd) { scroll-behavior: smooth; }
   .lnd-stats ul { grid-template-columns: repeat(4, 1fr); }
   .lnd-reviews ul { grid-template-columns: repeat(3, 1fr); }
   .lnd-cta__box { padding: 44px 40px; }
-  .lnd-cta .lnd-dl { grid-template-columns: repeat(4, 1fr); }
+  .lnd-cta .lnd-dl { grid-template-columns: repeat(3, 1fr); }
+  .lnd-dl > :last-child { grid-column: auto; }
+  .lnd-dl--hero { grid-template-columns: 1fr 1fr; }
+  .lnd-dl--hero > :last-child { grid-column: 1 / -1; }
   .lnd-menu { display: none; }
 }
 
