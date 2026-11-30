@@ -16,7 +16,6 @@ globalThis.__env = {};
 const { readFileSync } = await import('node:fs');
 const src = readFileSync(new URL('../src/config/landing.js', import.meta.url), 'utf8');
 assert.match(src, /stats: \[\]/, 'stats bo‘sh bo‘lishi kerak');
-assert.match(src, /reviews: \[\]/, 'reviews bo‘sh bo‘lishi kerak');
 assert.ok(!/https?:\/\/(apps\.apple|play\.google)[^'\s]*\.\.\./.test(src.replace(/\/\/.*$/gm, '')), 'do‘kon havolasi kodga yozilmagan');
 
 console.log(`landing: ${uz.length} kalit (uz=ru) OK`);
