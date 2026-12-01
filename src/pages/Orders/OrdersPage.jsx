@@ -9,6 +9,7 @@ import { formatSom, formatUzDate } from '@/lib/utils';
 import { GiftLines } from '@/components/GiftBonus/GiftBonus';
 import { useT } from '@/i18n';
 import { haptic } from '@/lib/telegram';
+import GroupPaymentLine from '@/components/Orders/GroupPaymentLine';
 import './Orders.css';
 
 // Buyurtma holatlari — bosqichma-bosqich
@@ -304,6 +305,13 @@ function OrderCard({ order: o, open, onToggle, onRepeat, highlight }) {
               <span>{t('total')}</span><span>{formatSom(o.total)}</span>
             </div>
           </div>
+
+          {/* Bitta karta to'lovi, bir nechta restoran: umumiy to'lov; har restoran holati mustaqil */}
+          <GroupPaymentLine
+            group={o.paymentGroup}
+            currentOrderId={o._id || o.id}
+            statusLabel={(s) => STATUS[s]?.label || s}
+          />
 
           {o.address && (
             <div className="ord-card__addr">

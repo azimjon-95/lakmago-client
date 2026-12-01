@@ -29,6 +29,7 @@ import { api, getAuthToken } from '@/api';
 import { haptic, getTelegram } from '@/lib/telegram';
 import { useDishes, useRestaurants } from '@/hooks/queries';
 import { savePendingPayment, getPendingPayments, clearPendingPayment } from '@/lib/pendingPayment';
+import { clearCheckoutKey } from '@/lib/checkoutKey';
 import { setPendingIntent, clearPendingIntent } from '@/lib/pendingIntent';
 import { useRequireAuth } from '@/hooks/useRequireAuth';
 import { useRequireSubscription } from '@/hooks/useRequireSubscription';
@@ -248,6 +249,7 @@ export function CartPage() {
            */
           clearPendingPayment();
           useCart.getState().clear();
+          clearCheckoutKey(); // to'lov yakunlandi — keyingi savat yangi key oladi
           await useOrders.getState().loadActive();
           if (!cancelled) {
             setPendingCheck(null);
@@ -736,6 +738,7 @@ export function CartPage() {
     haptic();
     if (window.confirm(t('clearCartConfirm'))) {
       useCart.getState().clear();
+      clearCheckoutKey(); // savat bo'shadi — keyingi savat yangi key oladi
     }
   };
 
@@ -1091,6 +1094,7 @@ export function CartPage() {
         // NAQD — buyurtma darhol restoranga boradi
         if (paymentMethod === 'cash') {
           useCart.getState().clear();
+          clearCheckoutKey(); // to'lov yakunlandi — keyingi savat yangi key oladi
           setPaying(false);
           setShowConfirm(false);
           submitLock.current = false;
@@ -1182,6 +1186,17 @@ export function CartPage() {
           return;
         }
         if (e?.code === 'USER_BLOCKED') return; // butun ekranli "bloklangan" oynasi ochiladi
+        // Bir nechta restoran + karta hozircha yoqilmagan: savat saqlanadi, mijoz naqd tanlashi yoki alohida buyurtma berishi mumkin
+        if (e?.code === 'MULTI_CARD_UNAVAILABLE' || e?.code === 'MULTI_CARD_PROVIDER_UNSUPPORTED') {
+          alert(t('multiCardUnavailable') + '\n\n' + t('cartSavedRetry'));
+          return;
+        }
+        // Savat o'zgargan, lekin eski key qolgan: yangi key bilan qayta urinish mumkin
+        if (e?.code === 'CHECKOUT_KEY_REUSED') {
+          clearCheckoutKey();
+          alert(t('checkoutKeyReused'));
+          return;
+        }
         alert(
           (e?.message === 'STALE_CART_ID' ? t('staleCartError') : (e?.message || t('orderNotSent')))
           + '\n\n' + t('cartSavedRetry'),
@@ -1646,10 +1661,32 @@ export function CartPage() {
             <span>−{formatSom(bonusApplied)}</span>
           </div>
         )}
+        {/* Bir nechta restoran: har biri alohida buyurtma va alohida yetkazish; to'lov esa BITTA */}
+        {pricing.perRestaurant.length >= 2 && (
+          <div className="cart-summary__split" data-testid="cart-split">
+            <div className="cart-summary__split-title">{t('perRestaurantTitle')}</div>
+            {pricing.perRestaurant.map((r) => {
+              const rTotal = r.subtotal + (isPickup ? 0 : r.deliveryFee) + r.serviceFee - r.pickupDiscount;
+              return (
+                <div className="cart-summary__split-item" key={r.restaurant.id || r.restaurant._id}>
+                  <div className="cart-summary__split-name">{r.restaurant.name}</div>
+                  <Row label={t('productsLabel')} value={formatSom(r.subtotal)} />
+                  {!isPickup && (
+                    <Row label={t('delivery')} value={r.deliveryFee === 0 ? t('free') : formatSom(r.deliveryFee)} />
+                  )}
+                  <Row label={t('total')} value={formatSom(rTotal)} />
+                </div>
+              );
+            })}
+          </div>
+        )}
         <div className="cart-summary__total">
           <span>{t('total')}</span>
           <span>{formatSom(total)}</span>
         </div>
+        {pricing.perRestaurant.length >= 2 && paymentMethod !== 'cash' && (
+          <div className="cart-summary__note">{t('groupPaymentNote')}</div>
+        )}
       </div>
 
       <div style={{ flex: 1 }} />

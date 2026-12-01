@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { api } from '@/api';
 import { calcDeliveryFee, calcServiceFee } from '@/lib/pricing';
+import { getCheckoutKey, cartSignature, clearCheckoutKey } from '@/lib/checkoutKey';
 
 // Backenddan kelgan Order'larni mijoz ekranidagi "subOrder" formatiga o'giradi.
 function toSubOrder(o, i) {
@@ -142,8 +143,48 @@ export const useOrders = create((set, get) => ({
       })),
     };
 
+    /*
+     * Bir nechta restoran + karta: bitta umumiy to'lov guruhi. Takroriy bosish/tarmoq qayta urinishi
+     * ikkinchi guruh yaratmasligi uchun checkoutKey yuboriladi (bir xil savat → bir xil key, qayta urinishlarda ham).
+     * Naqd va bitta restoran — eski oqim, key YUBORILMAYDI.
+     */
+    if (payload.paymentMethod !== 'cash' && groups.length >= 2) {
+      payload.checkoutKey = getCheckoutKey(cartSignature({
+        groups,
+        fulfillment: payload.fulfillment,
+        addressLat: payload.addressLat,
+        addressLng: payload.addressLng,
+        timingMode: payload.timingMode,
+        scheduledFor: payload.scheduledFor,
+        paymentMethod: payload.paymentMethod,
+      }));
+    }
+
     // Backendga yuboramiz (xato bo'lsa yuqoriга uzatiladi — mock yo'q)
-    const res = await api.createOrder(payload);
+    let res;
+    try {
+      res = await api.createOrder(payload);
+    } catch (e) {
+      /*
+       * Avvalgi guruh to'lovi muddati o'tib bekor qilingan (shu kalit bilan): kalit tozalanadi va BIR marta
+       * yangi kalit bilan qayta yuboriladi. Eski guruh qaytarilmaydi — mijoz o'lik havolaga tushmaydi.
+       */
+      if (e?.code === 'CHECKOUT_KEY_EXPIRED' && payload.checkoutKey) {
+        clearCheckoutKey();
+        payload.checkoutKey = getCheckoutKey(cartSignature({
+          groups,
+          fulfillment: payload.fulfillment,
+          addressLat: payload.addressLat,
+          addressLng: payload.addressLng,
+          timingMode: payload.timingMode,
+          scheduledFor: payload.scheduledFor,
+          paymentMethod: payload.paymentMethod,
+        }));
+        res = await api.createOrder(payload);
+      } else {
+        throw e;
+      }
+    }
     const groupId = res.groupId;
 
     /*

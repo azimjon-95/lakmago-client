@@ -7,6 +7,18 @@
 
 export const translations = {
   uz: {
+    groupPayTitle: "Umumiy to'lov",
+    groupPayPending: "To'lov kutilmoqda",
+    groupPayPaid: "To'langan",
+    groupPayCancelled: "To'lov bekor qilingan",
+    groupRefundPending: 'Qaytarish kutilmoqda',
+    groupRefundPartial: 'Qisman qaytarilgan',
+    groupRefunded: 'Qaytarilgan',
+    groupIndependentNote: 'Har bir restoran buyurtmasi alohida tayyorlanadi va yetkaziladi; holati mustaqil.',
+    perRestaurantTitle: "Har bir restoran bo'yicha",
+    multiCardUnavailable: "Bir nechta restoran uchun karta orqali to'lov hozircha yoqilmagan. Naqd tanlang yoki restoranlarni alohida buyurtma qiling.",
+    checkoutKeyReused: "Savat o'zgargan. Iltimos, buyurtmani qayta yuboring.",
+    groupPaymentNote: "Barcha restoranlar uchun BITTA to'lov. Har bir restoran buyurtmasi alohida tayyorlanadi va yetkaziladi.",
     // Umumiy
     all: 'Barchasi',
     search: 'Taom, restoran qidirish',
@@ -732,6 +744,18 @@ export const translations = {
   },
 
   uzc: {
+    groupPayTitle: 'Умумий тўлов',
+    groupPayPending: 'Тўлов кутилмоқда',
+    groupPayPaid: 'Тўланган',
+    groupPayCancelled: 'Тўлов бекор қилинган',
+    groupRefundPending: 'Қайтариш кутилмоқда',
+    groupRefundPartial: 'Қисман қайтарилган',
+    groupRefunded: 'Қайтарилган',
+    groupIndependentNote: 'Ҳар бир ресторан буюртмаси алоҳида тайёрланади ва етказилади; ҳолати мустақил.',
+    perRestaurantTitle: 'Ҳар бир ресторан бўйича',
+    multiCardUnavailable: 'Бир нечта ресторан учун карта орқали тўлов ҳозирча ёқилмаган. Нақд танланг ёки ресторанларни алоҳида буюртма қилинг.',
+    checkoutKeyReused: 'Сават ўзгарган. Илтимос, буюртмани қайта юборинг.',
+    groupPaymentNote: 'Барча ресторанлар учун БИТТА тўлов. Ҳар бир ресторан буюртмаси алоҳида тайёрланади ва етказилади.',
     all: 'Барчаси',
     search: 'Таом, ресторан қидириш',
     searchShort: 'Қидириш',
@@ -1428,6 +1452,18 @@ export const translations = {
   },
 
   ru: {
+    groupPayTitle: 'Общий платёж',
+    groupPayPending: 'Ожидает оплаты',
+    groupPayPaid: 'Оплачено',
+    groupPayCancelled: 'Платёж отменён',
+    groupRefundPending: 'Ожидает возврата',
+    groupRefundPartial: 'Частично возвращено',
+    groupRefunded: 'Возвращено',
+    groupIndependentNote: 'Заказ каждого ресторана готовится и доставляется отдельно; статусы независимы.',
+    perRestaurantTitle: 'По каждому ресторану',
+    multiCardUnavailable: 'Оплата картой для нескольких ресторанов пока не включена. Выберите наличные или оформите заказы отдельно.',
+    checkoutKeyReused: 'Корзина изменилась. Пожалуйста, отправьте заказ ещё раз.',
+    groupPaymentNote: 'ОДИН платёж за все рестораны. Заказ каждого ресторана готовится и доставляется отдельно.',
     all: 'Все',
     search: 'Поиск блюд, ресторанов',
     searchShort: 'Поиск',

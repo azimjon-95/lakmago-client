@@ -9,6 +9,7 @@ import { useOrderTrack } from '@/hooks/useOrderTrack';
 import { useI18n } from '@/i18n';
 import { GiftLines } from '@/components/GiftBonus/GiftBonus';
 import { formatSom } from '@/lib/utils';
+import GroupPaymentLine from '@/components/Orders/GroupPaymentLine';
 import { haptic, getTelegram } from '@/lib/telegram';
 import { api } from '@/api';
 import { TrackMap } from './TrackMap';
@@ -421,6 +422,11 @@ export function OrderTrackPage() {
                 )}
                 <div className="ot-sum__row ot-sum__row--total"><span>{T.total}</span><span>{formatSom(tr.total)}</span></div>
               </div>
+              <GroupPaymentLine
+                group={tr.paymentGroup}
+                currentOrderId={tr.id || sub?.id}
+                statusLabel={(s) => (['pending', 'delivered', 'cancelled'].includes(s) ? T[s]?.[0] : (T.steps?.[s] || T[s]?.[0])) || s}
+              />
             </>
           )}
         </div>
