@@ -35,7 +35,7 @@ import { useRequireAuth } from '@/hooks/useRequireAuth';
 import { useRequireSubscription } from '@/hooks/useRequireSubscription';
 import { useModalBackClose } from '@/hooks/useModalBackClose';
 import { hasValidCoords, deliveryAddressCheck } from '@/lib/addressCoords';
-import { GiftBonusBanner, GiftLines, useGiftQuote } from '@/components/GiftBonus/GiftBonus';
+import { GiftBonusBanner, GiftLines, useGiftQuote, applyFreeDeliveryPromo } from '@/components/GiftBonus/GiftBonus';
 import './Cart.css';
 import { CARD_PAYMENT_ENABLED, filterCardProviders } from '@/config/features';
 
@@ -610,7 +610,7 @@ export function CartPage() {
   // ===== HISOB-KITOB =====
   // Har restoran uchun alohida: yetkazish, xizmat haqi, minimal summa.
   // Mantiq serverdagi bilan bir xil (lib/pricing.js ↔ orderPricing.js)
-  const pricing = useMemo(() => {
+  const basePricing = useMemo(() => {
     const perRestaurant = groups.map((g) => {
       const sub = g.subtotal ?? g.items.reduce((s, it) => s + it.unitPrice * it.quantity, 0);
 
@@ -677,6 +677,14 @@ export function CartPage() {
     };
   }, [groups, isPickup, timingMode, quotes, freshRest]);
 
+  // LokmaGo sovg'a-bonusi va TEKIN YETKAZISH aksiyasi: server hisoblaydi (POST /gift-bonus/quote), mijoz ko'radi
+  const giftQuote = useGiftQuote(basePricing.perRestaurant, isPickup, paymentMethod);
+  /*
+   * Tekin yetkazish aksiyasi qo'llangan restoranlarda yetkazish 0 ko'rsatiladi (yakuniy qaror — buyurtma
+   * yaratilganda serverda). Server eski bo'lsa javobda `freeDelivery` yo'q → narxlar o'zgarmaydi.
+   */
+  const pricing = useMemo(() => applyFreeDeliveryPromo(basePricing, giftQuote, isPickup), [basePricing, giftQuote, isPickup]);
+
   // Bepul yetkazishgacha qolgan eng kichik summa
   const gapToFree = useMemo(() => {
     const gaps = pricing.perRestaurant
@@ -685,8 +693,6 @@ export function CartPage() {
     return gaps.length ? Math.min(...gaps) : 0;
   }, [pricing]);
 
-  // LokmaGo sovg'a-bonusi (masalan 100 000 so'mdan 1 l Coca-Cola): server hisoblaydi, mijoz ko'radi
-  const giftQuote = useGiftQuote(pricing.perRestaurant, isPickup, paymentMethod);
   const giftItems = useMemo(
     () => Object.values(giftQuote).flatMap((q) => q.gifts || []),
     [giftQuote],
