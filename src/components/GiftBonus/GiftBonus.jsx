@@ -12,9 +12,9 @@ import './GiftBonus.css';
  *  • Server javob bermasa — blok ko'rinmaydi (savat va buyurtma bunga bog'liq emas).
  */
 const TXT = {
-  uz: { title: 'Sovg‘a sizga!', free: 'Bepul', add: 'Yana', addPost: 'so‘mlik taom qo‘shing — sovg‘a oling', paid: 'chegirmalardan keyin hisoblanadi', gift: 'Sovg‘a' },
-  uzc: { title: 'Совға сизга!', free: 'Бепул', add: 'Яна', addPost: 'сўмлик таом қўшинг — совға олинг', paid: 'чегирмалардан кейин ҳисобланади', gift: 'Совға' },
-  ru: { title: 'Подарок вам!', free: 'Бесплатно', add: 'Добавьте ещё', addPost: 'сум — и получите подарок', paid: 'считается после скидок', gift: 'Подарок' },
+  uz: { title: 'Sovg‘a sizga!', free: 'Bepul', add: 'Yana', addPost: 'so‘mlik taom qo‘shing — sovg‘a oling', paid: 'chegirmalardan keyin hisoblanadi', gift: 'Sovg‘a', fdTitle: 'Yetkazib berish tekin!', fdSub: 'LokmaGo aksiyasi', fdAddPost: 'so‘mlik taom qo‘shing — yetkazish tekin' },
+  uzc: { title: 'Совға сизга!', free: 'Бепул', add: 'Яна', addPost: 'сўмлик таом қўшинг — совға олинг', paid: 'чегирмалардан кейин ҳисобланади', gift: 'Совға', fdTitle: 'Етказиб бериш текин!', fdSub: 'LokmaGo акцияси', fdAddPost: 'сўмлик таом қўшинг — етказиш текин' },
+  ru: { title: 'Подарок вам!', free: 'Бесплатно', add: 'Добавьте ещё', addPost: 'сум — и получите подарок', paid: 'считается после скидок', gift: 'Подарок', fdTitle: 'Доставка бесплатно!', fdSub: 'Акция LokmaGo', fdAddPost: 'сум — и доставка бесплатно' },
 };
 export const useGiftText = () => TXT[useI18n().lang] || TXT.uz;
 
@@ -48,6 +48,8 @@ export function useGiftQuote(perRestaurant, isPickup, paymentMethod) {
   return data;
 }
 
+export { applyFreeDeliveryPromo } from '@/lib/lokmaFreeDelivery';
+
 function Thumb({ url }) {
   return url
     ? <img className="gb__img" src={url} alt="" loading="lazy" />
@@ -58,12 +60,39 @@ function Thumb({ url }) {
 export function GiftBonusBanner({ perRestaurant, quote }) {
   const T = useGiftText();
   const multi = perRestaurant.length > 1;
-  const rows = perRestaurant.map((r) => ({ r, q: quote[String(r.restaurant.id)] })).filter((x) => x.q && (x.q.gifts?.length || x.q.next));
+  const rows = perRestaurant.map((r) => ({ r, q: quote[String(r.restaurant.id)] }))
+    .filter((x) => x.q && (x.q.gifts?.length || x.q.next || x.q.freeDelivery));
   if (!rows.length) return null;
   return (
     <div className="gb" role="region" aria-label={T.gift}>
       {rows.map(({ r, q }) => (
-        <div key={r.restaurant.id}>
+        <div key={r.restaurant.id} className="gb__group">
+          {/* Tekin yetkazish: faqat ijobiy holat yoki "yana X so'm"; limit hech qachon ko'rsatilmaydi */}
+          {q.freeDelivery?.applies && (
+            <div className="gb__card gb__card--earned" data-testid="fd-earned">
+              <span className="gb__img gb__img--ph" aria-hidden="true">🚚</span>
+              <div className="gb__body">
+                <div className="gb__title">{T.fdSub}</div>
+                <div className="gb__name">{T.fdTitle}</div>
+                {multi && <div className="gb__sub">{r.restaurant.name}</div>}
+              </div>
+              <span className="gb__free">{T.free}</span>
+            </div>
+          )}
+          {!q.freeDelivery?.applies && q.freeDelivery?.missing > 0 && (() => {
+            const f = q.freeDelivery; const have = f.minAmount - f.missing; const pct = Math.max(4, Math.min(100, Math.round((have / f.minAmount) * 100)));
+            return (
+              <div className="gb__card gb__card--next" data-testid="fd-next">
+                <span className="gb__img gb__img--ph" aria-hidden="true">🚚</span>
+                <div className="gb__body">
+                  <div className="gb__title gb__title--next">{T.add} <b>{amount(f.missing)}</b> {T.fdAddPost}</div>
+                  {multi && <div className="gb__sub">{r.restaurant.name}</div>}
+                  <div className="gb__bar" aria-hidden="true"><i style={{ width: `${pct}%` }} /></div>
+                  {f.basis === 'paid' && <div className="gb__sub">{T.paid}</div>}
+                </div>
+              </div>
+            );
+          })()}
           {q.gifts?.map((g) => (
             <div key={g.ruleId} className="gb__card gb__card--earned">
               <Thumb url={g.imageUrl} />
