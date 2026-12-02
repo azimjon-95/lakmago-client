@@ -2,7 +2,25 @@
 
 Telefon menyusidagi **Lokma Go** logotipi fasl va bayramga qarab **o'zi almashadi** (ilova ochilganda, sana bo'yicha — Toshkent vaqti).
 
-## Kalendar (qaysi ikonka qachon)
+## Admin boshqaruvi (2026-12) — asosiy yo'l
+
+Qaysi kuni qaysi ikonka — endi **admin panel → «Ilova ikonkasi»** (`/app-icons`) da. Ilova ochilganda `GET /api/v1/app/icon` so'raydi
+(`src/lib/appIconPolicy.js`), oldingi planga qaytganda — 10 daqiqada bir. «Yuborish» — versiyani oshiradi, keyingi ochilishda yetib boradi.
+
+- **Rejim:** Avtomatik (admin fasllari → bo'lmasa pastdagi o'rnatilgan taqvim) · Qo'lda (bitta ikonka hozir) · O'chiq (doim asosiy).
+- **Fasl:** nom, ikonka, boshlanish–tugash (Toshkent sanasi, ikkalasi ham kiradi), har yili takrorlanishi, ustuvorlik (0–100).
+- **Zaxira:** internet yo'q — oxirgi server javobi (24 soatgacha), undan keyin / eski server — pastdagi taqvim (`appIconSchedule.js`).
+- **Ruxsat so'ralmaydi.** iPhone ikonka almashgan paytda tizim bir qisqa «ikonka o'zgartirildi» xabarini ko'rsatadi — Apple talabi,
+  ochiq API bilan o'chirib bo'lmaydi (yopiq API App Store'dan rad etilish xavfi — ishlatilmaydi). Android'da xabar yo'q.
+- **Ikonka faqat ilova ochiq paytda almashadi** (iOS fonda ruxsat bermaydi).
+
+### Yangi ikonka qo'shish (masalan `navruz`)
+Admin rasmni yuklaydi → bazada «Keyingi ilova versiyasida» bo'lib turadi, fasl qo'yish mumkin; server uni faqat shu ikonkaga ega ilovaga yuboradi.
+Dasturchi: `resources/app-icons/navruz.jpg` → `scripts/make-seasonal-icons.py` (THEMES, IOS_NAME) → `ICON_THEMES`,
+`AppIconPlugin.java` / `.swift`, `AndroidManifest.xml` alias, `pbxproj` ALTERNATE_APPICON_NAMES → `npm run test:icons` → do'konga yangi build.
+Server katalogida `builtIn` ni `true` qilish ixtiyoriy (faqat admin belgisi; qaror ilova yuborgan `supported` ro'yxatiga qarab).
+
+## O'rnatilgan taqvim (zaxira — fasl belgilanmagan kunlar)
 
 Ustuvorlik yuqoridan pastga (birinchi mos kelgani):
 

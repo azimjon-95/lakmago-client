@@ -307,6 +307,8 @@ export const api = {
   getAppConfig: (opts) => apiFetch('/app/config', opts),
   // Markaziy versiya nazorati (lib/versionPolicy.js): ilova ochilganda yangilash qarori + analitika
   getVersionPolicy: (lang, opts) => apiFetch(`/v1/app/version?lang=${encodeURIComponent(lang || 'uz')}`, opts),
+  // Ilova ikonkasi (admin: "Ilova ikonkasi"): bugungi mavzu — supported = ilovadagi ikonkalar (lib/appIconPolicy.js)
+  getAppIcon: (supported) => apiFetch(`/v1/app/icon?supported=${encodeURIComponent(supported || '')}`),
   postUpdateEvents: (events) => apiFetch('/v1/app/update-events', { method: 'POST', body: JSON.stringify({ events }) }),
   // Taom takliflari push'i (faqat ilova): token, rozilik/til/tuman, bildirishnoma bosildi
   registerPush: (body) => apiFetch('/app/push/register', { method: 'POST', body: JSON.stringify(body) }),
