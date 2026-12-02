@@ -13,6 +13,8 @@ import './PromoCard.css';
  *   image    — faqat rasm: matnsiz, ramkasiz, rasm oynani chetdan-chetgacha qoplaydi; pastda 0–2 ta tugma (nom + havola)
  *   coupon   — to'q sariq kupon: teshikli chet, uzib olinadigan pastki qism
  *   sunburst — to'q sariq nurlar, oq sarlavha, urg'u qora stikerda
+ *   standard — STANDART modal (update / promo / features / announcement): logo, X, sarlavha, ixtiyoriy rasm, qisqa matn,
+ *              ko'pi bilan 3 qator, asosiy tugma + "Keyinroq". Balandligi mazmuniga qarab (qolgan shablonlar kabi 2:3 emas)
  * Matn: *yulduzcha* ichidagi qism urg'u rangida. Matn har doim kartaga SIG'ADI:
  * shrift o'lchami karta eniga qarab hisoblanadi va sig'maguncha kichraytiriladi (dizayn buzilmaydi).
  */
@@ -71,9 +73,9 @@ function Fit({ as: Tag = 'div', className, ratio, min, maxLines = 0, children, d
   return <Tag ref={ref} className={className}>{children}</Tag>;
 }
 
-export const PROMO_TEMPLATES = ['brush', 'coupon', 'sunburst', 'image'];
+export const PROMO_TEMPLATES = ['brush', 'coupon', 'sunburst', 'image', 'standard'];
 
-export function PromoCard({ promo, onClose, onAction, onButton, preview = false }) {
+export function PromoCard({ promo, onClose, onAction, onButton, preview = false, laterLabel = 'Keyinroq' }) {
   // Kupon kesimlari karta eniga nisbatan (kichik ko'rinishda ham to'g'ri)
   const cardRef = useRef(null);
   useLayoutEffect(() => {
@@ -99,6 +101,42 @@ export function PromoCard({ promo, onClose, onAction, onButton, preview = false 
       <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" /></svg>
     </button>
   );
+
+  /* Standart modal: logo + X, sarlavha, ixtiyoriy rasm, matn, ≤3 qator, asosiy tugma, "Keyinroq" (dizayn: standart modal oynalar) */
+  if (t === 'standard') {
+    const items = (promo?.items || []).filter(Boolean).slice(0, 3);
+    const cta = String(footer || promo?.actionLabel || '').replace(/\*/g, '').trim();
+    const primaryLabel = cta || (clickable ? 'Ko‘rish' : '');
+    const showPrimary = Boolean(primaryLabel) && (clickable || preview || onClose);
+    const primaryAction = clickable ? onAction : onClose;
+    return (
+      <div ref={cardRef} className={`pm-card pm-t-standard${preview ? ' pm-preview' : ''}`} role="document">
+        <div className="pm-std-head">
+          <span className="pm-std-logo"><img src="/brand/lokma-go-icon.png" alt="" width="28" height="28" draggable="false" /><b>LokmaGo</b></span>
+        </div>
+        {closeBtn}
+        <h2 className="pm-std-title">{renderMarked(title)}</h2>
+        {img && <img className="pm-std-hero" src={img} alt="" draggable="false" />}
+        {promo?.body && <p className="pm-std-body">{promo.body}</p>}
+        {items.length > 0 && (
+          <ul className="pm-std-items">
+            {items.map((x) => (
+              <li key={x}>
+                <button type="button" className="pm-std-item" tabIndex={preview || !clickable ? -1 : 0} onClick={clickable ? onAction : undefined} disabled={!clickable}>
+                  <span>{renderMarked(x)}</span>
+                  {clickable && <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>}
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+        {showPrimary && (
+          <button type="button" className="pm-std-cta" tabIndex={preview ? -1 : 0} onClick={preview ? undefined : primaryAction}>{primaryLabel}</button>
+        )}
+        {clickable && onClose && <button type="button" className="pm-std-later" tabIndex={preview ? -1 : 0} onClick={onClose}>{laterLabel}</button>}
+      </div>
+    );
+  }
 
   /* Faqat rasm: butun kartani qoplaydi, ramka va matn yo'q; havola bo'lsa — butun rasm bosiladi */
   if (t === 'image') {

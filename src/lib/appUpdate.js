@@ -106,13 +106,18 @@ export async function immediateUpdate() {
  * Android: fonda yuklab olish. onReady — yuklab bo'lingach (o'rnatishga tayyor).
  * Google Play mijozdan bir marta rozilik so'raydi, keyin ilova ishlayveradi.
  */
-export async function flexibleUpdate(onReady) {
+export async function flexibleUpdate(onReady, { onProgress, onFail } = {}) {
   const AppUpdate = await updater();
-  const handle = await AppUpdate.addListener('onFlexibleUpdateStateChange', (s) => {
-    if (s?.installStatus === 11) { onReady?.(); handle?.remove?.(); } // DOWNLOADED
-    if (s?.installStatus === 5 || s?.installStatus === 6) handle?.remove?.(); // FAILED / CANCELED
+  let handle = null;
+  const done = () => { handle?.remove?.(); handle = null; };
+  handle = await AppUpdate.addListener('onFlexibleUpdateStateChange', (s) => {
+    if (s?.installStatus === 2 && s.totalBytesToDownload) {   // DOWNLOADING
+      onProgress?.(Math.min(99, Math.round(((s.bytesDownloaded || 0) / s.totalBytesToDownload) * 100)));
+    }
+    if (s?.installStatus === 11) { done(); onProgress?.(100); onReady?.(); } // DOWNLOADED
+    if (s?.installStatus === 5 || s?.installStatus === 6) { done(); onFail?.({ code: s.installStatus === 6 ? 'CANCELLED' : 'FAILED' }); } // FAILED / CANCELED
   });
-  await AppUpdate.startFlexibleUpdate();
+  try { await AppUpdate.startFlexibleUpdate(); } catch (e) { done(); throw e; }
 }
 
 export async function completeFlexible() {

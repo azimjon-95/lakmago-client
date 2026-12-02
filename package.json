@@ -40,7 +40,9 @@
     "test:repaint": "node tests/repaintKick.test.mjs",
     "test:help-privacy": "node tests/helpPrivacy.render.mjs",
     "test:closure": "node tests/restaurantClosure.test.mjs",
-    "test:promo-system": "node tests/promoSystem.test.mjs"
+    "test:promo-system": "node tests/promoSystem.test.mjs",
+    "test:version-policy": "node tests/versionPolicy.test.mjs",
+    "test:app-update": "node tests/appUpdate.render.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.5.1",

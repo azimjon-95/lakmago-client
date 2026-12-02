@@ -305,6 +305,9 @@ export const api = {
   // preview=N — birinchi N bo'limning 1-sahifasi shu javobda (sekin internetda so'rovlar zanjiri qisqaradi)
   // Ilova versiyasi va do'kon havolalari (majburiy/ixtiyoriy yangilanish, "ilovani yuklab olish")
   getAppConfig: (opts) => apiFetch('/app/config', opts),
+  // Markaziy versiya nazorati (lib/versionPolicy.js): ilova ochilganda yangilash qarori + analitika
+  getVersionPolicy: (lang, opts) => apiFetch(`/v1/app/version?lang=${encodeURIComponent(lang || 'uz')}`, opts),
+  postUpdateEvents: (events) => apiFetch('/v1/app/update-events', { method: 'POST', body: JSON.stringify({ events }) }),
   // Taom takliflari push'i (faqat ilova): token, rozilik/til/tuman, bildirishnoma bosildi
   registerPush: (body) => apiFetch('/app/push/register', { method: 'POST', body: JSON.stringify(body) }),
   pushPrefs: (body) => apiFetch('/app/push/prefs', { method: 'POST', body: JSON.stringify(body) }),

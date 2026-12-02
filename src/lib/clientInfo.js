@@ -34,7 +34,7 @@ export function detectChannel() {
   return 'web';
 }
 
-const state = { channel: detectChannel(), appVersion: '', deviceId: '' };
+const state = { channel: detectChannel(), appVersion: '', appBuild: '', deviceId: '' };
 export const isNativeApp = () => state.channel === 'ios' || state.channel === 'android';
 
 async function loadNative() {
@@ -44,6 +44,7 @@ async function loadNative() {
     Device.getId().catch(() => null),
   ]);
   if (info?.version) state.appVersion = String(info.version);
+  if (info?.build) state.appBuild = String(info.build);
   if (id?.identifier) state.deviceId = String(id.identifier);
 }
 

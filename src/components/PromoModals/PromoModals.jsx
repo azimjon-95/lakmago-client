@@ -72,6 +72,7 @@ const animVars = (p, calm) => {
 
 /* ───────────── Modal (center / sheet / fullscreen) ───────────── */
 function PromoModalView({ promo, onDone }) {
+  const t = useT();
   const navigate = useNavigate();
   const fmt = formatOf(promo);
   const calm = reduceMotion();
@@ -187,6 +188,7 @@ function PromoModalView({ promo, onDone }) {
     onClose: showClose && fmt !== 'fullscreen' ? () => close('x') : undefined,
     onAction: () => act(promo.link),
     onButton: (i, b) => act(b?.link, i),
+    laterLabel: t('updateLater'),
   };
 
   return createPortal(

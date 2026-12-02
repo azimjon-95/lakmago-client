@@ -1,90 +1,138 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { api } from '@/api';
-import { useT } from '@/i18n';
-import { clientInfo, isNativeApp } from '@/lib/clientInfo';
+import { useI18n } from '@/i18n';
+import { clientInfo, clientReady, isNativeApp } from '@/lib/clientInfo';
 import {
   completeFlexible, decide, flexibleUpdate, immediateUpdate, openStore, readSnooze, storeInfo, writeSnooze,
 } from '@/lib/appUpdate';
+import {
+  checkPending, clearPending, clearPolicyCache, createEventTracker, decidePolicy, errorCodeOf, markPending,
+  normalizePolicy, policyFromLegacy, readPolicyCache, snoozeDaysFor, writePolicyCache,
+} from '@/lib/versionPolicy';
 import { applyIfIdle, checkLiveUpdate } from '@/lib/liveUpdate';
-import './AppUpdate.css';
+import { UpdateCard } from './UpdateCard';
 
 /*
- * ═══ ILOVA YANGILANISHI — faqat native iOS / Android ═══
- * Tartib: (1) majburiy (min versiya) → (2) JIM yangilanish (veb-qism, lib/liveUpdate.js —
- * mijoz sezmaydi) → (3) jim bo'lmasa (yangi native qism kerak / xato) — do'kon orqali:
- * Android Google Play fonda, iPhone taklif.
- * Qachon tekshiriladi: ilova ochilgach (splash tugab, biroz kutib) va fondan qaytganda
- * (majburiy — har safar, ixtiyoriy — 6 soatda bir). Qarorlar: lib/appUpdate.js decide().
+ * ═══ ILOVA YANGILANISHI — faqat native iOS / Android (TZ 2026-12) ═══
+ * Manba: server GET /api/v1/app/version (lib/versionPolicy.js) — qaror serverda. Eski server (404) — zaxira:
+ * lib/appUpdate.js decide() + /app/config. Jim OTA (veb-qism, lib/liveUpdate.js) har doim OLDIN.
  *
- *   force    — yopib bo'lmaydigan oyna (eski versiya serverda ishlamaydi)
- *   prompt   — "Yangi versiya" taklifi, faqat bosh sahifada (savat/to'lov paytida bezovta qilinmaydi)
- *   flexible — Android: Google Play fonda yuklaydi; tayyor bo'lgach pastda "Qayta ishga tushirish"
- *
- * Har qanday xato — jim (ilova ishlayveradi).
+ * Oyna holatlari (bitta komponent, bitta animatsiya):
+ *   optional / recommended — "Yangilash" + "Keyinroq" (faqat bosh sahifada; savat/to'lovda bezovta qilinmaydi)
+ *   mandatory              — yopib bo'lmaydi, "Keyinroq" yo'q; hamma sahifada
+ *   downloading            — Android: Google Play fonda yuklaydi, foiz ko'rsatiladi
+ *   ready                  — "Qayta ishga tushirish"
+ *   failed                 — "Qayta urinish" + "Do'konga o'tish"
+ * iPhone: App Store ochiladi (Apple ruxsat bermaydi), qaytganda versiya qayta tekshiriladi → app_update_verified.
+ * Har qanday xato — jim: ilova hech qachon shu sabab bilan to'xtamaydi; faqat serverda belgilangan minimal versiyadan
+ * eskisi bloklanadi. Tekshiruv: ochilganda, fondan qaytganda (majburiy — har safar, qolgani 6 soatda bir), internet qaytganda.
  */
 const FIRST_CHECK_MS = 2500;
 const SOFT_EVERY_MS = 6 * 60 * 60_000;
+const tracker = createEventTracker((batch) => api.postUpdateEvents(batch));
 
 export function AppUpdate() {
-  const t = useT();
+  const { t, lang } = useI18n();
   const location = useLocation();
-  const [state, setState] = useState({ action: 'none' });
-  const [ready, setReady] = useState(false);     // Android: yuklab olindi, o'rnatishga tayyor
+  const [view, setView] = useState(null);            // { kind: optional|recommended|mandatory, policy }
+  const [phase, setPhase] = useState('idle');        // idle | downloading | ready | failed
+  const [progress, setProgress] = useState(0);
+  const [failCode, setFailCode] = useState('');
+  const [collapsed, setCollapsed] = useState(false);
   const lastSoft = useRef(0);
-  const flexibleStarted = useRef(false);
   const busy = useRef(false);
+  const working = useRef(false);                     // bir vaqtda bitta yangilanish jarayoni
+  const shown = useRef('');
+  const availSeen = useRef('');
   const cfgRef = useRef(null);
+  const storeRef = useRef({});
+  const langRef = useRef(lang);
+  const onlineHook = useRef(false);
+  const pathRef = useRef(location.pathname);
+  useEffect(() => { langRef.current = lang; }, [lang]);
+  useEffect(() => { pathRef.current = location.pathname; }, [location.pathname]);
 
-  const check = useCallback(async ({ soft = true } = {}) => {
+  const ev = useCallback((event, extra = {}) => {
+    const c = clientInfo();
+    tracker.track(event, { platform: c.channel, currentVersion: c.appVersion, ...extra });
+  }, []);
+
+  const check = useCallback(async ({ soft = true, refetch = false } = {}) => {
     if (!isNativeApp() || busy.current) return;
     busy.current = true;
     try {
-      const [cfg, info, live] = await Promise.all([
-        api.getAppConfig().catch(() => cfgRef.current),
-        storeInfo().catch(() => null),
-        soft ? checkLiveUpdate() : Promise.resolve('skip'),
+      await clientReady;
+      const c = clientInfo();
+      const { channel: platform, appVersion: current } = c;
+
+      // Oldingi yangilanish bajarilganmi (TZ: "ilova qayta ochilganda versiya qayta tekshiriladi")
+      const pend = checkPending(current);
+      if (pend?.status === 'verified') {
+        ev('app_update_verified', { targetVersion: pend.pending.target, updateType: pend.pending.type });
+        clearPending(); clearPolicyCache(); setView(null); setPhase('idle');
+      } else if (pend?.status === 'stale') clearPending();
+
+      ev('app_version_check_started');
+      const [live, info] = await Promise.all([
+        soft ? checkLiveUpdate().catch(() => 'error') : Promise.resolve('skip'),
+        platform === 'android'
+          ? Promise.race([storeInfo().catch(() => null), new Promise((r) => setTimeout(() => r(null), 4000))]) // plagin javob bermasa kutib qolmaydi
+          : Promise.resolve(null),
       ]);
-      cfgRef.current = cfg || cfgRef.current;
-      const platform = clientInfo().channel;
-      const res = decide({
-        platform,
-        current: info?.current || clientInfo().appVersion,
-        store: info?.store || {},
-        cfg: cfgRef.current || {},
-        snooze: readSnooze(),
-      });
-      if (res.action === 'force') {
-        if (res.immediate) { await immediateUpdate().catch(() => setState(res)); return; }
-        setState(res);
-        return;
+      storeRef.current = info?.store || {};
+
+      // Siyosat: kesh (6 soat) → server → eski tizim zaxirasi
+      const cached = readPolicyCache(current);
+      let policy = cached?.fresh && !refetch ? cached.policy : null;
+      if (!policy) {
+        try {
+          const raw = await api.getVersionPolicy(langRef.current, {
+            headers: {
+              'X-Platform': platform, 'X-App-Version': current || '', 'X-Build-Number': c.appBuild || '', 'X-App-Channel': 'production',
+            },
+          });
+          policy = normalizePolicy(raw);
+          if (policy) writePolicyCache(policy, current);
+        } catch (e) {
+          if (e?.status === 404 || e?.status === 400) {
+            // Eski server — oldingi tizim
+            const cfg = await api.getAppConfig().catch(() => cfgRef.current);
+            cfgRef.current = cfg || cfgRef.current;
+            const legacy = decide({ platform, current: info?.current || current, store: info?.store || {}, cfg: cfgRef.current || {}, snooze: null });
+            policy = policyFromLegacy(platform, legacy);
+          } else {
+            policy = cached?.policy || null;       // tarmoq yo'q: oxirgi ma'lum qaror
+            if (!policy && !onlineHook.current) {  // keshsiz — BLOKLANMAYDI, internet qaytganda qayta tekshiriladi
+              onlineHook.current = true;
+              window.addEventListener('online', () => { onlineHook.current = false; check({ soft: false, refetch: true }); }, { once: true });
+            }
+          }
+        }
       }
+      ev('app_version_check_completed', { targetVersion: policy?.latestVersion || '', updateType: policy?.updateType || '' });
+
+      const res = decidePolicy({ policy, snooze: readSnooze(), current });
+      if (res.kind === 'none') { if (soft) lastSoft.current = Date.now(); return; }
+      const fingerprint = `${res.kind}:${res.policy.latestVersion}`;
+      if (availSeen.current !== fingerprint) { availSeen.current = fingerprint; ev('app_update_available', { targetVersion: res.policy.latestVersion, updateType: res.kind }); }
+
+      if (res.kind === 'mandatory') { setView(res); return; }
       if (!soft) return;
       lastSoft.current = Date.now();
-      // Jim yangilanish yuklandi — keyingi ochilishda o'zi qo'llanadi, mijozdan hech narsa so'ralmaydi
-      if (live === 'ready') return;
-      if (res.action === 'flexible' && !flexibleStarted.current) {
-        flexibleStarted.current = true;
-        flexibleUpdate(() => setReady(true)).catch(() => { flexibleStarted.current = false; });
-        return;
-      }
-      if (res.action === 'prompt') setState({ ...res, days: cfgRef.current?.updatePromptDays || 3 });
-    } finally {
+      if (live === 'ready') return; // Jim yangilanish yuklandi — keyingi ochilishda o'zi qo'llanadi
+      setView(res);
+    } catch { /* jim */ } finally {
       busy.current = false;
     }
-  }, []);
+  }, [ev]);
 
-  // Birinchi tekshiruv — ilova ko'ringach
   useEffect(() => {
     if (!isNativeApp()) return undefined;
     const tm = setTimeout(() => check({ soft: true }), FIRST_CHECK_MS);
     return () => clearTimeout(tm);
   }, [check]);
 
-  // Fondan qaytganda: uzoq (10+ daq) turgan va bosh sahifada bo'lsa — tayyor jim yangilanish qo'llanadi;
-  // majburiy tekshiruv — har safar, ixtiyoriy — 6 soatda bir
-  const pathRef = useRef(location.pathname);
-  useEffect(() => { pathRef.current = location.pathname; }, [location.pathname]);
   useEffect(() => {
     if (!isNativeApp()) return undefined;
     const handles = [];
@@ -101,45 +149,91 @@ export function AppUpdate() {
     return () => { handles.forEach((h) => h?.remove?.()); };
   }, [check]);
 
-  const later = () => { writeSnooze(state.version, state.days); setState({ action: 'none' }); };
-  const update = () => openStore(state.storeUrl);
+  const kind = view?.kind;
+  const policy = view?.policy;
+  const mandatory = kind === 'mandatory';
+  const isIos = clientInfo().channel === 'ios';
+  const onHome = location.pathname === '/';
+  const modalVisible = Boolean(view) && (mandatory || onHome || phase === 'downloading' || phase === 'ready' || phase === 'failed') && !(collapsed && phase === 'downloading');
 
-  if (state.action === 'force') {
-    return (
-      <div className="aup aup--force" role="alertdialog" aria-modal="true" aria-labelledby="aup-title">
-        <div className="aup-sheet">
-          <div className="aup-badge" aria-hidden="true">↑</div>
-          <h2 id="aup-title" className="aup-title">{t('updateForceTitle')}</h2>
-          <p className="aup-text">{t('updateForceText')}</p>
-          <button type="button" className="aup-btn aup-btn--primary" onClick={update}>{t('updateNow')}</button>
-        </div>
-      </div>
-    );
-  }
+  // "Oyna ko'rsatildi" — har bir holat uchun bir marta
+  useEffect(() => {
+    if (!modalVisible || !policy) return;
+    const key = `${kind}:${policy.latestVersion}:${phase}`;
+    if (shown.current === key) return;
+    shown.current = key;
+    if (phase === 'idle') ev('app_update_prompt_shown', { targetVersion: policy.latestVersion, updateType: kind });
+  }, [modalVisible, kind, policy, phase, ev]);
 
-  // Ixtiyoriy taklif — faqat bosh sahifada (buyurtma berayotganda halal berilmaydi)
-  if (state.action === 'prompt' && location.pathname === '/') {
-    return (
-      <div className="aup" role="dialog" aria-modal="true" aria-labelledby="aup-title">
-        <div className="aup-backdrop" onClick={later} />
-        <div className="aup-sheet">
-          <div className="aup-badge" aria-hidden="true">↑</div>
-          <h2 id="aup-title" className="aup-title">{t('updatePromptTitle')}</h2>
-          <p className="aup-text">{t('updatePromptText')}</p>
-          <button type="button" className="aup-btn aup-btn--primary" onClick={() => { update(); later(); }}>{t('updateNow')}</button>
-          <button type="button" className="aup-btn" onClick={later}>{t('updateLater')}</button>
-        </div>
-      </div>
-    );
-  }
+  const target = policy?.latestVersion || '';
+  const fail = useCallback((e) => {
+    const code = errorCodeOf(e);
+    working.current = false;
+    setFailCode(code); setPhase('failed'); setCollapsed(false);
+    ev('app_update_failed', { targetVersion: target, updateType: kind, errorCode: code });
+  }, [ev, target, kind]);
 
-  if (ready) {
-    return (
-      <div className="aup-snack" role="status">
-        <span>{t('updateReadyText')}</span>
-        <button type="button" onClick={() => completeFlexible().catch(() => setReady(false))}>{t('updateRestart')}</button>
-      </div>
-    );
-  }
-  return null;
+  const goStore = useCallback(async () => {
+    ev('app_update_store_opened', { targetVersion: target, updateType: kind });
+    markPending({ from: clientInfo().appVersion, target: target || '999999.0.0', type: kind });
+    await openStore(policy?.storeUrl);
+  }, [ev, policy, target, kind]);
+
+  const later = useCallback(() => {
+    ev('app_update_declined', { targetVersion: target, updateType: kind });
+    writeSnooze(target || 'new', snoozeDaysFor(kind));
+    setView(null); setPhase('idle'); setCollapsed(false);
+  }, [ev, target, kind]);
+
+  const accept = useCallback(async () => {
+    if (working.current || !policy) return;
+    ev('app_update_accepted', { targetVersion: target, updateType: kind });
+    if (isIos) { // iPhone: App Store — Apple ruxsat bermaydi, qaytganda versiya tekshiriladi
+      await goStore();
+      if (!mandatory) { writeSnooze(target || 'new', snoozeDaysFor(kind)); setView(null); }
+      return;
+    }
+    const st = storeRef.current || {};
+    working.current = true;
+    try {
+      markPending({ from: clientInfo().appVersion, target: target || '999999.0.0', type: kind });
+      if (mandatory && st.immediateAllowed) { // Android kritik: Google Play'ning o'z oynasi
+        ev('app_update_download_started', { targetVersion: target, updateType: kind });
+        await immediateUpdate();
+        working.current = false;
+        return;
+      }
+      if (st.flexibleAllowed) {
+        setProgress(0); setFailCode(''); setPhase('downloading'); setCollapsed(false);
+        ev('app_update_download_started', { targetVersion: target, updateType: kind });
+        await flexibleUpdate(
+          () => { working.current = false; setPhase('ready'); setCollapsed(false); ev('app_update_download_completed', { targetVersion: target, updateType: kind }); },
+          { onProgress: setProgress, onFail: fail },
+        );
+        return;
+      }
+      working.current = false; // Play fonda ruxsat bermadi / hali tarqatilmagan — do'kon sahifasi
+      await goStore();
+    } catch (e) {
+      fail(e);
+    }
+  }, [policy, target, kind, mandatory, isIos, ev, goStore, fail]);
+
+  const restart = useCallback(async () => {
+    ev('app_update_installed', { targetVersion: target, updateType: kind });
+    tracker.flush();
+    try { await completeFlexible(); } catch (e) { fail(e); }
+  }, [ev, target, kind, fail]);
+
+  if (!view || !policy) return null;
+
+  return (
+    <UpdateCard
+      kind={kind} phase={phase} progress={progress} failCode={failCode} policy={policy} isIos={isIos}
+      flexible={Boolean(storeRef.current?.flexibleAllowed)} immediate={Boolean(storeRef.current?.immediateAllowed)}
+      modalVisible={modalVisible} collapsed={collapsed} t={t}
+      onAccept={accept} onLater={later} onRestart={restart} onStore={goStore}
+      onCollapse={() => setCollapsed(true)} onRetry={() => { setPhase('idle'); accept(); }}
+    />
+  );
 }
