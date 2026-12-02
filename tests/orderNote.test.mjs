@@ -53,6 +53,32 @@ try {
   check('karta + 2 restoran: izoh to\'g\'ri restoranga, checkoutKey ham bor', sent[3].orders[1].customerNote === 'Sous alohida' && !('customerNote' in sent[3].orders[0]) && typeof sent[3].checkoutKey === 'string');
   check('izoh narx maydonlariga tegmaydi (subtotal/deliveryFee o\'zgarmagan)', sent[0].orders[0].subtotal === 15000 && sent[0].orders[0].deliveryFee === sent[3].orders[0].deliveryFee);
 
+  console.log('\n[2b] checkoutKey imzosi va izoh');
+  {
+    const { cartSignature } = await server.ssrLoadModule('/src/lib/checkoutKey.js');
+    const base = { groups: [mkGroup('a'), mkGroup('b')], fulfillment: 'delivery', addressLat: 1, addressLng: 2, paymentMethod: 'click' };
+    const s0 = cartSignature(base);
+    check('izohsiz: imzo avvalgidek (notes yo\'q = bo\'sh notes)', s0 === cartSignature({ ...base, notes: {} }) && !s0.includes('"n"'));
+    check('izoh qo\'shilsa imzo o\'zgaradi', cartSignature({ ...base, notes: { [HEX.a]: 'Piyozsiz' } }) !== s0);
+    check('izoh matni o\'zgarsa imzo o\'zgaradi', cartSignature({ ...base, notes: { [HEX.a]: 'Piyozsiz' } }) !== cartSignature({ ...base, notes: { [HEX.a]: 'Sous alohida' } }));
+    sent.length = 0; clearCheckoutKey();
+    await place([mkGroup('a'), mkGroup('b')], { [HEX.a]: 'Piyozsiz' }, 'click');
+    await place([mkGroup('a'), mkGroup('b')], { [HEX.a]: 'Piyozsiz' }, 'click');
+    await place([mkGroup('a'), mkGroup('b')], { [HEX.a]: 'Sous alohida' }, 'click');
+    check('bir xil savat+izoh: qayta urinishda kalit SAQLANADI', sent[0].checkoutKey === sent[1].checkoutKey);
+    check('izoh o\'zgardi: YANGI kalit (eski izohli guruh qaytarilmaydi)', sent[2].checkoutKey !== sent[1].checkoutKey);
+  }
+
+  console.log('\n[2c] Hisobdan chiqish: izoh qoralamasi tozalanadi');
+  {
+    const { useUser } = await server.ssrLoadModule('/src/store/user.js');
+    useUser.setState({ logout: async () => {} });
+    const { signOut } = await server.ssrLoadModule('/src/lib/session.js');
+    N.saveNoteDrafts({ r1: 'Oldingi mijoz izohi' });
+    await signOut();
+    check('signOut → loadNoteDrafts bo\'sh', JSON.stringify(N.loadNoteDrafts()) === '{}');
+  }
+
   console.log('\n[3] OrderNote komponenti (SSR)');
   const { OrderNote } = await server.ssrLoadModule('/src/components/Cart/OrderNote.jsx');
   const { translations } = await server.ssrLoadModule('/src/i18n/translations.js');

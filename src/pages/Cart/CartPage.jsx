@@ -337,6 +337,16 @@ export function CartPage() {
   // YANGI massiv qaytaradi, memosiz pastdagi useMemo'lar
   // cheksiz qayta hisoblanardi.
   const groups = useMemo(() => restaurantGroups(), [items, restaurantGroups]);
+  // Savatdan olib tashlangan restoranning izohi o'chadi (savat bo'sh bo'lsa tegilmaydi — yuklanish payti xavfsiz)
+  const cartRestIds = groups.map((g) => String(g.restaurant.id)).sort().join(',');
+  useEffect(() => {
+    if (!cartRestIds) return;
+    const keep = new Set(cartRestIds.split(','));
+    setNotes((prev) => {
+      const next = Object.fromEntries(Object.entries(prev).filter(([id]) => keep.has(id)));
+      return Object.keys(next).length === Object.keys(prev).length ? prev : next;
+    });
+  }, [cartRestIds]);
 
   /*
    * Yetkazish xizmati mavjudmi — serverdan JONLI tekshiriladi.

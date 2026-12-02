@@ -35,10 +35,12 @@ function write(v) {
 }
 
 /** Savat imzosi (server cartFingerprint bilan bir xil maydonlar; narx YO'Q). */
-export function cartSignature({ groups = [], fulfillment, addressLat, addressLng, timingMode, scheduledFor, paymentMethod }) {
+export function cartSignature({ groups = [], fulfillment, addressLat, addressLng, timingMode, scheduledFor, paymentMethod, notes = null }) {
   const orders = groups
     .map((g) => ({
       r: String(g.restaurant?._id || g.restaurant?.id || ''),
+      // Restoranga izoh — faqat bo'sh bo'lmasa (izohsiz savatning imzosi avvalgidek qoladi)
+      ...(notes?.[String(g.restaurant?._id || g.restaurant?.id || '')] ? { n: notes[String(g.restaurant?._id || g.restaurant?.id || '')] } : {}),
       i: (g.items || [])
         .map((it) => ({
           d: String(it.dish?._id || it.dish?.id || it.dish?.name || ''),

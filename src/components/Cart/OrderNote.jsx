@@ -61,7 +61,6 @@ export function OrderNote({ value, onChange, t, restaurantName, chips }) {
             placeholder={t('orderNotePlaceholder')}
             onChange={(e) => onChange(limitTyping(e.target.value))}
             maxLength={NOTE_MAX * 2}
-            enterKeyHint="done"
             autoComplete="off"
             data-testid="order-note-input"
           />

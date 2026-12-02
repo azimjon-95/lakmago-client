@@ -67,6 +67,9 @@ export const useOrders = create((set, get) => ({
     // MongoDB ObjectId formatи (24 belgili hex) — eski/noto'g'ri ID'ni oldindan aniqlaymiz
     const isObjectId = (v) => typeof v === 'string' && /^[a-f\d]{24}$/i.test(v);
     const pickId = (obj) => String(obj?._id || obj?.id || '');
+    // Restoranga ixtiyoriy izoh (tozalangan); payload va checkoutKey imzosi BIR manbadan oladi
+    const noteFor = (g) => cleanNote(opts.notes?.[pickId(g.restaurant)] ?? opts.notes?.[String(g.restaurant?.id ?? '')]);
+    const sigNotes = Object.fromEntries(groups.map((g) => [pickId(g.restaurant), noteFor(g)]).filter(([, v]) => v));
 
     // Tekshiruv: savatda eski (mock) ID qolgan bo'lsa — aniq xato beramiz
     for (const g of groups) {
@@ -136,10 +139,7 @@ export const useOrders = create((set, get) => ({
         })),
         subtotal: g.subtotal,
         // Mijozning shu restoranga IXTIYORIY izohi — faqat bo'sh bo'lmasa yuboriladi (server baribir tozalaydi)
-        ...(() => {
-          const note = cleanNote(opts.notes?.[pickId(g.restaurant)] ?? opts.notes?.[String(g.restaurant?.id ?? '')]);
-          return note ? { customerNote: note } : {};
-        })(),
+        ...(noteFor(g) ? { customerNote: noteFor(g) } : {}),
         // Server bu qiymatlarni QAYTA hisoblaydi — bu faqat
         // ma'lumot uchun. Mantiq lib/pricing.js da.
         deliveryFee: calcDeliveryFee(g.subtotal, g.restaurant, opts.fulfillment === 'pickup'),
@@ -163,6 +163,7 @@ export const useOrders = create((set, get) => ({
         timingMode: payload.timingMode,
         scheduledFor: payload.scheduledFor,
         paymentMethod: payload.paymentMethod,
+        notes: sigNotes,
       }));
     }
 
@@ -185,6 +186,7 @@ export const useOrders = create((set, get) => ({
           timingMode: payload.timingMode,
           scheduledFor: payload.scheduledFor,
           paymentMethod: payload.paymentMethod,
+          notes: sigNotes,
         }));
         res = await api.createOrder(payload);
       } else {
