@@ -71,7 +71,9 @@ async function attempt(url, init, timeoutMs, outerSignal) {
  * @returns {Promise<Response>}
  */
 export async function resilientFetch(url, init = {}) {
-  const { timeoutMs = DEFAULT_TIMEOUT_MS, retries, signal, ...rest } = init;
+  // beforeAttempt — har urinish oldidan qo'shimcha header'lar (so'rov imzosi: nonce takrorlanmasligi uchun
+  // har urinishda yangidan hisoblanadi — lib/clientSession.js). Xato bersa — header'siz davom etadi.
+  const { timeoutMs = DEFAULT_TIMEOUT_MS, retries, signal, beforeAttempt, ...rest } = init;
   const method = String(rest.method || 'GET').toUpperCase();
   const maxRetries = SAFE_METHODS.has(method)
     ? (retries ?? RETRY_DELAYS_MS.length)
@@ -79,7 +81,9 @@ export async function resilientFetch(url, init = {}) {
 
   for (let i = 0; ; i++) {
     try {
-      const res = await attempt(url, rest, timeoutMs, signal);
+      let extra = null;
+      if (beforeAttempt) { try { extra = await beforeAttempt(); } catch { extra = null; } }
+      const res = await attempt(url, extra ? { ...rest, headers: { ...(rest.headers || {}), ...extra } } : rest, timeoutMs, signal);
       // Server qayta ishga tushmoqda — o'qish so'rovini qayta urinamiz
       if (RETRY_STATUSES.has(res.status) && i < maxRetries) {
         await sleep(RETRY_DELAYS_MS[i] ?? 2000);
