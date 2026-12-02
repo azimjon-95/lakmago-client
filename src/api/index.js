@@ -2,9 +2,11 @@
 // Mock/demo rejim yo'q: barcha ma'lumot serverdan keladi.
 
 import { withCatalogDistrict } from '@/lib/catalogDistrict';
-import { clientHeaders, clientReady } from '@/lib/clientInfo';
+import { clientHeaders, clientReady, clientInfo } from '@/lib/clientInfo';
+import { viewerId } from '@/lib/promoViewer';
 import { useRestrictions } from '@/store/restrictions';
 import { resilientFetch } from '@/lib/resilientFetch';
+import { ensureClientSession, signedHeaders, invalidateClientSession, serverEnforces, hasSession } from '@/lib/clientSession';
 
 export const API_BASE = import.meta.env.VITE_API_URL ?? '/api';
 
@@ -87,6 +89,22 @@ async function doFetch(path, { signal, ...options } = {}) {
   let res;
   // Native ilovada versiya/qurilma ID tayyor bo'lsin (ko'pi bilan ~0.8 s, faqat birinchi so'rovlarda)
   await clientReady;
+  /*
+   * Rasmiy ilova sessiyasi (lib/clientSession.js). Odatda KUTILMAYDI — fonda olinadi, tayyor bo'lgach
+   * keyingi so'rovlar imzolanadi. Faqat server avval "enforce" degan bo'lsa (yoki forceSession) — kutiladi
+   * (ko'pi bilan ~6 s; xato bo'lsa baribir yuboriladi).
+   */
+  const sessionTask = ensureClientSession({
+    apiBase: API_BASE,
+    force: Boolean(options.forceSession),
+    info: () => { const c = clientInfo(); return { channel: c.channel, deviceId: c.deviceId || viewerId() || '' }; },
+  });
+  if (options.forceSession || (serverEnforces() && !hasSession())) await sessionTask;
+  // Ilova endigina ochildi, sessiya yo'lda — birinchi so'rovlar ko'pi bilan 1.2 s kutadi (odatda bitta aylanma,
+  // ~0.2 s). Shunda monitor statistikasi toza bo'ladi va enforce'da 401 → qayta urinish aylanmasi bo'lmaydi.
+  else if (!hasSession()) await Promise.race([sessionTask, new Promise((r) => setTimeout(r, 1200))]);
+  const method = String(options.method || 'GET').toUpperCase();
+  const { forceSession, ...fetchOptions } = options;
   try {
     /*
      * resilientFetch: 15 s vaqt chegarasi + o'qish so'rovlarida
@@ -94,8 +112,9 @@ async function doFetch(path, { signal, ...options } = {}) {
      * so'rovlari (buyurtma, to'lov) hech qachon takrorlanmaydi.
      */
     res = await resilientFetch(url, {
-      ...options,
+      ...fetchOptions,
       signal,
+      beforeAttempt: () => signedHeaders({ apiBase: API_BASE, method, path, body: fetchOptions.body }),
       headers: {
         'Content-Type': 'application/json',
         ...clientHeaders(),   // qayerdan: ios | android | telegram | web (lib/clientInfo.js)
@@ -175,6 +194,19 @@ async function apiFetch(rawPath, opts = {}) {
   // Katalog ro'yxatlariga tanlangan tuman (flaglar yoqilgan bo'lsa); aks holda path AYNAN o'zgarmaydi — lib/catalogDistrict.js
   const path = withCatalogDistrict(rawPath, opts.method);
   let res = await doFetch(path, opts);
+
+  /*
+   * Server rasmiy ilova isbotini so'radi (enforce rejim) yoki imzo eskirdi/yaroqsiz (soat farqi, sessiya
+   * muddati) — sessiyani YANGILAB bir marta qayta urinamiz. Mijoz hech narsa sezmaydi.
+   */
+  if (res.status === 401 && !path.startsWith('/auth/')) {
+    let code = '';
+    try { code = (await res.clone().json())?.code || ''; } catch { /* JSON emas */ }
+    if (code === 'CLIENT_PROOF_REQUIRED' || code === 'SIGNATURE_INVALID' || code === 'SIGNATURE_STALE') {
+      invalidateClientSession();
+      res = await doFetch(path, { ...opts, forceSession: true });
+    }
+  }
 
   /*
    * 401 kelsa — accessToken muddati tugagan bo'lishi mumkin.
