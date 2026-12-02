@@ -30,6 +30,8 @@ import { haptic, getTelegram } from '@/lib/telegram';
 import { useDishes, useRestaurants } from '@/hooks/queries';
 import { savePendingPayment, getPendingPayments, clearPendingPayment } from '@/lib/pendingPayment';
 import { clearCheckoutKey } from '@/lib/checkoutKey';
+import { OrderNote } from '@/components/Cart/OrderNote';
+import { loadNoteDrafts, saveNoteDrafts, clearNoteDrafts, notesForGroups, limitTyping } from '@/lib/orderNote';
 import { setPendingIntent, clearPendingIntent } from '@/lib/pendingIntent';
 import { useRequireAuth } from '@/hooks/useRequireAuth';
 import { useRequireSubscription } from '@/hooks/useRequireSubscription';
@@ -131,6 +133,13 @@ export function CartPage() {
   // chiqardi. Endi barcha shart-sharoitlarda bir xil sonda
   // hook chaqiriladi.
   const [showConfirm, setShowConfirm] = useState(false);
+  /*
+   * Restoranlarga IXTIYORIY izohlar { restaurantId: matn } — qoralama saqlanadi (karta to'lovida savat ham saqlanadi, 3-qoida).
+   * Faqat savat bo'shaganda/buyurtma yakunlanganda o'chadi (resetNotes). Yuborishda bo'shlari tashlab ketiladi.
+   */
+  const [notes, setNotes] = useState(() => loadNoteDrafts());
+  const resetNotes = () => { clearNoteDrafts(); setNotes({}); };
+  useEffect(() => { saveNoteDrafts(notes); }, [notes]);
   const totalPrice = useCart((s) => s.totalPrice);
   const totalCount = useCart((s) => s.totalCount);
   const restaurantGroups = useCart((s) => s.restaurantGroups);
@@ -250,6 +259,7 @@ export function CartPage() {
           clearPendingPayment();
           useCart.getState().clear();
           clearCheckoutKey(); // to'lov yakunlandi — keyingi savat yangi key oladi
+          resetNotes(); // izoh qoralamalari ham tozalanadi
           await useOrders.getState().loadActive();
           if (!cancelled) {
             setPendingCheck(null);
@@ -745,6 +755,7 @@ export function CartPage() {
     if (window.confirm(t('clearCartConfirm'))) {
       useCart.getState().clear();
       clearCheckoutKey(); // savat bo'shadi — keyingi savat yangi key oladi
+      resetNotes(); // izoh qoralamalari ham tozalanadi
     }
   };
 
@@ -1065,6 +1076,8 @@ export function CartPage() {
     placeOrder(groups, total, addrLabel, paymentLabel, paymentMethod, user.phone, bonusApplied, {
       fulfillment,
       timingMode,
+      // Restoranlarga ixtiyoriy izoh (bo'sh bo'lsa umuman yuborilmaydi)
+      notes: notesForGroups(notes, groups),
       scheduledFor: timingMode === 'scheduled' ? (scheduledFor || timeSlots[0]?.value) : undefined,
       // Yetkazish nuqtasi — kuryer xaritada ko'radi
       ...(!isPickup && selectedAddress?.lat && selectedAddress?.lng
@@ -1101,6 +1114,7 @@ export function CartPage() {
         if (paymentMethod === 'cash') {
           useCart.getState().clear();
           clearCheckoutKey(); // to'lov yakunlandi — keyingi savat yangi key oladi
+          resetNotes(); // izoh qoralamalari ham tozalanadi
           setPaying(false);
           setShowConfirm(false);
           submitLock.current = false;
@@ -1311,6 +1325,13 @@ export function CartPage() {
               </div>
             ))}
           </div>
+          <OrderNote
+            value={notes[String(group.restaurant.id)] || ''}
+            onChange={(v) => setNotes((prev) => ({ ...prev, [String(group.restaurant.id)]: limitTyping(v) }))}
+            t={t}
+            restaurantName={groups.length > 1 ? group.restaurant.name : ''}
+            chips={[t('orderNoteChip1'), t('orderNoteChip2'), t('orderNoteChip3'), t('orderNoteChip4')]}
+          />
         </div>
       ))}
 
@@ -1859,6 +1880,7 @@ export function CartPage() {
       {showConfirm && (
         <OrderConfirmModal
           groups={groups}
+          notes={notesForGroups(notes, groups)}
           pricing={pricing}
           total={total}
           submitting={paying}

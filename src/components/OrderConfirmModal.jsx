@@ -30,6 +30,8 @@ export function OrderConfirmModal({
   hasSavedAddress = true,
   // Xarita uchun restoranlar koordinatasi: [{ id, name, lat, lng }]
   restaurants = [],
+  // Mijozning restoranlarga ixtiyoriy izohlari { restaurantId: matn } — chekda ko'rsatiladi (nima yuborilayotganini ko'rsin)
+  notes = {},
 }) {
   const t = useT();
   // Pastga tortib yopish (ikkala qadamda ham butun oynani yopadi)
@@ -134,6 +136,11 @@ export function OrderConfirmModal({
                       <span className="ocm-receipt__price">{formatSom(item.unitPrice * item.quantity)}</span>
                     </div>
                   ))}
+                  {notes[String(g.restaurant.id)] ? (
+                    <div className="ocm-receipt__note" data-testid="receipt-note">
+                      <span className="ocm-receipt__note-label">{t('orderNoteYours')}:</span> {notes[String(g.restaurant.id)]}
+                    </div>
+                  ) : null}
                 </div>
               ))}
 

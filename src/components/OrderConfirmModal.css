@@ -92,6 +92,8 @@
 .ocm-receipt__qty { flex: none; color: var(--muted); font-weight: 600; }
 .ocm-receipt__name { flex: 1; min-width: 0; word-break: break-word; }
 .ocm-receipt__opts { color: var(--muted); font-size: 11px; }
+.ocm-receipt__note { margin-top: 4px; padding: 6px 8px; border-radius: 8px; background: var(--brand-tint); font-size: 12px; line-height: 1.35; color: var(--ink); overflow-wrap: anywhere; white-space: pre-line; }
+.ocm-receipt__note-label { font-weight: 700; }
 .ocm-receipt__price { flex: none; font-variant-numeric: tabular-nums; }
 
 .ocm-receipt__dashed {

@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { api } from '@/api';
 import { calcDeliveryFee, calcServiceFee } from '@/lib/pricing';
 import { getCheckoutKey, cartSignature, clearCheckoutKey } from '@/lib/checkoutKey';
+import { cleanNote } from '@/lib/orderNote';
 
 // Backenddan kelgan Order'larni mijoz ekranidagi "subOrder" formatiga o'giradi.
 function toSubOrder(o, i) {
@@ -134,6 +135,11 @@ export const useOrders = create((set, get) => ({
           note: it.note,
         })),
         subtotal: g.subtotal,
+        // Mijozning shu restoranga IXTIYORIY izohi — faqat bo'sh bo'lmasa yuboriladi (server baribir tozalaydi)
+        ...(() => {
+          const note = cleanNote(opts.notes?.[pickId(g.restaurant)] ?? opts.notes?.[String(g.restaurant?.id ?? '')]);
+          return note ? { customerNote: note } : {};
+        })(),
         // Server bu qiymatlarni QAYTA hisoblaydi — bu faqat
         // ma'lumot uchun. Mantiq lib/pricing.js da.
         deliveryFee: calcDeliveryFee(g.subtotal, g.restaurant, opts.fulfillment === 'pickup'),
