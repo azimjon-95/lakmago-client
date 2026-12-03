@@ -310,9 +310,9 @@ export function CartPage() {
        * uchun 400 qaytarardi.
        */
       const provider = pendingCheck.provider || lastPaymentMethod;
-      const { url } = await api.getPaymentLink(pendingCheck.orderId, provider);
+      const link = await api.getPaymentLink(pendingCheck.orderId, provider);
       // To'g'ridan-to'g'ri ochilmaydi — mijoz o'zi bosadi
-      setPayUrl(url);
+      showPaymentStep(link);
     } catch (e) {
       alert(e.message || 'To‘lov havolasini olib bo‘lmadi');
     } finally {
@@ -374,6 +374,12 @@ export function CartPage() {
    * ochilishi uchun (izohga qarang: openPaymentUrl).
    */
   const [payUrl, setPayUrl] = useState(null);
+  // Paynet: havola emas, buyurtma raqami va summa (mijoz Paynet ilovasida kiritadi)
+  const [payInfo, setPayInfo] = useState(null);
+  const showPaymentStep = (link) => {
+    if (link?.instructions) setPayInfo(link);
+    else setPayUrl(link?.url);
+  };
 
   // "Davom ettirish" bosilganda havola olinmoqda
   const [retrying, setRetrying] = useState(false);
@@ -1166,7 +1172,7 @@ export function CartPage() {
         }
 
         try {
-          const { url } = await api.getPaymentLink(orderId, paymentMethod);
+          const link = await api.getPaymentLink(orderId, paymentMethod);
 
           savePendingPayment(orderId, paymentMethod);
 
@@ -1176,7 +1182,7 @@ export function CartPage() {
            * holatiga qaytib, "hech narsa bo'lmadi" taassuroti
            * berardi.
            */
-          setPayUrl(url);
+          showPaymentStep(link);
           setPaying(false);
           setShowConfirm(false);
           submitLock.current = false;
@@ -1887,6 +1893,13 @@ export function CartPage() {
         />
       )}
 
+      {payInfo && (
+        <PaynetInstructionSheet
+          info={payInfo}
+          onClose={() => setPayInfo(null)}
+        />
+      )}
+
       {showConfirm && (
         <OrderConfirmModal
           groups={groups}
@@ -2027,6 +2040,54 @@ function PaymentRedirectSheet({ url, provider, onClose }) {
             className="ocm-btn ocm-btn--primary"
           >
             {t('goToPayment')}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/*
+ * Paynet: to'lov Paynet ilovasi ichida. Mijoz LokmaGo xizmatini tanlaydi va shu buyurtma raqamini kiritadi.
+ * Savat va buyurtma saqlanadi (yopilsa ham); to'lov server tomonidan tasdiqlanadi.
+ */
+function PaynetInstructionSheet({ info, onClose }) {
+  const t = useT();
+  const [copied, setCopied] = useState(false);
+  useModalBackClose(true, onClose);
+  const copy = async () => {
+    haptic();
+    try {
+      await navigator.clipboard.writeText(String(info.orderId));
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch { /* clipboard ruxsat berilmagan — raqam ekranda turadi */ }
+  };
+  return (
+    <div className="ocm-overlay" onClick={onClose}>
+      <div className="ocm-sheet ocm-sheet--compact" onClick={(e) => e.stopPropagation()}>
+        <div className="ocm-handle" />
+        <div className="ocm-head">
+          <div className="ocm-head__icon"><Icon name="card" size={22} color="var(--brand)" /></div>
+          <div className="ocm-head__title">{t('paynetSheetTitle')}</div>
+          <button onClick={onClose} className="ocm-close" aria-label={t('close')}>
+            <Icon name="x" size={16} color="var(--muted)" />
+          </button>
+        </div>
+
+        <p className="ocm-question">{t('paynetSheetHint')}</p>
+
+        <div className="ocm-question">
+          <div>{t('paynetOrderNo')}: <b>{info.orderId}</b></div>
+          <div>{t('paynetAmount')}: <b>{Number(info.amount).toLocaleString('ru-RU')} so‘m</b></div>
+        </div>
+
+        <div className="ocm-actions">
+          <button onClick={copy} className="ocm-btn ocm-btn--ghost">
+            {copied ? t('paynetCopied') : t('paynetCopy')}
+          </button>
+          <button onClick={onClose} className="ocm-btn ocm-btn--primary">
+            {t('paynetDone')}
           </button>
         </div>
       </div>
