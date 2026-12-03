@@ -6,7 +6,8 @@ import { DishPhoto } from '@/components/DishPhoto';
 import { AddressSheet } from '@/components/AddressSheet';
 import { OrderConfirmModal } from '@/components/OrderConfirmModal';
 import { AddressEditSheet } from '@/components/AddressEditSheet';
-import { CoCard, CoOption, ScooterBadge, CashArt, CardArt } from './CheckoutParts';
+import { CoCard, CoOption, ScooterBadge, CashArt, PayMethodCard, PayLogosRow, PayFeatures, SecureBadge, CardStackArt } from './CheckoutParts';
+import { PaymentPickerSheet } from './PaymentPickerSheet';
 import { CashLockedSheet } from '@/components/Restrictions/Restrictions';
 import { syncPhoneToServer } from '@/lib/syncPhone';
 import { canRequestContact, requestContactNow } from '@/lib/contactVerify';
@@ -42,15 +43,9 @@ import './Cart.css';
 import { CARD_PAYMENT_ENABLED, filterCardProviders } from '@/config/features';
 
 
-/*
- * To'lov provayderi -> ko'rsatiladigan nom.
- *
- * BITTA JOYDA: buyurtma tarixida ("Click orqali to'landi") va
- * savatdagi tanlash tugmalarida BIR XIL nom ishlatiladi. Ilgari
- * ikkalasi alohida, mos kelmasligi mumkin bo'lgan lug'at edi.
- * Paynet qo'shilganda faqat SHU YERGA bitta qator qo'shiladi.
- */
-const PROVIDER_LABEL = { payme: 'Payme', click: 'Click', paynet: 'Paynet' };
+// Karta ichidagi logolar (faqat ko'rinish) — dizayndagi tartib.
+// Tizim nomlari va logolar bitta joyda: CheckoutParts.jsx → PAY_LOGOS.
+const CARD_LOGOS = ['click', 'payme', 'paynet'];
 
 /*
  * To'lov sahifasini ochish — ZAXIRA YO'L BILAN.
@@ -297,27 +292,15 @@ export function CartPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  /** Eski to'lanmagan buyurtma uchun havolani qayta ochish. */
-  const retryPendingPayment = async () => {
+  /**
+   * Eski to'lanmagan buyurtma uchun to'lov oynasini qayta ochish.
+   * Tizimni (Click/Paynet) mijoz shu oynada qayta tanlaydi — server 'cash' uchun havola bermaydi,
+   * shuning uchun bu yerda oxirgi tanlov (lastPaymentMethod) ishlatilmaydi.
+   */
+  const retryPendingPayment = () => {
     if (!pendingCheck?.orderId || retrying) return;
     haptic();
-    setRetrying(true);
-    try {
-      /*
-       * Provayder AYNAN to'lov boshlangandagisi bo'lishi shart.
-       * Ilgari bu yerda lastPaymentMethod ishlatilardi — mijoz
-       * shu orada "Naqd" ga o'tgan bo'lsa, server provider=cash
-       * uchun 400 qaytarardi.
-       */
-      const provider = pendingCheck.provider || lastPaymentMethod;
-      const link = await api.getPaymentLink(pendingCheck.orderId, provider);
-      // To'g'ridan-to'g'ri ochilmaydi — mijoz o'zi bosadi
-      showPaymentStep(link);
-    } catch (e) {
-      alert(e.message || 'To‘lov havolasini olib bo‘lmadi');
-    } finally {
-      setRetrying(false);
-    }
+    setPayOrder({ orderId: pendingCheck.orderId, amount: null });
   };
 
   /*
@@ -373,13 +356,8 @@ export function CartPage() {
    * oynasi ko'rsatiladi — havola mijozning o'z bosishi bilan
    * ochilishi uchun (izohga qarang: openPaymentUrl).
    */
-  const [payUrl, setPayUrl] = useState(null);
-  // Paynet: havola emas, buyurtma raqami va summa (mijoz Paynet ilovasida kiritadi)
-  const [payInfo, setPayInfo] = useState(null);
-  const showPaymentStep = (link) => {
-    if (link?.instructions) setPayInfo(link);
-    else setPayUrl(link?.url);
-  };
+  // Yagona to'lov oynasi (Click / Payme / Paynet): { orderId, amount } — null bo'lsa yopiq
+  const [payOrder, setPayOrder] = useState(null);
 
   // "Davom ettirish" bosilganda havola olinmoqda
   const [retrying, setRetrying] = useState(false);
@@ -501,7 +479,13 @@ export function CartPage() {
   useEffect(() => {
     if (!providers.length) return;
     if (paymentMethod === 'cash') return;
-    if (providers.some((p) => p.name === paymentMethod)) return;
+    /*
+     * Karta: aniq tizim endi savatda EMAS, to'lov oynasida tanlanadi (PaymentPickerSheet).
+     * Shuning uchun karta tanlanganda qiymat har doim birinchi tizim (Click) — eski saqlangan
+     * 'paynet' qolib ketsa, bir nechta restoranli buyurtmani server rad etardi va mijoz
+     * savatdan uni o'zgartira olmasdi.
+     */
+    if (paymentMethod === providers[0].name) return;
     setPaymentMethod(providers[0].name);
   }, [providers, paymentMethod]);
 
@@ -1085,9 +1069,9 @@ export function CartPage() {
     setLastPaymentMethod(paymentMethod);
     const addrFields = isPickup ? { label: '', note: '' } : orderAddressFields(selectedAddress, { onceTitle: t('onceChip') });
     const addrLabel = addrFields.label;
-    const paymentLabel = paymentMethod === 'cash'
-      ? t('cash')
-      : (PROVIDER_LABEL[paymentMethod] || t('cash'));
+    // Karta: aniq tizim (Click/Paynet) keyin to'lov oynasida tanlanadi — yorliq umumiy.
+    // To'lov o'tgach server paymentMethod'ga haqiqiy tizim nomini yozadi.
+    const paymentLabel = paymentMethod === 'cash' ? t('cash') : t('byCard');
     // Backendga yuboradi (async). Xato bo'lsa ham local rejim ishlaydi.
     placeOrder(groups, total, addrLabel, paymentLabel, paymentMethod, user.phone, bonusApplied, {
       fulfillment,
@@ -1172,8 +1156,6 @@ export function CartPage() {
         }
 
         try {
-          const link = await api.getPaymentLink(orderId, paymentMethod);
-
           savePendingPayment(orderId, paymentMethod);
 
           /*
@@ -1182,7 +1164,8 @@ export function CartPage() {
            * holatiga qaytib, "hech narsa bo'lmadi" taassuroti
            * berardi.
            */
-          showPaymentStep(link);
+          // Yagona to'lov oynasi: tizim (Click/Paynet) shu yerda tanlanadi, havolalar oynada oldindan olinadi
+          setPayOrder({ orderId, amount: total });
           setPaying(false);
           setShowConfirm(false);
           submitLock.current = false;
@@ -1563,43 +1546,49 @@ export function CartPage() {
         />
       )}
 
-      {/* To'lov */}
-      <CoCard icon="wallet" title={t('paymentLabel')}>
-        <div className="co-grid2">
+      {/*
+        To'lov usuli — dizayn: to'liq kenglikdagi Naqd / Karta kartalari, karta ichida logolar
+        (Click · Payme · Paynet — faqat ko'rinish, tugma EMAS). Aniq tizim buyurtma yaratilgach
+        BITTA to'lov oynasida tanlanadi (PaymentPickerSheet). Holat va shartlar avvalgidek.
+      */}
+      <CoCard icon="wallet" title={t('payMethodTitle')} aside={<SecureBadge label={t('paySecure')} />}>
+        <div className="co-paylist">
           {/*
             Restoran naqdni qabul qilmasa tugma KO'RSATILMAYDI —
             mijoz tanlab, keyin serverda rad javobini olmasin.
           */}
           {cashAllowed && (cashBlock ? (
-            <CoOption
+            <PayMethodCard
               testId="co-pay-cash"
               locked
               active={false}
               onClick={() => { haptic(); setCashLockedOpen(true); }}
               media={<CashArt />}
-              title={t('cash')}
+              title={t('payCashTitle')}
               sub={t('cashLockedSub')}
             />
           ) : (
-            <CoOption
+            <PayMethodCard
               testId="co-pay-cash"
               active={paymentMethod === 'cash'}
               onClick={() => { haptic(); setPaymentMethod('cash'); }}
               media={<CashArt />}
-              title={t('cash')}
-              sub={t('cashSub')}
+              title={t('payCashTitle')}
+              sub={t('payCashSub')}
             />
           ))}
 
-          <CoOption
+          <PayMethodCard
             testId="co-pay-card"
             active={isCard}
             disabled={!onlineAvailable}
             onClick={pickCardProvider}
-            media={<CardArt />}
-            title={t('byCard')}
-            sub={CARD_PAYMENT_ENABLED ? t('cardSub') : t('cardTemporarilyOffShort')}
-          />
+            media={<CardStackArt />}
+            title={t('payCardTitle')}
+            sub={CARD_PAYMENT_ENABLED ? t('payCardSub') : t('cardTemporarilyOffShort')}
+          >
+            <PayLogosRow names={CARD_LOGOS} />
+          </PayMethodCard>
         </div>
 
         {/*
@@ -1619,26 +1608,7 @@ export function CartPage() {
           </p>
         )}
 
-        {/*
-          Qaysi tizim orqali — IKKITADAN KO'P provayder ulangan
-          bo'lsagina ko'rsatiladi. Bitta bo'lsa tanlov ma'nosiz
-          (u allaqachon avtomatik tanlangan, pickCardProvider),
-          shuning uchun mijozga ortiqcha qadam ko'rsatilmaydi.
-        */}
-        {isCard && providers.length > 1 && (
-          <div className="co-providers">
-            {providers.map((p) => (
-              <button
-                key={p.name}
-                type="button"
-                onClick={() => { haptic(); setPaymentMethod(p.name); }}
-                className={`co-provider ${paymentMethod === p.name ? 'is-active' : ''}`}
-              >
-                {PROVIDER_LABEL[p.name] || p.name}
-              </button>
-            ))}
-          </div>
-        )}
+        <PayFeatures fast={t('payFeatFast')} safe={t('payFeatSafe')} data={t('payFeatData')} />
       </CoCard>
 
       {/* Qo'shimcha tavsiya — "Hech narsani unutmadingizmi?" */}
@@ -1884,21 +1854,19 @@ export function CartPage() {
         </div>
       )}
 
-      {/* SO'NGGI TEKSHIRUV — chek ko'rinishida, ongli tasdiqlash */}
-      {payUrl && (
-        <PaymentRedirectSheet
-          url={payUrl}
-          provider={pendingCheck?.provider || paymentMethod}
-          onClose={() => setPayUrl(null)}
+      {/* Yagona to'lov oynasi — Click / Payme / Paynet (savat to'lov tasdiqlanmaguncha saqlanadi) */}
+      {payOrder && (
+        <PaymentPickerSheet
+          orderId={payOrder.orderId}
+          amount={payOrder.amount}
+          available={providers.map((p) => p.name)}
+          openUrl={openPaymentUrl}
+          onChoose={(name) => savePendingPayment(payOrder.orderId, name)}
+          onClose={() => setPayOrder(null)}
         />
       )}
 
-      {payInfo && (
-        <PaynetInstructionSheet
-          info={payInfo}
-          onClose={() => setPayInfo(null)}
-        />
-      )}
+      {/* SO'NGGI TEKSHIRUV — chek ko'rinishida, ongli tasdiqlash */}
 
       {showConfirm && (
         <OrderConfirmModal
@@ -2001,106 +1969,6 @@ function CartUpsell({ groups }) {
  * yangi buyurtma bera oladi — eski awaiting_payment yozuv
  * serverda zararsiz osilib qoladi).
  */
-/*
- * TO'LOVGA O'TISH OYNASI.
- *
- * Havola allaqachon tayyor. Bu oynaning yagona vazifasi —
- * ochishni MIJOZNING O'Z BOSISHIGA bog'lash, chunki iOS
- * `openLink` ni faqat bosish konteksti ichida bajaradi
- * (batafsil: openPaymentUrl izohi).
- *
- * Qo'shimcha foydasi: mijoz nima bo'layotganini biladi va
- * Click'dan qaytganda shu oyna joyida turadi — savati ham,
- * buyurtmasi ham yo'qolmaydi.
- */
-function PaymentRedirectSheet({ url, provider, onClose }) {
-  const t = useT();
-  useModalBackClose(true, onClose);
-  const label = PROVIDER_LABEL[provider] || 'Click';
-  return (
-    <div className="ocm-overlay" onClick={onClose}>
-      <div className="ocm-sheet ocm-sheet--compact" onClick={(e) => e.stopPropagation()}>
-        <div className="ocm-handle" />
-        <div className="ocm-head">
-          <div className="ocm-head__icon"><Icon name="card" size={22} color="var(--brand)" /></div>
-          <div className="ocm-head__title">{label}</div>
-          <button onClick={onClose} className="ocm-close" aria-label={t('close')}>
-            <Icon name="x" size={16} color="var(--muted)" />
-          </button>
-        </div>
-
-        <p className="ocm-question">{t('paymentReadyHint')}</p>
-
-        <div className="ocm-actions">
-          <button onClick={onClose} className="ocm-btn ocm-btn--ghost">
-            {t('backLabel')}
-          </button>
-          <button
-            onClick={() => { haptic(); openPaymentUrl(url); }}
-            className="ocm-btn ocm-btn--primary"
-          >
-            {t('goToPayment')}
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/*
- * Paynet: to'lov Paynet ilovasi ichida. Mijoz LokmaGo xizmatini tanlaydi va shu buyurtma raqamini kiritadi.
- * Savat va buyurtma saqlanadi (yopilsa ham); to'lov server tomonidan tasdiqlanadi.
- */
-function PaynetInstructionSheet({ info, onClose }) {
-  const t = useT();
-  const [copied, setCopied] = useState(false);
-  useModalBackClose(true, onClose);
-  const copy = async () => {
-    haptic();
-    try {
-      await navigator.clipboard.writeText(String(info.orderId));
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch { /* clipboard ruxsat berilmagan — raqam ekranda turadi */ }
-  };
-  // Paynet ilovasini ochish: raqam avval nusxalanadi (mijoz Paynet'da shuni qo'yadi)
-  const openApp = async () => {
-    haptic();
-    try { await navigator.clipboard.writeText(String(info.orderId)); } catch { /* ruxsat yo'q — raqam ekranda */ }
-    openPaymentUrl(info.url);
-  };
-  return (
-    <div className="ocm-overlay" onClick={onClose}>
-      <div className="ocm-sheet ocm-sheet--compact" onClick={(e) => e.stopPropagation()}>
-        <div className="ocm-handle" />
-        <div className="ocm-head">
-          <div className="ocm-head__icon"><Icon name="card" size={22} color="var(--brand)" /></div>
-          <div className="ocm-head__title">{t('paynetSheetTitle')}</div>
-          <button onClick={onClose} className="ocm-close" aria-label={t('close')}>
-            <Icon name="x" size={16} color="var(--muted)" />
-          </button>
-        </div>
-
-        <p className="ocm-question">{t('paynetSheetHint')}</p>
-
-        <div className="ocm-question">
-          <div>{t('paynetOrderNo')}: <b>{info.orderId}</b></div>
-          <div>{t('paynetAmount')}: <b>{Number(info.amount).toLocaleString('ru-RU')} so‘m</b></div>
-        </div>
-
-        <div className="ocm-actions">
-          <button onClick={copy} className="ocm-btn ocm-btn--ghost">
-            {copied ? t('paynetCopied') : t('paynetCopy')}
-          </button>
-          <button onClick={info.url ? openApp : onClose} className="ocm-btn ocm-btn--primary">
-            {info.url ? t('paynetOpen') : t('paynetDone')}
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function PendingPaymentNotice({ onRetry, onDismiss, retrying }) {
   const t = useT();
   return (
