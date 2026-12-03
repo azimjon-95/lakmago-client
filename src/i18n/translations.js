@@ -642,6 +642,7 @@ export const translations = {
     paynetCopy: 'Nusxalash',
     paynetCopied: 'Nusxalandi',
     paynetDone: 'Tushunarli',
+    paynetOpen: 'Paynet ilovasini ochish',
     unforgettableTitle: 'Hech narsani unutmadingizmi?',
     bonus: 'Bonus',
     // Bronlarim sahifasi
@@ -1401,6 +1402,7 @@ export const translations = {
     paynetCopy: 'Нусхалаш',
     paynetCopied: 'Нусхаланди',
     paynetDone: 'Тушунарли',
+    paynetOpen: 'Paynet иловасини очиш',
     unforgettableTitle: 'Ҳеч нарсани унутмадингизми?',
     bonus: 'Бонус',
     free: 'Бесплатно',
@@ -2154,6 +2156,7 @@ export const translations = {
     paynetCopy: 'Копировать',
     paynetCopied: 'Скопировано',
     paynetDone: 'Понятно',
+    paynetOpen: 'Открыть Paynet',
     unforgettableTitle: 'Ничего не забыли?',
     bonus: 'Бонус',
     noReservationsTitle: 'Броней нет',
