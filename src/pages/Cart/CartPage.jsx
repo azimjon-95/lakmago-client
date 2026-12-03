@@ -2063,6 +2063,12 @@ function PaynetInstructionSheet({ info, onClose }) {
       setTimeout(() => setCopied(false), 2000);
     } catch { /* clipboard ruxsat berilmagan — raqam ekranda turadi */ }
   };
+  // Paynet ilovasini ochish: raqam avval nusxalanadi (mijoz Paynet'da shuni qo'yadi)
+  const openApp = async () => {
+    haptic();
+    try { await navigator.clipboard.writeText(String(info.orderId)); } catch { /* ruxsat yo'q — raqam ekranda */ }
+    openPaymentUrl(info.url);
+  };
   return (
     <div className="ocm-overlay" onClick={onClose}>
       <div className="ocm-sheet ocm-sheet--compact" onClick={(e) => e.stopPropagation()}>
@@ -2086,8 +2092,8 @@ function PaynetInstructionSheet({ info, onClose }) {
           <button onClick={copy} className="ocm-btn ocm-btn--ghost">
             {copied ? t('paynetCopied') : t('paynetCopy')}
           </button>
-          <button onClick={onClose} className="ocm-btn ocm-btn--primary">
-            {t('paynetDone')}
+          <button onClick={info.url ? openApp : onClose} className="ocm-btn ocm-btn--primary">
+            {info.url ? t('paynetOpen') : t('paynetDone')}
           </button>
         </div>
       </div>

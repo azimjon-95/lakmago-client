@@ -3,15 +3,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CARD_PAYMENT_ENABLED, CARD_PROVIDERS_ALLOWED, filterCardProviders } from '../src/config/features.js';
 
-test('karta orqali to\'lov YOQILGAN va faqat Click ruxsat etilgan', () => {
+test('karta orqali to\'lov YOQILGAN va Click hamda Paynet ruxsat etilgan', () => {
   assert.equal(CARD_PAYMENT_ENABLED, true);
   assert.deepEqual(CARD_PROVIDERS_ALLOWED, ['click', 'paynet']);
 });
 
-test('server hamma provayderni qaytarsa ham mijozga FAQAT Click chiqadi (Paynet/Payme yashirin)', () => {
+test('server hamma provayderni qaytarsa ham mijozga Click va Paynet chiqadi (Payme yashirin)', () => {
   const server = [{ name: 'click', supportsSplit: true }, { name: 'paynet', supportsSplit: false }, { name: 'payme' }];
-  assert.deepEqual(filterCardProviders(server), [{ name: 'click', supportsSplit: true }]);
-  assert.deepEqual(filterCardProviders([{ name: 'paynet' }, { name: 'payme' }]), [], 'Click sozlanmagan bo\'lsa — karta tugmasi chiqmaydi');
+  assert.deepEqual(filterCardProviders(server), [{ name: 'click', supportsSplit: true }, { name: 'paynet', supportsSplit: false }]);
+  assert.deepEqual(filterCardProviders([{ name: 'payme' }]), [], 'Payme yashirin — ro\'yxat bo\'sh bo\'lsa karta tugmasi chiqmaydi');
   assert.deepEqual(filterCardProviders([{ name: 'CLICK' }]).length, 1, 'registrga e\'tibor bermaydi');
 });
 
