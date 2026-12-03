@@ -8,7 +8,7 @@
   --rp-text-2: #55655D;                       /* ikkilamchi matn: oq fonda ~6:1 kontrast */
   --rp-pad: clamp(14px, 4vw, 24px);
   --rp-gap: clamp(10px, 3vw, 12px);
-  --rp-hero-h: clamp(220px, 70vw, 300px);
+  --rp-hero-h: clamp(140px, 44vw, 190px);
   --rp-cols: 3; --rp-gaps: 2;                  /* karusel: ko'rinadigan ustunlar va oraliqlar soni */
   width: 100%; max-width: 100%; overflow-x: clip;
   -webkit-text-size-adjust: 100%; text-size-adjust: 100%;     /* iOS matnni o'zboshimcha kattalashtirmasin */
