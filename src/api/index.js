@@ -2,6 +2,7 @@
 // Mock/demo rejim yo'q: barcha ma'lumot serverdan keladi.
 
 import { withCatalogDistrict } from '@/lib/catalogDistrict';
+import { recordApiTiming, setPerfSender } from '@/lib/apiPerf';
 import { clientHeaders, clientReady, clientInfo } from '@/lib/clientInfo';
 import { viewerId } from '@/lib/promoViewer';
 import { useRestrictions } from '@/store/restrictions';
@@ -9,6 +10,13 @@ import { resilientFetch } from '@/lib/resilientFetch';
 import { ensureClientSession, signedHeaders, invalidateClientSession, serverEnforces, hasSession } from '@/lib/clientSession';
 
 export const API_BASE = import.meta.env.VITE_API_URL ?? '/api';
+
+// Ilova o'lchagan API vaqtlari → jonli monitoring (lib/apiPerf.js). Oddiy fetch: imzo/qayta urinish shart emas, xato — jim.
+setPerfSender((items) => fetch(`${API_BASE}/v1/app/perf`, {
+  method: 'POST', keepalive: true,
+  headers: { 'Content-Type': 'application/json', ...clientHeaders() },
+  body: JSON.stringify({ channel: clientInfo().channel, items }),
+}).catch(() => {}));
 
 /*
  * ===== AUTH TOKENLARI =====
@@ -105,6 +113,7 @@ async function doFetch(path, { signal, ...options } = {}) {
   else if (!hasSession()) await Promise.race([sessionTask, new Promise((r) => setTimeout(r, 1200))]);
   const method = String(options.method || 'GET').toUpperCase();
   const { forceSession, ...fetchOptions } = options;
+  const t0 = performance.now();
   try {
     /*
      * resilientFetch: 15 s vaqt chegarasi + o'qish so'rovlarida
@@ -125,6 +134,7 @@ async function doFetch(path, { signal, ...options } = {}) {
   } catch (e) {
     // Tarmoq darajasidagi xato: CORS, Mixed Content (HTTPS→HTTP), server o'chiq
     if (e.name === 'AbortError') throw e;
+    recordApiTiming({ path, method, ms: performance.now() - t0, status: 0, ok: false });
     // Vaqt chegarasi — o'z tushunarli xabari bilan qaytadi
     if (e.kind === 'timeout') throw e;
     const err = new Error('Serverga ulanib bo‘lmadi');
@@ -133,6 +143,7 @@ async function doFetch(path, { signal, ...options } = {}) {
     err.detail = e.message;
     throw err;
   }
+  recordApiTiming({ path, method, ms: performance.now() - t0, status: res.status, ok: res.ok });
   return res;
 }
 

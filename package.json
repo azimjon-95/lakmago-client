@@ -8,6 +8,7 @@
     "build": "vite build && node scripts/build-ota.mjs",
     "preview": "vite preview",
     "test:gps": "node --test tests/gpsCheck.test.mjs",
+    "test:api-perf": "node --test tests/apiPerf.test.mjs",
     "test:icons": "node --test tests/appIconSchedule.test.mjs tests/appIconNative.test.mjs tests/appIconPolicy.test.mjs",
     "test:order-note": "node tests/orderNote.test.mjs",
     "test:group-payment": "node tests/groupPayment.render.mjs",
