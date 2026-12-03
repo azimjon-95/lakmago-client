@@ -30,3 +30,23 @@ test('muqova status bar ostidan boshlanadi (yuqori padding yo‘q), tugmalar Tel
   assert.match(css, /\.rp-hero \{[^}]*height: calc\(var\(--rp-hero-h\) \+ var\(--tg-top-offset, 0px\)\)/);
   assert.match(css, /\.rp-hbtn--back \{[^}]*top: calc\(var\(--tg-top-offset, 0px\)/);
 });
+
+test('status bar: Capacitor yadrosidagi SystemBars (yangi native plagin yo‘q), muqova ko‘rinmasa oq fon + qora ikonka', () => {
+  const sb = fs.readFileSync(new URL('../src/lib/statusBar.js', import.meta.url), 'utf8');
+  assert.match(sb, /from '@capacitor\/core'/);
+  assert.ok(sb.includes('SystemBars.setStyle') && sb.includes('SystemBarsStyle.Dark') && sb.includes('SystemBarsStyle.Default'));
+  assert.ok(!sb.includes('@capacitor/status-bar'));
+  const pkg = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+  assert.ok(!pkg.dependencies['@capacitor/status-bar'], 'qo‘shimcha native plagin yo‘q');
+  const jsx = fs.readFileSync(new URL('../src/components/RestaurantPage/RestaurantHeader.jsx', import.meta.url), 'utf8');
+  assert.ok(jsx.includes('rp-statusfill') && jsx.includes('setSolid') && /\(solid \? undefined : lightStatusBarIcons\(\)\)/.test(jsx));
+  const css = fs.readFileSync(new URL('../src/components/RestaurantPage/RestaurantHeader.css', import.meta.url), 'utf8');
+  assert.match(css, /\.rp-statusfill \{[^}]*position: fixed[^}]*height: var\(--tg-top-offset, 0px\)/);
+  assert.match(css, /\.rp-chips \{\s*position: sticky; top: var\(--tg-top-offset, 0px\)/);
+  assert.match(css, /\.rp-hbtn \{\s*position: relative; width: 44px; height: 44px/);
+});
+
+test('Android: Capacitor SystemBars --safe-area-inset-top ham hisobga olinadi (max, ikki marta qo‘shilmaydi)', () => {
+  const th = fs.readFileSync(new URL('../src/styles/theme.css', import.meta.url), 'utf8');
+  assert.match(th, /max\(env\(safe-area-inset-top, 0px\), var\(--safe-area-inset-top, 0px\), var\(--tg-safe-top, 0px\)\)/);
+});

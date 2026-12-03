@@ -97,7 +97,7 @@ test('ТЗ qiymatlari: fluid clamp() tokenlari, 4 teng ustun, bron 76–90, chip
   has('prefers-reduced-motion');
   assert.ok(/\.rp-chip\.is-active \{[^}]*var\(--rp-accent-dark\)/.test(css));
   assert.ok(/\.rp-sheet \{[^}]*margin-top: calc\(-1 \* clamp\(22px, 7vw, 30px\)\)/.test(css));
-  assert.ok(/\.rp-hbtn \{[^}]*width: 40px; height: 40px/.test(css) && css.includes('inset: -3px'));    // ko'rinadigan 40, bosish maydoni 46
+  assert.ok(/\.rp-hbtn \{[^}]*width: 44px; height: 44px/.test(css) && css.includes('inset: -3px'));    // ko'rinadigan 44 (iOS ≥44), Android ≥48: ::before bilan 50
   const page = noComments(src('src/pages/Restaurant/Restaurant.css'));
   const pg = (s) => assert.ok(page.includes(s), s);
   pg('grid-auto-columns: calc((100% - var(--rp-gaps) * var(--rp-gap)) / var(--rp-cols))');

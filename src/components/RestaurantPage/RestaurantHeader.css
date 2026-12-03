@@ -30,11 +30,14 @@
 /* Yuqori soya: status bar (batareya, antenna) ustida ko'rinadigan bo'lishi uchun */
 .rp-hero__shade { position: absolute; left: 0; right: 0; top: 0; height: calc(96px + var(--tg-top-offset, 0px)); pointer-events: none; background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.18) 60%, transparent); }
 .rp-hbtn {
-  position: relative; width: 40px; height: 40px; border: 0; border-radius: 50%; color: #fff; flex: none;       /* ko'rinadigan 40; bosish maydoni 46 (≥44) */
+  position: relative; width: 44px; height: 44px; border: 0; border-radius: 50%; color: #fff; flex: none;       /* ≥44 (iOS) · Android ≥48: ::before bilan 50 */
   background: rgba(20, 18, 16, 0.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   display: flex; align-items: center; justify-content: center; -webkit-tap-highlight-color: transparent; transition: transform 140ms ease;
 }
 .rp-hbtn::before { content: ''; position: absolute; inset: -3px; }
+/* Muqova ekrandan chiqqach status bar ostiga oq fon (kartalar ikonkalar ostida ko'rinmasin; ikonkalar qora) */
+.rp-statusfill { position: fixed; z-index: 11; top: 0; left: 0; right: 0; height: var(--tg-top-offset, 0px); background: var(--surface, #fff); box-shadow: 0 1px 0 var(--rp-line, rgba(16, 24, 40, 0.08)); opacity: 0; pointer-events: none; transition: opacity 160ms ease; }
+.rp-statusfill.is-on { opacity: 1; }
 .rp-hbtn:active { transform: scale(0.92); }
 .rp-hbtn--back { position: absolute; top: calc(var(--tg-top-offset, 0px) + clamp(10px, 3vw, 14px)); left: var(--rp-pad); }
 .rp-hbtn.is-fav { color: var(--rp-accent); background: rgba(255, 255, 255, 0.92); }
@@ -137,7 +140,7 @@ button.rp-stat:active .rp-stat__ico { transform: scale(0.92); }
 
 /* ── Kategoriya chiplari: bir qator, gorizontal scroll, ~2.5–3 ta ko'rinadi, 44–50 px ── */
 .rp-chips {
-  position: sticky; top: 0; z-index: 10; display: flex; gap: clamp(7px, 2.2vw, 9px); overflow-x: auto; overflow-y: hidden;
+  position: sticky; top: var(--tg-top-offset, 0px); z-index: 10; display: flex; gap: clamp(7px, 2.2vw, 9px); overflow-x: auto; overflow-y: hidden;
   padding: clamp(8px, 2.6vw, 12px) var(--rp-pad); scroll-padding-inline: var(--rp-pad); scroll-snap-type: x proximity;
   background: var(--surface, #fff); -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; scrollbar-width: none;
 }
@@ -154,6 +157,6 @@ button.rp-stat:active .rp-stat__ico { transform: scale(0.92); }
 .rp-chip.is-active { background: var(--rp-accent-dark); color: #fff; box-shadow: 0 6px 14px rgba(var(--rp-accent-rgb), 0.34); }
 
 @media (prefers-reduced-motion: reduce) {
-  .rp-hbtn, .rp-chip, .rp-reserve, .rp-stat__ico, .rp-sec__all { transition: none; }
+  .rp-hbtn, .rp-chip, .rp-reserve, .rp-stat__ico, .rp-sec__all, .rp-statusfill { transition: none; }
   .rp-chips, .rest-row { scroll-behavior: auto; }
 }

@@ -7,7 +7,8 @@
  * `--tg-safe-top` (tg.safeAreaInset) esa ikkala platformada
  * ham to'g'ri.
  *
- * max() ikkalasining kattarog'ini oladi — qaysi biri
+ * `--safe-area-inset-top` — Capacitor 8 SystemBars (insetsHandling: css) Android'da env() 0 qaytarganda beradigan qiymat.
+ * max() uchalasining kattarog'ini oladi — qaysi biri
  * ishlasa o'sha ishlaydi, ikkitasi qo'shilib ketmaydi.
  *
  * Bu o'zgaruvchi barcha joyda ishlatiladi, shuning uchun
@@ -15,7 +16,7 @@
  */
 :root {
   --tg-top-offset: calc(
-    max(env(safe-area-inset-top, 0px), var(--tg-safe-top, 0px))
+    max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px), var(--tg-safe-top, 0px))
     + var(--tg-content-top, 0px)
   );
 

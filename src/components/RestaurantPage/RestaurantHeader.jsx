@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { RestaurantBanner } from '@/components/DishPhoto';
 import { lightStatusBarIcons } from '@/lib/statusBar';
 import { monogram } from '@/lib/restaurantUi';
@@ -36,17 +36,41 @@ const VerifiedBadge = ({ label }) => (
 );
 
 export function RestaurantHero({ restaurant, isFav, onBack, onFav, backLabel, favLabel }) {
-  // Muqova status bar ostida qorong'i rasm: ilovada ikonkalar oq bo'ladi, sahifadan chiqqach tiklanadi
-  useEffect(() => lightStatusBarIcons(), []);
+  const heroRef = useRef(null);
+  const fillRef = useRef(null);
+  const [solid, setSolid] = useState(false);   // muqova ekrandan chiqdi → status bar ostida oq fon + qora ikonkalar
+
+  useEffect(() => {
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const h = heroRef.current;
+      if (!h) return;
+      const top = fillRef.current?.offsetHeight || 0;     // status bar balandligi (--tg-top-offset)
+      setSolid(h.getBoundingClientRect().bottom <= top + 28);
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(check); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    check();
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); if (raf) cancelAnimationFrame(raf); };
+  }, []);
+
+  // Muqova ko'rinib turganda ilovada ikonkalar OQ; solid bo'lsa yoki sahifadan chiqsa — tizim rangi tiklanadi
+  useEffect(() => (solid ? undefined : lightStatusBarIcons()), [solid]);
+
   return (
-    <div className="rp-hero">
-      <RestaurantBanner restaurant={restaurant} height="100%" />
-      <div className="rp-hero__shade" aria-hidden="true" />
-      <button type="button" className="rp-hbtn rp-hbtn--back" onClick={onBack} aria-label={backLabel}><IcoBack /></button>
-      <div className="rp-hero__right">
-        <button type="button" className={`rp-hbtn${isFav ? ' is-fav' : ''}`} onClick={onFav} aria-pressed={isFav} aria-label={favLabel}><IcoHeart filled={isFav} /></button>
+    <>
+      <div className="rp-hero" ref={heroRef}>
+        <RestaurantBanner restaurant={restaurant} height="100%" />
+        <div className="rp-hero__shade" aria-hidden="true" />
+        <button type="button" className="rp-hbtn rp-hbtn--back" onClick={onBack} aria-label={backLabel}><IcoBack /></button>
+        <div className="rp-hero__right">
+          <button type="button" className={`rp-hbtn${isFav ? ' is-fav' : ''}`} onClick={onFav} aria-pressed={isFav} aria-label={favLabel}><IcoHeart filled={isFav} /></button>
+        </div>
       </div>
-    </div>
+      <div className={`rp-statusfill${solid ? ' is-on' : ''}`} ref={fillRef} aria-hidden="true" />
+    </>
   );
 }
 
