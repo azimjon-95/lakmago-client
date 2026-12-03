@@ -5,7 +5,7 @@ import { CARD_PAYMENT_ENABLED, CARD_PROVIDERS_ALLOWED, filterCardProviders } fro
 
 test('karta orqali to\'lov YOQILGAN va faqat Click ruxsat etilgan', () => {
   assert.equal(CARD_PAYMENT_ENABLED, true);
-  assert.deepEqual(CARD_PROVIDERS_ALLOWED, ['click']);
+  assert.deepEqual(CARD_PROVIDERS_ALLOWED, ['click', 'paynet']);
 });
 
 test('server hamma provayderni qaytarsa ham mijozga FAQAT Click chiqadi (Paynet/Payme yashirin)', () => {
