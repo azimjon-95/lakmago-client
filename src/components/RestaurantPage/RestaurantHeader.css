@@ -21,9 +21,14 @@
 @media (min-width: 601px) { .restaurant { --rp-cols: 4.4; --rp-gaps: 4; } }
 .restaurant *, .restaurant *::before, .restaurant *::after { box-sizing: border-box; }
 
-/* ── Muqova (100% kenglik, 190–230 px, rasm cho'zilmaydi: cover) ── */
-.rp-hero { position: relative; z-index: 0; flex: none; width: 100%; height: var(--rp-hero-h); overflow: hidden; background: #1d1a16; }
-.rp-hero__shade { position: absolute; left: 0; right: 0; top: 0; height: 96px; pointer-events: none; background: linear-gradient(rgba(0, 0, 0, 0.5), transparent); }
+/* ── Muqova (100% kenglik, 190–230 px, rasm cho'zilmaydi: cover) ──
+   Muqova TEPADAN (status bar ostidan) boshlanadi: app-shell'ning yuqori bo'shlig'i (--tg-top-offset)
+   muqova ichiga olinadi, shuning uchun status bar oq chiziq bo'lmaydi. Orqaga/sevimli/ko'proq tugmalari
+   esa Telegram'ning o'z tugmalari ostida qoladi (top = --tg-top-offset + 10..14px). */
+.restaurant.app-shell { padding-top: 0; }
+.rp-hero { position: relative; z-index: 0; flex: none; width: 100%; height: calc(var(--rp-hero-h) + var(--tg-top-offset, 0px)); overflow: hidden; background: #1d1a16; }
+/* Yuqori soya: status bar (batareya, antenna) ustida ko'rinadigan bo'lishi uchun */
+.rp-hero__shade { position: absolute; left: 0; right: 0; top: 0; height: calc(96px + var(--tg-top-offset, 0px)); pointer-events: none; background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.18) 60%, transparent); }
 .rp-hbtn {
   position: relative; width: 40px; height: 40px; border: 0; border-radius: 50%; color: #fff; flex: none;       /* ko'rinadigan 40; bosish maydoni 46 (≥44) */
   background: rgba(20, 18, 16, 0.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
@@ -31,9 +36,9 @@
 }
 .rp-hbtn::before { content: ''; position: absolute; inset: -3px; }
 .rp-hbtn:active { transform: scale(0.92); }
-.rp-hbtn--back { position: absolute; top: clamp(10px, 3vw, 14px); left: var(--rp-pad); }
+.rp-hbtn--back { position: absolute; top: calc(var(--tg-top-offset, 0px) + clamp(10px, 3vw, 14px)); left: var(--rp-pad); }
 .rp-hbtn.is-fav { color: var(--rp-accent); background: rgba(255, 255, 255, 0.92); }
-.rp-hero__right { position: absolute; top: clamp(10px, 3vw, 14px); right: var(--rp-pad); display: flex; gap: 8px; }
+.rp-hero__right { position: absolute; top: calc(var(--tg-top-offset, 0px) + clamp(10px, 3vw, 14px)); right: var(--rp-pad); display: flex; gap: 8px; }
 
 /* ── Oq varaq ── */
 .rp-sheet {
