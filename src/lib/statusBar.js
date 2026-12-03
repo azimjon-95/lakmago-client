@@ -10,6 +10,11 @@
  */
 import { Capacitor, SystemBars, SystemBarsStyle, SystemBarType } from '@capacitor/core';
 
+/** Muqova orqa foni (RestaurantHeader.css .rp-hero) — Telegram tepa qismi uchun to'q rang */
+export const HERO_TOP_COLOR = '#1d1a16';
+
+// telegram.js '@/api' ni import qiladi — dinamik (faqat brauzerda, xato jim yutiladi; node testlarida alias yo'q)
+const tg = (fn) => { import('./telegram.js').then((m) => m[fn]?.(...(fn === 'setTelegramHeaderTone' ? [HERO_TOP_COLOR] : []))).catch(() => {}); };
 const isNative = () => { try { return Capacitor.isNativePlatform(); } catch { return false; } };
 
 async function setStyle(style) {
@@ -19,8 +24,9 @@ async function setStyle(style) {
 
 /** Qorong'i fon ustida: ikonkalar OQ. Qaytaruvchi funksiya oldingi holatni (tizim rangi) tiklaydi. */
 export function lightStatusBarIcons() {
-  setStyle(SystemBarsStyle.Dark);
-  return () => { setStyle(SystemBarsStyle.Default); };
+  setStyle(SystemBarsStyle.Dark);          // iOS/Android ilova
+  tg('setTelegramHeaderTone');             // Telegram Mini App (boshqa kanalda hech narsa qilmaydi)
+  return () => { setStyle(SystemBarsStyle.Default); tg('restoreTelegramHeaderTone'); };
 }
 
 export const _setStyleForTest = setStyle;

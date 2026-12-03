@@ -50,3 +50,12 @@ test('Android: Capacitor SystemBars --safe-area-inset-top ham hisobga olinadi (m
   const th = fs.readFileSync(new URL('../src/styles/theme.css', import.meta.url), 'utf8');
   assert.match(th, /max\(env\(safe-area-inset-top, 0px\), var\(--safe-area-inset-top, 0px\), var\(--tg-safe-top, 0px\)\)/);
 });
+
+test('muqova yuqorisini oq .app-shell::before qatlami YOPMAYDI; Telegram tepa qismi to‘q ↔ oq almashadi', () => {
+  const th = fs.readFileSync(new URL('../src/styles/theme.css', import.meta.url), 'utf8');
+  assert.match(th, /\.restaurant\.app-shell::before \{ display: none; \}/);
+  const sb = fs.readFileSync(new URL('../src/lib/statusBar.js', import.meta.url), 'utf8');
+  assert.ok(sb.includes("tg('setTelegramHeaderTone')") && sb.includes("tg('restoreTelegramHeaderTone')"));
+  const tg = fs.readFileSync(new URL('../src/lib/telegram.js', import.meta.url), 'utf8');
+  assert.match(tg, /export function restoreTelegramHeaderTone\(\) \{ setTelegramHeaderTone\(surfaceColor\); \}/);
+});

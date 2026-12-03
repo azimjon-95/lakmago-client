@@ -132,6 +132,16 @@ export function applySectionTheme(section) {
   setTelegramSurfaceColor(surfaceColor);
 }
 
+/**
+ * Faqat Telegram tepa qismi (status bar + "Назад" qatori) rangi — vaqtincha. CSS va surfaceColor O'ZGARMAYDI.
+ * Restoran muqovasi (qorong'i rasm) ko'rinib turganda to'q rang beriladi: Telegram shunga kontrast OQ soat/antenna/batareya chizadi
+ * (Market'dagi yashil sarlavha bilan bir xil mexanizm). Muqova ketgach / sahifadan chiqqach restoreTelegramHeaderTone().
+ */
+export function setTelegramHeaderTone(color) {
+  try { getTelegram()?.setHeaderColor?.(color); } catch { /* eski Telegram */ }
+}
+export function restoreTelegramHeaderTone() { setTelegramHeaderTone(surfaceColor); }
+
 export function setTelegramSurfaceColor(color) {
   // Veb (Android Chrome/PWA): brauzer tepa qatori ham shu rangda
   try { document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color); } catch { /* DOM yo'q */ }

@@ -228,6 +228,10 @@ ul { list-style: none; }
   z-index: 100;
 }
 
+/* Restoran sahifasi: muqova status bar ostiga kiradi — oq qatlam muqovani yopmasin.
+   (Muqova ekrandan chiqqach status bar ostini RestaurantHeader.css .rp-statusfill yopadi.) */
+.restaurant.app-shell::before { display: none; }
+
 /* Umumiy yordamchi klasslar */
 .container-p { padding-left: 16px; padding-right: 16px; }
 .text-muted { color: var(--muted); }
