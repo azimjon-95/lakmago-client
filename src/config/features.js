@@ -16,5 +16,9 @@ export const CARD_PROVIDERS_ALLOWED = ['click', 'paynet'];
 
 /** Serverdan kelgan provayderlar ro'yxatidan faqat ruxsat etilganlarini qoldiradi (sof funksiya — tests/cardProviders.test.mjs). */
 export function filterCardProviders(list, allowed = CARD_PROVIDERS_ALLOWED) {
-  return Array.isArray(list) ? list.filter((p) => allowed.includes(String(p?.name || '').toLowerCase())) : [];
+  if (!Array.isArray(list)) return [];
+  const key = (p) => String(p?.name || '').toLowerCase();
+  // Tartib — ruxsat ro'yxatidagidek (Click birinchi): buyurtma shu birinchi nom bilan yaratiladi,
+  // bir nechta restoranli karta buyurtmasini server faqat 'click' bilan qabul qiladi.
+  return list.filter((p) => allowed.includes(key(p))).sort((a, b) => allowed.indexOf(key(a)) - allowed.indexOf(key(b)));
 }

@@ -55,16 +55,137 @@ function HeadIcon({ name }) {
   }
 }
 
-/** Oq karta: tepada belgi + sarlavha, ichida kontent. */
-export function CoCard({ icon, title, warn = false, className = '', children }) {
+/** Oq karta: tepada belgi + sarlavha (o'ngda ixtiyoriy `aside`), ichida kontent. */
+export function CoCard({ icon, title, aside = null, warn = false, className = '', children }) {
   return (
     <section className={`co-card ${warn ? 'co-card--warn' : ''} ${className}`}>
       <h3 className="co-card__head">
         <HeadIcon name={icon} />
-        <span>{title}</span>
+        <span className="co-card__title">{title}</span>
+        {aside ? <span className="co-card__aside">{aside}</span> : null}
       </h3>
       {children}
     </section>
+  );
+}
+
+/* ═══════════════ TO'LOV USULI ═══════════════ */
+
+/** To'lov tizimlari logolari (public/pay/*.png). Tartib — dizayndagidek. */
+export const PAY_LOGOS = {
+  click: { src: '/pay/click.png', label: 'Click' },
+  payme: { src: '/pay/payme.png', label: 'Payme' },
+  paynet: { src: '/pay/paynet.png', label: 'Paynet' },
+};
+
+/** Logo plitkasi — har doim oq (logolar qora/ko'k matnli, qorong'i fonda yo'qolmasin). */
+export function PayLogo({ name, className = '' }) {
+  const l = PAY_LOGOS[name];
+  if (!l) return null;
+  return (
+    <span className={`co-logo ${className}`}>
+      <img src={l.src} alt={l.label} draggable="false" />
+    </span>
+  );
+}
+
+/**
+ * To'lov usuli kartasi (to'liq kenglik): chapda rasm, o'rtada matn, o'ngda radio / galochka.
+ * `children` — karta ichidagi pastki qism (logolar). U ham shu tugmaning bir qismi — alohida tugma EMAS.
+ */
+export function PayMethodCard({ active, disabled, locked = false, onClick, media, title, sub, testId, children }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-pressed={active}
+      aria-disabled={locked || undefined}
+      data-testid={testId}
+      className={`co-pay ${active ? 'is-active' : ''} ${disabled ? 'is-disabled' : ''} ${locked ? 'is-locked' : ''}`}
+    >
+      <span className="co-pay__row">
+        <span className="co-pay__media">{media}</span>
+        <span className="co-pay__body">
+          <span className="co-pay__title">{title}</span>
+          {sub ? <span className="co-pay__sub">{sub}</span> : null}
+        </span>
+        {locked
+          ? <span className="co-pay__lock" aria-hidden="true"><Icon name="lock" size={16} color="var(--muted)" /></span>
+          : active ? <CheckBadge className="co-pay__check" /> : <span className="co-pay__radio" aria-hidden="true" />}
+      </span>
+      {children ? <span className="co-pay__extra">{children}</span> : null}
+    </button>
+  );
+}
+
+/** Karta ichidagi logolar qatori — faqat ko'rinish (tanlov keyin, to'lov oynasida). */
+export function PayLogosRow({ names }) {
+  return (
+    <span className="co-logos" aria-label={names.map((n) => PAY_LOGOS[n]?.label).filter(Boolean).join(', ')}>
+      {names.map((n) => <PayLogo key={n} name={n} />)}
+    </span>
+  );
+}
+
+/** "Xavfsiz to'lov" — sarlavha yonida. */
+export function SecureBadge({ label }) {
+  return (
+    <span className="co-secure">
+      <Icon name="lock" size={15} color="var(--muted)" />
+      <span>{label}</span>
+    </span>
+  );
+}
+
+/** Pastki afzalliklar qatori: tez · xavfsiz · ma'lumotlar himoyalangan. */
+export function PayFeatures({ fast, safe, data }) {
+  return (
+    <div className="co-feats">
+      <span className="co-feat">
+        <Icon name="zap" size={19} color="#7C5CFF" strokeWidth={2.1} />
+        <span>{fast}</span>
+      </span>
+      <span className="co-feat">
+        <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--success)" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 2.8 4.5 5.6v5.9c0 4.6 3.1 8.3 7.5 9.7 4.4-1.4 7.5-5.1 7.5-9.7V5.6z" />
+          <path d="m8.6 12.1 2.4 2.4 4.4-4.6" />
+        </svg>
+        <span>{safe}</span>
+      </span>
+      <span className="co-feat">
+        <Icon name="lock" size={19} color="#2F6BFF" strokeWidth={2.1} />
+        <span>{data}</span>
+      </span>
+    </div>
+  );
+}
+
+/** Ikki plastik karta (orqada to'q sariq, oldinda ko'k) — dizayndagi "Karta orqali to'lov" rasmi. */
+export function CardStackArt() {
+  return (
+    <svg width="60" height="46" viewBox="0 0 60 46" aria-hidden="true">
+      <defs>
+        <linearGradient id="co-cs-back" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#FFB067" /><stop offset="1" stopColor="#F26A1B" />
+        </linearGradient>
+        <linearGradient id="co-cs-front" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#5C8DFF" /><stop offset="1" stopColor="#2347C8" />
+        </linearGradient>
+        <linearGradient id="co-cs-chip" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#F8E3A0" /><stop offset="1" stopColor="#D4A847" />
+        </linearGradient>
+      </defs>
+      <g transform="rotate(-14 22 20)">
+        <rect x="3" y="7" width="38" height="25" rx="4.2" fill="url(#co-cs-back)" />
+        <rect x="3" y="12" width="38" height="4.6" fill="#B54A0E" opacity="0.55" />
+      </g>
+      <rect x="16" y="15" width="40" height="26" rx="4.4" fill="#0B1F5C" opacity="0.14" transform="translate(0.8 1.6)" />
+      <rect x="16" y="15" width="40" height="26" rx="4.4" fill="url(#co-cs-front)" />
+      <rect x="21" y="22.5" width="8.4" height="6.4" rx="1.5" fill="url(#co-cs-chip)" />
+      <path d="M44.5 23.5a4.6 4.6 0 0 1 0 5.6M47.2 21.6a7.6 7.6 0 0 1 0 9.4" fill="none" stroke="#fff" strokeWidth="1.4" strokeLinecap="round" opacity="0.9" />
+      <rect x="21" y="33.6" width="15" height="1.9" rx="0.95" fill="#fff" opacity="0.55" />
+    </svg>
   );
 }
 
