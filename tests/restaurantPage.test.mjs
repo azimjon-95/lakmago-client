@@ -82,7 +82,7 @@ test('ТЗ qiymatlari: fluid clamp() tokenlari, 4 teng ustun, bron 76–90, chip
   const css = noComments(src('src/components/RestaurantPage/RestaurantHeader.css'));
   const has = (s) => assert.ok(css.includes(s), s);
   has('--rp-accent: #17803F');                                   // standart yashil (ZIYNAT eталon); brendniki — brandVars
-  has('--rp-pad: clamp(14px, 4vw, 24px)'); has('--rp-hero-h: clamp(176px, 48vw, 220px)'); has('text-size-adjust: 100%');
+  has('--rp-pad: clamp(14px, 4vw, 24px)'); has('--rp-hero-h: clamp(220px, 70vw, 300px)'); has('text-size-adjust: 100%');
   has('width: clamp(66px, 19.5vw, 80px); aspect-ratio: 1 / 1');   // logotip
   has('font-size: clamp(19px, 5.6vw, 23px)');                    // nom (iPhone 13 Pro'da ~22 px)
   has('font-size: clamp(12.5px, 3.4vw, 14px)');                  // tur

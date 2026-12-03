@@ -363,9 +363,7 @@ export function RestaurantPage() {
         isFav={isFav}
         onBack={goBack}
         onFav={() => { haptic(); toggleFavorite('restaurant', id); }}
-        onMore={() => { haptic(); setInfoOpen(true); }}
         backLabel={t('back')}
-        moreLabel={t('restMore')}
         favLabel={t(isFav ? 'restFavRemove' : 'restFavAdd')}
       />
 

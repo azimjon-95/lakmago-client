@@ -1,10 +1,12 @@
+import { useEffect } from 'react';
 import { RestaurantBanner } from '@/components/DishPhoto';
+import { lightStatusBarIcons } from '@/lib/statusBar';
 import { monogram } from '@/lib/restaurantUi';
 import './RestaurantHeader.css';
 
 /*
  * RESTORAN / DO'KON SAHIFASI — YAGONA SARLAVHA DIZAYNI (hamma restoranda bir xil).
- *   Muqova (+ orqaga · sevimli · ma'lumot)  →  oq varaq: belgi, NOM, tasdiq, tur, holat/ish vaqti
+ *   Muqova (+ orqaga · sevimli)  →  oq varaq: belgi, NOM, tasdiq, tur, holat/ish vaqti
  *   →  statistika kartasi  →  "Stol bron qilish" banneri.
  * Hammasi restoranning O'Z ma'lumotidan (nom, tur, soat, reyting, logoUrl, brandColor, muqova); komponent hammasi uchun BIR XIL
  * (TOTLI, LORUS, ZIYNAT...) — farq faqat brend rangi, logotip, banner va kontent.
@@ -16,7 +18,6 @@ const S = ({ children, size = 20, sw = 2, ...p }) => (
 );
 export const IcoBack = () => <S size={20} sw={2.4}><path d="M19 12H5M11 6l-6 6 6 6" /></S>;
 export const IcoHeart = ({ filled }) => <S size={19} sw={2.2} fill={filled ? 'currentColor' : 'none'}><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8 3.3 5 6.4 5c1.9 0 3.5 1 4.3 2.4h.6C12.1 6 13.7 5 15.6 5c3.1 0 4.9 3 3.7 6.3C19.5 15.9 12 20.5 12 20.5z" /></S>;
-export const IcoDots = () => <S size={20} sw={0}><circle cx="12" cy="5" r="1.9" fill="currentColor" /><circle cx="12" cy="12" r="1.9" fill="currentColor" /><circle cx="12" cy="19" r="1.9" fill="currentColor" /></S>;
 const IcoPin = () => <S size={16} sw={2}><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.4" /></S>;
 const IcoClock = ({ size = 17 }) => <S size={size} sw={2}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></S>;
 const IcoChevDown = () => <S size={16} sw={2.4}><path d="M6 9l6 6 6-6" /></S>;
@@ -34,7 +35,9 @@ const VerifiedBadge = ({ label }) => (
   </svg>
 );
 
-export function RestaurantHero({ restaurant, isFav, onBack, onFav, onMore, backLabel, moreLabel, favLabel }) {
+export function RestaurantHero({ restaurant, isFav, onBack, onFav, backLabel, favLabel }) {
+  // Muqova status bar ostida qorong'i rasm: ilovada ikonkalar oq bo'ladi, sahifadan chiqqach tiklanadi
+  useEffect(() => lightStatusBarIcons(), []);
   return (
     <div className="rp-hero">
       <RestaurantBanner restaurant={restaurant} height="100%" />
@@ -42,7 +45,6 @@ export function RestaurantHero({ restaurant, isFav, onBack, onFav, onMore, backL
       <button type="button" className="rp-hbtn rp-hbtn--back" onClick={onBack} aria-label={backLabel}><IcoBack /></button>
       <div className="rp-hero__right">
         <button type="button" className={`rp-hbtn${isFav ? ' is-fav' : ''}`} onClick={onFav} aria-pressed={isFav} aria-label={favLabel}><IcoHeart filled={isFav} /></button>
-        <button type="button" className="rp-hbtn" onClick={onMore} aria-label={moreLabel}><IcoDots /></button>
       </div>
     </div>
   );
