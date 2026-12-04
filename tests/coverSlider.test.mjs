@@ -33,4 +33,5 @@ const gal = fs.readFileSync('src/components/RestaurantPage/RestaurantCoverGaller
 assert.match(gal, /createPortal/); assert.match(gal, /useModalBackClose/); assert.match(gal, /Escape/); assert.match(gal, /onError/);
 assert.match(css, /\.rp-hero\.is-solid \{ background: var\(--surface/);
 assert.match(hdr, /rp-hero\$\{solid/);
+assert.match(hdr, /setSolid\(sheetTop <= top\)/);
 console.log("coverSlider: HAMMASI O'TDI");

@@ -52,9 +52,9 @@ export function RestaurantHero({ restaurant, isFav, onBack, onFav, backLabel, fa
       if (!h) return;
       const top = fillRef.current?.offsetHeight || 0;     // status bar balandligi (--tg-top-offset)
       const sheet = h.parentElement?.querySelector('.rp-sheet');
-      // Muqova joyida TURADI, oq varaq uning ustiga chiqadi. Varaq status bar ostiga yetganda — oq fon + qora ikonkalar.
+      // Muqova joyida TURADI, oq varaq uning ustiga chiqadi. Rasm varaq uni to'liq yopguncha KO'RINIB turadi; oq fon + qora ikonkalar faqat varaqning o'zi status bar chizig'iga yetganda (oldin emas — rasmni "yoqib" yubormasin).
       const sheetTop = sheet ? sheet.getBoundingClientRect().top : h.getBoundingClientRect().bottom;
-      setSolid(sheetTop <= top + 28);
+      setSolid(sheetTop <= top);
       // 0..1 — varaq qancha ko'tarilgan: rasm biroz siljiydi va qorayadi (chuqurlik effekti)
       const span = Math.max(1, h.offsetHeight - top);
       const p = Math.min(1, Math.max(0, 1 - (sheetTop - top) / span));
