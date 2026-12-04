@@ -1,0 +1,26 @@
+/* Muqova galereyasi — to'liq ekran, qora shisha fon */
+.rcg { position: fixed; inset: 0; z-index: 10050; display: flex; flex-direction: column; color: #fff; animation: rcg-in 220ms ease both; touch-action: pan-x; overscroll-behavior: contain; }
+.rcg.is-closing { animation: rcg-out 180ms ease both; }
+@keyframes rcg-in { from { opacity: 0; transform: scale(1.03); } to { opacity: 1; transform: none; } }
+@keyframes rcg-out { from { opacity: 1; } to { opacity: 0; } }
+.rcg__bg { position: absolute; inset: 0; background: rgba(8, 10, 9, calc(0.96 - var(--rcg-p, 0) * 0.7)); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+.rcg__top, .rcg__thumbs { position: relative; z-index: 2; transition: opacity 200ms ease, transform 200ms ease; }
+.rcg.is-bare .rcg__top { opacity: 0; transform: translateY(-8px); pointer-events: none; }
+.rcg.is-bare .rcg__thumbs { opacity: 0; transform: translateY(8px); pointer-events: none; }
+.rcg__top { display: flex; align-items: center; gap: 10px; padding: calc(var(--tg-top-offset, 0px) + max(env(safe-area-inset-top, 0px), 10px) + 6px) 14px 10px; opacity: calc(1 - var(--rcg-p, 0) * 2); }
+.rcg__count { flex: none; font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); font-variant-numeric: tabular-nums; letter-spacing: 0.3px; }
+.rcg__name { flex: 1; min-width: 0; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0.92; }
+.rcg__x { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; color: #fff; background: rgba(255, 255, 255, 0.16); display: flex; align-items: center; justify-content: center; -webkit-tap-highlight-color: transparent; transition: transform 140ms ease, background 140ms ease; }
+.rcg__x:active { transform: scale(0.9); background: rgba(255, 255, 255, 0.28); }
+.rcg__stage { position: relative; z-index: 1; flex: 1 1 auto; min-height: 0; will-change: transform; }
+.rcg__track { position: absolute; inset: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+.rcg__track::-webkit-scrollbar { display: none; }
+.rcg__slide { flex: 0 0 100%; width: 100%; height: 100%; scroll-snap-align: center; scroll-snap-stop: always; display: flex; align-items: center; justify-content: center; padding: 0 clamp(0px, 1.5vw, 12px); }
+.rcg__slide img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 6px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); -webkit-user-drag: none; user-select: none; }
+.rcg__bad { font-size: 14px; opacity: 0.6; }
+.rcg__thumbs { display: flex; gap: 8px; justify-content: safe center; overflow-x: auto; scrollbar-width: none; padding: 12px 14px calc(max(env(safe-area-inset-bottom, 0px), 10px) + 12px); opacity: calc(1 - var(--rcg-p, 0) * 2); }
+.rcg__thumbs::-webkit-scrollbar { display: none; }
+.rcg__thumbs button { flex: none; width: 58px; height: 40px; padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; background: #222; opacity: 0.55; transform: scale(0.94); transition: opacity 200ms ease, transform 200ms ease, border-color 200ms ease; -webkit-tap-highlight-color: transparent; }
+.rcg__thumbs button.is-on { opacity: 1; transform: scale(1); border-color: #fff; }
+.rcg__thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (prefers-reduced-motion: reduce) { .rcg, .rcg.is-closing { animation: none; } .rcg__stage { transition: none !important; } }

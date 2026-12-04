@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { RestaurantBanner } from '@/components/DishPhoto';
 import { RestaurantCoverSlider } from './RestaurantCoverSlider';
+import { RestaurantCoverGallery } from './RestaurantCoverGallery';
 import { lightStatusBarIcons } from '@/lib/statusBar';
 import { monogram } from '@/lib/restaurantUi';
 import './RestaurantHeader.css';
@@ -41,6 +42,8 @@ export function RestaurantHero({ restaurant, isFav, onBack, onFav, backLabel, fa
   const fillRef = useRef(null);
   const [solid, setSolid] = useState(false);   // muqova ekrandan chiqdi → status bar ostida oq fon + qora ikonkalar
 
+  const [gallery, setGallery] = useState(null);  // { index, images } — to'liq ekran galereya
+
   useEffect(() => {
     let raf = 0;
     const check = () => {
@@ -48,7 +51,14 @@ export function RestaurantHero({ restaurant, isFav, onBack, onFav, backLabel, fa
       const h = heroRef.current;
       if (!h) return;
       const top = fillRef.current?.offsetHeight || 0;     // status bar balandligi (--tg-top-offset)
-      setSolid(h.getBoundingClientRect().bottom <= top + 28);
+      const sheet = h.parentElement?.querySelector('.rp-sheet');
+      // Muqova joyida TURADI, oq varaq uning ustiga chiqadi. Varaq status bar ostiga yetganda — oq fon + qora ikonkalar.
+      const sheetTop = sheet ? sheet.getBoundingClientRect().top : h.getBoundingClientRect().bottom;
+      setSolid(sheetTop <= top + 28);
+      // 0..1 — varaq qancha ko'tarilgan: rasm biroz siljiydi va qorayadi (chuqurlik effekti)
+      const span = Math.max(1, h.offsetHeight - top);
+      const p = Math.min(1, Math.max(0, 1 - (sheetTop - top) / span));
+      h.style.setProperty('--rp-p', p.toFixed(3));
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(check); };
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -63,9 +73,12 @@ export function RestaurantHero({ restaurant, isFav, onBack, onFav, backLabel, fa
   return (
     <>
       <div className="rp-hero" ref={heroRef}>
-        <RestaurantBanner restaurant={restaurant} height="100%" />
-        {/* Ichki muqova slayderi (≤6 rasm) — hozirgi banner USTIDA; rasm kelmasa shu banner ko'rinib turadi */}
-        <RestaurantCoverSlider images={restaurant.coverImages} name={restaurant.name} />
+        <div className="rp-hero__media">
+          <RestaurantBanner restaurant={restaurant} height="100%" />
+          {/* Ichki muqova slayderi (≤6 rasm) — hozirgi banner USTIDA; rasm kelmasa shu banner ko'rinib turadi. Bosilsa — galereya */}
+          <RestaurantCoverSlider images={restaurant.coverImages} name={restaurant.name} onOpen={(index, images) => setGallery({ index, images })} />
+        </div>
+        <div className="rp-hero__dim" aria-hidden="true" />
         <div className="rp-hero__shade" aria-hidden="true" />
         <button type="button" className="rp-hbtn rp-hbtn--back" onClick={onBack} aria-label={backLabel}><IcoBack /></button>
         <div className="rp-hero__right">
@@ -73,6 +86,7 @@ export function RestaurantHero({ restaurant, isFav, onBack, onFav, backLabel, fa
         </div>
       </div>
       <div className={`rp-statusfill${solid ? ' is-on' : ''}`} ref={fillRef} aria-hidden="true" />
+      {gallery && <RestaurantCoverGallery images={gallery.images} startIndex={gallery.index} name={restaurant.name} onClose={() => setGallery(null)} />}
     </>
   );
 }

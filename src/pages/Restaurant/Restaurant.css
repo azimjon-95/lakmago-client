@@ -31,7 +31,7 @@
 }
 
 /* Kontent */
-.rest-content { flex: 1; }
+.rest-content { flex: 1; position: relative; z-index: 1; background: var(--surface, #fff); }   /* sticky muqova ustidan surilib chiqadi */
 .rest-section { scroll-margin-top: 52px; }
 /* Bo'lim sarlavhasi yopishqoq panel ostida qolib ketmasin:
    kategoriya bosilganda aynan shu balandlikka to'xtaydi */

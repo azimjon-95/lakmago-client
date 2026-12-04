@@ -14,7 +14,7 @@ import {
  * Avto-aylanish to'xtaydi: barmoq tegsa (qo'lda surgandan keyin COVER_RESUME_MS dan so'ng davom), sahifa fonga o'tsa,
  * muqova ekrandan chiqsa, "harakatni kamaytirish" yoqilgan bo'lsa. 1 ta rasm — nuqtalar ham, aylanish ham yo'q.
  */
-export function RestaurantCoverSlider({ images, name = '' }) {
+export function RestaurantCoverSlider({ images, name = '', onOpen }) {
   const urls = useMemo(() => normalizeCoverUrls(images), [images]);
   const [failed, setFailed] = useState(() => new Set());
   const [loaded, setLoaded] = useState(() => new Set());
@@ -24,6 +24,7 @@ export function RestaurantCoverSlider({ images, name = '' }) {
   const pausedUntil = useRef(0);
   const visible = useRef(true);
   const raf = useRef(0);
+  const down = useRef({ x: 0, y: 0 });
 
   const slides = useMemo(() => urls.filter((u) => !failed.has(u)), [urls, failed]);
   const n = slides.length;
@@ -84,12 +85,17 @@ export function RestaurantCoverSlider({ images, name = '' }) {
   if (n === 0) return null;
 
   return (
-    <div className="rp-cover" ref={rootRef} role="group" aria-roledescription="carousel" aria-label={name}>
+    <div className={`rp-cover${onOpen ? ' is-tappable' : ''}`} ref={rootRef} role="group" aria-roledescription="carousel" aria-label={name}>
       <div
         className="rp-cover__track"
         ref={trackRef}
         onScroll={onScroll}
-        onPointerDown={pause}
+        onPointerDown={(e) => { down.current = { x: e.clientX, y: e.clientY }; pause(); }}
+        onClick={(e) => {
+          // Faqat BOSISH (surish emas) galereyani ochadi
+          if (!onOpen || Math.abs(e.clientX - down.current.x) > 8 || Math.abs(e.clientY - down.current.y) > 8) return;
+          onOpen(active, slides);
+        }}
         onTouchStart={pause}
         onWheel={pause}
       >

@@ -26,11 +26,17 @@
    muqova ichiga olinadi, shuning uchun status bar oq chiziq bo'lmaydi. Orqaga/sevimli/ko'proq tugmalari
    esa Telegram'ning o'z tugmalari ostida qoladi (top = --tg-top-offset + 10..14px). */
 .restaurant.app-shell { padding-top: 0; }
-.rp-hero { position: relative; z-index: 0; flex: none; width: 100%; height: calc(var(--rp-hero-h) + var(--tg-top-offset, 0px)); overflow: hidden; background: #1d1a16; }
+.rp-hero { --rp-p: 0; position: sticky; top: 0; z-index: 0; flex: none; width: 100%; height: calc(var(--rp-hero-h) + var(--tg-top-offset, 0px)); overflow: hidden; background: #1d1a16; }
+/* Muqova ekranda QOTIB turadi (sticky), oq varaq va kontent uning USTIDAN surilib chiqadi; rasm sekin siljiydi va qorayadi */
+.rp-hero__media { position: absolute; inset: 0; transform: translate3d(0, calc(var(--rp-p) * -7%), 0) scale(calc(1 + var(--rp-p) * 0.04)); transform-origin: 50% 0; will-change: transform; }
+.rp-hero__dim { position: absolute; inset: 0; pointer-events: none; background: #0b0f0d; opacity: calc(var(--rp-p) * 0.55); }
 /* Yuqori soya: status bar (batareya, antenna) ustida ko'rinadigan bo'lishi uchun */
 .rp-hero__shade { position: absolute; left: 0; right: 0; top: 0; height: calc(96px + var(--tg-top-offset, 0px)); pointer-events: none; background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.18) 60%, transparent); }
 /* ── Ichki muqova slayderi: hozirgi banner USTIDA (rasm yuklanmasa/xato bo'lsa shaffof → banner ko'rinadi) ── */
 .rp-cover { position: absolute; inset: 0; z-index: 0; }
+.rp-cover.is-tappable { cursor: zoom-in; }
+/* Kattalashtirish belgisi (galereya borligini bildiradi) */
+.rp-cover.is-tappable::after { content: ''; position: absolute; right: var(--rp-pad); bottom: calc(clamp(22px, 7vw, 30px) + 10px); width: 30px; height: 30px; border-radius: 50%; pointer-events: none; background: rgba(20, 18, 16, 0.5) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E") center/16px no-repeat; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .rp-cover__track { position: absolute; inset: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
 .rp-cover__track::-webkit-scrollbar { display: none; }
 .rp-cover__slide { position: relative; flex: 0 0 100%; width: 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; }

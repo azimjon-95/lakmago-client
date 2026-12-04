@@ -21,4 +21,14 @@ assert.ok(hdr.indexOf('<RestaurantBanner') < hdr.indexOf('<RestaurantCoverSlider
 assert.match(hdr, /restaurant\.coverImages/);
 const cmp = fs.readFileSync('src/components/RestaurantPage/RestaurantCoverSlider.jsx', 'utf8');
 assert.match(cmp, /onError=/); assert.match(cmp, /if \(n === 0\) return null/); assert.match(cmp, /prefers-reduced-motion/);
+
+// Qotib turuvchi muqova + varaq ustiga chiqishi + galereya
+const css = fs.readFileSync('src/components/RestaurantPage/RestaurantHeader.css', 'utf8');
+assert.match(css, /\.rp-hero \{[^}]*position: sticky; top: 0; z-index: 0/);
+assert.match(css, /\.rp-sheet \{[^}]*z-index: 1/);
+assert.match(fs.readFileSync('src/pages/Restaurant/Restaurant.css', 'utf8'), /\.rest-content \{[^}]*z-index: 1; background/);
+assert.match(hdr, /RestaurantCoverGallery/); assert.match(hdr, /rp-sheet/);
+assert.match(cmp, /onOpen\(active, slides\)/); assert.match(cmp, /> 8/);
+const gal = fs.readFileSync('src/components/RestaurantPage/RestaurantCoverGallery.jsx', 'utf8');
+assert.match(gal, /createPortal/); assert.match(gal, /useModalBackClose/); assert.match(gal, /Escape/); assert.match(gal, /onError/);
 console.log("coverSlider: HAMMASI O'TDI");
