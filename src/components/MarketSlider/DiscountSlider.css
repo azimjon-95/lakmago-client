@@ -82,7 +82,7 @@
 .mds-slide__price small { font-size: 11px; font-weight: 600; opacity: 0.9; letter-spacing: 0; }
 .mds-slide__old { font-size: 12.5px; color: rgba(255, 255, 255, 0.7); text-decoration: line-through; }
 
-.mds-slide__photo-wrap { position: relative; z-index: 2; flex: none; align-self: center; width: 112px; height: 112px; }
+.mds-slide__photo-wrap { position: relative; z-index: 2; flex: none; align-self: center; width: 130px; height: 130px; margin: -3px -2px -3px 0; }   /* 112→130: karta (152px) o'zgarmaydi */
 .mds-slide__photo {
   display: block; width: 100%; height: 100%;
   border-radius: 50%; overflow: hidden;
@@ -92,7 +92,7 @@
   display: grid; place-items: center;
   animation: mds-float 3.4s ease-in-out infinite;
 }
-.mds-slide__emoji { font-size: 54px; line-height: 1; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.18)); }
+.mds-slide__emoji { font-size: 62px; line-height: 1; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.18)); }
 .mds-slide__badge {
   position: absolute; left: -8px; top: -6px;
   min-width: 46px; height: 46px; padding: 0 6px;
