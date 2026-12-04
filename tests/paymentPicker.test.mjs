@@ -56,9 +56,7 @@ test('hammasi xato → nothingPayable (qayta urinish ko\'rsatiladi); summa savat
 });
 
 test('karta tizimlari tartibi: Click doim birinchi (buyurtma shu nom bilan yaratiladi)', () => {
-  // Paynet vaqtincha ruxsat ro'yxatida yo'q; qayta yoqilganda tartib (Click birinchi) saqlanishi shart.
-  assert.deepEqual(filterCardProviders([{ name: 'paynet' }, { name: 'click' }]).map((p) => p.name), ['click']);
-  assert.deepEqual(filterCardProviders([{ name: 'paynet' }, { name: 'click' }], ['click', 'paynet']).map((p) => p.name), ['click', 'paynet']);
+  assert.deepEqual(filterCardProviders([{ name: 'paynet' }, { name: 'click' }]).map((p) => p.name), ['click', 'paynet']);
 });
 
 test('savat: yagona oyna ulangan, eski ikki oyna va buyurtmadan keyingi await yo\'q', () => {

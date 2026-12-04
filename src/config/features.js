@@ -12,9 +12,8 @@ export const CARD_PAYMENT_ENABLED = true;
  * Paynet — mijoz Paynet ilovasida LokmaGo'ni tanlab, buyurtma raqamini kiritadi (havola yo'q, PaynetInstructionSheet).
  * Payme eskirgan. Boshqasini yoqish: nomini shu ro'yxatga qo'shing.
  */
-// VAQTINCHA (2026-12-03): Paynet ro'yxatda YO'Q → to'lov oynasida Payme kabi "Tez orada" (tanlab bo'lmaydi).
-// Qayta yoqish: 'paynet'ni ro'yxat oxiriga qaytaring → ['click', 'paynet'] (+ tests/cardProviders.test.mjs).
-export const CARD_PROVIDERS_ALLOWED = ['click'];
+// Paynet qayta yoqildi (2026-12-05). O'chirish: 'paynet'ni ro'yxatdan oling → to'lov oynasida "Tez orada" bo'ladi.
+export const CARD_PROVIDERS_ALLOWED = ['click', 'paynet'];
 
 /** Serverdan kelgan provayderlar ro'yxatidan faqat ruxsat etilganlarini qoldiradi (sof funksiya — tests/cardProviders.test.mjs). */
 export function filterCardProviders(list, allowed = CARD_PROVIDERS_ALLOWED) {
