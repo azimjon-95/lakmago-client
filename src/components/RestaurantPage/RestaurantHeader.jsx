@@ -3,6 +3,7 @@ import { RestaurantBanner } from '@/components/DishPhoto';
 import { RestaurantCoverSlider } from './RestaurantCoverSlider';
 import { RestaurantCoverGallery } from './RestaurantCoverGallery';
 import { lightStatusBarIcons } from '@/lib/statusBar';
+import { usePullToGallery } from '@/hooks/usePullToGallery';
 import { monogram } from '@/lib/restaurantUi';
 import './RestaurantHeader.css';
 
@@ -43,6 +44,9 @@ export function RestaurantHero({ restaurant, isFav, onBack, onFav, backLabel, fa
   const [solid, setSolid] = useState(false);   // muqova ekrandan chiqdi → status bar ostida oq fon + qora ikonkalar
 
   const [gallery, setGallery] = useState(null);  // { index, images } — to'liq ekran galereya
+  const coverControl = useRef(null);            // slayder to'ldiradi: joriy rasmdan galereyani ochuvchi funksiya (yo'q bo'lsa null)
+  // Sahifa tepada turganda pastga tortish → muqova cho'ziladi, tebranadi; yetarlicha tortilsa galereya (lib/pullToGallery.js)
+  usePullToGallery(heroRef, { hasGallery: () => Boolean(coverControl.current), open: () => coverControl.current?.(), disabled: Boolean(gallery) });
 
   useEffect(() => {
     let raf = 0;
@@ -76,8 +80,12 @@ export function RestaurantHero({ restaurant, isFav, onBack, onFav, backLabel, fa
         <div className="rp-hero__media">
           <RestaurantBanner restaurant={restaurant} height="100%" />
           {/* Ichki muqova slayderi (≤6 rasm) — hozirgi banner USTIDA; rasm kelmasa shu banner ko'rinib turadi. Bosilsa — galereya */}
-          <RestaurantCoverSlider images={restaurant.coverImages} name={restaurant.name} onOpen={(index, images) => setGallery({ index, images })} />
+          <RestaurantCoverSlider images={restaurant.coverImages} name={restaurant.name} onOpen={(index, images) => setGallery({ index, images })} controlRef={coverControl} />
         </div>
+        {/* Tortish belgisi: progress bilan paydo bo'ladi, chegaraga yetganda rangi o'zgaradi */}
+        <span className="rp-hero__pull" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
+        </span>
         <div className="rp-hero__dim" aria-hidden="true" />
         <div className="rp-hero__shade" aria-hidden="true" />
         <button type="button" className="rp-hbtn rp-hbtn--back" onClick={onBack} aria-label={backLabel}><IcoBack /></button>
