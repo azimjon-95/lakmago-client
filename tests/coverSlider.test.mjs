@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { normalizeCoverUrls, optimizeCoverUrl, nextCoverIndex, coverIndexFromScroll, MAX_COVER_IMAGES } from '../src/lib/coverImages.js';
+
+assert.deepEqual(normalizeCoverUrls(undefined), []);
+assert.deepEqual(normalizeCoverUrls('x'), []);
+assert.deepEqual(normalizeCoverUrls([null, 5, 'http://a/b.jpg', ' https://a/1.jpg ', 'https://a/1.jpg']), ['https://a/1.jpg']);
+assert.equal(normalizeCoverUrls(Array.from({ length: 9 }, (_, i) => `https://a/${i}.jpg`)).length, MAX_COVER_IMAGES);
+assert.equal(optimizeCoverUrl('https://res.cloudinary.com/x/image/upload/v1/a.jpg'), 'https://res.cloudinary.com/x/image/upload/f_auto,q_auto,w_1200,c_limit/v1/a.jpg');
+assert.equal(optimizeCoverUrl('https://other/a.jpg'), 'https://other/a.jpg');
+assert.equal(optimizeCoverUrl(undefined), undefined);
+assert.equal(nextCoverIndex(2, 3), 0);
+assert.equal(nextCoverIndex(0, 0), 0);
+assert.equal(coverIndexFromScroll(800, 400, 3), 2);
+assert.equal(coverIndexFromScroll(5000, 400, 3), 2);
+assert.equal(coverIndexFromScroll(0, 0, 3), 0);
+
+// Ulash: banner (fallback) ostida, slayder ustida; xato rasm tashlanadi
+const hdr = fs.readFileSync('src/components/RestaurantPage/RestaurantHeader.jsx', 'utf8');
+assert.ok(hdr.indexOf('<RestaurantBanner') < hdr.indexOf('<RestaurantCoverSlider'), 'slayder bannerdan keyin (ustida)');
+assert.match(hdr, /restaurant\.coverImages/);
+const cmp = fs.readFileSync('src/components/RestaurantPage/RestaurantCoverSlider.jsx', 'utf8');
+assert.match(cmp, /onError=/); assert.match(cmp, /if \(n === 0\) return null/); assert.match(cmp, /prefers-reduced-motion/);
+console.log("coverSlider: HAMMASI O'TDI");

@@ -29,6 +29,18 @@
 .rp-hero { position: relative; z-index: 0; flex: none; width: 100%; height: calc(var(--rp-hero-h) + var(--tg-top-offset, 0px)); overflow: hidden; background: #1d1a16; }
 /* Yuqori soya: status bar (batareya, antenna) ustida ko'rinadigan bo'lishi uchun */
 .rp-hero__shade { position: absolute; left: 0; right: 0; top: 0; height: calc(96px + var(--tg-top-offset, 0px)); pointer-events: none; background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.18) 60%, transparent); }
+/* ── Ichki muqova slayderi: hozirgi banner USTIDA (rasm yuklanmasa/xato bo'lsa shaffof → banner ko'rinadi) ── */
+.rp-cover { position: absolute; inset: 0; z-index: 0; }
+.rp-cover__track { position: absolute; inset: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.rp-cover__track::-webkit-scrollbar { display: none; }
+.rp-cover__slide { position: relative; flex: 0 0 100%; width: 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; }
+.rp-cover__slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; opacity: 0; transition: opacity 320ms ease; -webkit-user-drag: none; user-select: none; }
+.rp-cover__slide img.is-on { opacity: 1; }
+/* Nuqtalar oq varaq (pastki ~30px qoplama) ustida emas, undan biroz yuqorida */
+.rp-cover__dots { position: absolute; left: 0; right: 0; bottom: calc(clamp(22px, 7vw, 30px) + 10px); display: flex; justify-content: center; gap: 6px; pointer-events: none; }
+.rp-cover__dots i { width: 6px; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.55); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12); transition: width 220ms ease, background 220ms ease; }
+.rp-cover__dots i.is-active { width: 18px; background: #fff; }
+@media (prefers-reduced-motion: reduce) { .rp-cover__slide img, .rp-cover__dots i { transition: none; } }
 .rp-hbtn {
   position: relative; width: 44px; height: 44px; border: 0; border-radius: 50%; color: #fff; flex: none;       /* ≥44 (iOS) · Android ≥48: ::before bilan 50 */
   background: rgba(20, 18, 16, 0.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);

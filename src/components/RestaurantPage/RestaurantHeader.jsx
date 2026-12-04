@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { RestaurantBanner } from '@/components/DishPhoto';
+import { RestaurantCoverSlider } from './RestaurantCoverSlider';
 import { lightStatusBarIcons } from '@/lib/statusBar';
 import { monogram } from '@/lib/restaurantUi';
 import './RestaurantHeader.css';
@@ -63,6 +64,8 @@ export function RestaurantHero({ restaurant, isFav, onBack, onFav, backLabel, fa
     <>
       <div className="rp-hero" ref={heroRef}>
         <RestaurantBanner restaurant={restaurant} height="100%" />
+        {/* Ichki muqova slayderi (≤6 rasm) — hozirgi banner USTIDA; rasm kelmasa shu banner ko'rinib turadi */}
+        <RestaurantCoverSlider images={restaurant.coverImages} name={restaurant.name} />
         <div className="rp-hero__shade" aria-hidden="true" />
         <button type="button" className="rp-hbtn rp-hbtn--back" onClick={onBack} aria-label={backLabel}><IcoBack /></button>
         <div className="rp-hero__right">

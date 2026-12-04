@@ -29,6 +29,7 @@
     "test:scroll-compact": "node --test tests/scrollCompact.test.mjs",
     "test:backroute": "node --test tests/backRoute.test.mjs",
     "test:restaurant": "node --test tests/restaurantPage.test.mjs tests/statusBar.test.mjs",
+    "test:cover-slider": "node tests/coverSlider.test.mjs",
     "test:store-menu": "node --test tests/storeMenu.test.mjs",
     "test:first-load": "node tests/firstLoad.render.mjs",
     "test:app-channel": "node tests/appChannel.render.mjs",
