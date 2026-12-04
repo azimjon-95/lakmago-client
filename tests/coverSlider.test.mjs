@@ -35,4 +35,5 @@ assert.ok(!/is-solid/.test(css), 'muqova oqarmaydi');
 assert.ok(!/is-solid/.test(hdr));
 assert.match(hdr, /setSolid\(sheetTop <= 18\)/);
 assert.match(css, /\.rp-statusfill \{[^}]*background: transparent/);
+assert.match(css, /\.restaurant \.mds-slide \{[^}]*var\(--rp-accent-deep\)[^}]*var\(--rp-accent-dark\)/);
 console.log("coverSlider: HAMMASI O'TDI");

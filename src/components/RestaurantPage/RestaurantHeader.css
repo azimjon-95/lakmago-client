@@ -179,3 +179,11 @@ button.rp-stat:active .rp-stat__ico { transform: scale(0.92); }
   .rp-hbtn, .rp-chip, .rp-reserve, .rp-stat__ico, .rp-sec__all, .rp-statusfill { transition: none; }
   .rp-chips, .rest-row { scroll-behavior: auto; }
 }
+
+/* ── Restoran sahifasidagi "Super chegirmalar" kartalari: "Stol bron qilish" tugmasi bilan BIR XIL fon ranglari (faqat shu sahifa;
+      bosh sahifa/Market slayderi o'zgarmaydi). Rang restoran brend ranglaridan (--rp-accent*) olinadi. ── */
+.restaurant .mds-slide {
+  background: linear-gradient(100deg, var(--rp-accent-deep) 0%, var(--rp-accent-dark) 58%, var(--rp-accent) 150%);
+  box-shadow: 0 8px 20px rgba(var(--rp-accent-rgb), 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.restaurant .mds-slide__store { color: var(--rp-accent-dark); }
