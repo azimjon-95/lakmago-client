@@ -17,6 +17,7 @@ import { RestaurantInfoSheet } from '@/components/RestaurantInfoSheet';
 import { useI18n } from '@/i18n';
 import { marketCatLabel } from '@/data/market';
 import { DiscountSlider } from '@/components/MarketSlider/DiscountSlider';
+import { isDiscountedDish, discountPercent } from '@/lib/discount';
 import { useUser } from '@/store/user';
 import { haptic, getTelegram } from '@/lib/telegram';
 import { useClosedAlert, useOpenStatus } from '@/hooks/useOpenStatus';
@@ -209,6 +210,15 @@ export function RestaurantPage() {
     // Bo'sh kategoriya ko'rsatilmaydi — taomi yo'q bo'lim
     // tabda ham, ro'yxatda ham chiqmasligi kerak
     const list = Array.from(map.entries()).filter(([, items]) => items.length > 0);
+    /*
+     * "Super Chegirmalar" — birinchi bo'lim: BARCHA kategoriyalardagi chegirmali taomlar (oldPrice > price,
+     * lib/discount.js) bir joyga yig'iladi, katta chegirma birinchi. Chegirmali taom bo'lmasa — bo'lim UMUMAN
+     * chiqmaydi. Taom o'z kategoriyasida ham qoladi. Yig'ish mijozda: server o'zgarmaydi (restart shart emas).
+     */
+    const sale = restaurantDishes
+      .filter(isDiscountedDish)
+      .sort((a, b) => discountPercent(b) - discountPercent(a));
+    if (sale.length > 0) list.unshift([SALE_TAB, sale]);
     list.push([REVIEWS_TAB, []]);
     return list;
   }, [restaurantDishes, isStore, market, menuIndex, lang, t]);
@@ -408,7 +418,7 @@ export function RestaurantPage() {
         onPick={scrollTo}
         innerRef={tabsRef}
         kindOf={(name) => (name === REVIEWS_TAB ? 'reviews' : name === SALE_TAB ? 'sale' : 'dish')}
-        labelOf={(name) => (name === REVIEWS_TAB ? (restIsPreview ? t('reviewsLabel') : `${t('reviewsLabel')} (${restaurantReviews.length})`) : name === SALE_TAB ? t('saleTab') : name)}
+        labelOf={(name) => (name === REVIEWS_TAB ? (restIsPreview ? t('reviewsLabel') : `${t('reviewsLabel')} (${restaurantReviews.length})`) : name === SALE_TAB ? (isStore ? t('saleTab') : t('discountedDishes')) : name)}
       />
 
       {/* Menyu + sharhlar */}
@@ -437,11 +447,11 @@ export function RestaurantPage() {
             ) : (
               <div key={name} id={`sec-${name}`} className="rest-section">
                 <DiscountSlider
-                  title={t('saleTab')}
+                  title={t('discountedDishes')}
                   items={list}
-                  loading={dishesLoading || catsLoading}
+                  loading={dishesLoading}
                   closedIds={isOpen ? undefined : new Set(list.map((d) => String(d._id || d.id)))}
-                  emojiOf={emojiOf}
+                  emojiOf={() => '🍽️'}
                   onOpen={onOpenSale}
                 />
               </div>
