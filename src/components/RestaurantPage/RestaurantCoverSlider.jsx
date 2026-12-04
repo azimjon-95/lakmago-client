@@ -14,7 +14,7 @@ import {
  * Avto-aylanish to'xtaydi: barmoq tegsa (qo'lda surgandan keyin COVER_RESUME_MS dan so'ng davom), sahifa fonga o'tsa,
  * muqova ekrandan chiqsa, "harakatni kamaytirish" yoqilgan bo'lsa. 1 ta rasm — nuqtalar ham, aylanish ham yo'q.
  */
-export function RestaurantCoverSlider({ images, name = '', onOpen }) {
+export function RestaurantCoverSlider({ images, name = '', onOpen, controlRef }) {
   const urls = useMemo(() => normalizeCoverUrls(images), [images]);
   const [failed, setFailed] = useState(() => new Set());
   const [loaded, setLoaded] = useState(() => new Set());
@@ -81,6 +81,13 @@ export function RestaurantCoverSlider({ images, name = '', onOpen }) {
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, [active, goTo]);
+
+  // Tashqaridan (pastga tortib ochish) joriy slayddan galereyani ochish uchun; rasm bo'lmasa — null
+  useEffect(() => {
+    if (!controlRef) return undefined;
+    controlRef.current = n > 0 && onOpen ? () => onOpen(active, slides) : null;
+    return () => { controlRef.current = null; };
+  }, [controlRef, n, onOpen, active, slides]);
 
   if (n === 0) return null;
 

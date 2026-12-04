@@ -27,7 +27,7 @@ test('muqova: 3 nuqta tugmasi yo‘q, orqaga va sevimli bor, status bar ulangan'
 test('muqova status bar ostidan boshlanadi (yuqori padding yo‘q), tugmalar Telegram tugmalari ostida', () => {
   const css = fs.readFileSync(new URL('../src/components/RestaurantPage/RestaurantHeader.css', import.meta.url), 'utf8');
   assert.match(css, /\.restaurant\.app-shell \{ padding-top: 0; \}/);
-  assert.match(css, /\.rp-hero \{[^}]*height: calc\(var\(--rp-hero-h\) \+ var\(--tg-top-offset, 0px\)\)/);
+  assert.match(css, /\.rp-hero \{[^}]*height: calc\(var\(--rp-hero-h\) \+ var\(--tg-top-offset, 0px\)(?: \+ var\(--rp-pull, 0px\))?\)/);
   assert.match(css, /\.rp-hbtn--back \{[^}]*top: calc\(var\(--tg-top-offset, 0px\)/);
 });
 
