@@ -72,7 +72,7 @@ export function RestaurantHero({ restaurant, isFav, onBack, onFav, backLabel, fa
 
   return (
     <>
-      <div className="rp-hero" ref={heroRef}>
+      <div className={`rp-hero${solid ? ' is-solid' : ''}`} ref={heroRef}>
         <div className="rp-hero__media">
           <RestaurantBanner restaurant={restaurant} height="100%" />
           {/* Ichki muqova slayderi (≤6 rasm) — hozirgi banner USTIDA; rasm kelmasa shu banner ko'rinib turadi. Bosilsa — galereya */}

@@ -31,4 +31,6 @@ assert.match(hdr, /RestaurantCoverGallery/); assert.match(hdr, /rp-sheet/);
 assert.match(cmp, /onOpen\(active, slides\)/); assert.match(cmp, /> 8/);
 const gal = fs.readFileSync('src/components/RestaurantPage/RestaurantCoverGallery.jsx', 'utf8');
 assert.match(gal, /createPortal/); assert.match(gal, /useModalBackClose/); assert.match(gal, /Escape/); assert.match(gal, /onError/);
+assert.match(css, /\.rp-hero\.is-solid \{ background: var\(--surface/);
+assert.match(hdr, /rp-hero\$\{solid/);
 console.log("coverSlider: HAMMASI O'TDI");
