@@ -80,3 +80,13 @@ test('to\'lov bo\'limi: logolar faqat ko\'rinish (alohida tugma emas), fayllar m
   const cart = read('src/pages/Cart/CartPage.jsx');
   assert.ok(cart.includes("const CARD_LOGOS = ['click', 'payme', 'paynet']"));
 });
+
+test('Paynet havolasi: buyurtma raqami `i` parametri bilan, boshqa hostga tegilmaydi', async () => {
+  const { paynetOpenUrl } = await import('../src/pages/Cart/paymentPicker.js');
+  assert.equal(paynetOpenUrl('https://app.paynet.uz/?m=55385', 'abc123'), 'https://app.paynet.uz/?m=55385&i=abc123');
+  assert.equal(paynetOpenUrl('https://app.paynet.uz/?m=55385&i=eski', 'yangi'), 'https://app.paynet.uz/?m=55385&i=yangi');
+  assert.equal(paynetOpenUrl('https://evil.example.com/?m=1', 'abc'), 'https://evil.example.com/?m=1');
+  assert.equal(paynetOpenUrl('http://app.paynet.uz/?m=1', 'abc'), 'http://app.paynet.uz/?m=1');
+  assert.equal(paynetOpenUrl('', 'abc'), '');
+  assert.equal(paynetOpenUrl('https://app.paynet.uz/?m=55385', ''), 'https://app.paynet.uz/?m=55385');
+});

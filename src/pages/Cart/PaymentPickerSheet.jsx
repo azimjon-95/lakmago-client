@@ -6,7 +6,7 @@ import { haptic } from '@/lib/telegram';
 import { formatSom } from '@/lib/utils';
 import { useModalBackClose } from '@/hooks/useModalBackClose';
 import { PayLogo, PAY_LOGOS, CheckBadge } from './CheckoutParts';
-import { PAY_METHODS, buildPayOptions, firstReady, nothingPayable, displayAmount } from './paymentPicker';
+import { PAY_METHODS, buildPayOptions, firstReady, nothingPayable, displayAmount, paynetOpenUrl } from './paymentPicker';
 
 /*
  * ═══ YAGONA TO'LOV OYNASI (Click · Payme · Paynet) ═══
@@ -84,7 +84,7 @@ export function PaymentPickerSheet({ orderId, amount, available, openUrl, onChoo
   const openPaynet = async () => {
     haptic();
     try { await navigator.clipboard.writeText(String(paynet.orderId)); } catch { /* raqam ekranda */ }
-    openUrl(paynet.url);
+    openUrl(paynetOpenUrl(paynet.url, paynet.orderId));
   };
 
   const subOf = (o) => {
