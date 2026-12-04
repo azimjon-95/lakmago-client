@@ -59,8 +59,9 @@
 }
 .rp-hbtn::before { content: ''; position: absolute; inset: -3px; }
 /* Muqova ekrandan chiqqach status bar ostiga oq fon (kartalar ikonkalar ostida ko'rinmasin; ikonkalar qora) */
-.rp-statusfill { position: fixed; z-index: 11; top: 0; left: 0; right: 0; height: var(--tg-top-offset, 0px); background: var(--surface, #fff); box-shadow: 0 1px 0 var(--rp-line, rgba(16, 24, 40, 0.08)); opacity: 0; pointer-events: none; transition: opacity 160ms ease; }
-.rp-statusfill.is-on { opacity: 1; }
+.rp-statusfill { position: fixed; z-index: 11; top: 0; left: 0; right: 0; height: var(--tg-top-offset, 0px); background: transparent; pointer-events: none; }
+/* Status bar orqasiga OQ FON QO'YILMAYDI (egasi talabi): skroll paytida tepada oq chiziq chiqmaydi; faqat ikonkalar rangi almashadi (JS: solid) */
+.rp-statusfill.is-on { background: transparent; }
 .rp-hbtn:active { transform: scale(0.92); }
 .rp-hbtn--back { position: absolute; top: calc(var(--tg-top-offset, 0px) + clamp(10px, 3vw, 14px)); left: var(--rp-pad); }
 .rp-hbtn.is-fav { color: var(--rp-accent); background: rgba(255, 255, 255, 0.92); }

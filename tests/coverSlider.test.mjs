@@ -34,4 +34,5 @@ assert.match(gal, /createPortal/); assert.match(gal, /useModalBackClose/); asser
 assert.match(css, /\.rp-hero\.is-solid \{ background: var\(--surface/);
 assert.match(hdr, /rp-hero\$\{solid/);
 assert.match(hdr, /setSolid\(sheetTop <= top\)/);
+assert.match(css, /\.rp-statusfill \{[^}]*background: transparent/);
 console.log("coverSlider: HAMMASI O'TDI");
