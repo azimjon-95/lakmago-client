@@ -54,7 +54,7 @@ export function RestaurantHero({ restaurant, isFav, onBack, onFav, backLabel, fa
       const sheet = h.parentElement?.querySelector('.rp-sheet');
       // Muqova joyida TURADI, oq varaq uning ustiga chiqadi. Rasm varaq uni to'liq yopguncha KO'RINIB turadi; oq fon + qora ikonkalar faqat varaqning o'zi status bar chizig'iga yetganda (oldin emas — rasmni "yoqib" yubormasin).
       const sheetTop = sheet ? sheet.getBoundingClientRect().top : h.getBoundingClientRect().bottom;
-      setSolid(sheetTop <= top);
+      setSolid(sheetTop <= 18);   // faqat ikonkalar rangi uchun: varaq status bar ikonkalari ostiga yetganda
       // 0..1 — varaq qancha ko'tarilgan: rasm biroz siljiydi va qorayadi (chuqurlik effekti)
       const span = Math.max(1, h.offsetHeight - top);
       const p = Math.min(1, Math.max(0, 1 - (sheetTop - top) / span));
@@ -72,7 +72,7 @@ export function RestaurantHero({ restaurant, isFav, onBack, onFav, backLabel, fa
 
   return (
     <>
-      <div className={`rp-hero${solid ? ' is-solid' : ''}`} ref={heroRef}>
+      <div className="rp-hero" ref={heroRef}>
         <div className="rp-hero__media">
           <RestaurantBanner restaurant={restaurant} height="100%" />
           {/* Ichki muqova slayderi (≤6 rasm) — hozirgi banner USTIDA; rasm kelmasa shu banner ko'rinib turadi. Bosilsa — galereya */}

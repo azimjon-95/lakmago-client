@@ -30,11 +30,6 @@
 /* Muqova ekranda QOTIB turadi (sticky), oq varaq va kontent uning USTIDAN surilib chiqadi; rasm sekin siljiydi va qorayadi */
 .rp-hero__media { position: absolute; inset: 0; transform: translate3d(0, calc(var(--rp-p) * -7%), 0) scale(calc(1 + var(--rp-p) * 0.04)); transform-origin: 50% 0; will-change: transform; }
 .rp-hero__dim { position: absolute; inset: 0; pointer-events: none; background: #0b0f0d; opacity: calc(var(--rp-p) * 0.55); }
-/* Varaq status bar ostiga yetganda muqova TO'LIQ oq fonga o'tadi: varaq tepasidagi rasm chizig'i va yumaloq burchaklardan rasm ko'rinmaydi */
-.rp-hero { transition: background-color 160ms ease; }
-.rp-hero.is-solid { background: var(--surface, #fff); }
-.rp-hero__media, .rp-hero__dim, .rp-hero__shade, .rp-hero .rp-hbtn { transition: opacity 160ms ease; }
-.rp-hero.is-solid .rp-hero__media, .rp-hero.is-solid .rp-hero__dim, .rp-hero.is-solid .rp-hero__shade, .rp-hero.is-solid .rp-hero__right, .rp-hero.is-solid .rp-hbtn--back { opacity: 0; pointer-events: none; }
 /* Yuqori soya: status bar (batareya, antenna) ustida ko'rinadigan bo'lishi uchun */
 .rp-hero__shade { position: absolute; left: 0; right: 0; top: 0; height: calc(96px + var(--tg-top-offset, 0px)); pointer-events: none; background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.18) 60%, transparent); }
 /* ── Ichki muqova slayderi: hozirgi banner USTIDA (rasm yuklanmasa/xato bo'lsa shaffof → banner ko'rinadi) ── */
