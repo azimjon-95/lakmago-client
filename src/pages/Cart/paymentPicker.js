@@ -54,3 +54,21 @@ export function displayAmount(options, fallback) {
   const f = Number(fallback);
   return Number.isFinite(f) && f > 0 ? f : null;
 }
+
+/**
+ * Paynet ilovasi havolasi: buyurtma raqami `i` parametri bilan uzatiladi (Paynet rasman tasdiqlagan format,
+ * 2026-12-04: https://app.paynet.uz/?m=55385&i=ORDER_ID). Summa havolada UZATILMAYDI — Paynet uni serverimizning
+ * GetInformation javobidan oladi. Faqat https://*.paynet.uz havolalarga qo'shiladi, boshqasi o'zgarishsiz qaytadi.
+ */
+export function paynetOpenUrl(url, orderId) {
+  const id = String(orderId || '').trim();
+  if (!url || !id) return url || '';
+  try {
+    const u = new URL(url);
+    if (u.protocol !== 'https:' || !/(^|\.)paynet\.uz$/i.test(u.hostname)) return url;
+    u.searchParams.set('i', id);
+    return u.toString();
+  } catch {
+    return url;
+  }
+}
