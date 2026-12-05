@@ -18,6 +18,7 @@ import { useOpenPartition, useClosedAlert, isDishOffToday } from '@/hooks/useOpe
 import { ClosedAlert } from '@/components/ClosedAlert';
 import { useRestaurants, useTrendingDishes, useBannersQuery, useAllDishes, useBannerAds, useDishFeed, useFeatures } from '@/hooks/queries';
 import { isNewYearSeason } from '@/lib/newYear';
+import { lightStatusBarIcons } from '@/lib/statusBar';
 import { HomeSections } from '@/components/HomeSections/HomeSections';
 import { PromoInline } from '@/components/PromoModals/PromoInline';
 import { useSection } from '@/store/section';
@@ -272,6 +273,21 @@ export function HomePage() {
   const { closedInfo, showClosed, hideClosed } = useClosedAlert();
 
   /*
+   * Yangi yil fonı: sahifa eng tepada bo'lganda status bar ustidagi oq qopqoq (theme.css .app-shell::before) yashiriladi —
+   * rasm status bar ostigacha ko'rinadi va ikonkalar OQ. Pastga skroll qilinsa qopqoq qaytadi (kontent soat ostidan o'tib ketmasin).
+   */
+  const nySeason = useMemo(() => isNewYearSeason(), []);
+  const [nyTop, setNyTop] = useState(true);
+  useEffect(() => {
+    if (!nySeason) return undefined;
+    const on = () => setNyTop(window.scrollY <= 6);
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, [nySeason]);
+  useEffect(() => (nySeason && nyTop ? lightStatusBarIcons() : undefined), [nySeason, nyTop]);
+
+  /*
    * Ikkala tasma birlashtirilib, chegirma YAGONA qoida bo'yicha
    * (oldPrice > price — kartadagi «−N%» belgisi bilan bir xil)
    * qayta ajratiladi. Bu himoya qatlami:
@@ -376,7 +392,7 @@ export function HomePage() {
   if (inMarket) return null;
 
   return (
-    <div className={`app-shell home${isNewYearSeason() ? ' home--newyear' : ''}`}>
+    <div className={`app-shell home${nySeason ? ` home--newyear${nyTop ? ' is-top' : ''}` : ''}`}>
     <PullToRefresh onRefresh={handlePullRefresh}>
       <header className="home-header">
         <button onClick={() => (user.addresses.length ? setShowAddressSheet(true) : setShowAddressFlow(true))} className="home-header__addr">

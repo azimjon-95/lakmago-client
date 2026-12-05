@@ -15,4 +15,7 @@ assert.ok(fs.statSync('src/assets/newyear-header.webp').size < 300 * 1024, 'rasm
 const blk = css.match(/\.home--newyear \{[^}]*\}/)[0];
 assert.ok(!/padding|margin|(?<!-)height:|min-height/.test(blk.replace(/--ny-h[^;]*;/, '').replace(/\/ 100% var\(--ny-h\)/g, '')), 'joy egallamaydi');
 assert.match(fs.readFileSync('src/pages/Home/HomePage.jsx', 'utf8'), /home--newyear/);
+assert.match(css, /\.home--newyear\.is-top\.app-shell::before \{ opacity: 0/);
+const hp = fs.readFileSync('src/pages/Home/HomePage.jsx', 'utf8');
+assert.match(hp, /lightStatusBarIcons/); assert.match(hp, /is-top/);
 console.log("newYear: HAMMASI O'TDI");
