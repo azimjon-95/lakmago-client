@@ -328,20 +328,19 @@
 .home-dishes-row--cards { gap: 12px; padding-top: 4px; padding-bottom: 32px; margin-bottom: -14px; }  /* soya kesilmasin; keyingi sarlavha joyidan siljimaydi */
 
 
-/* ── Yangi yil: header ORQA FONI (1-dek … 15-yan). Alohida blok/joy YO'Q — rasm .home sahifasining o'z foni (layout o'zgarmaydi).
-      Balandlik = status bar zonasi + header (~66px); pastki ~30px oq qorga yumshoq o'tadi. Yuqori qismi bannerga tegmaydi. ── */
-.app-shell.home--newyear {   /* .app-shell (theme.css, keyin yuklanadi) fonini bosib o'tish uchun specificity yuqori */
-  --ny-h: max(calc(var(--tg-top-offset, 0px) + 66px), calc(min(100vw, var(--app-width, 900px)) / 3));   /* rasm nisbati 3:1 — balandlik kenglikdan kichik bo'lmasin, qirqilmasin */
-  background:
-    linear-gradient(to bottom, rgba(255, 255, 255, 0) calc(var(--ny-h) - 30px), var(--surface, #fff) var(--ny-h)) top left / 100% var(--ny-h) no-repeat,
-    url('../../assets/newyear-header.webp') 62% 0 / max(100%, calc(var(--ny-h) * 3)) auto no-repeat,
-    var(--surface, #fff);
+/* ── Yangi yil: butun sahifa QISHKI FONI — ekranga qotirilgan (position: fixed), skrollda qimirlamaydi (1-dek … 15-yan).
+      Kontent odatdagidek skroll bo'ladi va fon USTIDA turadi (z-index: -1; .app-shell o'zi shaffof). Karta/banner/menyu o'zgarmaydi.
+      ::before — theme.css dagi status bar qopqog'i uchun band, shuning uchun ::after. ── */
+.app-shell.home--newyear { background: transparent; }
+.app-shell.home--newyear::after {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: #cfe3f6 url('../../assets/newyear-bg.webp') center top / cover no-repeat;
+  transform: translateZ(0);   /* iOS: alohida qatlam — skrollda titramaydi */
 }
-/* Matn rasm ustida o'qilsin: yumshoq oq nur */
+/* Matn rasm ustida o'qilsin: yumshoq oq nur (manzil) */
 .app-shell.home--newyear .home-header__addr-label,
 .app-shell.home--newyear .home-header__addr-value { text-shadow: 0 0 6px rgba(255, 255, 255, 0.95), 0 0 2px rgba(255, 255, 255, 0.95); }
 .app-shell.home--newyear .home-header__addr-label { color: #3b4a5c; font-weight: 500; }
-
-/* Eng tepada: status bar qopqog'i yashirin (rasm ko'rinadi); skrollda qaytadi */
-.home--newyear.app-shell::before { transition: opacity 200ms ease; }
-.home--newyear.is-top.app-shell::before { opacity: 0; }
+/* Status bar qopqog'i: oq o'rniga to'q ko'k yumshoq gradient — rasm status bar ostigacha ko'rinadi, skrollda ostidan o'tgan kontent
+   oq ikonkalar (soat, antenna) bilan aralashib ketmaydi */
+.app-shell.home--newyear::before { background: linear-gradient(to bottom, rgba(8, 22, 54, 0.78) 0%, rgba(8, 22, 54, 0.45) 55%, rgba(8, 22, 54, 0) 100%); }

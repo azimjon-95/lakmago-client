@@ -272,20 +272,9 @@ export function HomePage() {
 
   const { closedInfo, showClosed, hideClosed } = useClosedAlert();
 
-  /*
-   * Yangi yil fonı: sahifa eng tepada bo'lganda status bar ustidagi oq qopqoq (theme.css .app-shell::before) yashiriladi —
-   * rasm status bar ostigacha ko'rinadi va ikonkalar OQ. Pastga skroll qilinsa qopqoq qaytadi (kontent soat ostidan o'tib ketmasin).
-   */
+  // Yangi yil fonı (butun sahifa, qotirilgan): status bar ikonkalari OQ (fon tepasi to'q ko'k)
   const nySeason = useMemo(() => isNewYearSeason(), []);
-  const [nyTop, setNyTop] = useState(true);
-  useEffect(() => {
-    if (!nySeason) return undefined;
-    const on = () => setNyTop(window.scrollY <= 6);
-    on();
-    window.addEventListener('scroll', on, { passive: true });
-    return () => window.removeEventListener('scroll', on);
-  }, [nySeason]);
-  useEffect(() => (nySeason && nyTop ? lightStatusBarIcons() : undefined), [nySeason, nyTop]);
+  useEffect(() => (nySeason ? lightStatusBarIcons() : undefined), [nySeason]);
 
   /*
    * Ikkala tasma birlashtirilib, chegirma YAGONA qoida bo'yicha
@@ -392,7 +381,7 @@ export function HomePage() {
   if (inMarket) return null;
 
   return (
-    <div className={`app-shell home${nySeason ? ` home--newyear${nyTop ? ' is-top' : ''}` : ''}`}>
+    <div className={`app-shell home${nySeason ? ` home--newyear` : ''}`}>
     <PullToRefresh onRefresh={handlePullRefresh}>
       <header className="home-header">
         <button onClick={() => (user.addresses.length ? setShowAddressSheet(true) : setShowAddressFlow(true))} className="home-header__addr">
