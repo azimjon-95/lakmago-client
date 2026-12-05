@@ -14,4 +14,8 @@ assert.ok(fs.existsSync('src/assets/newyear-bg.webp'));
 assert.ok(fs.statSync('src/assets/newyear-bg.webp').size < 400 * 1024, 'rasm engil');
 const hp = fs.readFileSync('src/pages/Home/HomePage.jsx', 'utf8');
 assert.match(hp, /home--newyear/); assert.match(hp, /lightStatusBarIcons/); assert.ok(!/is-top/.test(hp));
+const tgs = fs.readFileSync('src/lib/telegram.js', 'utf8');
+assert.match(tgs, /headerOverride \|\| surfaceColor/);                 // override bo'lim rangidan ustun
+assert.match(tgs, /tg\.setHeaderColor\?\.\(headerOverride \|\| color\)/);  // qayta qo'llashda (activated/bo'lim) ham saqlanadi
+assert.match(tgs, /restoreTelegramHeaderTone\(\) \{ headerOverride = null/);
 console.log("newYear: HAMMASI O'TDI");

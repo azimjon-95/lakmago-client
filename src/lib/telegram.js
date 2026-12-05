@@ -137,10 +137,15 @@ export function applySectionTheme(section) {
  * Restoran muqovasi (qorong'i rasm) ko'rinib turganda to'q rang beriladi: Telegram shunga kontrast OQ soat/antenna/batareya chizadi
  * (Market'dagi yashil sarlavha bilan bir xil mexanizm). Muqova ketgach / sahifadan chiqqach restoreTelegramHeaderTone().
  */
-export function setTelegramHeaderTone(color) {
-  try { getTelegram()?.setHeaderColor?.(color); } catch { /* eski Telegram */ }
-}
-export function restoreTelegramHeaderTone() { setTelegramHeaderTone(surfaceColor); }
+/*
+ * TONE OVERRIDE: vaqtincha rang (muqova/qishki fon ustida to'q) bo'lim rangidan USTUN turadi. Avval setTelegramSurfaceColor
+ * (ilova fondan qaytganda `activated`, bo'lim almashganda, ishga tushish tartibi) override'ni oq bilan bosib ketardi —
+ * natijada Yangi yil fonida soat/antenna/"Закрыть" qora bo'lib qolardi. Endi har qanday qayta qo'llashda override saqlanadi.
+ */
+let headerOverride = null;
+const applyHeader = () => { try { getTelegram()?.setHeaderColor?.(headerOverride || surfaceColor); } catch { /* eski Telegram */ } };
+export function setTelegramHeaderTone(color) { headerOverride = color || null; applyHeader(); }
+export function restoreTelegramHeaderTone() { headerOverride = null; applyHeader(); }
 
 export function setTelegramSurfaceColor(color) {
   // Veb (Android Chrome/PWA): brauzer tepa qatori ham shu rangda
@@ -149,7 +154,7 @@ export function setTelegramSurfaceColor(color) {
   const tg = getTelegram();
   if (!tg) return;
   try {
-    tg.setHeaderColor?.(color);
+    tg.setHeaderColor?.(headerOverride || color);
     tg.setBackgroundColor?.(PAGE_BACKGROUND);   // orqa fon — sahifa rangi (yuqoridagi izohga qarang)
   } catch { /* eski Telegram versiyalarida bo'lmasligi mumkin */ }
 
