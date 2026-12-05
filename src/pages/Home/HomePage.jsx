@@ -17,6 +17,7 @@ import { useT } from '@/i18n';
 import { useOpenPartition, useClosedAlert, isDishOffToday } from '@/hooks/useOpenStatus';
 import { ClosedAlert } from '@/components/ClosedAlert';
 import { useRestaurants, useTrendingDishes, useBannersQuery, useAllDishes, useBannerAds, useDishFeed, useFeatures } from '@/hooks/queries';
+import { isNewYearSeason } from '@/lib/newYear';
 import { HomeSections } from '@/components/HomeSections/HomeSections';
 import { PromoInline } from '@/components/PromoModals/PromoInline';
 import { useSection } from '@/store/section';
@@ -375,7 +376,7 @@ export function HomePage() {
   if (inMarket) return null;
 
   return (
-    <div className="app-shell home">
+    <div className={`app-shell home${isNewYearSeason() ? ' home--newyear' : ''}`}>
     <PullToRefresh onRefresh={handlePullRefresh}>
       <header className="home-header">
         <button onClick={() => (user.addresses.length ? setShowAddressSheet(true) : setShowAddressFlow(true))} className="home-header__addr">
