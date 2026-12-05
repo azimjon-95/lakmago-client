@@ -330,17 +330,17 @@
 
 /* ── Yangi yil: header ORQA FONI (1-dek … 15-yan). Alohida blok/joy YO'Q — rasm .home sahifasining o'z foni (layout o'zgarmaydi).
       Balandlik = status bar zonasi + header (~66px); pastki ~30px oq qorga yumshoq o'tadi. Yuqori qismi bannerga tegmaydi. ── */
-.home--newyear {
-  --ny-h: calc(var(--tg-top-offset, 0px) + 66px);
+.app-shell.home--newyear {   /* .app-shell (theme.css, keyin yuklanadi) fonini bosib o'tish uchun specificity yuqori */
+  --ny-h: max(calc(var(--tg-top-offset, 0px) + 66px), calc(min(100vw, var(--app-width, 900px)) / 3));   /* rasm nisbati 3:1 — balandlik kenglikdan kichik bo'lmasin, qirqilmasin */
   background:
     linear-gradient(to bottom, rgba(255, 255, 255, 0) calc(var(--ny-h) - 30px), var(--surface, #fff) var(--ny-h)) top left / 100% var(--ny-h) no-repeat,
     url('../../assets/newyear-header.webp') 62% 0 / max(100%, calc(var(--ny-h) * 3)) auto no-repeat,
     var(--surface, #fff);
 }
 /* Matn rasm ustida o'qilsin: yumshoq oq nur */
-.home--newyear .home-header__addr-label,
-.home--newyear .home-header__addr-value { text-shadow: 0 0 6px rgba(255, 255, 255, 0.95), 0 0 2px rgba(255, 255, 255, 0.95); }
-.home--newyear .home-header__addr-label { color: #3b4a5c; font-weight: 500; }
+.app-shell.home--newyear .home-header__addr-label,
+.app-shell.home--newyear .home-header__addr-value { text-shadow: 0 0 6px rgba(255, 255, 255, 0.95), 0 0 2px rgba(255, 255, 255, 0.95); }
+.app-shell.home--newyear .home-header__addr-label { color: #3b4a5c; font-weight: 500; }
 
 /* Eng tepada: status bar qopqog'i yashirin (rasm ko'rinadi); skrollda qaytadi */
 .home--newyear.app-shell::before { transition: opacity 200ms ease; }
