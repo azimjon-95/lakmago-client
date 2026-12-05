@@ -57,5 +57,5 @@ test('muqova yuqorisini oq .app-shell::before qatlami YOPMAYDI; Telegram tepa qi
   const sb = fs.readFileSync(new URL('../src/lib/statusBar.js', import.meta.url), 'utf8');
   assert.ok(sb.includes("tg('setTelegramHeaderTone')") && sb.includes("tg('restoreTelegramHeaderTone')"));
   const tg = fs.readFileSync(new URL('../src/lib/telegram.js', import.meta.url), 'utf8');
-  assert.match(tg, /export function restoreTelegramHeaderTone\(\) \{ setTelegramHeaderTone\(surfaceColor\); \}/);
+  assert.match(tg, /export function restoreTelegramHeaderTone\(\) \{ headerOverride = null; applyHeader\(\); \}/);
 });
