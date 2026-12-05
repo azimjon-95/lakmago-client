@@ -14,7 +14,7 @@ import { LangSwitch } from '@/components/LangSwitch/LangSwitch';
 import { RestaurantCardSkeleton, DishScrollCardSkeleton } from '@/components/Skeleton/Skeleton';
 import { useUser } from '@/store/user';
 import { useT } from '@/i18n';
-import { useOpenPartition, useClosedAlert } from '@/hooks/useOpenStatus';
+import { useOpenPartition, useClosedAlert, isDishOffToday } from '@/hooks/useOpenStatus';
 import { ClosedAlert } from '@/components/ClosedAlert';
 import { useRestaurants, useTrendingDishes, useBannersQuery, useAllDishes, useBannerAds, useDishFeed, useFeatures } from '@/hooks/queries';
 import { HomeSections } from '@/components/HomeSections/HomeSections';
@@ -282,7 +282,9 @@ export function HomePage() {
    */
   const { discountPool, regularPool } = useMemo(() => {
     const merged = uniqueById([...discountFeed, ...regularFeed])
-      .filter((d) => dishMatchesCategory(d, category));
+      .filter((d) => dishMatchesCategory(d, category))
+      // Dam olish kuni ("Bugun ishlamaydi") restoran taomlari bosh sahifa qatorlarida ko'rsatilmaydi
+      .filter((d) => !isDishOffToday(d));
     return {
       discountPool: merged.filter(isDiscountedDish),
       regularPool: merged.filter((d) => !isDiscountedDish(d)),
@@ -332,7 +334,7 @@ export function HomePage() {
     firstCursor: regularFeedData?.nextCursor ?? null,
     firstHasMore: Boolean(regularFeedData?.hasMore),
     shown: recommended,
-    accept: (d) => !isDiscountedDish(d) && dishMatchesCategory(d, category),
+    accept: (d) => !isDiscountedDish(d) && dishMatchesCategory(d, category) && !isDishOffToday(d),
     category,
     resetKey: recResetKey,
     seed: shuffleSeed + 13,
