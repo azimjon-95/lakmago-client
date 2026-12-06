@@ -36,12 +36,15 @@
 .pmx--sheet { --pm-ease: cubic-bezier(0.16, 1, 0.3, 1); --pm-y0: 100%; --pm-s0: 1; --pm-y1: 100%; --pm-s1: 1; }
 .pmx--sheet .pmx-backdrop { background: rgba(12, 6, 2, calc(var(--pm-overlay, 0.5) * 0.9)); }
 .pmx--sheet .pmx-stage {
-  width: min(100vw, 520px, calc((88dvh - 40px) * 2 / 3 + 32px)); padding: 10px 16px max(16px, env(safe-area-inset-bottom));
+  /* Rasm CHETDAN-CHETGACHA: oq ramka (padding) yo'q — karta varaqning o'zi. Pastda faqat xavfsiz zona (iPhone chizig'i) qoladi. */
+  width: min(100vw, 520px, calc((88dvh - 40px) * 2 / 3)); padding: 0 0 env(safe-area-inset-bottom);
   background: #fff; border-radius: 28px 28px 0 0; touch-action: none; box-shadow: 0 -12px 40px -12px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
 }
-.pmx--sheet .pmx-stage > .pm-card { width: 100%; }
+.pmx--sheet .pmx-stage:has(.pm-t-image) { background: #000; }
+.pmx--sheet .pmx-stage > .pm-card { width: 100%; border-radius: 28px 28px 0 0; box-shadow: none; }
 .pmx--pre-minimal.pmx--sheet { --pm-y0: 24px; --pm-y1: 24px; }
-.pmx-grab { width: 40px; height: 5px; border-radius: 99px; background: rgba(0, 0, 0, 0.18); margin: 0 auto 10px; }
+.pmx-grab { position: absolute; z-index: 5; top: 8px; left: 50%; transform: translateX(-50%); width: 40px; height: 5px; border-radius: 99px; background: rgba(255, 255, 255, 0.78); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12), 0 1px 4px rgba(0, 0, 0, 0.25); pointer-events: none; }
 
 /* To'liq ekran: fade + scale, yopish tugmasi doim ko'rinadi */
 .pmx--fullscreen { padding: 0; }
