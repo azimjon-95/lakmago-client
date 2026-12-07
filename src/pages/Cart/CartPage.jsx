@@ -1587,7 +1587,7 @@ export function CartPage() {
             title={t('payCardTitle')}
             sub={CARD_PAYMENT_ENABLED ? t('payCardSub') : t('cardTemporarilyOffShort')}
           >
-            <PayLogosRow names={CARD_LOGOS} />
+            <PayLogosRow names={CARD_LOGOS} label={t('payLogosLabel')} />
           </PayMethodCard>
         </div>
 

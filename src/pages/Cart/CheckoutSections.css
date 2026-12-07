@@ -248,18 +248,11 @@ button.co-pill:active { transform: scale(0.97); }
 }
 .co-pay:not(.is-active) .co-pay__extra { border-top-color: var(--line); }
 
-.co-logos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
-.co-logo {
-  height: 44px; min-width: 0;
-  display: flex; align-items: center; justify-content: center;
-  padding: 0 10px;
-  border-radius: 14px;
-  /* ATAYLAB har doim oq: logolar qora/ko'k matnli — qorong'i rejimda ham o'qilsin */
-  background: #fff;
-  box-shadow: 0 2px 8px rgba(30, 24, 16, 0.08), 0 0 0 1px rgba(30, 24, 16, 0.05);
-  box-sizing: border-box;
-}
-.co-logo img { display: block; max-width: 82%; height: 21px; object-fit: contain; pointer-events: none; user-select: none; }
+.co-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; pointer-events: none; user-select: none; -webkit-user-select: none; }
+.co-logos__label { flex: none; font-size: 12.5px; font-weight: 500; color: var(--muted); }
+/* Oddiy logolar (tugma emas): plitka, soya, chegara YO'Q. Ilovada qorong'i rejim yo'q */
+.co-logo { display: inline-flex; align-items: center; min-width: 0; }
+.co-logo img { display: block; height: 19px; width: auto; max-width: 78px; object-fit: contain; pointer-events: none; user-select: none; }
 
 /* Afzalliklar qatori */
 .co-feats {
@@ -283,8 +276,9 @@ button.co-pill:active { transform: scale(0.97); }
   .co-pay__media, .co-pay__media > svg { width: 50px; }
   .co-pay__title { font-size: 15.5px; }
   .co-pay__sub { font-size: 12.5px; }
-  .co-logo { height: 40px; padding: 0 7px; }
-  .co-logo img { height: 19px; }
+  .co-logo img { height: 17px; }
+  .co-logos { gap: 8px 11px; }
+  
   /* Tor ekran: belgi matn ustida — so'z o'rtasidan bo'linmasin */
   .co-feats { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 10px 4px; }
   .co-feat { flex-direction: column; gap: 4px; text-align: center; font-size: 11.5px; padding: 0 4px; }

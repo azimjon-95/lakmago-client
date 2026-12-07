@@ -119,10 +119,14 @@ export function PayMethodCard({ active, disabled, locked = false, onClick, media
   );
 }
 
-/** Karta ichidagi logolar qatori — faqat ko'rinish (tanlov keyin, to'lov oynasida). */
-export function PayLogosRow({ names }) {
+/**
+ * Karta ichidagi to'lov tizimlari — FAQAT MA'LUMOT (tugma EMAS): "mavjud tizimlar" yozuvi + oddiy logolar, plitka/soya yo'q.
+ * Tanlov keyin, to'lov oynasida. Bosilmaydi (pointer-events: none), ekran o'qigichlarga ro'yxat matni beriladi.
+ */
+export function PayLogosRow({ names, label }) {
   return (
     <span className="co-logos" aria-label={names.map((n) => PAY_LOGOS[n]?.label).filter(Boolean).join(', ')}>
+      {label ? <span className="co-logos__label">{label}</span> : null}
       {names.map((n) => <PayLogo key={n} name={n} />)}
     </span>
   );
