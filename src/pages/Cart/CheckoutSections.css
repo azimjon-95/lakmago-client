@@ -243,7 +243,7 @@ button.co-pill:active { transform: scale(0.97); }
 /* Karta ichidagi pastki qism — logolar */
 .co-pay__extra {
   display: block;
-  padding: 12px 12px 13px;
+  padding: 8px 14px 9px;
   border-top: 1px solid color-mix(in srgb, var(--brand) 14%, var(--line));
 }
 .co-pay:not(.is-active) .co-pay__extra { border-top-color: var(--line); }
@@ -254,18 +254,18 @@ button.co-pill:active { transform: scale(0.97); }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: center;
   justify-items: start;
-  gap: 10px 8px;
+  gap: 5px 8px;
   pointer-events: none; user-select: none; -webkit-user-select: none;
 }
 .co-logos__label {
   grid-column: 1 / -1;
-  font-size: 11.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+  font-size: 10px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
   color: var(--muted);
 }
-.co-logo { display: flex; align-items: center; min-width: 0; height: 24px; }
+.co-logo { display: flex; align-items: center; min-width: 0; height: 16px; }
 .co-logo:nth-child(3) { justify-self: center; }
 .co-logo:nth-child(4) { justify-self: end; }
-.co-logo img { display: block; height: 19px; width: auto; max-width: 100%; object-fit: contain; pointer-events: none; user-select: none; }
+.co-logo img { display: block; height: 13px; width: auto; max-width: 100%; object-fit: contain; pointer-events: none; user-select: none; }
 
 /* Afzalliklar qatori */
 .co-feats {
@@ -289,7 +289,7 @@ button.co-pill:active { transform: scale(0.97); }
   .co-pay__media, .co-pay__media > svg { width: 50px; }
   .co-pay__title { font-size: 15.5px; }
   .co-pay__sub { font-size: 12.5px; }
-  .co-logo img { height: 16px; }
+  .co-logo img { height: 12px; }
   
   /* Tor ekran: belgi matn ustida — so'z o'rtasidan bo'linmasin */
   .co-feats { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 10px 4px; }
