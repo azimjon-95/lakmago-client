@@ -78,7 +78,7 @@ export function RestaurantHero({ restaurant, isFav, onBack, onFav, backLabel, fa
     <>
       <div className="rp-hero" ref={heroRef}>
         <div className="rp-hero__media">
-          <RestaurantBanner restaurant={restaurant} height="100%" />
+          <RestaurantBanner restaurant={restaurant} height="100%" fit="contain" />
           {/* Ichki muqova slayderi (≤6 rasm) — hozirgi banner USTIDA; rasm kelmasa shu banner ko'rinib turadi. Bosilsa — galereya */}
           <RestaurantCoverSlider images={restaurant.coverImages} name={restaurant.name} onOpen={(index, images) => setGallery({ index, images })} controlRef={coverControl} />
         </div>

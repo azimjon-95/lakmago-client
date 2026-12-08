@@ -90,7 +90,7 @@ export function DishPhoto({ dish, height = 96, radius = 12, iconSize = 34, fill 
 
 
 // Restoran banneri: real rasm (Cloudinary) bo'lsa uni ko'rsatadi, bo'lmasa universal banner
-export function RestaurantBanner({ restaurant, height = 150, objectPosition = 'center' }) {
+export function RestaurantBanner({ restaurant, height = 150, objectPosition = 'center', fit = 'cover' }) {
   const [index, setIndex] = useState(0);
   // Haqiqiy rasm yuklanganmi — yuklanguncha (yoki umuman bo'lmasa)
   // RestaurantBannerFallback ko'rinadi.
@@ -107,9 +107,49 @@ export function RestaurantBanner({ restaurant, height = 150, objectPosition = 'c
   }, [images.length]);
 
   if (realUrl && realUrl.startsWith('http')) {
+    const contain = fit === 'contain';
+    // contain: rasm KESILMAYDI (c_limit) — o'z nisbatida; cover: oldingidek c_fill
     const optimized = realUrl.includes('/upload/')
-      ? realUrl.replace('/upload/', '/upload/f_auto,q_auto,w_800,c_fill/')
+      ? realUrl.replace('/upload/', `/upload/f_auto,q_auto,w_800,${contain ? 'c_limit' : 'c_fill'}/`)
       : realUrl;
+    if (contain) {
+      /*
+       * Restoran sahifasi muqovasi (ichki rasm yo'q — tashqi banner): rasm banner o'lchamiga cho'zilmaydi/kesilmaydi,
+       * o'z nisbatida MARKAZDA turadi; atrofdagi bo'sh joylar shu rasmning o'zidan xiralashtirilgan (blur) fon bilan
+       * to'ldiriladi, rasm ostida yumshoq soya bor.
+       */
+      return (
+        <div style={{ height, position: 'relative', flex: 'none', overflow: 'hidden', background: 'var(--surface-2)' }}>
+          {!imgLoaded && <RestaurantBannerFallback name={restaurant.name} />}
+          <img
+            src={optimized}
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+            draggable="false"
+            style={{
+              position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover',
+              transform: 'scale(1.35)', filter: 'blur(26px) saturate(1.25) brightness(0.8)',
+              opacity: imgLoaded ? 1 : 0, transition: 'opacity 320ms ease',
+            }}
+          />
+          <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 55%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.28) 100%)' }} />
+          <img
+            src={optimized}
+            alt={restaurant.name || ''}
+            loading="lazy"
+            decoding="async"
+            draggable="false"
+            onLoad={() => setImgLoaded(true)}
+            style={{
+              position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain', objectPosition: 'center',
+              filter: 'drop-shadow(0 10px 22px rgba(0,0,0,0.5)) drop-shadow(0 2px 5px rgba(0,0,0,0.35))',
+              opacity: imgLoaded ? 1 : 0, transition: 'opacity 320ms ease',
+            }}
+          />
+        </div>
+      );
+    }
     return (
       <div style={{ height, position: 'relative', flex: 'none', overflow: 'hidden', background: 'var(--surface-2)' }}>
         {/*
