@@ -8,7 +8,8 @@ import { useDistrict, useDistrictMeta } from '@/store/district';
  * Faqat GET va faqat katalog ro'yxatlari (restoran sahifasi, menyu, buyurtma va boshqalarga tegmaydi).
  */
 // banners va ads/banner — bosh sahifa slayderi faqat tanlangan tumanniki (eski server parametrni e'tiborsiz qoldiradi)
-const CATALOG_PATHS = /^\/(restaurants|market\/stores|market\/products|dishes\/(trending|discounted|all)|promotions|banners|ads\/banner)(\?|$)/;
+// promo-modals/active — reklama oynalari: hududli oyna (masalan faqat Popdagi bonus reklamasi) faqat o'sha hudud mijoziga
+const CATALOG_PATHS = /^\/(restaurants|market\/stores|market\/products|dishes\/(trending|discounted|all)|promotions|banners|ads\/banner|promo-modals\/active)(\?|$)/;
 
 export function activeCatalogDistrict() {
   if (!DISTRICT_SELECTOR_ENABLED) return null;
