@@ -2,6 +2,9 @@ import { create } from 'zustand';
 import { api } from '@/api';
 import { isNativeApp, storeUrlFor } from '@/lib/clientInfo';
 import { shouldShow } from './promoSeen';
+import { useDistrict, useDistrictMeta } from '@/store/district';
+import { DISTRICT_SELECTOR_ENABLED } from '@/lib/districtFlags';
+import { activeCatalogDistrict } from '@/lib/catalogDistrict';
 
 /*
  * Reklama holati (bitta sessiya uchun, xotirada):
@@ -22,9 +25,11 @@ export const usePromoStore = create((set, get) => ({
   lastCloseAt: 0,
   hidden: {},
   counted: {},
+  loadedDistrict: null,      // ro'yxat qaysi hudud bilan olingan (null — hududsiz)
+  reloadAfterClose: false,   // hudud modal ochiq paytida o'zgardi — yopilgach qayta olinadi
   setList: (list) => set({ list }),
   openModal: () => set({ modalOpen: true, modalShown: true }),
-  closeModal: () => set({ modalOpen: false, lastCloseAt: Date.now() }),
+  closeModal: () => set((s) => ({ modalOpen: false, lastCloseAt: Date.now(), ...(s.reloadAfterClose ? { list: null, reloadAfterClose: false } : {}) })),
   hide: (id) => set((s) => ({ hidden: { ...s.hidden, [id]: true } })),
   count: (id) => set((s) => ({ counted: { ...s.counted, [id]: true } })),
 }));
@@ -41,6 +46,63 @@ export async function resolveInstallPromos(list, { native = isNativeApp(), getCo
     .map((p) => (p.cta === 'install_app' ? { ...p, link: url, actionLabel: label } : p));
 }
 
+/*
+ * ═══ HUDUD (TUMAN) ═══
+ * Server hududli oynani faqat o'sha hududdagi mijozga beradi (so'rovga ?district= — lib/catalogDistrict.js).
+ * Ilova ochilishida hudud hali aniqlanayotgan bo'lishi mumkin (/districts javobi, GPS) — ko'pi bilan DISTRICT_WAIT_MS
+ * kutamiz; ulgurmasa hududsiz so'raymiz (hududli oyna chiqmaydi, umumiylari chiqadi) va hudud aniqlangach qayta olamiz.
+ */
+export const DISTRICT_WAIT_MS = 4000;
+
+/** Hudud aniq bo'ldimi (kutish shart emasmi) — sof, test uchun. */
+export function districtSettled({ enabled, metaReady, meta, activeId, resolving }) {
+  if (!enabled) return true;
+  if (!metaReady) return false;
+  if (!meta?.catalogFilterEnabled) return true;     // server hudud filtrini yoqmagan — hududsiz
+  if (activeId) return true;
+  return !resolving;                                 // GPS tekshirilmoqda — natijani kutamiz
+}
+
+const settledNow = () => districtSettled({
+  enabled: DISTRICT_SELECTOR_ENABLED,
+  metaReady: useDistrictMeta.getState().ready,
+  meta: useDistrictMeta.getState().meta,
+  activeId: useDistrict.getState().activeDistrictId,
+  resolving: useDistrict.getState().isResolving,
+});
+
+export function waitForDistrict(ms = DISTRICT_WAIT_MS) {
+  if (settledNow()) return Promise.resolve();
+  return new Promise((resolve) => {
+    let un1 = () => {}; let un2 = () => {};
+    const done = () => { clearTimeout(timer); un1(); un2(); resolve(); };
+    const check = () => { if (settledNow()) done(); };
+    const timer = setTimeout(done, ms);
+    un1 = useDistrict.subscribe(check);
+    un2 = useDistrictMeta.subscribe(check);
+  });
+}
+
+/**
+ * Hudud o'zgarsa (mijoz Popdan Chustga o'tdi yoki hudud kech aniqlandi) — ro'yxat qayta olinadi.
+ * Modal ochiq bo'lsa — yopilgandan keyin. Shu sessiyada modal allaqachon ko'rsatilgan bo'lsa, boshqasi darhol chiqmaydi
+ * (modalShown saqlanadi) — faqat ro'yxat va suzuvchi/ichki bannerlar yangilanadi.
+ * @returns obunani bekor qilish funksiyasi
+ */
+export function watchPromoDistrict() {
+  const onChange = () => {
+    const st = usePromoStore.getState();
+    if (!st.list || loading) return;
+    const d = activeCatalogDistrict();
+    if (d === st.loadedDistrict) return;
+    if (st.modalOpen) usePromoStore.setState({ reloadAfterClose: true });
+    else usePromoStore.setState({ list: null });
+  };
+  const un1 = useDistrict.subscribe(onChange);
+  const un2 = useDistrictMeta.subscribe(onChange);
+  return () => { un1(); un2(); };
+}
+
 let loading = null;
 /** Faol reklamalarni bir sessiyada bir marta oladi (parallel chaqiruvlar bitta so'rovga birlashadi) */
 export function loadPromos({ label = '' } = {}) {
@@ -49,10 +111,12 @@ export function loadPromos({ label = '' } = {}) {
   if (!loading) {
     loading = (async () => {
       try {
+        await waitForDistrict();
+        const district = activeCatalogDistrict();
         const raw = (await api.getPromoModals()) || [];
         const ok = raw.filter((p) => (p.frequency === 'custom' ? true : shouldShow(p)));
         const list = await resolveInstallPromos(ok, { label });
-        usePromoStore.getState().setList(list);
+        usePromoStore.setState({ list, loadedDistrict: district });
         return list;
       } catch {
         usePromoStore.getState().setList([]); // tarmoq xatosi — reklama yo'q, ilova ishlayveradi

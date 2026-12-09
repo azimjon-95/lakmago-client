@@ -11,7 +11,7 @@ import { getPendingPayments } from '@/lib/pendingPayment';
 import { PromoCard, promoImg } from './PromoCard';
 import { PromoBanner } from './PromoBanner';
 import { markSeen } from './promoSeen';
-import { MODAL_FORMATS, formatOf, loadPromos, preloadImage, usePromoStore } from './promoStore';
+import { MODAL_FORMATS, formatOf, loadPromos, preloadImage, usePromoStore, watchPromoDistrict } from './promoStore';
 import './PromoModals.css';
 
 export { resolveInstallPromos } from './promoStore';
@@ -271,6 +271,9 @@ export function PromoModals() {
   const t0 = useRef(performance.now());
   const labelRef = useRef(t('installAppCta'));
   labelRef.current = t('installAppCta');
+
+  // Hudud o'zgarsa reklama ro'yxati qayta olinadi (hududli oynalar — services/promoModals.js districtMatches)
+  useEffect(() => watchPromoDistrict(), []);
 
   // Ro'yxatni bir marta olamiz (bosh sahifa yoki bozor ko'ringach)
   useEffect(() => {

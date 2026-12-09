@@ -66,5 +66,7 @@ export const useDistrict = create(persist(
 export const useDistrictMeta = create((set) => ({
   meta: null,      // { version, supported[], noBoundary[], autoDetect{enabled,minAccuracyMeters,confirmationReadings}, catalogFilterEnabled }
   districts: [],   // /districts.districts (nomlar)
-  setMeta: (meta, districts) => set({ meta, districts }),
+  ready: false,    // /districts javobi keldi (yoki xato bilan tugadi) — hududli reklama shuni kutadi
+  setMeta: (meta, districts) => set({ meta, districts, ready: true }),
+  setReady: () => set({ ready: true }),
 }));

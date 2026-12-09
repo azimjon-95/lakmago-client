@@ -48,7 +48,7 @@ export function useDistrictEngine() {
       const m = r?.boundaries && Array.isArray(r.boundaries.supported) ? r.boundaries : null;
       useDistrictMeta.getState().setMeta(m, Array.isArray(r?.districts) ? r.districts : []);
       if (m) useDistrict.getState().dropUnsupported(m.supported);
-    }).catch(() => { /* server eski/o'chiq — tanlagich ko'rinmaydi */ });
+    }).catch(() => { useDistrictMeta.getState().setReady(); /* server eski/o'chiq — tanlagich ko'rinmaydi */ });
     return () => { alive = false; };
   }, []);
 
