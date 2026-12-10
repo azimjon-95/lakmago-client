@@ -522,6 +522,12 @@ export const api = {
 
   // ===== Referral =====
   getReferralInfo: () => apiFetch('/referral/me', { method: 'GET' }),
+  // Bonus & Rewards (server: controllers/bonusRewards.js). Hammasi admin yoqmaguncha o'chiq.
+  getBonusConfig: () => apiFetch('/bonus/config', { method: 'GET' }),
+  getBonusMe: () => apiFetch('/bonus/me', { method: 'GET' }),
+  getBonusHistory: (page = 1) => apiFetch(`/bonus/history?page=${page}`, { method: 'GET' }),
+  // Faqat OLDINDAN ko'rsatish: yakuniy chegirmani buyurtma yaratishda server qayta hisoblaydi
+  checkPromo: (code, foodTotal) => apiFetch('/promo/check', { method: 'POST', body: JSON.stringify({ code, foodTotal }) }),
   getSubscription: () => apiFetch('/referral/subscription', { method: 'GET' }),
 
   // ===== Bron =====

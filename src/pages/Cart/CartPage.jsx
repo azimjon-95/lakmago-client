@@ -39,6 +39,7 @@ import { useRequireSubscription } from '@/hooks/useRequireSubscription';
 import { useModalBackClose } from '@/hooks/useModalBackClose';
 import { hasValidCoords, deliveryAddressCheck } from '@/lib/addressCoords';
 import { GiftBonusBanner, GiftLines, useGiftQuote, applyFreeDeliveryPromo } from '@/components/GiftBonus/GiftBonus';
+import { CheckoutRewards, isRewardError, promoErrorText } from './CheckoutRewards';
 import './Cart.css';
 import { CARD_PAYMENT_ENABLED, filterCardProviders } from '@/config/features';
 
@@ -559,13 +560,11 @@ export function CartPage() {
    * uchun olib tashlandi (backend API tegilmadi — kelajakda
    * to'g'ri ulash mumkin).
    */
-  const [bonusBalance, setBonusBalance] = useState(0);
-  const [useBonus, setUseBonus] = useState(false);
-
-  // Referal bonus balansini olamiz
-  useEffect(() => {
-    api.getReferralInfo().then((r) => setBonusBalance(r.bonusBalance || 0)).catch(() => {});
-  }, []);
+  /*
+   * Promokod va bonus balansi (CheckoutRewards). Admin yoqmaguncha ko'rinmaydi va 0 bo'lib qoladi.
+   * Bu faqat OLDINDAN ko'rsatish — serverga kod va bonus summasi ketadi, chegirmani server hisoblaydi.
+   */
+  const [reward, setReward] = useState({ promo: null, bonus: 0 });
 
   /*
    * ═══ RESTORAN SHARTLARINI YANGILAB OLAMIZ ═══
@@ -760,21 +759,15 @@ export function CartPage() {
   };
 
   /*
-   * ═══ BONUS HOZIRCHA O'CHIRILGAN ═══
-   *
-   * LokmaGo'da bonus tizimi hali yo'q va SERVER uni qo'llamaydi
-   * (yangi moliyaviy model bonusni bilmaydi — buyurtma to'liq
-   * narxda yaratiladi).
-   *
-   * Agar bu yerda bonus ayirilsa, mijoz ekranda KAMROQ summa
-   * ko'rib, aslida TO'LIQ summa to'lardi — eng yomon xatolardan
-   * biri. Shuning uchun mijoz tomonda ham 0.
-   *
-   * Bonus qo'shilganda: serverda `finance` ga bonus maydonlari
-   * kiritilgach, bu yerdagi hisob ham tiklanadi.
+   * ═══ PROMOKOD VA BONUS (LokmaGo hisobidan) ═══
+   * Server endi ikkalasini ham moliyaviy snapshot'ga kiritadi (finance.lokmaPromoAmount / lokmaBonusAmount) va
+   * mijoz AYNAN shu summani to'laydi. Bu yerdagi raqam — oldindan ko'rsatish (faqat taomlar summasiga, yetkazish
+   * va xizmat haqi alohida). Admin o'chirgan bo'lsa ikkalasi 0 — summa avvalgidek.
    */
-  const bonusApplied = 0;
-  const total = orderSum;
+  const rewardFood = Math.max(0, (pricing.subtotal || 0) - (pricing.pickupDiscount || 0));
+  const promoApplied = reward.promo ? Math.min(reward.promo.discount || 0, rewardFood) : 0;
+  const bonusApplied = Math.max(0, Math.min(reward.bonus || 0, rewardFood - promoApplied));
+  const total = Math.max(0, orderSum - promoApplied - bonusApplied);
   const savedAddress = user.addresses.find((a) => a.id === user.defaultAddressId) ?? user.addresses[0];
   /*
    * YETKAZISH MANZILI: bir martalik "Hozirgi joyim" tanlangan bo'lsa — o'sha (faqat shu buyurtma uchun), aks holda saqlangan manzil.
@@ -1074,6 +1067,7 @@ export function CartPage() {
     const paymentLabel = paymentMethod === 'cash' ? t('cash') : t('byCard');
     // Backendga yuboradi (async). Xato bo'lsa ham local rejim ishlaydi.
     placeOrder(groups, total, addrLabel, paymentLabel, paymentMethod, user.phone, bonusApplied, {
+      ...(reward.promo?.code ? { promoCode: reward.promo.code } : {}),
       fulfillment,
       timingMode,
       // Restoranlarga ixtiyoriy izoh (bo'sh bo'lsa umuman yuborilmaydi)
@@ -1107,6 +1101,8 @@ export function CartPage() {
          * order yaratish uchun avtoritet emas, TTL o'zi tozalaydi).
          */
         clearPendingIntent();
+        // Promokod/bonus shu buyurtmaga yozildi — keyingi urinishda qayta yuborilmasin
+        setReward({ promo: null, bonus: 0 });
         // Bir martalik manzil faqat shu buyurtma uchun edi: keyingi buyurtmada avtomatik tanlanmasin (xato bo'lsa — qoladi, qayta urinish mumkin)
         clearOneTime();
 
@@ -1205,6 +1201,12 @@ export function CartPage() {
           return;
         }
         if (e?.code === 'USER_BLOCKED') return; // butun ekranli "bloklangan" oynasi ochiladi
+        // Promokod/bonus endi yaroqsiz (masalan boshqa mijoz ulgurib ishlatdi): olib tashlaymiz, mijoz qayta yuboradi
+        if (isRewardError(e)) {
+          setReward((r) => ({ promo: String(e.code).startsWith('PROMO') ? null : r.promo, bonus: e.code === 'BONUS_INSUFFICIENT' ? 0 : r.bonus }));
+          alert(promoErrorText(t, e) + '\n\n' + t('cartSavedRetry'));
+          return;
+        }
         // Bir nechta restoran + karta hozircha yoqilmagan: savat saqlanadi, mijoz naqd tanlashi yoki alohida buyurtma berishi mumkin
         if (e?.code === 'MULTI_CARD_UNAVAILABLE' || e?.code === 'MULTI_CARD_PROVIDER_UNSUPPORTED') {
           alert(t('multiCardUnavailable') + '\n\n' + t('cartSavedRetry'));
@@ -1614,26 +1616,8 @@ export function CartPage() {
       {/* Qo'shimcha tavsiya — "Hech narsani unutmadingizmi?" */}
       <CartUpsell groups={groups} />
 
-      {/*
-        Bonus tugmasi hozircha KO'RSATILMAYDI: server bonusni
-        qo'llamaydi, shuning uchun uni taklif qilish mijozni
-        chalg'itadi. Balans o'z joyida saqlanadi — bonus tizimi
-        yoqilganda tugma qaytadi.
-      */}
-      {false && bonusBalance > 0 && (
-        <button onClick={() => setUseBonus((v) => !v)} className={`cart-bonus ${useBonus ? 'is-active' : ''}`}>
-          <div className="cart-bonus__left">
-            <Icon name="gift" size={20} color={useBonus ? 'var(--success)' : 'var(--brand)'} />
-            <div>
-              <div className="cart-bonus__title">{t('payWithBonus')}</div>
-              <div className="cart-bonus__balance">{t('availableAmount')}: {formatSom(bonusBalance)}</div>
-            </div>
-          </div>
-          <div className={`cart-bonus__toggle ${useBonus ? 'is-on' : ''}`}>
-            <div className="cart-bonus__knob" />
-          </div>
-        </button>
-      )}
+      {/* Promokod va bonus balansi — admin yoqqan bo'lsagina ko'rinadi */}
+      <CheckoutRewards foodTotal={rewardFood} value={reward} onChange={setReward} ensureAuth={() => ensureAuth()} />
 
       {/* LokmaGo sovg'a-bonusi: olingan sovg'a yoki "yana X so'm" */}
       <GiftBonusBanner perRestaurant={pricing.perRestaurant} quote={giftQuote} />
@@ -1666,6 +1650,12 @@ export function CartPage() {
           <div className="cart-summary__row cart-summary__row--bonus">
             <span>{t('pickupDiscountLabel')}</span>
             <span>−{formatSom(pricing.pickupDiscount)}</span>
+          </div>
+        )}
+        {promoApplied > 0 && (
+          <div className="cart-summary__row cart-summary__row--bonus cart-summary__row--promo">
+            <span>{t('promoDiscountLabel')}</span>
+            <span>−{formatSom(promoApplied)}</span>
           </div>
         )}
         {bonusApplied > 0 && (

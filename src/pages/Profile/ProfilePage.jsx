@@ -14,6 +14,7 @@ import { GuestHero } from '@/components/AuthGate/LokmaSignIn';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { useCapabilities } from '@/lib/capabilities';
 import { signOut } from '@/lib/session';
+import { BonusWalletCard } from '@/components/BonusWallet/BonusWalletCard';
 import './Profile.css';
 
 // Hozircha yashirin (egasi qarori, 2026-11-27). Qaytarish uchun true qiling. Eslatma: App Store 5.1.1(v) hisob o'chirishni talab qiladi.
@@ -136,6 +137,8 @@ export function ProfilePage() {
   
         {/* Do'stlarni taklif qilish (referral) */}
         <ReferralCard />
+        {/* Bonus balansi va tarixi — admin yoqmagan va balans 0 bo'lsa ko'rinmaydi */}
+        <BonusWalletCard />
         </>
       )}
 

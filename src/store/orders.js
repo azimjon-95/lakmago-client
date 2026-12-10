@@ -98,6 +98,8 @@ export const useOrders = create((set, get) => ({
         : (['click', 'payme', 'uzum'].includes(paymentMethod) ? paymentMethod : 'payme'),
       paymentLabel,
       useBonus,
+      // Promokod: faqat kod yuboriladi — chegirma summasini server hisoblaydi (CLAUDE.md 5-qoida)
+      ...(opts.promoCode ? { promoCode: String(opts.promoCode).trim().slice(0, 40) } : {}),
       // Yetkazish turi va vaqt (olib ketish / belgilangan vaqt)
       fulfillment: opts.fulfillment || 'delivery',
       timingMode: opts.timingMode || 'asap',
