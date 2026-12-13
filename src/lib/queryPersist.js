@@ -27,13 +27,33 @@ const WRITE_DELAY_MS = 1500;
 /** Saqlanadigan so'rovlar — faqat ommaviy katalog. */
 const PERSIST_ROOTS = new Set(['restaurant', 'dishes', 'store-menu', 'market']);
 
+/*
+ * Bosh sahifa tasmalari (2026-12): ilova fonda OS tomonidan yopilib qayta ochilganda bosh sahifa
+ * skeletonsiz, darhol chiqsin (lib/resumeState.js bilan birga). Ular tez o'zgaradi — shuning
+ * uchun qisqa muddat (FEED_MAX_AGE_MS) saqlanadi va baribir "eskirgan" deb ochilishi bilan
+ * fonda yangilanadi (restoran ochiq/yopiq holati soniyalar ichida to'g'rilanadi; buyurtmani
+ * server baribir tekshiradi). ['dishes','all'] — katta, saqlanmaydi.
+ */
+export const FEED_MAX_AGE_MS = 3 * 60 * 60_000;
+const FEED_KEYS = ['restaurants', 'banners', 'banners|market', 'ads|banner', 'dishes|trending', 'market|stores'];
+
+export function isFeedKey(queryKey) {
+  if (!Array.isArray(queryKey)) return false;
+  if (queryKey[0] === 'dishes' && queryKey[1] === 'feed') return true;
+  return FEED_KEYS.includes(queryKey.map(String).join('|'));
+}
+
 export function isPersistedKey(queryKey) {
+  if (isFeedKey(queryKey)) return true;
   if (!Array.isArray(queryKey) || !PERSIST_ROOTS.has(queryKey[0])) return false;
-  // ['dishes', 'trending' | 'feed' | 'all' ...] — bosh sahifa tasmalari (tez o'zgaradi, katta) saqlanmaydi
+  // ['dishes', 'all' ...] — saqlanmaydi; faqat restoran menyusi (['dishes', <id>])
   if (queryKey[0] === 'dishes' && !/^[a-f\d]{24}$/i.test(String(queryKey[1] || ''))) return false;
   if (queryKey[0] === 'market' && queryKey[1] !== 'categories') return false;
   return true;
 }
+
+/** Saqlash muddati: tasmalar — qisqa, katalog — 1 sutka. */
+export const maxAgeOf = (queryKey) => (isFeedKey(queryKey) ? FEED_MAX_AGE_MS : MAX_AGE_MS);
 
 // Har deploy'da yangi build — ma'lumot shakli o'zgargan bo'lsa eski kesh ishlatilmaydi
 const BUSTER = typeof __APP_BUILD__ !== 'undefined' ? __APP_BUILD__ : 'dev';
@@ -51,7 +71,7 @@ export function restorePersistedQueries(queryClient, now = Date.now()) {
     const saved = JSON.parse(raw);
     if (!saved || saved.buster !== BUSTER || !saved.state) { ls.removeItem(STORAGE_KEY); return 0; }
     const queries = (saved.state.queries || []).filter((q) =>
-      isPersistedKey(q.queryKey) && q.state?.status === 'success' && now - (q.state.dataUpdatedAt || 0) < MAX_AGE_MS);
+      isPersistedKey(q.queryKey) && q.state?.status === 'success' && now - (q.state.dataUpdatedAt || 0) < maxAgeOf(q.queryKey));
     hydrate(queryClient, { mutations: [], queries });
     return queries.length;
   } catch {
@@ -64,7 +84,7 @@ export function restorePersistedQueries(queryClient, now = Date.now()) {
 export function snapshot(queryClient, now = Date.now()) {
   const state = dehydrate(queryClient, {
     shouldDehydrateQuery: (q) => q.state.status === 'success' && isPersistedKey(q.queryKey)
-      && now - (q.state.dataUpdatedAt || 0) < MAX_AGE_MS,
+      && now - (q.state.dataUpdatedAt || 0) < maxAgeOf(q.queryKey),
   });
   const queries = [...state.queries].sort((a, b) => (b.state.dataUpdatedAt || 0) - (a.state.dataUpdatedAt || 0));
   const kept = [];

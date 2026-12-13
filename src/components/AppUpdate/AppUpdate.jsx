@@ -11,6 +11,7 @@ import {
   normalizePolicy, policyFromLegacy, readPolicyCache, snoozeDaysFor, writePolicyCache,
 } from '@/lib/versionPolicy';
 import { applyIfIdle, checkLiveUpdate } from '@/lib/liveUpdate';
+import { touchResume } from '@/lib/resumeState';
 import { UpdateCard } from './UpdateCard';
 
 /*
@@ -142,6 +143,8 @@ export function AppUpdate() {
       handles.push(await App.addListener('resume', async () => {
         const away = pausedAt ? Date.now() - pausedAt : 0;
         pausedAt = 0;
+        // Yangilanish qo'llansa ilova qayta yuklanadi — mijoz o'sha sahifa va joyga splash'siz qaytsin (lib/resumeState.js)
+        touchResume();
         if (await applyIfIdle({ backgroundMs: away, onHome: pathRef.current === '/' })) return; // qayta yuklanmoqda
         check({ soft: Date.now() - lastSoft.current > SOFT_EVERY_MS });
       }));

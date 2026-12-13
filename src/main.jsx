@@ -7,6 +7,8 @@ import { startAppIconSync } from './lib/appIcon';
 import { liveUpdateBoot } from './lib/liveUpdate';
 import { pushBoot } from './lib/promoPush';
 import { restoreLastHome } from './lib/lastHome';
+import { restoreResume } from './lib/resumeState';
+import { getStartParam } from './lib/telegram';
 
 // Android shrift masshtabini render'dan OLDIN o'lchaymiz (lib/textScale.js)
 startTextScale();
@@ -19,8 +21,12 @@ liveUpdateBoot();
 // Rozilik bo'lmasa hech narsa so'ramaydi. Veb/Telegram'da hech narsa qilmaydi (lib/promoPush.js).
 pushBoot();
 
-// Oxirgi bo'lim (Go / Market / To'yxonalar) — router ishga tushishidan oldin (lib/lastHome.js)
-restoreLastHome();
+// Ilova OS tomonidan fonda yopilib (yoki jim yangilanishdan keyin) tez qayta ochildi — mijoz o'sha sahifa
+// va o'sha joyga, splash'siz qaytadi (lib/resumeState.js; faqat iOS/Android). Aks holda — oxirgi bo'lim.
+if (!restoreResume({ hasDeepLink: Boolean(getStartParam()) })) {
+  // Oxirgi bo'lim (Go / Market / To'yxonalar) — router ishga tushishidan oldin (lib/lastHome.js)
+  restoreLastHome();
+}
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

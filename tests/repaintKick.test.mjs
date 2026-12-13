@@ -20,4 +20,11 @@ test('sig\'adigan yoki overflow-x yo\'q element e\'tiborsiz', () => {
 });
 test('xato ichida ham yiqilmaydi', () => { kickRepaint({ win: { get scrollY() { throw new Error('x'); } }, doc: {}, raf() {} }); });
 test('turtki kechikishlari: darhol + lazy/rasm kechiksa ham', () => { assert.ok(KICK_DELAYS[0] === 0 && KICK_DELAYS.at(-1) >= 1000); });
+test('oraliqda joy o‘zgargan bo‘lsa (scroll xotirasi tiklagan) — eski joyga qaytarmaydi', () => {
+  const t = env();
+  kickRepaint(t.e);
+  t.e.win.scrollY = 3000;               // shu orada «orqaga» — bosh sahifa 3000 ga tiklandi
+  t.flush();
+  assert.deepEqual(t.calls, [301], 'faqat siljitish, 300 ga qaytarish yo‘q');
+});
 console.log(`repaintKick: ${n} ta test o'tdi`);

@@ -77,7 +77,7 @@ try {
   const pm = L.toPluginManifest({ files: [...files, { file_name: '../etc/passwd', file_hash: 'c'.repeat(64) }, { file_name: '/abs', file_hash: 'd'.repeat(64) }, { file_name: 'x.js', file_hash: 'bad' }, { file_name: 'img/a b.png', file_hash: 'e'.repeat(64) }] }, 'https://lokma.uz');
   check('manifest: yo‘l chetga chiqa olmaydi, xesh sha256', pm.length === 3 && !pm.some((x) => x.file_name.includes('..') || x.file_name.startsWith('/')));
   check('manifest: to‘liq https URL (bo‘shliq kodlangan)', pm[0].download_url === 'https://lokma.uz/index.html' && pm[2].download_url === 'https://lokma.uz/img/a%20b.png');
-  check('qo‘llash: fonda 10+ daqiqa va bosh sahifa sharti', L.APPLY_AFTER_BACKGROUND_MS === 600000 && (await L.applyIfIdle({ backgroundMs: 9e9, onHome: true })) === false /* veb — no-op */);
+  check('qo‘llash: fonda 30+ daqiqa va bosh sahifa sharti', L.APPLY_AFTER_BACKGROUND_MS === 1800000 && (await L.applyIfIdle({ backgroundMs: 9e9, onHome: true })) === false /* veb — no-op */);
 
   const { buildOta } = await import(new URL('../scripts/build-ota.mjs', import.meta.url).href);
   const fs = await import('node:fs'); const os = await import('node:os'); const path = await import('node:path');

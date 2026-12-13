@@ -16,6 +16,22 @@ import {
 const AppIcon = registerPlugin('AppIcon');
 
 let busy = false;
+let pendingTheme = null;  // Android: almashtirish ilova FONGA ketganda (quyida)
+
+/*
+ * Android: launcher yorlig'i (activity-alias) ilova OCHIQ turganda almashtirilsa, ba'zi telefon/launcher'larda
+ * vazifa (task) yopilib ilova qayta ishga tushadi — mijoz uchun "o'zi qayta yuklandi". Shuning uchun Android'da
+ * kerakli mavzu faqat aniqlanadi, almashtirish esa ilova fonga ketganda (appStateChange isActive=false) bajariladi.
+ * iOS: tizim baribir oyna ko'rsatadi va ilovani qayta yuklamaydi — o'zgarishsiz.
+ */
+const deferToBackground = () => { try { return Capacitor.getPlatform() === 'android'; } catch { return false; } };
+
+async function applyPendingIcon() {
+  const theme = pendingTheme;
+  if (!theme) return;
+  pendingTheme = null;
+  try { await AppIcon.setIcon({ theme }); } catch { failedTheme = theme; }
+}
 let failedTheme = null;   // shu ishga tushirishda qo'llab bo'lmagan mavzu — qayta-qayta urinmaymiz (keyingi ochilishda yana urinadi)
 
 /** Server (yoki kesh / taqvim) bo'yicha bugungi mavzu. Tarmoq xatosi ilovaga ta'sir qilmaydi. */
@@ -45,7 +61,8 @@ export async function syncAppIcon({ force = false, now = new Date() } = {}) {
     ({ theme: want } = await wantedTheme({ force, now }));
     if (want === failedTheme) return { skipped: 'failed-before', theme: want };
     const { theme: current } = await AppIcon.getCurrent();
-    if (current === want) return { theme: want, changed: false };
+    if (current === want) { pendingTheme = null; return { theme: want, changed: false }; }
+    if (deferToBackground()) { pendingTheme = want; return { theme: want, changed: false, deferred: true }; }
     await AppIcon.setIcon({ theme: want });
     return { theme: want, changed: true };
   } catch (e) {
@@ -63,6 +80,9 @@ export function startAppIconSync({ delayMs = 4000 } = {}) {
   if (!native) return;
   setTimeout(() => { syncAppIcon({ force: true }); }, delayMs);                  // birinchi ekran va guest-first oqimiga xalaqit bermaslik uchun kechiktirilgan
   try {
-    App.addListener('appStateChange', ({ isActive }) => { if (isActive) syncAppIcon(); });
+    App.addListener('appStateChange', ({ isActive }) => {
+      if (isActive) syncAppIcon();
+      else applyPendingIcon();       // Android: mijoz ko'rmayotgan paytda
+    });
   } catch { /* plagin yo'q — faqat ishga tushganda tekshiramiz */ }
 }
