@@ -40,10 +40,15 @@ try {
     ['restaurant', RID].length && P.isPersistedKey(['restaurant', RID]) && P.isPersistedKey(['dishes', RID])
     && P.isPersistedKey(['store-menu', RID, 'index']) && P.isPersistedKey(['store-menu', RID, 'items', 'meva'])
     && P.isPersistedKey(['market', 'categories']));
-  check('foydalanuvchi ma‘lumoti va bosh sahifa tasmalari — SAQLANMAYDI',
+  check('foydalanuvchi ma‘lumoti, barcha taomlar ro‘yxati, market mahsulotlari — SAQLANMAYDI',
     !P.isPersistedKey(['orders']) && !P.isPersistedKey(['me']) && !P.isPersistedKey(['addresses'])
-    && !P.isPersistedKey(['dishes', 'feed', 'regular', 'all', 50, 'fair']) && !P.isPersistedKey(['dishes', 'trending'])
+    && !P.isPersistedKey(['dishes', 'all']) && !P.isPersistedKey(['features', 'none'])
     && !P.isPersistedKey(['market', 'products', 'x']) && !P.isPersistedKey('restaurant'));
+  // 2026-12: ilova fonda yopilib qaytganda bosh sahifa skeletonsiz chiqsin — tasmalar QISQA muddat saqlanadi
+  check('bosh sahifa tasmalari — saqlanadi, lekin 3 soatgina',
+    P.isPersistedKey(['restaurants']) && P.isPersistedKey(['banners']) && P.isPersistedKey(['ads', 'banner'])
+    && P.isPersistedKey(['dishes', 'trending']) && P.isPersistedKey(['dishes', 'feed', 'regular', 'all', 50, 'fair'])
+    && P.maxAgeOf(['restaurants']) === 3 * 3600_000 && P.maxAgeOf(['restaurant', RID]) === 24 * 3600_000);
 
   const a = new QueryClient();
   a.setQueryData(['restaurant', RID], { name: 'Totli', isStore: false });
@@ -52,17 +57,23 @@ try {
   a.setQueryData(['dishes', 'feed', 'regular'], { items: [1] });
   const snap = P.snapshot(a);
   const keys = snap.state.queries.map((q) => JSON.stringify(q.queryKey));
-  check('snapshot: faqat ruxsat etilgan 2 ta so‘rov', keys.length === 2 && !keys.some((k) => k.includes('orders') || k.includes('feed')), keys.join(' '));
+  check('snapshot: shaxsiy ma‘lumot (orders) yo‘q; katalog + tasma — 3 ta', keys.length === 3 && !keys.some((k) => k.includes('orders')), keys.join(' '));
   mem.set('lokma_qc_catalog_v1', JSON.stringify(snap));
 
   const b = new QueryClient();
   const n = P.restorePersistedQueries(b);
-  check('qayta ochilishda tiklanadi (2 ta)', n === 2 && b.getQueryData(['dishes', RID])?.[0]?.name === 'Tort');
+  check('qayta ochilishda tiklanadi (3 ta)', n === 3 && b.getQueryData(['dishes', RID])?.[0]?.name === 'Tort');
   const st = b.getQueryState(['restaurant', RID]);
   check('tiklangan ma‘lumot asl vaqtini saqlaydi → sahifa ochilganda fonda yangilanadi', st && st.dataUpdatedAt <= Date.now() && st.dataUpdatedAt > 0);
 
   const old = JSON.parse(JSON.stringify(snap));
   old.state.queries.forEach((q) => { q.state.dataUpdatedAt = Date.now() - 25 * 3600_000; });
+  const mid = JSON.parse(JSON.stringify(snap));
+  mid.state.queries.forEach((q) => { q.state.dataUpdatedAt = Date.now() - 4 * 3600_000; });
+  mem.set('lokma_qc_catalog_v1', JSON.stringify(mid));
+  const c4 = new QueryClient();
+  check('4 soatlik: katalog tiklanadi, tasma (3 soatlik) — yo‘q', P.restorePersistedQueries(c4) === 2 && !c4.getQueryData(['dishes', 'feed', 'regular']));
+
   mem.set('lokma_qc_catalog_v1', JSON.stringify(old));
   check('1 sutkadan eski — tiklanmaydi', P.restorePersistedQueries(new QueryClient()) === 0);
 

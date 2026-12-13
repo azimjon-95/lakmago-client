@@ -35,7 +35,13 @@ export function kickRepaint(env = defaultEnv()) {
     // (1) 1 px siljitish va qaytarish (ikki kadr — WebKit tile'larni qayta tekshiradi)
     if (scrollable) win.scrollTo(0, y + 1);
     raf(() => {
-      if (scrollable) win.scrollTo(0, y);
+      /*
+       * Faqat hujjat hali biz qo'ygan joyda (y+1) bo'lsa qaytaramiz. Oraliqda boshqa sahifaga o'tilgan yoki
+       * scroll xotirasi (lib/scrollMemory.js) mijozni eslangan joyiga qaytargan bo'lsa — ESKI y ni yozib
+       * yubormaymiz (tez «orqaga» bosilganda bosh sahifa tepaga sakrab ketardi).
+       */
+      const now = win.scrollY || root.scrollTop || 0;
+      if (scrollable && Math.abs(now - (y + 1)) <= 1) win.scrollTo(0, y);
       raf(() => { touched.forEach((el) => { el.style.willChange = ''; }); });
     });
   } catch { /* chizish tuzatishi hech qachon xato bermasin */ }

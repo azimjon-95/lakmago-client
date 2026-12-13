@@ -11,7 +11,7 @@ import { isNativeApp } from './clientInfo';
  *   1. lokma.uz/ota/manifest.json o'qiladi (scripts/build-ota.mjs yaratadi)
  *   2. versiya yangi VA native izi bir xil → plagin FAQAT o'zgargan fayllarni fonda yuklaydi
  *      (har fayl sha256 bilan tekshiriladi)
- *   3. qo'llanadi: keyingi ochilishda (splash paytida) yoki ilova fonda 10 daqiqadan ko'p
+ *   3. qo'llanadi: keyingi ochilishda (splash paytida) yoki ilova fonda 30 daqiqadan ko'p
  *      turib bosh sahifaga qaytganda. To'lov sahifasiga chiqib-qaytishda HECH QACHON
  *      qayta yuklanmaydi (qisqa fon), savat/buyurtma oqimi buzilmaydi.
  *   4. yangi versiya 10 s ichida "tayyorman" demasa (notifyAppReady) — plagin oldingisiga
@@ -24,7 +24,12 @@ export const OTA_BASE = (import.meta.env.VITE_OTA_BASE || 'https://lokma.uz').re
 export const READY_KEY = 'lokma_ota_ready_v1';     // { id, version } — yuklangan, qo'llashga tayyor
 export const FAIL_KEY = 'lokma_ota_fail_v1';       // { version, attempts }
 export const MAX_ATTEMPTS = 2;
-export const APPLY_AFTER_BACKGROUND_MS = 10 * 60_000;
+/*
+ * 2026-12: 10 → 30 daqiqa. Deploy kuniga bir necha marta — 10 daqiqada mijoz ilovaga har qaytganda
+ * qayta yuklanish ko'rardi. Endi qo'llansa ham mijoz o'sha sahifa/joyga splash'siz qaytadi
+ * (lib/resumeState.js), ochilishdagi qo'llash esa (liveUpdateBoot) o'zgarmagan.
+ */
+export const APPLY_AFTER_BACKGROUND_MS = 30 * 60_000;
 
 export const CURRENT_VERSION = typeof __APP_BUILD__ !== 'undefined' ? __APP_BUILD__ : 'dev';
 export const NATIVE_FP = typeof __NATIVE_FP__ !== 'undefined' ? __NATIVE_FP__ : '';

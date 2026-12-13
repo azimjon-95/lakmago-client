@@ -207,7 +207,12 @@
       #boot { display: none; position: fixed; inset: 0; z-index: 9999; background: linear-gradient(180deg, #022935 0%, #04303d 50%, #073846 100%); }
       html.boot-on #boot { display: block; }
     </style>
-    <script>try { var C = window.Capacitor; if (C && C.isNativePlatform && C.isNativePlatform() && !sessionStorage.getItem('lokmago_splash_seen')) document.documentElement.classList.add('boot-on'); } catch (e) {}</script>
+    <script>try { var C = window.Capacitor; if (C && C.isNativePlatform && C.isNativePlatform() && !sessionStorage.getItem('lokmago_splash_seen')) {
+      /* Tez qaytish (lib/resumeState.js, RESUME_WINDOW_MS = 30 daqiqa): boot-kadr va splash yo'q — ilova darhol */
+      var R = null; try { R = JSON.parse(localStorage.getItem('lokma_resume_v1') || 'null'); } catch (e2) {}
+      var warm = R && typeof R.at === 'number' && Date.now() - R.at >= 0 && Date.now() - R.at <= 1800000 && location.pathname === '/';
+      if (!warm) document.documentElement.classList.add('boot-on');
+    } } catch (e) {}</script>
   </head>
   <body>
     <div id="boot" aria-hidden="true"></div>

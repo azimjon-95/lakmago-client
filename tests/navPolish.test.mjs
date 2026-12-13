@@ -28,8 +28,9 @@ const hs = readFileSync(new URL('../src/components/HomeSections/HomeSections.jsx
 assert.match(hs, /tapHaptic\(\)/);
 console.log('market hook order + tiles haptic OK');
 const app = readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8');
-assert.match(app, /<ScrollToTop \/>/);
-console.log('ScrollToTop mounted OK');
+// ScrollToTop → ScrollMemory (2026-12): yangi sahifa tepadan, «orqaga» — eslangan joyga (lib/scrollMemory.js)
+assert.match(app, /<ScrollMemory \/>/);
+console.log('ScrollMemory mounted OK');
 const pm = readFileSync(new URL('../src/components/PromoModals/PromoModals.jsx', import.meta.url), 'utf8');
 assert.ok(!/const t = setTimeout\(async/.test(pm), 'taymer `t` nomi tarjima funksiyasini yopib qo‘ymasin (reklama chiqmay qolgan edi)');
 const pc = readFileSync(new URL('../src/components/PromoModals/PromoCard.jsx', import.meta.url), 'utf8');
