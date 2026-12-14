@@ -93,7 +93,8 @@ try {
   check('ochilishda notifyAppReady + tayyor versiya (main.jsx)', /liveUpdateBoot\(\);/.test(src('src/main.jsx')));
   check('npm run build manifestni ham yaratadi', /"build": "vite build && node scripts\/build-ota\.mjs"/.test(src('package.json')));
   const upd = src('src/components/AppUpdate/AppUpdate.jsx');
-  check('tartib: jim yangilanish tayyor bo‘lsa — mijozga taklif yo‘q', /if \(live === 'ready'\) return;/.test(upd));
+  // 2026-12: OTA faqat veb-qismni yangilaydi — do'kon versiyasi oynasini BOSIB QO'YMASLIGI kerak (oyna chiqmasdi)
+  check('jim yangilanish tayyor bo‘lsa ham do‘kon yangilanishi oynasi chiqadi', !/if \(live === 'ready'\) return;/.test(upd));
 
   console.log('\n[4] Tarjimalar');
   const { translations: T } = await server.ssrLoadModule('/src/i18n/translations.js');

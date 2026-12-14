@@ -75,6 +75,14 @@ try {
   const keys = Object.keys(translations.uz).filter((k) => k.startsWith('push'));
   const miss = keys.filter((k) => !(k in translations.uzc) || !(k in translations.ru));
   check('push* kalitlari uchala tilda', keys.length >= 10 && miss.length === 0, miss.join(','));
+  // 2026-12-14: "Hozir emas" — abadiy rad emas: 14 va 30 kundan keyin yana, jami 3 marta
+  const D = 86_400_000; const t0 = 1_000_000_000_000;
+  check('qayta so‘rash: birinchi marta — darhol mumkin', lib.reaskDue([], t0));
+  check('qayta so‘rash: 1 rad → 14 kundan oldin yo‘q, keyin bor', !lib.reaskDue([t0], t0 + 13 * D) && lib.reaskDue([t0], t0 + 14 * D));
+  check('qayta so‘rash: 2 rad → 30 kun', !lib.reaskDue([t0, t0 + 14 * D], t0 + 40 * D) && lib.reaskDue([t0, t0 + 14 * D], t0 + 44 * D));
+  check('qayta so‘rash: 3 rad → boshqa hech qachon', !lib.reaskDue([t0, t0 + D, t0 + 2 * D], t0 + 999 * D));
+  check('Apple 4.5.4: OS ruxsati faqat "Ha" bosilganda (acceptConsent) so‘raladi', /export async function acceptConsent[\s\S]*?requestPermissions/.test(readFileSync(new URL('../src/lib/promoPush.js', import.meta.url), 'utf8'))
+    && !/shouldAskConsent[\s\S]{0,600}requestPermissions/.test(readFileSync(new URL('../src/lib/promoPush.js', import.meta.url), 'utf8')));
   check('uch til kalitlari soni teng', Object.keys(translations.uz).length === Object.keys(translations.uzc).length && Object.keys(translations.uz).length === Object.keys(translations.ru).length);
 } finally {
   await server.close();

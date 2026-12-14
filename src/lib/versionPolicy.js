@@ -17,7 +17,8 @@ import { compareVersions } from './appUpdate';
  */
 export const POLICY_KEY = 'lokma_vpolicy_v1';
 export const PENDING_KEY = 'lokma_update_pending_v1';
-export const POLICY_TTL_MS = 6 * 60 * 60_000;
+// 2026-12: 6 soat → 30 daqiqa. Yangi versiya chiqqanda mijozga yarim kun kechikib yetardi.
+export const POLICY_TTL_MS = 30 * 60_000;
 export const SNOOZE_DAYS = { optional: 3, recommended: 1 };
 export const STORE_URL_RE = /^https:\/\/(?:apps\.apple\.com|itunes\.apple\.com|play\.google\.com)\//i;
 const TYPES = ['optional', 'recommended', 'mandatory'];
@@ -42,8 +43,45 @@ export function normalizePolicy(raw) {
     forceUpdate: d.forceUpdate === true,
     updateAvailable: d.updateAvailable === true || d.forceUpdate === true,
     checkEnabled: d.checkEnabled !== false,
+    // Jonli kuzatuv (server services/storeWatch.js): nonce o'zgarsa "Keyinroq" bosganlarga ham qayta chiqadi
+    promptNonce: Number.isFinite(Number(d.promptNonce)) ? Math.max(0, Math.trunc(Number(d.promptNonce))) : 0,
+    remindDays: Number.isFinite(Number(d.remindDays)) && Number(d.remindDays) >= 1 ? Math.min(30, Math.trunc(Number(d.remindDays))) : 0,
   };
 }
+
+/**
+ * Telefonning O'ZI do'kondan bilgan ma'lumot bilan birlashtirish (2026-12).
+ * Server yangi versiyani hali bilmasa ham (kuzatuvchi kechikkan, admin kiritmagan), App Store / Google Play
+ * "yangisi bor" desa — oyna chiqadi. Admin tekshiruvni o'chirgan bo'lsa (checkEnabled=false) — chiqmaydi.
+ * @param store { available, version? } — lib/appUpdate.js storeInfo() (Android: version bo'lmasligi mumkin)
+ */
+export function mergeStorePolicy({ policy, store, current, platform }) {
+  if (policy && policy.checkEnabled === false) return policy;
+  if (policy?.updateAvailable || policy?.forceUpdate) return policy;
+  if (!store?.available) return policy;
+  const storeVersion = str(store.version, 40);
+  // iOS: do'kondagi versiya haqiqatan yangiroq bo'lsin (Apple CDN eski javob berishi mumkin)
+  if (platform === 'ios' && (!storeVersion || (current && compareVersions(storeVersion, current) <= 0))) return policy;
+  const known = policy?.latestVersion && current && compareVersions(policy.latestVersion, current) > 0 ? policy.latestVersion : '';
+  return {
+    platform,
+    latestVersion: storeVersion || known,
+    latestBuild: 0,
+    minimumVersion: policy?.minimumVersion || '',
+    storeUrl: policy?.storeUrl || '',
+    updateType: policy?.updateType === 'recommended' ? 'recommended' : 'optional',
+    releaseNotes: policy?.releaseNotes || [],
+    forceUpdate: false,
+    updateAvailable: true,
+    checkEnabled: true,
+    promptNonce: policy?.promptNonce || 0,
+    remindDays: policy?.remindDays || 0,
+    fromStore: true,
+  };
+}
+
+/** "Keyinroq" kaliti: versiya + admin nonce — admin "Qayta ko'rsatish" bossa yoki yangi versiya chiqsa, kalit o'zgaradi */
+export const snoozeKeyOf = (policy) => `${policy?.latestVersion || 'new'}#${policy?.promptNonce || 0}`;
 
 /** Eski tizim (decide + /app/config) natijasini yangi shaklga keltiradi (eski server yoki 404). */
 export function policyFromLegacy(platform, res) {
@@ -68,11 +106,19 @@ export function decidePolicy({ policy, snooze = null, now = Date.now(), current 
   if (policy.forceUpdate) return { kind: 'mandatory', policy };
   if (!policy.updateAvailable) return { kind: 'none' };
   const kind = policy.updateType === 'recommended' ? 'recommended' : 'optional';
-  if (snooze && snooze.version === (policy.latestVersion || 'new') && now < snooze.until) return { kind: 'none' };
+  if (snooze && (snooze.version === snoozeKeyOf(policy) || (!policy.promptNonce && snooze.version === (policy.latestVersion || 'new'))) && now < snooze.until) return { kind: 'none' };
   return { kind, policy };
 }
 
-export const snoozeDaysFor = (kind) => SNOOZE_DAYS[kind] || SNOOZE_DAYS.optional;
+/** Server belgilagan oraliq (admin) ustun, bo'lmasa standart */
+export const snoozeDaysFor = (kind, policy = null) => (policy?.remindDays >= 1 ? policy.remindDays : SNOOZE_DAYS[kind] || SNOOZE_DAYS.optional);
+
+/*
+ * Ixtiyoriy oyna qaysi sahifalarda chiqadi: "tinch" sahifalar — savat, to'lov, taom tanlash paytida bezovta
+ * qilinmaydi. (Oldin faqat '/' edi — ilova boshqa bo'limda ochilsa oyna umuman ko'rinmasdi.)
+ */
+export const CALM_PATHS = ['/', '/market', '/weddings', '/orders', '/profile', '/favorites'];
+export const isCalmPath = (path) => CALM_PATHS.includes(String(path || '').split('?')[0]);
 
 /* ───────── kesh va "yangilanish kutilmoqda" yozuvi ───────── */
 const read = (k) => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch { return null; } };
