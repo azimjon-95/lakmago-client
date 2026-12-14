@@ -18,6 +18,7 @@
 }
 .home-header__addr-text { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .home-header__addr-value > svg { flex: none; }
+.home-header__addr-pin { display: none; }  /* faqat iOS/Android ilovada (.home--native) */
 .home-header__right { display: flex; align-items: center; gap: 8px; flex: none; }
 /* Tuman + til umumiy kapsulasi. Manzil asosiy joyni oladi; kapsula torayganda tuman nomi … bilan qisqaradi */
 .home-header__capsule {
@@ -335,12 +336,33 @@
 .app-shell.home--newyear::after {
   content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background: #cfe3f6 url('../../assets/newyear-bg.webp') center top / cover no-repeat;
+  min-height: 100lvh;   /* katta ekranlarda ham to'liq balandlik */
   transform: translateZ(0);   /* iOS: alohida qatlam — skrollda titramaydi */
 }
-/* Matn rasm ustida o'qilsin: yumshoq oq nur (manzil) */
+/* Matn rasm ustida o'qilsin: yumshoq, lekin aniq oq nur (veb va Telegram — manzil shu ko'rinishda) */
 .app-shell.home--newyear .home-header__addr-label,
-.app-shell.home--newyear .home-header__addr-value { text-shadow: 0 0 6px rgba(255, 255, 255, 0.95), 0 0 2px rgba(255, 255, 255, 0.95); }
-.app-shell.home--newyear .home-header__addr-label { color: #3b4a5c; font-weight: 500; }
+.app-shell.home--newyear .home-header__addr-value { text-shadow: 0 0 8px rgba(255, 255, 255, 1), 0 0 3px rgba(255, 255, 255, 1), 0 0 1px rgba(255, 255, 255, 1); }
+.app-shell.home--newyear .home-header__addr-label { color: #2c3a4b; font-weight: 600; }
+.app-shell.home--newyear .home-header__addr-value { font-weight: 600; }
 /* Status bar qopqog'i: oq o'rniga to'q ko'k yumshoq gradient — rasm status bar ostigacha ko'rinadi, skrollda ostidan o'tgan kontent
    oq ikonkalar (soat, antenna) bilan aralashib ketmaydi */
 .app-shell.home--newyear::before { background: linear-gradient(to bottom, rgba(8, 22, 54, 0.78) 0%, rgba(8, 22, 54, 0.45) 55%, rgba(8, 22, 54, 0) 100%); }
+
+/* ── iOS/Android ilova: manzil «shisha» kapsulada — Chust kapsulasi bilan bir xil balandlik, shakl va fon (orqasi xira ko'rinadi) ── */
+html.ny-bg { background: #9fc9f9; }
+html.ny-bg body { background: transparent; }  /* body fon bo'lsa, z-index:-1 qish rasmini yopib qo'yadi */   /* chekka zaxira rangi: qish rasm pastki qismi bilan bir xil */
+.home--native .home-header__addr-label { display: none; }
+.home--native .home-header__addr {
+  flex: 0 1 auto; max-width: calc(100% - 118px); height: 34px; margin-right: auto;
+  display: flex; align-items: center; padding: 0 10px 0 9px; border-radius: 999px;
+  background: #fff7f2; border: 0.5px solid rgba(255, 106, 0, 0.22);
+}
+.app-shell.home--native .home-header__addr-value { margin-top: 0; font-size: 13px; font-weight: 600; letter-spacing: -0.1px; gap: 5px; max-width: 100%; text-shadow: none; }
+.home--native .home-header__addr-pin { display: flex; flex: none; }
+/* Qish fon ustida: ikkala kapsula ham yarim shaffof + xira (blur) — rasm ko'rinib turadi */
+.home--newyear.home--native .home-header__addr,
+.home--newyear.home--native .home-header__capsule {
+  background: rgba(255, 255, 255, 0.62); border: 1px solid rgba(255, 255, 255, 0.7);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5);
+  box-shadow: 0 2px 10px rgba(8, 22, 54, 0.18);
+}

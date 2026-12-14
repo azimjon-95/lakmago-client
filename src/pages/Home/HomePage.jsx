@@ -19,6 +19,7 @@ import { ClosedAlert } from '@/components/ClosedAlert';
 import { useRestaurants, useTrendingDishes, useBannersQuery, useAllDishes, useBannerAds, useDishFeed, useFeatures } from '@/hooks/queries';
 import { isNewYearSeason } from '@/lib/newYear';
 import { lightStatusBarIcons } from '@/lib/statusBar';
+import { isNativeApp } from '@/lib/clientInfo';
 import { HomeSections } from '@/components/HomeSections/HomeSections';
 import { PromoInline } from '@/components/PromoModals/PromoInline';
 import { useSection } from '@/store/section';
@@ -275,6 +276,14 @@ export function HomePage() {
   // Yangi yil fonı (butun sahifa, qotirilgan): status bar ikonkalari OQ (fon tepasi to'q ko'k)
   const nySeason = useMemo(() => isNewYearSeason(), []);
   useEffect(() => (nySeason ? lightStatusBarIcons() : undefined), [nySeason]);
+  // iOS/Android ilova: manzil «shisha» kapsulada (Chust bilan bir xil o'lcham). Veb va Telegram — eski ko'rinish.
+  const native = useMemo(() => isNativeApp(), []);
+  // Qish fon ekranni to'liq qoplamasa ham (katta ekran, eski WebView) chekka rangi rasm bilan bir xil bo'lsin
+  useEffect(() => {
+    if (!(nySeason && native)) return undefined;
+    document.documentElement.classList.add('ny-bg');
+    return () => document.documentElement.classList.remove('ny-bg');
+  }, [nySeason, native]);
 
   /*
    * Ikkala tasma birlashtirilib, chegirma YAGONA qoida bo'yicha
@@ -381,7 +390,7 @@ export function HomePage() {
   if (inMarket) return null;
 
   return (
-    <div className={`app-shell home${nySeason ? ` home--newyear` : ''}`}>
+    <div className={`app-shell home${nySeason ? ` home--newyear` : ''}${native ? ' home--native' : ''}`}>
     <PullToRefresh onRefresh={handlePullRefresh}>
       <header className="home-header">
         <button onClick={() => (user.addresses.length ? setShowAddressSheet(true) : setShowAddressFlow(true))} className="home-header__addr">
@@ -389,6 +398,7 @@ export function HomePage() {
             <Icon name="pin" size={12} color="var(--brand)" /> {t('deliveryAddress')}
           </span>
           <span className="home-header__addr-value">
+            <span className="home-header__addr-pin"><Icon name="pin" size={14} color="var(--brand)" /></span>
             {/* Uzun manzil qo'lda kesilmaydi — CSS (text-overflow: ellipsis) ekran kengligiga qarab qisqartiradi */}
             <span className="home-header__addr-text">{defaultAddress ? `${defaultAddress.title}, ${defaultAddress.address}` : t('address')}</span>
             <Icon name="chevronDown" size={13} color="var(--muted)" />
