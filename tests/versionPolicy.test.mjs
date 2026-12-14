@@ -58,7 +58,7 @@ try {
   console.log('\n[4] Kesh va "kutilmoqda" tasdig‘i');
   V.writePolicyCache(P({}), '1.1.0', 1000);
   check('kesh: shu versiya uchun yaroqli va yangi', V.readPolicyCache('1.1.0', 1000 + 60_000)?.fresh === true);
-  check('kesh 6 soatdan keyin eski (fresh=false), lekin o‘qiladi (oflayn zaxira)', V.readPolicyCache('1.1.0', 1000 + V.POLICY_TTL_MS + 1)?.fresh === false);
+  check('kesh 30 daqiqadan keyin eski (fresh=false), lekin o‘qiladi (oflayn zaxira)', V.readPolicyCache('1.1.0', 1000 + V.POLICY_TTL_MS + 1)?.fresh === false);
   check('boshqa o‘rnatilgan versiya uchun kesh yaroqsiz', V.readPolicyCache('1.2.0', 2000) === null);
   mem.set(V.POLICY_KEY, '{buzuq'); check('buzuq kesh → null (ilova ishlayveradi)', V.readPolicyCache('1.1.0') === null);
   V.clearPolicyCache();
@@ -106,10 +106,39 @@ try {
   check('xato: qayta urinish + do‘konga o‘tish', /updateRetry/.test(c) && /updateOpenStore/.test(c));
   check('versiya qayta tasdiqlanadi (app_update_verified)', /checkPending/.test(c) && /app_update_verified/.test(c));
   check('jim OTA yangilanish saqlangan', /checkLiveUpdate/.test(c) && /applyIfIdle/.test(c));
-  check('ixtiyoriy oyna faqat bosh sahifada, majburiy — hamma joyda', /mandatory \|\| onHome/.test(c));
+  check('ixtiyoriy oyna faqat tinch sahifalarda, majburiy — hamma joyda', /mandatory \|\| onHome/.test(c) && /isCalmPath\(location\.pathname\)/.test(c));
   const css = src('src/components/AppUpdate/AppUpdate.css');
   check('Fade + Scale + Blur animatsiyasi va reduce-motion', /aup-pop/.test(css) && /scale\(0\.92\)/.test(css) && /blur\(10px\)/.test(css) && /prefers-reduced-motion/.test(css));
   check('to‘lov kodiga tegilmagan', !/pendingPayment/.test(c) && !/pendingPayment/.test(src('src/lib/versionPolicy.js')));
+
+  console.log('\n[J] Jonli kuzatuv (2026-12): do‘kon + nonce + tinch sahifalar');
+  const pol = (o = {}) => V.normalizePolicy(raw({ updateAvailable: false, latestVersion: '', ...o }));
+  let m = V.mergeStorePolicy({ policy: pol(), store: { available: true, version: '1.1.4' }, current: '1.1.3', platform: 'ios' });
+  check('server bilmasa ham App Store "yangisi bor" — oyna', m.updateAvailable && m.latestVersion === '1.1.4' && m.fromStore);
+  m = V.mergeStorePolicy({ policy: pol(), store: { available: true, version: '1.1.3' }, current: '1.1.3', platform: 'ios' });
+  check('iOS: do‘kondagi versiya teng (Apple CDN eski) — oyna yo‘q', !m?.updateAvailable);
+  m = V.mergeStorePolicy({ policy: pol(), store: { available: true }, current: '1.1.0', platform: 'android' });
+  check('Android: Google Play "yangisi bor" (versiya nomisiz) — oyna', m.updateAvailable && m.latestVersion === '');
+  m = V.mergeStorePolicy({ policy: pol({ checkEnabled: false }), store: { available: true, version: '9.0.0' }, current: '1.0.0', platform: 'ios' });
+  check('admin tekshiruvni o‘chirgan — do‘kon ham chiqarmaydi', !m.updateAvailable);
+  m = V.mergeStorePolicy({ policy: pol({ updateAvailable: true, latestVersion: '1.2.0', updateType: 'recommended' }), store: { available: true, version: '1.1.9' }, current: '1.0.0', platform: 'ios' });
+  check('server bilsa — server qarori ustun', m.latestVersion === '1.2.0' && m.updateType === 'recommended' && !m.fromStore);
+  check('do‘kondan kelgan oyna HECH QACHON majburiy emas', V.mergeStorePolicy({ policy: pol({ updateType: 'mandatory' }), store: { available: true, version: '2.0.0' }, current: '1.0.0', platform: 'ios' }).updateType === 'optional');
+
+  const pn = V.normalizePolicy(raw({ promptNonce: 3, remindDays: 5 }));
+  check('nonce va eslatish oralig‘i o‘qiladi', pn.promptNonce === 3 && pn.remindDays === 5 && V.snoozeDaysFor('optional', pn) === 5 && V.snoozeDaysFor('optional', null) === 3);
+  const snz = { version: V.snoozeKeyOf(pn), until: 10_000 };
+  check('"Keyinroq" — shu versiya va nonce uchun jim', V.decidePolicy({ policy: pn, snooze: snz, now: 5000, current: '1.1.0' }).kind === 'none');
+  const pn2 = { ...pn, promptNonce: 4 };
+  check('admin "Qayta ko‘rsatish" (nonce o‘zgardi) — "Keyinroq" bosganga ham chiqadi', V.decidePolicy({ policy: pn2, snooze: snz, now: 5000, current: '1.1.0' }).kind === 'optional');
+  check('eski "Keyinroq" (nonce siz) hurmat qilinadi', V.decidePolicy({ policy: { ...pn, promptNonce: 0 }, snooze: { version: '1.1.2', until: 10_000 }, now: 5000, current: '1.1.0' }).kind === 'none');
+  check('tinch sahifalar: bosh, market, buyurtmalar; savat/taom — yo‘q', V.isCalmPath('/') && V.isCalmPath('/market') && V.isCalmPath('/orders') && !V.isCalmPath('/cart') && !V.isCalmPath('/food/abc'));
+  check('AppUpdate: do‘kon birlashtiriladi, push bosilsa darhol, OTA bosib qo‘ymaydi',
+    /mergeStorePolicy\(/.test(c) && /UPDATE_PUSH_EVENT/.test(c) && /ignoreSnooze: true/.test(c) && !/if \(live === 'ready'\) return;/.test(c));
+  check('iOS ham do‘kondan tekshiradi (oldin faqat Android)', !/platform === 'android'\s*\?\s*Promise\.race\(\[storeInfo/.test(c));
+  const pp = src('src/lib/promoPush.js');
+  check('bildirishnoma type=update → oyna hodisasi', /d\.type === 'update'/.test(pp) && /UPDATE_PUSH_EVENT/.test(pp));
+
   const tr3 = (await server.ssrLoadModule('/src/i18n/translations.js')).translations;
   const keys = (l) => Object.keys(tr3[l]).length;
   check('i18n: uz / uzc / ru kalitlar soni teng', keys('uz') === keys('uzc') && keys('uz') === keys('ru'), `${keys('uz')}/${keys('uzc')}/${keys('ru')}`);

@@ -9,7 +9,9 @@ import {
 import {
   checkPending, clearPending, clearPolicyCache, createEventTracker, decidePolicy, errorCodeOf, markPending,
   normalizePolicy, policyFromLegacy, readPolicyCache, snoozeDaysFor, writePolicyCache,
+  mergeStorePolicy, snoozeKeyOf, isCalmPath,
 } from '@/lib/versionPolicy';
+import { consumeUpdatePush, UPDATE_PUSH_EVENT } from '@/lib/promoPush';
 import { applyIfIdle, checkLiveUpdate } from '@/lib/liveUpdate';
 import { touchResume } from '@/lib/resumeState';
 import { UpdateCard } from './UpdateCard';
@@ -30,7 +32,8 @@ import { UpdateCard } from './UpdateCard';
  * eskisi bloklanadi. Tekshiruv: ochilganda, fondan qaytganda (majburiy — har safar, qolgani 6 soatda bir), internet qaytganda.
  */
 const FIRST_CHECK_MS = 2500;
-const SOFT_EVERY_MS = 6 * 60 * 60_000;
+// 2026-12: 6 soat → 30 daqiqa — yangi versiya chiqqanda mijoz ilovaga qaytgan zahoti bilsin
+const SOFT_EVERY_MS = 30 * 60_000;
 const tracker = createEventTracker((batch) => api.postUpdateEvents(batch));
 
 export function AppUpdate() {
@@ -59,7 +62,7 @@ export function AppUpdate() {
     tracker.track(event, { platform: c.channel, currentVersion: c.appVersion, ...extra });
   }, []);
 
-  const check = useCallback(async ({ soft = true, refetch = false } = {}) => {
+  const check = useCallback(async ({ soft = true, refetch = false, ignoreSnooze = false } = {}) => {
     if (!isNativeApp() || busy.current) return;
     busy.current = true;
     try {
@@ -77,9 +80,9 @@ export function AppUpdate() {
       ev('app_version_check_started');
       const [live, info] = await Promise.all([
         soft ? checkLiveUpdate().catch(() => 'error') : Promise.resolve('skip'),
-        platform === 'android'
-          ? Promise.race([storeInfo().catch(() => null), new Promise((r) => setTimeout(() => r(null), 4000))]) // plagin javob bermasa kutib qolmaydi
-          : Promise.resolve(null),
+        // Telefonning o'zi do'kondan tekshiradi (Android — Google Play, iOS — App Store): server bilmasa ham oyna chiqadi.
+        // Plagin javob bermasa kutib qolmaydi.
+        Promise.race([storeInfo().catch(() => null), new Promise((r) => setTimeout(() => r(null), 4000))]),
       ]);
       storeRef.current = info?.store || {};
 
@@ -111,9 +114,11 @@ export function AppUpdate() {
           }
         }
       }
+      // Server bilmagan, lekin do'kon "yangisi bor" degan holat (2026-12)
+      policy = mergeStorePolicy({ policy, store: info?.store, current, platform });
       ev('app_version_check_completed', { targetVersion: policy?.latestVersion || '', updateType: policy?.updateType || '' });
 
-      const res = decidePolicy({ policy, snooze: readSnooze(), current });
+      const res = decidePolicy({ policy, snooze: ignoreSnooze ? null : readSnooze(), current });
       if (res.kind === 'none') { if (soft) lastSoft.current = Date.now(); return; }
       const fingerprint = `${res.kind}:${res.policy.latestVersion}`;
       if (availSeen.current !== fingerprint) { availSeen.current = fingerprint; ev('app_update_available', { targetVersion: res.policy.latestVersion, updateType: res.kind }); }
@@ -121,7 +126,12 @@ export function AppUpdate() {
       if (res.kind === 'mandatory') { setView(res); return; }
       if (!soft) return;
       lastSoft.current = Date.now();
-      if (live === 'ready') return; // Jim yangilanish yuklandi — keyingi ochilishda o'zi qo'llanadi
+      /*
+       * 2026-12: jim veb-yangilanish (OTA, `live`) tayyor bo'lsa ham oyna chiqadi. Oldin bu yerda to'xtardi — OTA faqat
+       * veb-qismni yangilaydi, do'kondagi native versiyani EMAS; deploy kuniga bir necha marta bo'lgani uchun oyna
+       * deyarli hech qachon chiqmasdi. `live` faqat analitika uchun.
+       */
+      void live;
       setView(res);
     } catch { /* jim */ } finally {
       busy.current = false;
@@ -130,8 +140,13 @@ export function AppUpdate() {
 
   useEffect(() => {
     if (!isNativeApp()) return undefined;
-    const tm = setTimeout(() => check({ soft: true }), FIRST_CHECK_MS);
-    return () => clearTimeout(tm);
+    // "Yangi versiya chiqdi" bildirishnomasi bosilib ilova ochilgan bo'lsa — kesh va "Keyinroq"siz, darhol
+    const fromPush = consumeUpdatePush();
+    const tm = setTimeout(() => check(fromPush ? { soft: true, refetch: true, ignoreSnooze: true } : { soft: true }), FIRST_CHECK_MS);
+    // Ilova ochiq turganda bildirishnoma bosilsa
+    const onPush = () => { consumeUpdatePush(); check({ soft: true, refetch: true, ignoreSnooze: true }); };
+    window.addEventListener(UPDATE_PUSH_EVENT, onPush);
+    return () => { clearTimeout(tm); window.removeEventListener(UPDATE_PUSH_EVENT, onPush); };
   }, [check]);
 
   useEffect(() => {
@@ -156,7 +171,7 @@ export function AppUpdate() {
   const policy = view?.policy;
   const mandatory = kind === 'mandatory';
   const isIos = clientInfo().channel === 'ios';
-  const onHome = location.pathname === '/';
+  const onHome = isCalmPath(location.pathname);   // ixtiyoriy oyna — faqat "tinch" sahifalarda
   const modalVisible = Boolean(view) && (mandatory || onHome || phase === 'downloading' || phase === 'ready' || phase === 'failed') && !(collapsed && phase === 'downloading');
 
   // "Oyna ko'rsatildi" — har bir holat uchun bir marta
@@ -184,16 +199,16 @@ export function AppUpdate() {
 
   const later = useCallback(() => {
     ev('app_update_declined', { targetVersion: target, updateType: kind });
-    writeSnooze(target || 'new', snoozeDaysFor(kind));
+    writeSnooze(snoozeKeyOf(policy), snoozeDaysFor(kind, policy));
     setView(null); setPhase('idle'); setCollapsed(false);
-  }, [ev, target, kind]);
+  }, [ev, target, kind, policy]);
 
   const accept = useCallback(async () => {
     if (working.current || !policy) return;
     ev('app_update_accepted', { targetVersion: target, updateType: kind });
     if (isIos) { // iPhone: App Store — Apple ruxsat bermaydi, qaytganda versiya tekshiriladi
       await goStore();
-      if (!mandatory) { writeSnooze(target || 'new', snoozeDaysFor(kind)); setView(null); }
+      if (!mandatory) { writeSnooze(snoozeKeyOf(policy), snoozeDaysFor(kind, policy)); setView(null); }
       return;
     }
     const st = storeRef.current || {};

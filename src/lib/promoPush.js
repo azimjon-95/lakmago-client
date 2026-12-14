@@ -12,7 +12,7 @@ import { api } from '@/api';
  *   "Hozir emas" yoki Profil'da o'chirish — aniq tanlov, hurmat qilinadi ('0').
  * Rozilik (Apple 4.5.4: reklama push'i faqat ilova ichidagi aniq rozilik bilan va o'chirish imkoni bilan):
  *   • ilova birinchi ochilganda BIR MARTA oyna (components/PromoPush) — "Ha" bosilsagina OS ruxsati so'raladi;
- *     "Hozir emas" — boshqa so'ralmaydi (Profil → "Taom takliflari" tugmasidan yoqiladi);
+ *     "Hozir emas" — 14 va 30 kundan keyin yana so'raladi, jami 3 marta (REASK_AFTER_DAYS), keyin faqat Profil'dan;
  *   • oyna ilovani BLOKLAMAYDI (guest-first, CLAUDE.md 2-qoida istisnosi — egasi qarori 2026-11-26).
  * Server (lakmago-server services/promoPush.js) kuniga ko'pi bilan 2 ta yuboradi: tushlik va kechki.
  * Bosilganda: ilova ochiladi va o'sha taom sahifasi (/food/:id); "ochildi" serverga belgilanadi.
@@ -20,6 +20,23 @@ import { api } from '@/api';
  */
 export const ASKED_KEY = 'lokma_push_asked_v1';   // rozilik oynasi ko'rsatilganmi
 export const OPTIN_KEY = 'lokma_push_optin_v1';   // '1' — rozi, '0' — rozi emas
+export const DECLINES_KEY = 'lokma_push_declines_v1'; // "Hozir emas" bosilgan paytlar (qayta so'rash uchun)
+
+/*
+ * Qayta so'rash (egasi qarori, 2026-12-14): "Hozir emas" — abadiy rad emas. Oyna 14 kundan keyin yana, keyin
+ * 30 kundan keyin yana chiqadi — JAMI ko'pi bilan 3 marta, so'ng boshqa so'ralmaydi (Profil'dan yoqiladi).
+ * OS darajasida rad etilgan bo'lsa — oyna chiqmaydi (tizim oynasini qayta chaqirib bo'lmaydi). Apple 4.5.4:
+ * reklama push'i faqat ilova ichidagi aniq "Ha" bilan — bu qoida o'zgarmagan.
+ */
+export const REASK_AFTER_DAYS = [14, 30];
+/** Sof qaror: "Hozir emas" bosganga oynani qayta ko'rsatish vaqti keldimi */
+export function reaskDue(declines, now = Date.now()) {
+  const list = Array.isArray(declines) ? declines.filter(Number.isFinite) : [];
+  if (!list.length) return true;
+  if (list.length > REASK_AFTER_DAYS.length) return false;
+  return now - Math.max(...list) >= REASK_AFTER_DAYS[list.length - 1] * 86_400_000;
+}
+const readDeclines = () => { try { const v = JSON.parse(localStorage.getItem(DECLINES_KEY) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } };
 const LANG_KEY = 'lokmago_lang';
 
 const read = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -46,6 +63,19 @@ async function plugin() {
 /** Faqat ilova ichidagi xavfsiz yo'llar (bildirishnomadagi url'ga ko'r-ko'rona ishonilmaydi) */
 export function safePushUrl(u) {
   return typeof u === 'string' && /^\/(food|restaurant)\/[A-Za-z0-9_-]{6,40}$/.test(u) ? u : null;
+}
+
+/*
+ * "Yangi versiya chiqdi" bildirishnomasi (server services/storeWatch.js, type: 'update'): bosilganda ilova ochiladi va
+ * yangilanish oynasi "Keyinroq"ga qaramay darhol tekshiriladi (components/AppUpdate). Sovuq ochilishda AppUpdate hali
+ * yo'q — belgi qoladi, AppUpdate o'zi oladi (consumeUpdatePush).
+ */
+export const UPDATE_PUSH_EVENT = 'lokma:update-push';
+let updatePushPending = false;
+export function consumeUpdatePush() {
+  const v = updatePushPending;
+  updatePushPending = false;
+  return v;
 }
 
 let navigateFn = null;
@@ -110,6 +140,11 @@ export async function pushBoot() {
     await P.addListener('registrationError', () => { /* jim */ });
     await P.addListener('pushNotificationActionPerformed', (a) => {
       const d = a?.notification?.data || {};
+      if (d.type === 'update') {
+        updatePushPending = true;
+        try { window.dispatchEvent(new Event(UPDATE_PUSH_EVENT)); } catch { /* */ }
+        return;
+      }
       if (d.type !== 'promo') return;
       if (d.pp) clientReady.then(() => api.pushOpened({ pp: String(d.pp) })).catch(() => {});
       const url = safePushUrl(d.url);
@@ -126,8 +161,14 @@ export async function pushBoot() {
 
 /** Rozilik oynasini ko'rsatish kerakmi (bir marta, faqat ilova, OS hali so'ramagan) */
 export async function shouldAskConsent() {
-  if (!pushAvailable() || read(ASKED_KEY)) return false;
+  if (!pushAvailable()) return false;
   const p = await permissionState();
+  if (read(ASKED_KEY)) {
+    // Oldin "Hozir emas" bosgan — qayta so'rash vaqti kelgan bo'lsagina (yuqoridagi qoida). OS ruxsati allaqachon
+    // bor bo'lsa ham (Android 12 va eski) — so'raladi: rozilik ilova ichida, OS'dan alohida.
+    if (read(OPTIN_KEY) !== '0' || !reaskDue(readDeclines())) return false;
+    return p === 'prompt' || p === 'prompt-with-rationale' || p === 'granted';
+  }
   return p === 'prompt' || p === 'prompt-with-rationale';
 }
 
@@ -149,10 +190,11 @@ export async function acceptConsent() {
   return 'denied';
 }
 
-/** "Hozir emas" — boshqa so'ralmaydi */
+/** "Hozir emas" — qayta so'rash qoidasi bo'yicha (REASK_AFTER_DAYS) */
 export function declineConsent() {
   write(ASKED_KEY, '1');
   write(OPTIN_KEY, '0');
+  try { localStorage.setItem(DECLINES_KEY, JSON.stringify([...readDeclines(), Date.now()].slice(-5))); } catch { /* */ }
 }
 
 /** Standart YOQIQ: faqat mijoz aniq o'chirgan bo'lsa ('0') — o'chiq */
