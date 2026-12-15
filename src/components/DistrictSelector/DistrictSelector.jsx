@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Icon } from '@/components/Icon';
 import { useI18n } from '@/i18n';
 import { useSheetDrag } from '@/hooks/useSheetDrag';
@@ -92,7 +93,11 @@ export function DistrictSheet({ onClose }) {
   const pick = (id) => { useDistrict.getState().selectManual(id); onClose(); };
   const detect = () => { useDistrict.getState().backToAuto(); requestDistrictCheck({ interactive: true }); };
 
-  return (
+  /*
+   * createPortal → document.body. Oyna header ichidagi shisha (backdrop-filter) kapsuladan chiqarib chizilmasa, `position: fixed`
+   * o'sha kapsulaga bog'lanib qoladi: iOS/Android'da oyna butun ekran o'rniga kapsula ichiga siqilib, tepada buzilib chiqardi.
+   */
+  return createPortal(
     <div onClick={onClose} className="sheet-overlay" style={{ zIndex: 100, ...overlayStyle }}>
       <div onClick={(e) => e.stopPropagation()} className="dsel-sheet" role="dialog" aria-label={t('districtTitle')} {...dragProps}>
         <div className="dsel-sheet__head">
@@ -128,7 +133,8 @@ export function DistrictSheet({ onClose }) {
           {!groups.length && <div className="dsel-empty">{t('districtNoResults')}</div>}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
