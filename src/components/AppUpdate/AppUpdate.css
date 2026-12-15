@@ -23,7 +23,7 @@
   border-radius: 28px;
   background: #fff;
   box-shadow: 0 24px 60px rgba(120, 50, 0, 0.35), 0 2px 8px rgba(0, 0, 0, 0.12);
-  animation: aup-pop 0.42s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+  animation: aup-pop 0.42s cubic-bezier(0.2, 0.9, 0.25, 1) backwards; /* backwards: tugagach filter/transform QOLMASIN — tortish va bosish ishlashi uchun */
 }
 .aup-hero { position: relative; line-height: 0; background: linear-gradient(180deg, var(--aup-o1), var(--aup-o2)); aspect-ratio: 960 / 540; }
 .aup-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -34,6 +34,7 @@
   color: var(--aup-o2); background: rgba(255, 255, 255, 0.92);
   box-shadow: 0 2px 8px rgba(160, 60, 0, 0.25);
 }
+.aup-grab { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 40px; height: 5px; border-radius: 99px; background: rgba(255, 255, 255, 0.8); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12); pointer-events: none; }
 .aup-x {
   position: absolute; top: 12px; right: 12px;
   width: 40px; height: 40px; padding: 10px;
@@ -84,6 +85,10 @@
   background: linear-gradient(180deg, var(--aup-o1), var(--aup-o2));
   box-shadow: 0 8px 18px rgba(245, 90, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
+.aup-btn { touch-action: manipulation; -webkit-tap-highlight-color: transparent; cursor: pointer; }
+.aup-btn.is-busy { opacity: 0.75; }
+.aup-btn.is-busy::after { content: ''; width: 16px; height: 16px; margin-left: 4px; border-radius: 50%; border: 2.5px solid rgba(255, 255, 255, 0.5); border-top-color: #fff; animation: aup-spin 0.7s linear infinite; }
+@keyframes aup-spin { to { transform: rotate(360deg); } }
 .aup-btn--primary:active { transform: scale(0.985); }
 .aup-btn-ic { width: 22px; height: 22px; }
 .aup-btn-go { position: absolute; right: 18px; width: 18px; height: 18px; opacity: 0.9; }
@@ -107,4 +112,4 @@
 @keyframes aup-pop { from { opacity: 0; transform: scale(0.92); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
 @keyframes aup-up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (max-height: 640px) { .aup-hero { aspect-ratio: 960 / 380; } .aup-title { font-size: 21px; } }
-@media (prefers-reduced-motion: reduce) { .aup-card, .aup-backdrop, .aup-snack { animation: none; } .aup-prog-bar i, .aup-snack-bar i { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .aup-btn.is-busy::after { animation: none; } .aup-card, .aup-backdrop, .aup-snack { animation: none; } .aup-prog-bar i, .aup-snack-bar i { transition: none; } }

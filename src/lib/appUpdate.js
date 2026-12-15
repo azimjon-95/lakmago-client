@@ -85,15 +85,58 @@ export async function storeInfo() {
   };
 }
 
-/** Do'konni ochish: iOS — App Store sahifasi, Android — Google Play */
+export const androidPackageFromUrl = (url) => (String(url || '').match(/[?&]id=([\w.]+)/) || [])[1] || '';
+
+const IOS_BUNDLE_ID = 'uz.lokma.go';
+let appleIdCache = '';
+/** havolada id bo'lmasa — Apple'dan so'raymiz (bir marta, kesh). Xato — bo'sh. */
+async function lookupAppleId() {
+  if (appleIdCache) return appleIdCache;
+  try {
+    const ctl = new AbortController();
+    const tm = setTimeout(() => ctl.abort(), 4000);
+    const r = await fetch(`https://itunes.apple.com/lookup?bundleId=${IOS_BUNDLE_ID}&country=uz`, { signal: ctl.signal });
+    clearTimeout(tm);
+    const j = await r.json();
+    appleIdCache = String(j?.results?.[0]?.trackId || '');
+  } catch { /* jim */ }
+  return appleIdCache;
+}
+
+/** Tashqi havolani ochish: Capacitor Browser → window.location (WKWebView window.open'ni jim bloklaydi). */
+async function openExternal(url) {
+  if (!url) return false;
+  try {
+    const { Browser } = await import('@capacitor/browser');
+    await Browser.open({ url });
+    return true;
+  } catch { /* pastdagi zaxira */ }
+  try { window.location.href = url; return true; } catch { return false; }
+}
+
+/**
+ * Do'konni ochish: iOS — App Store sahifasi, Android — Google Play. Natija: ochildimi (true/false).
+ * Zanjir: native plagin → (iOS) Apple'dan id so'rash → havola (Browser / location). Oldin faqat bitta yo'l edi: havolada
+ * `/id123…` bo'lmasa iOS'da tugma bosilardi-yu, hech narsa bo'lmasdi (window.open WKWebView'da jim bloklanadi).
+ */
 export async function openStore(storeUrl) {
+  const ios = clientInfo().channel === 'ios';
   try {
     const AppUpdate = await updater();
-    const appId = appleIdFromUrl(storeUrl);
-    if (clientInfo().channel === 'ios' && appId) return await AppUpdate.openAppStore({ appId });
-    if (clientInfo().channel === 'android') return await AppUpdate.openAppStore();
+    if (ios) {
+      const appId = appleIdFromUrl(storeUrl) || await lookupAppleId();
+      if (appId) { await AppUpdate.openAppStore({ appId }); return true; }
+    } else {
+      const pkg = androidPackageFromUrl(storeUrl);
+      await AppUpdate.openAppStore(pkg ? { androidPackageName: pkg } : undefined);
+      return true;
+    }
   } catch { /* pastdagi zaxira */ }
-  if (storeUrl) window.open(storeUrl, '_blank', 'noopener');
+  const url = /^https?:\/\//i.test(storeUrl || '') ? storeUrl : '';
+  if (url) return openExternal(url);
+  if (ios) { const id = appleIdCache; return id ? openExternal(`https://apps.apple.com/app/id${id}`) : false; }
+  const pkg = androidPackageFromUrl(storeUrl);
+  return openExternal(pkg ? `https://play.google.com/store/apps/details?id=${pkg}` : '');
 }
 
 /** Android: Google Play'ning o'z oynasi orqali darhol (majburiy) yangilash */

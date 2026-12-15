@@ -37,22 +37,22 @@ try {
 
   console.log('\n[C] Majburiy');
   h = R({ kind: 'mandatory' });
-  check('"Keyinroq" va X YO‘Q; faqat Yangilash', btns(h).join('|') === 'Yangilash (App Store)', btns(h).join('|'));
+  check('"Keyinroq" YO‘Q; Yopish (X) va Yangilash bor (pastga tortib/X bilan shu safarga yopiladi)', btns(h).join('|') === 'Yopish|Yangilash (App Store)', btns(h).join('|'));
   check('alertdialog + sarlavha "Ilovani yangilash talab qilinadi"', /role="alertdialog"/.test(h) && /Ilovani yangilash talab qilinadi/.test(h));
-  check('majburiyda orqa fonga bosib yopilmaydi (onClick yo‘q)', !/aup-backdrop" onclick/i.test(h));
+  check('tortish uchun tutqich (aup-grab) bor', /aup-grab/.test(h));
 
   console.log('\n[D] Yuklanmoqda (Android flexible)');
   h = R({ isIos: false, phase: 'downloading', progress: 42 });
   check('foiz va progressbar (aria-valuenow=42)', /aria-valuenow="42"/.test(h) && /42% yuklandi/.test(h) && /width:42%/.test(h));
   check('"Yangilanmoqda…" + "Fonda davom ettirish" + X', /Yangilanmoqda…/.test(h) && btns(h).includes('Fonda davom ettirish') && btns(h).includes('Yopish'));
   h = R({ isIos: false, phase: 'downloading', progress: 42, kind: 'mandatory' });
-  check('majburiyda yuklanayotganda yopib bo‘lmaydi (tugma yo‘q)', btns(h).length === 0, btns(h).join('|'));
+  check('majburiyda yuklanayotganda faqat Yopish (X) — fonga yig‘iladi', btns(h).join('|') === 'Yopish', btns(h).join('|'));
   h = R({ isIos: false, phase: 'downloading', progress: 7, collapsed: true, modalVisible: false });
   check('yig‘ilganda pastki kichik chiziq (snack) 7%', /aup-snack/.test(h) && /7%/.test(h) && !/aup-card/.test(h));
 
   console.log('\n[E] Tayyor');
   h = R({ isIos: false, phase: 'ready' });
-  check('"Yangilanish tayyor" + "Qayta ishga tushirish", X yo‘q (yo‘qotmaslik uchun)', /Yangilanish tayyor/.test(h) && btns(h).join('|') === 'Qayta ishga tushirish', btns(h).join('|'));
+  check('"Yangilanish tayyor" + "Qayta ishga tushirish"; X yopsa pastda "Qayta ishga tushirish" chizig‘i qoladi', /Yangilanish tayyor/.test(h) && btns(h).join('|') === 'Yopish|Qayta ishga tushirish', btns(h).join('|'));
   h = R({ isIos: false, phase: 'ready', modalVisible: false });
   check('boshqa sahifada (savat) — modal emas, pastki snack', /aup-snack/.test(h) && !/aup-card/.test(h) && /Qayta ishga tushirish/.test(h));
 
@@ -62,7 +62,7 @@ try {
   h = R({ isIos: false, phase: 'failed', failCode: 'NO_SPACE' });
   check('joy yetmasa — tegishli xabar', /Telefonda joy yetarli emas/.test(h));
   h = R({ isIos: false, phase: 'failed', failCode: 'X', kind: 'mandatory' });
-  check('majburiy xatoda ham X yo‘q, lekin qayta urinish va do‘kon bor', !btns(h).includes('Yopish') && btns(h).includes('Qayta urinish') && btns(h).includes('Do‘konga o‘tish'));
+  check('majburiy xatoda X, qayta urinish va do‘kon bor', btns(h).includes('Yopish') && btns(h).includes('Qayta urinish') && btns(h).includes('Do‘konga o‘tish'));
 
   console.log('\n[G] Uch til');
   for (const lang of ['uz', 'uzc', 'ru']) {

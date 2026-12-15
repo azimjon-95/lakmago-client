@@ -1,4 +1,5 @@
 import './AppUpdate.css';
+import { useSheetDrag } from '@/hooks/useSheetDrag';
 
 /*
  * Yangilanish oynasi — faqat KO'RINISH (holat AppUpdate.jsx'da). Alohida fayl: har bir holat (ixtiyoriy / tavsiya / majburiy /
@@ -23,13 +24,12 @@ const Svg = ({ n, fill }) => (
 
 export function UpdateCard({
   kind, phase, progress = 0, failCode = '', policy, isIos, flexible = false, immediate = false, modalVisible = true, collapsed = false, t,
-  onAccept, onLater, onRestart, onStore, onCollapse, onRetry,
+  onAccept, onLater, onRestart, onStore, onCollapse, onRetry, onDismiss, tapping = false,
 }) {
   const mandatory = kind === 'mandatory';
   const target = policy?.latestVersion || '';
   const store = isIos ? t('updateStoreIos') : t('updateStoreAndroid');
   const notes = policy.releaseNotes || [];
-  const canClose = !mandatory && phase !== 'ready';
 
   // Yuklab olish davomida oyna yig'ilsa — pastda kichik chiziq (Android flexible; ilova ishlayveradi)
   if (phase === 'downloading' && collapsed) {
@@ -49,6 +49,27 @@ export function UpdateCard({
     );
   }
   if (!modalVisible) return null;
+  return (
+    <UpdateModal
+      kind={kind} phase={phase} progress={progress} failCode={failCode} policy={policy} isIos={isIos} flexible={flexible} immediate={immediate}
+      t={t} target={target} store={store} notes={notes} tapping={tapping}
+      onAccept={onAccept} onLater={onLater} onRestart={onRestart} onStore={onStore} onCollapse={onCollapse} onRetry={onRetry} onDismiss={onDismiss}
+    />
+  );
+}
+
+/*
+ * Oyna (faqat ko'rinib turganda mount bo'ladi — pastga tortish hooki orqa fonni qulflaydi va "orqaga" tugmasini oladi).
+ * Yopish yo'llari (hammasi bir xil, majburiy oyna ham): pastga tortish, ✕, fonga bosish, Android "orqaga".
+ * Bu "Keyinroq" EMAS: oyna shu safar yopiladi, mijoz ilovaga qayta kirganda yana chiqadi (AppUpdate.jsx → hidden).
+ */
+function UpdateModal({
+  kind, phase, progress, failCode, policy, isIos, flexible, immediate, t, target, store, notes, tapping,
+  onAccept, onLater, onRestart, onStore, onCollapse, onRetry, onDismiss,
+}) {
+  const mandatory = kind === 'mandatory';
+  const close = phase === 'downloading' ? onCollapse : onDismiss;
+  const { dragProps, overlayStyle } = useSheetDrag(close);
 
   let title; let text; let primary; let secondary = null;
   if (phase === 'downloading') {
@@ -71,14 +92,13 @@ export function UpdateCard({
 
   return (
     <div className="aup" role={mandatory ? 'alertdialog' : 'dialog'} aria-modal="true" aria-labelledby="aup-title" data-kind={kind} data-phase={phase}>
-      <div className="aup-backdrop" onClick={canClose && phase === 'idle' ? onLater : undefined} />
-      <div className="aup-card">
+      <div className="aup-backdrop" style={overlayStyle} onClick={close} />
+      <div className="aup-card" {...dragProps}>
         <div className="aup-hero">
-          <img src="/update/hero.webp" alt="" width="960" height="540" decoding="async" />
+          <img src="/update/hero.webp" alt="" width="960" height="540" decoding="async" draggable="false" />
           {target && <span className="aup-ver">v{target}</span>}
-          {canClose && (
-            <button type="button" className="aup-x" aria-label={t('updateClose')} onClick={phase === 'idle' ? onLater : onCollapse}><Svg n="x" /></button>
-          )}
+          <span className="aup-grab" aria-hidden="true" />
+          <button type="button" className="aup-x" aria-label={t('updateClose')} onClick={close}><Svg n="x" /></button>
         </div>
         <div className="aup-body">
           <h2 id="aup-title" className="aup-title">{title}</h2>
@@ -103,7 +123,7 @@ export function UpdateCard({
           ))}
 
           {primary && (
-            <button type="button" className="aup-btn aup-btn--primary" onClick={primary.run}>
+            <button type="button" className={`aup-btn aup-btn--primary${tapping ? ' is-busy' : ''}`} onClick={primary.run} disabled={tapping} aria-busy={tapping}>
               {primary.brand && <span className="aup-btn-ic"><Svg n={primary.brand} fill /></span>}
               <span>{primary.label}</span>
               {primary.brand && <span className="aup-btn-go"><Svg n="chevron" /></span>}

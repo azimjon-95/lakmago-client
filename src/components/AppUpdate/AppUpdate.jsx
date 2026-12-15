@@ -9,7 +9,7 @@ import {
 import {
   checkPending, clearPending, clearPolicyCache, createEventTracker, decidePolicy, errorCodeOf, markPending,
   normalizePolicy, policyFromLegacy, readPolicyCache, snoozeDaysFor, writePolicyCache,
-  mergeStorePolicy, snoozeKeyOf, isCalmPath,
+  mergeStorePolicy, snoozeKeyOf, isCalmPath, noteInstalledVersion,
 } from '@/lib/versionPolicy';
 import { consumeUpdatePush, UPDATE_PUSH_EVENT } from '@/lib/promoPush';
 import { applyIfIdle, checkLiveUpdate } from '@/lib/liveUpdate';
@@ -44,6 +44,8 @@ export function AppUpdate() {
   const [progress, setProgress] = useState(0);
   const [failCode, setFailCode] = useState('');
   const [collapsed, setCollapsed] = useState(false);
+  const [hidden, setHidden] = useState(false);       // mijoz oynani tortib/✕ bilan yopdi — ilovaga qayta kirguncha yashirin (snooze EMAS)
+  const [tapping, setTapping] = useState(false);      // tugma bosildi — do'kon ochilguncha ikki marta bosilmasin, mijoz javobni ko'rsin
   const lastSoft = useRef(0);
   const busy = useRef(false);
   const working = useRef(false);                     // bir vaqtda bitta yangilanish jarayoni
@@ -53,6 +55,7 @@ export function AppUpdate() {
   const storeRef = useRef({});
   const langRef = useRef(lang);
   const onlineHook = useRef(false);
+  const workingPhaseRef = useRef(false);
   const pathRef = useRef(location.pathname);
   useEffect(() => { langRef.current = lang; }, [lang]);
   useEffect(() => { pathRef.current = location.pathname; }, [location.pathname]);
@@ -76,6 +79,7 @@ export function AppUpdate() {
         ev('app_update_verified', { targetVersion: pend.pending.target, updateType: pend.pending.type });
         clearPending(); clearPolicyCache(); setView(null); setPhase('idle');
       } else if (pend?.status === 'stale') clearPending();
+      const justUpdated = noteInstalledVersion(current);
 
       ev('app_version_check_started');
       const [live, info] = await Promise.all([
@@ -116,6 +120,9 @@ export function AppUpdate() {
       }
       // Server bilmagan, lekin do'kon "yangisi bor" degan holat (2026-12)
       policy = mergeStorePolicy({ policy, store: info?.store, current, platform });
+      // Mijoz hozirgina yangilagan, lekin do'kon/e'lon hali bundan ham yangi versiya deydi (do'kon kechikishi) — 7 kun bezovta qilmaymiz.
+      // Majburiy (minimal versiyadan eski) holatga tegilmaydi.
+      if (justUpdated && policy?.latestVersion && !policy.forceUpdate) writeSnooze(snoozeKeyOf(policy), 7);
       ev('app_version_check_completed', { targetVersion: policy?.latestVersion || '', updateType: policy?.updateType || '' });
 
       const res = decidePolicy({ policy, snooze: ignoreSnooze ? null : readSnooze(), current });
@@ -123,7 +130,7 @@ export function AppUpdate() {
       const fingerprint = `${res.kind}:${res.policy.latestVersion}`;
       if (availSeen.current !== fingerprint) { availSeen.current = fingerprint; ev('app_update_available', { targetVersion: res.policy.latestVersion, updateType: res.kind }); }
 
-      if (res.kind === 'mandatory') { setView(res); return; }
+      if (res.kind === 'mandatory') { setHidden(false); setView(res); return; }
       if (!soft) return;
       lastSoft.current = Date.now();
       /*
@@ -132,6 +139,7 @@ export function AppUpdate() {
        * deyarli hech qachon chiqmasdi. `live` faqat analitika uchun.
        */
       void live;
+      setHidden(false);
       setView(res);
     } catch { /* jim */ } finally {
       busy.current = false;
@@ -158,6 +166,8 @@ export function AppUpdate() {
       handles.push(await App.addListener('resume', async () => {
         const away = pausedAt ? Date.now() - pausedAt : 0;
         pausedAt = 0;
+        setHidden(false);                     // yopib qo'ygan bo'lsa — ilovaga qaytganda yana chiqadi
+        if (!workingPhaseRef.current) working.current = false;   // Play oynasi javobsiz qolgan bo'lsa tugma qotib qolmasin
         // Yangilanish qo'llansa ilova qayta yuklanadi — mijoz o'sha sahifa va joyga splash'siz qaytsin (lib/resumeState.js)
         touchResume();
         if (await applyIfIdle({ backgroundMs: away, onHome: pathRef.current === '/' })) return; // qayta yuklanmoqda
@@ -167,12 +177,14 @@ export function AppUpdate() {
     return () => { handles.forEach((h) => h?.remove?.()); };
   }, [check]);
 
+  useEffect(() => { workingPhaseRef.current = phase === 'downloading'; }, [phase]);
+
   const kind = view?.kind;
   const policy = view?.policy;
   const mandatory = kind === 'mandatory';
   const isIos = clientInfo().channel === 'ios';
   const onHome = isCalmPath(location.pathname);   // ixtiyoriy oyna — faqat "tinch" sahifalarda
-  const modalVisible = Boolean(view) && (mandatory || onHome || phase === 'downloading' || phase === 'ready' || phase === 'failed') && !(collapsed && phase === 'downloading');
+  const modalVisible = Boolean(view) && !hidden && (mandatory || onHome || phase === 'downloading' || phase === 'ready' || phase === 'failed') && !(collapsed && phase === 'downloading');
 
   // "Oyna ko'rsatildi" — har bir holat uchun bir marta
   useEffect(() => {
@@ -200,11 +212,14 @@ export function AppUpdate() {
   const later = useCallback(() => {
     ev('app_update_declined', { targetVersion: target, updateType: kind });
     writeSnooze(snoozeKeyOf(policy), snoozeDaysFor(kind, policy));
-    setView(null); setPhase('idle'); setCollapsed(false);
+    setView(null); setPhase('idle'); setCollapsed(false); setHidden(false);
   }, [ev, target, kind, policy]);
+
+  const dismiss = useCallback(() => setHidden(true), []);
 
   const accept = useCallback(async () => {
     if (working.current || !policy) return;
+    setTapping(true); setTimeout(() => setTapping(false), 2500);
     ev('app_update_accepted', { targetVersion: target, updateType: kind });
     if (isIos) { // iPhone: App Store — Apple ruxsat bermaydi, qaytganda versiya tekshiriladi
       await goStore();
@@ -251,7 +266,7 @@ export function AppUpdate() {
       flexible={Boolean(storeRef.current?.flexibleAllowed)} immediate={Boolean(storeRef.current?.immediateAllowed)}
       modalVisible={modalVisible} collapsed={collapsed} t={t}
       onAccept={accept} onLater={later} onRestart={restart} onStore={goStore}
-      onCollapse={() => setCollapsed(true)} onRetry={() => { setPhase('idle'); accept(); }}
+      onCollapse={() => setCollapsed(true)} onDismiss={dismiss} tapping={tapping} onRetry={() => { setPhase('idle'); accept(); }}
     />
   );
 }
