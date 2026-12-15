@@ -1,50 +1,84 @@
 /* Checkout: promokod va bonus balansi — mavjud co-card uslubida */
-.co-rewards {
-  margin: 14px 16px 0;
+.co-rewards { margin: 14px 16px 0; display: grid; gap: 12px; min-width: 0; box-sizing: border-box; }
+
+/* ───── Promokod: premium karta ───── */
+.co-promo {
+  --promo-o1: #FF8A1F; --promo-o2: #F55A00;
+  position: relative; min-width: 0; box-sizing: border-box; overflow: hidden;
   padding: 14px;
-  background: var(--surface);
   border-radius: 22px;
-  box-shadow: 0 6px 22px rgba(30, 24, 16, 0.07), 0 0 0 1px rgba(30, 24, 16, 0.045);
-  box-sizing: border-box;
-  display: grid;
-  gap: 14px;
-  min-width: 0;
+  background: linear-gradient(135deg, #FFF8F2 0%, #FFFFFF 55%, #FFF3E8 100%);
+  box-shadow: 0 8px 24px rgba(245, 90, 0, 0.10), 0 0 0 1.5px rgba(255, 138, 31, 0.28);
 }
-.co-promo { min-width: 0; }
-.co-promo__label { font-size: 14px; font-weight: 600; color: var(--ink); margin: 0 2px 8px; }
-.co-promo__row { display: flex; gap: 8px; min-width: 0; }
+.co-promo::before { /* yumshoq yorug'lik dog'i */
+  content: ''; position: absolute; right: -40px; top: -50px; width: 150px; height: 150px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 168, 80, 0.22), transparent); pointer-events: none;
+}
+.co-promo.is-applied { background: linear-gradient(135deg, #F2FBF5 0%, #FFFFFF 60%); box-shadow: 0 8px 24px rgba(22, 163, 74, 0.10), 0 0 0 1.5px rgba(22, 163, 74, 0.35); }
+.co-promo.is-applied::before { background: radial-gradient(closest-side, rgba(22, 163, 74, 0.14), transparent); }
+.co-promo.has-error { box-shadow: 0 8px 24px rgba(229, 72, 77, 0.08), 0 0 0 1.5px rgba(229, 72, 77, 0.4); }
+
+.co-promo__head {
+  position: relative; width: 100%; display: flex; align-items: center; gap: 12px; min-width: 0;
+  padding: 0; margin: 0 0 12px; text-align: left; background: none; border: 0; color: var(--ink);
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.co-promo__badge { flex: none; width: 46px; height: 46px; filter: drop-shadow(0 4px 8px rgba(245, 90, 0, 0.3)); }
+.co-promo__head-text { flex: 1 1 auto; min-width: 0; display: grid; gap: 2px; }
+.co-promo__label { font-size: 19px; line-height: 1.15; font-weight: 800; letter-spacing: -0.2px; color: var(--ink); }
+.co-promo__sub { font-size: 13px; line-height: 1.3; color: var(--muted); }
+.co-promo__chev { flex: none; width: 22px; height: 22px; color: var(--promo-o2); transform: rotate(180deg); transition: transform .2s ease; }
+.co-promo__chev.is-open { transform: none; }
+
+.co-promo__row { position: relative; display: flex; gap: 10px; min-width: 0; }
+.co-promo__field { position: relative; flex: 1 1 auto; min-width: 0; display: block; }
+.co-promo__field-ic { position: absolute; left: 13px; top: 50%; width: 22px; height: 22px; margin-top: -11px; color: var(--promo-o1); pointer-events: none; }
 .co-promo__input {
-  flex: 1 1 auto; min-width: 0; height: 46px; box-sizing: border-box;
-  padding: 0 14px; border-radius: 14px; border: 1.5px solid var(--line);
-  background: var(--surface-2); color: var(--ink);
-  font-size: 16px; font-weight: 600; letter-spacing: .04em;
+  width: 100%; height: 50px; box-sizing: border-box;
+  padding: 0 14px 0 46px; border-radius: 16px; border: 1.5px solid rgba(255, 138, 31, 0.25);
+  background: #fff; color: var(--ink);
+  font-size: 16px; font-weight: 700; letter-spacing: .05em;
+  box-shadow: inset 0 1px 2px rgba(30, 24, 16, 0.04);
   outline: none; -webkit-appearance: none;
 }
-.co-promo__input::placeholder { color: var(--muted); font-weight: 500; letter-spacing: .02em; }
-.co-promo__input:focus { border-color: var(--brand); background: var(--surface); }
+.co-promo__input::placeholder { color: var(--muted); font-weight: 600; letter-spacing: .03em; opacity: .75; }
+.co-promo__input:focus { border-color: var(--promo-o1); box-shadow: 0 0 0 4px rgba(255, 138, 31, 0.16); }
 .co-promo__input.is-error { border-color: #E5484D; }
+/* Bonus miqdori kabi oddiy maydonlar (co-wallet) ikonkasiz qoladi */
+.co-wallet .co-promo__input { padding: 0 14px; }
 .co-promo__apply {
-  flex: none; height: 46px; padding: 0 18px; border: 0; border-radius: 14px;
-  background: var(--brand); color: var(--brand-text);
-  font-size: 15px; font-weight: 700;
+  flex: none; min-width: 108px; height: 50px; padding: 0 20px; border: 0; border-radius: 16px;
+  background: linear-gradient(180deg, var(--promo-o1) 0%, var(--promo-o2) 100%); color: #fff;
+  font-size: 16px; font-weight: 800; letter-spacing: -0.1px;
+  box-shadow: 0 8px 18px rgba(245, 90, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 120ms ease, filter 120ms ease;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
 }
-.co-promo__apply:disabled { opacity: .45; }
-.co-promo__error { margin: 8px 2px 0; font-size: 13px; line-height: 1.35; color: #D93036; }
+.co-promo__apply:active:not(:disabled) { transform: scale(0.97); filter: brightness(0.93); }
+.co-promo__apply:disabled { opacity: .5; box-shadow: none; }
+.co-promo__error { position: relative; margin: 10px 2px 0; font-size: 13px; line-height: 1.35; color: #D93036; }
+
+/* Qo'llandi: muvaffaqiyat + chegirma summasi */
 .co-promo__applied {
-  display: flex; align-items: center; gap: 10px; min-width: 0;
-  padding: 10px 12px; border-radius: 14px;
+  position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-width: 0;
+  padding: 12px; border-radius: 16px;
   background: rgba(22, 163, 74, .09); border: 1.5px solid rgba(22, 163, 74, .35);
 }
 .co-promo__check {
-  flex: none; width: 26px; height: 26px; border-radius: 50%;
-  display: grid; place-items: center; background: #16A34A; color: #fff; font-size: 14px; font-weight: 800;
+  flex: none; width: 30px; height: 30px; padding: 6px; box-sizing: border-box; border-radius: 50%;
+  background: linear-gradient(180deg, #22C55E, #16A34A); color: #fff; box-shadow: 0 4px 10px rgba(22, 163, 74, .35);
 }
-.co-promo__applied-text { flex: 1 1 auto; min-width: 0; }
-.co-promo__applied-title { font-size: 14px; font-weight: 700; color: #15803D; }
-.co-promo__applied-sub { font-size: 13px; color: var(--ink); overflow-wrap: anywhere; }
-.co-promo__remove { flex: none; width: 36px; height: 36px; border: 0; border-radius: 12px; background: rgba(0,0,0,.05); color: var(--muted); font-size: 14px; font-weight: 700; }
+.co-promo__applied-text { order: 1; flex: 1 1 0; min-width: 0; }
+.co-promo__check { order: 0; }
+.co-promo__remove { order: 2; }
+.co-promo__applied-title { font-size: 14px; font-weight: 800; color: #15803D; }
+.co-promo__applied-sub { font-size: 13px; color: var(--ink); overflow-wrap: anywhere; letter-spacing: .02em; }
+.co-promo__saved { order: 3; flex: 1 1 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding-top: 10px; border-top: 1px dashed rgba(22, 163, 74, .35); }
+.co-promo__saved span { font-size: 13px; color: var(--muted); }
+.co-promo__saved b { font-size: 20px; font-weight: 800; color: #15803D; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.co-promo__remove { flex: none; width: 34px; height: 34px; border: 0; border-radius: 12px; background: rgba(0,0,0,.05); color: var(--muted); font-size: 13px; font-weight: 700; }
 
-.co-wallet { min-width: 0; }
+.co-wallet { min-width: 0; padding: 12px; border-radius: 22px; background: var(--surface); box-shadow: 0 6px 22px rgba(30, 24, 16, 0.07), 0 0 0 1px rgba(30, 24, 16, 0.045); }
 .co-wallet__row {
   display: flex; align-items: center; gap: 12px; width: 100%; min-width: 0;
   padding: 12px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--surface);
@@ -71,3 +105,5 @@
 
 /* Hisobdagi qatorlar */
 .cart-summary__row--promo span:last-child { color: #16A34A; font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) { .co-promo__chev, .co-promo__apply { transition: none; } }
