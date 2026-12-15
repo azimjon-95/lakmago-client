@@ -1,6 +1,7 @@
 /* Tuman avtomatik almashishi: 2 ta ishonchli o'lchov, gisterezis, tebranish, past aniqlik. npm run test:district */
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { createDistrictTracker, fixProblem, metersBetween, coarseAccept } from '../src/lib/districtSwitch.js';
 
 const POP = { lat: 40.8736, lng: 71.1085 };
@@ -85,4 +86,11 @@ test('Past aniqlik: faqat server butun doirani bitta tumanda tasdiqlasa qabul qi
   assert.equal(coarseAccept(f(400), res(400, false)), null, 'noaniq → rad');
   assert.equal(coarseAccept(f(5000), res(5000)), null, '3 km dan yomon → rad');
   assert.equal(coarseAccept(f(NaN), res(400)), null, 'aniqlik noma‘lum → rad');
+});
+
+test('tuman oynasi body\'ga portal qilinadi (blur kapsula ichida fixed buzilmasin — 2026-12-15)', () => {
+  const src = readFileSync(new URL('../src/components/DistrictSelector/DistrictSelector.jsx', import.meta.url), 'utf8');
+  assert.match(src, /import \{ createPortal \} from 'react-dom'/);
+  assert.match(src, /return createPortal\(/);
+  assert.match(src, /document\.body,\s*\n\s*\);/);
 });
