@@ -81,7 +81,7 @@ function useRoute(orderId, from, to, status, ymapsRef) {
  * insets — xaritani yopib turgan qatlamlar (px): top — yuqoridagi kartalar, bottom — pastki varaq.
  * Ko'rinish chegarasi, sxematik zona va tugmalar shunga qarab joylashadi (hech narsa ostida qolmaydi).
  */
-export function TrackMap({ orderId, status, restaurant, customer, courier, restaurantLabel = '', etaMinutes = null, labels = {}, cityLabel = '', insets = { top: 260, bottom: 320 } }) {
+export function TrackMap({ orderId, status, restaurant, customer, courier, restaurantLabel = '', etaMinutes = null, labels = {}, cityLabel = '', onCityClick = null, insets = { top: 260, bottom: 320 } }) {
   const boxRef = useRef(null);
   const mapRef = useRef(null);
   const st = useRef(null);
@@ -184,7 +184,7 @@ export function TrackMap({ orderId, status, restaurant, customer, courier, resta
         )}
       </div>
       {cityLabel && (
-        <div className="tm-city" style={{ bottom: insets.bottom + 12 }}><Icon name="pin" size={17} color="#111" /><span>{cityLabel}</span><Icon name="chevronDown" size={16} color="#111" /></div>
+        <button type="button" className="tm-city" style={{ bottom: insets.bottom + 12 }} onClick={onCityClick || undefined} aria-label={cityLabel}><Icon name="pin" size={17} color="#111" /><span>{cityLabel}</span><Icon name="chevronDown" size={16} color="#111" /></button>
       )}
     </div>
   );

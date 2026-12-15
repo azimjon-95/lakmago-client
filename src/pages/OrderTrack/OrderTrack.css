@@ -193,3 +193,31 @@
 .ot-call__msg { margin-top: 10px; padding: 9px 12px; border-radius: 12px; background: #E8F8EE; color: #11643A; font-size: 12.5px; line-height: 1.35; }
 .ot-call__nophone { margin: 8px 0 4px; font-size: 16px; font-weight: 700; color: #111; }
 .ot-call__alt { margin: 0 0 14px; font-size: 13px; line-height: 1.45; color: #6B6B66; }
+
+/* Restoran kartasi endi tugma — menyusiga o'tkazadi */
+button.ot-rest { text-align: left; border: 0; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: transform 140ms ease; }
+button.ot-rest:active { transform: scale(0.98); }
+button.tm-city { border: 0; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+/* Manzil: to'liq matn oynasi (chip ustida) */
+.ot-addr { position: absolute; inset: 0; z-index: 8; animation: ot-addr-fade 0.18s ease-out backwards; }
+.ot-addr__card {
+  position: absolute; left: 10px; right: 10px; max-width: 420px; max-height: 46%; overflow-y: auto; box-sizing: border-box;
+  padding: 14px 40px 14px 16px; border-radius: 18px; background: #fff;
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  display: grid; gap: 10px; animation: ot-addr-pop 0.22s cubic-bezier(0.2, 0.9, 0.25, 1) backwards; transform-origin: 20% 100%;
+}
+.ot-addr__x { position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: #F2F2EF; }
+.ot-addr__row { display: grid; gap: 2px; min-width: 0; }
+.ot-addr__row span { font-size: 12px; color: #8A8A84; }
+.ot-addr__row b { font-size: 15px; font-weight: 600; line-height: 1.35; color: #111; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; }
+@keyframes ot-addr-fade { from { opacity: 0; } }
+@keyframes ot-addr-pop { from { opacity: 0; transform: translateY(8px) scale(0.96); } }
+
+/* Sahifaga yumshoq kirish (buyurtma yuborilgach avtomatik ochilganda). FAQAT shaffoflik: transform ishlatilmaydi — xarita
+   yuqori/pastki qatlam balandligini getBoundingClientRect bilan o'lchaydi, siljitilgan holatda noto'g'ri o'lchanardi. */
+.ot { animation: ot-enter 0.55s ease-out backwards; }
+.ot-sheet { animation: ot-sheet-in 0.7s ease-out 0.1s backwards; }
+@keyframes ot-enter { from { opacity: 0; } }
+@keyframes ot-sheet-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ot, .ot-sheet, .ot-addr, .ot-addr__card { animation: none; } button.ot-rest { transition: none; } }

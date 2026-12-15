@@ -42,6 +42,7 @@ import { GiftBonusBanner, GiftLines, useGiftQuote, applyFreeDeliveryPromo } from
 import { CheckoutRewards, isRewardError, promoErrorText } from './CheckoutRewards';
 import './Cart.css';
 import './CheckoutRedesign.css';
+import { OrderSentOverlay } from './OrderSentOverlay';
 import { CARD_PAYMENT_ENABLED, filterCardProviders } from '@/config/features';
 
 
@@ -196,6 +197,20 @@ export function CartPage() {
    * (visibilitychange/focus) — aynan Click'dan qaytgan payt shu.
    */
   const [pendingCheck, setPendingCheck] = useState(null);
+  /*
+   * Buyurtma yuborildi → kuzatuv sahifasiga yumshoq o'tish (faqat ko'rinish + manzil). `sent = { to, kind }`.
+   * Chaqiriladigan joylar: NAQD buyurtma yaratilgach; KARTA — faqat server isPaid:true tasdiqlagach (CLAUDE.md 1-qoida).
+   * Buyurtma ID bo'lmasa — eski yo'l (/orders). replace: orqaga bosilganda bo'sh savat/oyna qaytmasin.
+   */
+  const [sent, setSent] = useState(null);
+  const goTrack = (orderId, kind) => {
+    if (!orderId) { navigate('/orders'); return; }
+    setSent({ to: `/order/track/${orderId}`, kind });
+  };
+  const sentRef = useRef(null);
+  sentRef.current = sent;
+  const finishSent = () => { const cur = sentRef.current; if (cur) navigate(cur.to, { replace: true }); };
+  const sentOverlay = sent ? <OrderSentOverlay kind={sent.kind} onDone={finishSent} /> : null;
 
   useEffect(() => {
     let cancelled = false;
@@ -260,7 +275,9 @@ export function CartPage() {
           await useOrders.getState().loadActive();
           if (!cancelled) {
             setPendingCheck(null);
-            navigate('/order/track');
+            setPayOrder(null);   // to'lov oynasi yopiladi — o'tish oynasi ko'rinsin
+            // Karta to'lovi TASDIQLANDI (isPaid) — endi kuzatuv sahifasiga yumshoq o'tkazamiz
+            goTrack(paid.pending.orderId, 'paid');
           }
           return;
         }
@@ -885,6 +902,7 @@ export function CartPage() {
   if (items.length === 0) {
     return (
       <div className="app-shell cart-empty">
+        {sentOverlay}
         <Icon name="bag" size={48} color="var(--muted)" />
         <div className="cart-empty__title">{t('cartEmpty')}</div>
         <p className="cart-empty__hint">{t('cartEmptyHint')}</p>
@@ -1115,7 +1133,8 @@ export function CartPage() {
           setPaying(false);
           setShowConfirm(false);
           submitLock.current = false;
-          navigate('/orders');
+          // Buyurtma restoranga yuborildi — "Buyurtma #G…" kuzatuv sahifasi avtomatik ochiladi
+          goTrack(created?.orderId, 'sent');
           return;
         }
 
@@ -1234,6 +1253,7 @@ export function CartPage() {
 
   return (
     <div className="app-shell cart">
+      {sentOverlay}
       <header className="cart-header">
         <button onClick={goBack} aria-label={t('back')} className="cart-header__btn">
           <Icon name="arrowLeft" size={21} color="var(--ink)" />
