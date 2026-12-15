@@ -100,7 +100,7 @@ try {
   check('eski server (404) zaxirasi saqlangan', /status === 404/.test(c) && /policyFromLegacy/.test(c));
   check('kesh ishlatiladi, internet qaytganda qayta tekshiriladi', /readPolicyCache/.test(c) && /addEventListener\('online'/.test(c));
   check('bir vaqtda bitta jarayon (working) va bitta tekshiruv (busy)', /working\.current/.test(c) && /busy\.current/.test(c));
-  check('majburiy: "Keyinroq" tugmasi yo‘q, ixtiyoriy: bor', /secondary = mandatory \? null/.test(c) && /canClose = !mandatory/.test(c));
+  check('majburiy: "Keyinroq" tugmasi yo‘q, ixtiyoriy: bor; yopish (tortish/X) hammasiga', /secondary = mandatory \? null/.test(c) && /useSheetDrag\(close\)/.test(c));
   check('Android: majburiy → immediate, ixtiyoriy → flexible, bo‘lmasa do‘kon', /immediateUpdate\(\)/.test(c) && /flexibleUpdate\(/.test(c) && /await goStore\(\)/.test(c));
   check('iPhone: App Store ochiladi (yashirin o‘rnatish yo‘q)', /if \(isIos\)/.test(c) && /openStore\(policy\?\.storeUrl\)/.test(c));
   check('xato: qayta urinish + do‘konga o‘tish', /updateRetry/.test(c) && /updateOpenStore/.test(c));
@@ -138,6 +138,24 @@ try {
   check('iOS ham do‘kondan tekshiradi (oldin faqat Android)', !/platform === 'android'\s*\?\s*Promise\.race\(\[storeInfo/.test(c));
   const pp = src('src/lib/promoPush.js');
   check('bildirishnoma type=update → oyna hodisasi', /d\.type === 'update'/.test(pp) && /UPDATE_PUSH_EVENT/.test(pp));
+
+  console.log('\n[X] 2026-12-15: oyna yopilishi, do‘kon ochish, yangilagach bezovta qilmaslik');
+  mem.clear();
+  check('birinchi ochilish — yangilangan emas', V.noteInstalledVersion('1.1.4') === false);
+  check('bir xil versiya — yangilangan emas', V.noteInstalledVersion('1.1.4') === false);
+  localStorage.setItem('lokma_update_snooze_v1', '{"x":1}'); V.markPending({ from: '1.1.4', target: '1.1.9', type: 'optional' });
+  check('versiya oshdi (mijoz yangiladi) → true', V.noteInstalledVersion('1.1.5') === true);
+  check('…eski "Keyinroq" va kutilayotgan yozuv tozalandi', localStorage.getItem('lokma_update_snooze_v1') === null && V.readPending() === null);
+  check('versiya pasaysa (rollback) — yangilangan emas', V.noteInstalledVersion('1.1.3') === false);
+  const polX = V.normalizePolicy(raw({ latestVersion: '1.1.5' }));
+  check('o‘rnatilgan versiya = e‘londagi → oyna YO‘Q (keyingi versiyagacha)', V.decidePolicy({ policy: polX, current: '1.1.5' }).kind === 'none');
+  check('yangi versiya chiqsa (1.1.6) → yana chiqadi', V.decidePolicy({ policy: V.normalizePolicy(raw({ latestVersion: '1.1.6' })), current: '1.1.5' }).kind === 'optional');
+  const au = src('src/lib/appUpdate.js');
+  check('openStore: havolada id bo‘lmasa Apple’dan so‘raydi va Browser/location zaxirasi bor', /lookupAppleId\(\)/.test(au) && /Browser\.open/.test(au) && /window\.location\.href/.test(au));
+  const ac = src('src/components/AppUpdate/AppUpdate.jsx');
+  check('yopilgan oyna ilovaga qaytganda qayta chiqadi (resume → setHidden(false))', /setHidden\(false\);\s*\/\/ yopib qo/.test(ac));
+  check('tortib yopish snooze yozmaydi (faqat hidden)', /const dismiss = useCallback\(\(\) => setHidden\(true\), \[\]\)/.test(ac));
+  check('animatsiya fill-mode backwards (tugagach filter/transform qolmaydi)', /aup-pop[^;]*backwards/.test(src('src/components/AppUpdate/AppUpdate.css')));
 
   const tr3 = (await server.ssrLoadModule('/src/i18n/translations.js')).translations;
   const keys = (l) => Object.keys(tr3[l]).length;

@@ -80,6 +80,21 @@ export function mergeStorePolicy({ policy, store, current, platform }) {
   };
 }
 
+const SEEN_KEY = 'lokma_seen_ver_v1';
+/**
+ * Ilova versiyasi oxirgi ochilishdagidan YANGI bo'lsa (mijoz yangiladi) — true: eski keshlar va "Keyinroq" yozuvi tozalanadi,
+ * keyingi yangi versiya chiqquncha oyna chiqmaydi. Birinchi ochilish yoki bir xil versiya — false.
+ */
+export function noteInstalledVersion(current) {
+  if (!current) return false;
+  let prev = '';
+  try { prev = localStorage.getItem(SEEN_KEY) || ''; localStorage.setItem(SEEN_KEY, current); } catch { return false; }
+  if (!prev || prev === current || compareVersions(current, prev) <= 0) return false;
+  clearPolicyCache(); clearPending();
+  try { localStorage.removeItem('lokma_update_snooze_v1'); } catch { /* */ }
+  return true;
+}
+
 /** "Keyinroq" kaliti: versiya + admin nonce — admin "Qayta ko'rsatish" bossa yoki yangi versiya chiqsa, kalit o'zgaradi */
 export const snoozeKeyOf = (policy) => `${policy?.latestVersion || 'new'}#${policy?.promptNonce || 0}`;
 
