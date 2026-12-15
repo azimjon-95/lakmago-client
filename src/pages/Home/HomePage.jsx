@@ -19,6 +19,7 @@ import { ClosedAlert } from '@/components/ClosedAlert';
 import { useRestaurants, useTrendingDishes, useBannersQuery, useAllDishes, useBannerAds, useDishFeed, useFeatures } from '@/hooks/queries';
 import { isNewYearSeason } from '@/lib/newYear';
 import { lightStatusBarIcons } from '@/lib/statusBar';
+import { paintWindowEdges, NY_EDGE_TOP, NY_EDGE_BOTTOM } from '@/lib/edgeColors';
 import { isNativeApp } from '@/lib/clientInfo';
 import { HomeSections } from '@/components/HomeSections/HomeSections';
 import { PromoInline } from '@/components/PromoModals/PromoInline';
@@ -282,7 +283,9 @@ export function HomePage() {
   useEffect(() => {
     if (!(nySeason && native)) return undefined;
     document.documentElement.classList.add('ny-bg');
-    return () => document.documentElement.classList.remove('ny-bg');
+    // Android (eski WebView): panellar ostidagi chet oq qolmasin — oyna foni rasmning tepa/past rangi
+    const unpaint = paintWindowEdges(NY_EDGE_TOP, NY_EDGE_BOTTOM);
+    return () => { document.documentElement.classList.remove('ny-bg'); unpaint(); };
   }, [nySeason, native]);
 
   /*
