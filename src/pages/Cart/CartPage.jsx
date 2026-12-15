@@ -6,7 +6,7 @@ import { DishPhoto } from '@/components/DishPhoto';
 import { AddressSheet } from '@/components/AddressSheet';
 import { OrderConfirmModal } from '@/components/OrderConfirmModal';
 import { AddressEditSheet } from '@/components/AddressEditSheet';
-import { CoCard, CoOption, ScooterBadge, CashArt, PayMethodCard, PayLogosRow, PayFeatures, SecureBadge, CardStackArt } from './CheckoutParts';
+import { CoCard, CoOption, ScooterBadge, CashArt, PayMethodCard, PayLogosRow, PayFeatures, SecureBadge, CardStackArt, DocIcon, TruckIcon, ClockIcon, ArrowRightIcon } from './CheckoutParts';
 import { PaymentPickerSheet } from './PaymentPickerSheet';
 import { CashLockedSheet } from '@/components/Restrictions/Restrictions';
 import { syncPhoneToServer } from '@/lib/syncPhone';
@@ -41,6 +41,7 @@ import { hasValidCoords, deliveryAddressCheck } from '@/lib/addressCoords';
 import { GiftBonusBanner, GiftLines, useGiftQuote, applyFreeDeliveryPromo } from '@/components/GiftBonus/GiftBonus';
 import { CheckoutRewards, isRewardError, promoErrorText } from './CheckoutRewards';
 import './Cart.css';
+import './CheckoutRedesign.css';
 import { CARD_PAYMENT_ENABLED, filterCardProviders } from '@/config/features';
 
 
@@ -1623,8 +1624,11 @@ export function CartPage() {
       <GiftBonusBanner perRestaurant={pricing.perRestaurant} quote={giftQuote} />
 
       {/* Hisob */}
-      <div className="cart-section-label">{t('accountLabel')}</div>
-      <div className="cart-summary">
+      <div className="cart-summary cs2">
+        <div className="cs2__head">
+          <span className="cs2__head-ic" aria-hidden="true"><DocIcon /></span>
+          <span className="cs2__head-title">{t('accountLabel')}</span>
+        </div>
         <Row label={t('productsLabel')} value={formatSom(pricing.subtotal)} />
         {giftItems.length > 0 && <GiftLines items={giftItems} />}
         {!isPickup && (
@@ -1695,21 +1699,27 @@ export function CartPage() {
       <div style={{ flex: 1 }} />
 
       <div className="cart-footer">
-        {/* Yetkazish qatori */}
-        <div className="cart-footer__delivery">
-          <Icon
-            name="truck"
-            size={18}
-            color={pricing.deliveryFee === 0 ? 'var(--success)' : 'var(--muted)'}
-          />
-          <span className={pricing.deliveryFee === 0 ? 'is-free' : ''}>
-            {isPickup
-              ? t('youWillPickup')
-              : pricing.deliveryFee === 0
-                ? t('freeDelivery')
-                : `${t('delivery')} · ${formatSom(pricing.deliveryFee)}`}
-          </span>
-          <span className="cart-footer__eta">{etaText}</span>
+        {/* Yetkazish: narx va vaqt — alohida axborot bloki (ikonkalar bilan) */}
+        <div className="cs2-info">
+          <div className="cs2-info__cell">
+            <span className="cs2-info__ic" aria-hidden="true"><TruckIcon /></span>
+            <span className="cs2-info__text">
+              <span className="cs2-info__label">{isPickup ? t('delivery') : t('deliveryPriceLabel')}</span>
+              <span className={`cs2-info__value${!isPickup && pricing.deliveryFee === 0 && !quoteLoading ? ' is-free' : ''}`}>
+                {isPickup
+                  ? t('youWillPickup')
+                  : quoteLoading ? '...' : pricing.deliveryFee === 0 ? t('free') : formatSom(pricing.deliveryFee)}
+              </span>
+            </span>
+          </div>
+          <span className="cs2-info__sep" aria-hidden="true" />
+          <div className="cs2-info__cell">
+            <span className="cs2-info__ic" aria-hidden="true"><ClockIcon /></span>
+            <span className="cs2-info__text">
+              <span className="cs2-info__label">{t('deliveryTimeLabel')}</span>
+              <span className="cs2-info__value">{etaText || '—'}</span>
+            </span>
+          </div>
         </div>
 
         {/* Bepul yetkazishgacha qolgan summa */}
@@ -1768,6 +1778,7 @@ export function CartPage() {
           <span className="cart-paybtn__count">{itemCount}</span>
           <span className="cart-paybtn__label">{paying ? t('loading') : t('payTotal')}</span>
           <span className="cart-paybtn__sum">{formatSom(total)}</span>
+          <span className="cart-paybtn__go" aria-hidden="true"><ArrowRightIcon /></span>
         </button>
       </div>
 

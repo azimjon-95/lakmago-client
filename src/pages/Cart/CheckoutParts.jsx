@@ -275,3 +275,18 @@ export function CardArt() {
     </svg>
   );
 }
+
+/* ───── Hisob / yetkazish / to'lov tugmasi belgilari (2026-12 redesign, faqat ko'rinish) ───── */
+const sv = { viewBox: '0 0 24 24', width: '100%', height: '100%', 'aria-hidden': 'true', fill: 'none', stroke: 'currentColor', strokeWidth: 1.9, strokeLinecap: 'round', strokeLinejoin: 'round' };
+export const DocIcon = () => (
+  <svg {...sv}><path d="M7 3.5h7.2L19 8.3V19a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 6 19V5A1.5 1.5 0 0 1 7 3.5z" /><path d="M14 3.8V8.5h4.6M9 12.5h6M9 16h4" /></svg>
+);
+export const TruckIcon = () => (
+  <svg {...sv}><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H13v10H3V7.5zM13 9.5h4l3 3.2V16h-7" /><circle cx="7.2" cy="17.2" r="1.9" /><circle cx="16.8" cy="17.2" r="1.9" /></svg>
+);
+export const ClockIcon = () => (
+  <svg {...sv}><circle cx="12" cy="12" r="8.6" /><path d="M12 7.4V12l3.2 2" /></svg>
+);
+export const ArrowRightIcon = () => (
+  <svg {...sv} strokeWidth="2.4"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5" /></svg>
+);
