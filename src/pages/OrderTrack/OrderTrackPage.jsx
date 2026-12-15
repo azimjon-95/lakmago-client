@@ -45,6 +45,7 @@ const TXT = {
     callSentTg: 'Raqam Telegram botga yuborildi — botdagi kontaktni bosing', callSendFail: 'Yuborib bo‘lmadi. Raqamni nusxalang', callNoPhone: 'Restoran raqami',
     callNoPhoneAlt: 'Savolingiz bo‘lsa, LokmaGo qo‘llab-quvvatlash xizmati restoran bilan bog‘lanib yordam beradi.',
     gotQ: 'Buyurtmangizni qabul qildingizmi?', gotYes: 'Ha, oldim', gotWait: 'Kutyapman', gotThanks: 'Rahmat! Buyurtma yakunlandi', gotFail: 'Saqlanmadi, qayta urinib ko‘ring',
+    addrTitle: 'Yetkazish manzili', addrMap: 'Xarita bo‘yicha joy', addrNote: 'Izoh', openRest: 'Restoran menyusini ochish',
     noOrder: 'Faol buyurtma yo‘q', home: 'Bosh sahifa', retry: 'Qayta urinish', loadFail: 'Ma’lumot yuklanmadi', reason: 'Sabab', fit: 'Hammasi', noMap: 'Xarita ma’lumoti yo‘q',
     vehicles: { Skuter: 'Skuter', Velosiped: 'Velosiped', Mashina: 'Mashina', Piyoda: 'Piyoda' },
   },
@@ -69,6 +70,7 @@ const TXT = {
     callSentTg: 'Рақам Telegram ботга юборилди — ботдаги контактни босинг', callSendFail: 'Юбориб бўлмади. Рақамни нусхаланг', callNoPhone: 'Ресторан рақами',
     callNoPhoneAlt: 'Саволингиз бўлса, LokmaGo қўллаб-қувватлаш хизмати ресторан билан боғланиб ёрдам беради.',
     gotQ: 'Буюртмангизни қабул қилдингизми?', gotYes: 'Ҳа, олдим', gotWait: 'Кутяпман', gotThanks: 'Раҳмат! Буюртма якунланди', gotFail: 'Сақланмади, қайта уриниб кўринг',
+    addrTitle: 'Етказиш манзили', addrMap: 'Харита бўйича жой', addrNote: 'Изоҳ', openRest: 'Ресторан менюсини очиш',
     noOrder: 'Фаол буюртма йўқ', home: 'Бош саҳифа', retry: 'Қайта уриниш', loadFail: 'Маълумот юкланмади', reason: 'Сабаб', fit: 'Ҳаммаси', noMap: 'Харита маълумоти йўқ',
     vehicles: { Skuter: 'Скутер', Velosiped: 'Велосипед', Mashina: 'Машина', Piyoda: 'Пиёда' },
   },
@@ -93,6 +95,7 @@ const TXT = {
     callSentTg: 'Номер отправлен в Telegram-бот — нажмите на контакт', callSendFail: 'Не удалось отправить. Скопируйте номер', callNoPhone: 'Номер ресторана',
     callNoPhoneAlt: 'Если есть вопросы, служба поддержки LokmaGo свяжется с рестораном и поможет.',
     gotQ: 'Вы получили заказ?', gotYes: 'Да, получил', gotWait: 'Ещё жду', gotThanks: 'Спасибо! Заказ завершён', gotFail: 'Не удалось сохранить, повторите',
+    addrTitle: 'Адрес доставки', addrMap: 'Место на карте', addrNote: 'Комментарий', openRest: 'Открыть меню ресторана',
     noOrder: 'Нет активных заказов', home: 'На главную', retry: 'Повторить', loadFail: 'Не удалось загрузить', reason: 'Причина', fit: 'Всё', noMap: 'Нет данных карты',
     vehicles: { Skuter: 'Скутер', Velosiped: 'Велосипед', Mashina: 'Машина', Piyoda: 'Пешком' },
   },
@@ -125,6 +128,30 @@ const shortName = (n = '') => {
   for (const w of words) { if ((out + ' ' + w).trim().length > 14) break; out = (out + ' ' + w).trim(); }
   return out || clean.slice(0, 13) + '…';
 };
+/*
+ * Xarita ostidagi manzil chipi bosilganda: yozilgan manzilni TO'LIQ ko'rsatadigan kichik oyna (chip matni qisqartirilgan).
+ * Tashqariga bosilsa yoki ✕ bilan yopiladi. Bo'sh qatorlar chizilmaydi; hech narsa bo'lmasa — umuman ochilmaydi.
+ */
+function AddressPopover({ T, lines, bottom, onClose }) {
+  const rows = lines.filter((l) => l.v && String(l.v).trim());
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+  if (!rows.length) return null;
+  return (
+    <div className="ot-addr" onClick={onClose}>
+      <div className="ot-addr__card" role="dialog" aria-label={T.addrTitle} style={{ bottom }} onClick={(e) => e.stopPropagation()}>
+        <button type="button" className="ot-addr__x" onClick={onClose} aria-label={T.close}><Icon name="x" size={16} color="#6F6F69" /></button>
+        {rows.map((r) => (
+          <div key={r.k} className="ot-addr__row"><span>{r.k}</span><b>{r.v}</b></div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function OrderTrackPage() {
   const navigate = useNavigate();
   const goBack = useBack();
@@ -139,6 +166,8 @@ export function OrderTrackPage() {
   useEffect(() => { if (params.orderId) setPickedId(params.orderId); }, [params.orderId]);
   const [full, setFull] = useState(false);
   const [city, setCity] = useState('');
+  const [geoAddr, setGeoAddr] = useState('');     // xarita nuqtasining to'liq manzili (reverse geocode) — chip bosilganda ko'rsatiladi
+  const [addrOpen, setAddrOpen] = useState(false);
   // Telegram ichida o'zining "Назад" tugmasi bor (useTelegramBack) — sahifadagi "Orqaga" takrorlanmasin
   const inTelegram = Boolean(getTelegram()?.initData);
 
@@ -195,7 +224,7 @@ export function OrderTrackPage() {
   useEffect(() => {
     if (!cp) return undefined;
     let dead = false;
-    api.reverseGeocodeYandex(cp.lat, cp.lng).then((r) => { if (!dead) setCity(cityFrom(r?.address, lang)); }).catch(() => {});
+    api.reverseGeocodeYandex(cp.lat, cp.lng).then((r) => { if (!dead) { setCity(cityFrom(r?.address, lang)); setGeoAddr(String(r?.address || '').trim()); } }).catch(() => {});
     return () => { dead = true; };
   }, [cp?.lat, cp?.lng, lang]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -285,8 +314,22 @@ export function OrderTrackPage() {
         labels={{ you: T.you, courierOnWay: T.courierOnWay, min: T.min, fit: T.fit, noMap: T.noMap }}
         restaurantLabel={shortName(rest?.name)}
         cityLabel={city}
+        onCityClick={() => { haptic(); setAddrOpen((v) => !v); }}
         insets={insets}
       />
+
+      {addrOpen && (
+        <AddressPopover
+          T={T}
+          bottom={insets.bottom + 58}
+          lines={[
+            { k: T.addrTitle, v: tr?.customer?.address },
+            { k: T.addrNote, v: tr?.customer?.note },
+            { k: T.addrMap, v: geoAddr && geoAddr !== tr?.customer?.address ? geoAddr : '' },
+          ]}
+          onClose={() => setAddrOpen(false)}
+        />
+      )}
 
       {/* Yuqoridagi yozuvlar xarita ustida o'qilishi uchun yengil oq tuman */}
       <div className="ot-fade" aria-hidden="true" />
@@ -332,7 +375,7 @@ export function OrderTrackPage() {
         {/* Restoran */}
         {rest && (
           <div className="ot-restrow">
-            <div className="ot-rest">
+            <button type="button" className="ot-rest" onClick={() => { haptic(); navigate(`/restaurant/${rest.id}`); }} aria-label={`${T.openRest}: ${rest.name}`}>
               {rest.imageUrl ? <img src={rest.imageUrl} alt="" className="ot-rest__img" /> : <span className="ot-rest__img ot-rest__img--ph"><Icon name="store" size={22} color="var(--brand)" /></span>}
               <div className="ot-rest__body">
                 <b>{rest.name}</b>
@@ -340,7 +383,7 @@ export function OrderTrackPage() {
                 {tr.distanceKm != null && <span className="ot-rest__km"><Icon name="bike" size={13} color="#6F6F69" /> {Number(tr.distanceKm).toFixed(1)} km</span>}
               </div>
               <Icon name="chevronRight" size={16} color="#9A9A94" />
-            </div>
+            </button>
             {rest.point && (
               <button type="button" className="ot-route" onClick={openRoute}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="#2563EB" aria-hidden="true"><path d="M3 11 22 2l-9 19-2-8-8-2z" /></svg>{T.route}
