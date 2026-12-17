@@ -88,6 +88,17 @@ export function checkMinOrder(subtotal, restaurant, isPickup) {
   return { ok: false, missing: min - subtotal, min };
 }
 
+/**
+ * Shu manzil uchun minimalka: server /maps/delivery-quote javobidagi `minOrderAmount` USTUN
+ * (yaqin manzil qoidasi — masalan 1 km gacha 20 000 so'm; server services/nearMinOrder.js bilan bir xil hisob).
+ * Javob yo'q yoki eski server bo'lsa — restoranning o'z minimalkasi. Restoran obyekti o'zgartirilmaydi (nusxa).
+ */
+export function minOrderRestaurant(restaurant, quote) {
+  const q = quote?.minOrderAmount;
+  if (typeof q === 'number' && Number.isFinite(q) && q >= 0) return { ...restaurant, minOrderAmount: q };
+  return restaurant;
+}
+
 /** Bepul yetkazishgacha qancha qolgan. null = ko'rsatilmaydi. */
 export function freeDeliveryGap(subtotal, restaurant, isPickup) {
   if (isPickup) return null;

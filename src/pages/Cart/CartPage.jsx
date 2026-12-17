@@ -23,7 +23,7 @@ import { useUser } from '@/store/user';
 import { useOrders } from '@/store/orders';
 import { useT } from '@/i18n';
 import { formatSom } from '@/lib/utils';
-import { calcDeliveryFee, calcServiceFee, checkMinOrder, freeDeliveryGap, calcPickupDiscount } from '@/lib/pricing';
+import { calcDeliveryFee, calcServiceFee, checkMinOrder, freeDeliveryGap, calcPickupDiscount, minOrderRestaurant } from '@/lib/pricing';
 import { isOpenNow, isOffToday, workDaysLabel } from '@/lib/workHours';
 import { useCartCleanup } from '@/hooks/useCartCleanup';
 import { api, getAuthToken } from '@/api';
@@ -648,6 +648,14 @@ export function CartPage() {
        */
       const live = freshRest[g.restaurant.id];
       const rest = live ? { ...g.restaurant, ...live } : g.restaurant;
+      /*
+       * Yaqin manzil minimalkasi (admin qoidasi): shu manzil uchun haqiqiy minimalka server quote'ida.
+       * Restoranda bunday taklif bor va quote hali kelmagan bo'lsa — "yana X qo'shing" ogohlantirishi
+       * bir lahzaga noto'g'ri chiqmasin: natija kelguncha kutamiz (tugma ham shu vaqt o'chiq).
+       */
+      const q = quotes[rest.id] || null;
+      const minPending = !isPickup && !q && quoteLoading && Boolean(rest.nearMinOrder);
+      const nearMin = !isPickup && q?.nearMinOrder ? q.nearMinOrder : null;
       return {
         restaurant: rest,
         subtotal: sub,
@@ -663,7 +671,9 @@ export function CartPage() {
         quote: quotes[rest.id] || null,
         serviceFee: calcServiceFee(sub, rest),
         pickupDiscount: calcPickupDiscount(sub, rest, isPickup),
-        minCheck: checkMinOrder(sub, rest, isPickup),
+        minCheck: minPending ? { ok: true, missing: 0, min: 0 } : checkMinOrder(sub, minOrderRestaurant(rest, q), isPickup),
+        minPending,
+        nearMin: nearMin && sub < (Number(nearMin.baseMinOrderAmount) || 0) ? nearMin : null,   // faqat qoida haqiqatan yordam berganda ko'rsatiladi
         freeGap: freeDeliveryGap(sub, rest, isPickup),
       };
     });
@@ -700,9 +710,9 @@ export function CartPage() {
       closed,
       outOfRange,
       canOrder: blocked.length === 0 && closed.length === 0
-        && outOfRange.length === 0,
+        && outOfRange.length === 0 && !perRestaurant.some((r) => r.minPending),
     };
-  }, [groups, isPickup, timingMode, quotes, freshRest]);
+  }, [groups, isPickup, timingMode, quotes, freshRest, quoteLoading]);
 
   // LokmaGo sovg'a-bonusi va TEKIN YETKAZISH aksiyasi: server hisoblaydi (POST /gift-bonus/quote), mijoz ko'radi
   const giftQuote = useGiftQuote(basePricing.perRestaurant, isPickup, paymentMethod);
@@ -1771,6 +1781,19 @@ export function CartPage() {
             </div>
           );
         })}
+
+        {/* Yaqin manzil minimalkasi qo'llandi (odatiy minimalkadan past) */}
+        {pricing.perRestaurant.filter((r) => r.nearMin && r.minCheck.ok).map((r) => (
+          <div key={`near-${r.restaurant.id || r.restaurant._id}`} className="cart-footer__warn cart-footer__warn--near">
+            <Icon name="pin" size={14} color="#16a34a" />
+            <span>
+              <b>{r.restaurant.name}</b>:{' '}
+              {t('nearMinApplied')
+                .replace('{km}', Number(r.nearMin.radiusKm).toLocaleString('ru-RU'))
+                .replace('{sum}', formatSom(r.nearMin.minOrderAmount))}
+            </span>
+          </div>
+        ))}
 
         {/* Minimal summaga yetmagan restoranlar */}
         {pricing.blocked.map((b) => (
