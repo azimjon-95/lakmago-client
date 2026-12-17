@@ -100,6 +100,13 @@ export function RestaurantInfoSheet({ restaurant, onClose }) {
                   label={t('minOrderLabel')}
                   value={r.minOrderAmount > 0 ? formatSom(r.minOrderAmount) : t('unlimited')}
                 />
+                {/* Yaqin manzil minimalkasi (admin qoidasi): masalan "1 km gacha — 20 000 so'm" */}
+                {r.nearMinOrder && r.nearMinOrder.minOrderAmount < r.minOrderAmount && (
+                  <Row
+                    label={t('nearMinLabel').replace('{km}', Number(r.nearMinOrder.radiusKm).toLocaleString('ru-RU'))}
+                    value={formatSom(r.nearMinOrder.minOrderAmount)}
+                  />
+                )}
                 {r.deliveryMin > 0 && (
                   <Row label={t('deliveryTimeLabel')} value={`${r.deliveryMin}–${r.deliveryMax} ${t('minutesShort')}`} />
                 )}
