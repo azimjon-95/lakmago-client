@@ -40,6 +40,7 @@ import { Splash } from '@/components/Splash/Splash';
 import { PromoModals } from '@/components/PromoModals/PromoModals';
 import { AppUpdate } from '@/components/AppUpdate/AppUpdate';
 import { PromoPush } from '@/components/PromoPush/PromoPush';
+import { OrderLiveAlerts } from '@/components/OrderLive/OrderLiveAlerts';
 import { useTelegramBack } from '@/hooks/useTelegramBack';
 import { WeddingHost } from '@/components/WeddingHost/WeddingHost';
 import { maybeAskContactOnce } from '@/lib/contactVerify';
@@ -282,6 +283,8 @@ function AppInner({ authMode = 'telegram' }) {
           {!showSplash && <AppUpdate />}
           {/* Taom takliflari push'i (iOS/Android): bosilganda taomga o'tish va BIR MARTA rozilik oynasi (bloklamaydi) */}
           {!showSplash && <PromoPush />}
+          {/* «Kuryer yo'lga chiqdi» / «Yetkazildi» — ilova ichida banner + ovoz (faol buyurtma bo'lsa; hech narsa so'ramaydi) */}
+          {!showSplash && <OrderLiveAlerts />}
           {/* Joylashuv olinmagan bo'lsa — bosh sahifada kichik «ulashasizmi?» oynasi (bloklamaydi) */}
           {!showSplash && DISTRICT_SELECTOR_ENABLED && <LocationPrompt />}
           <Routes>

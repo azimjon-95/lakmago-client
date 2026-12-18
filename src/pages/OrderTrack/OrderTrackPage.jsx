@@ -14,6 +14,9 @@ import { haptic, getTelegram } from '@/lib/telegram';
 import { api } from '@/api';
 import { TrackMap } from './TrackMap';
 import { CallSheet, tryDial, normPhone } from './CallSheet';
+import { courierProgress } from '@/lib/courierProgress';
+import { showCourierActivity, endCourierActivity } from '@/lib/liveActivity';
+import { shouldAskOrderAlerts, acceptOrderAlerts, declineOrderAlerts } from '@/lib/promoPush';
 import './OrderTrack.css';
 
 /*
@@ -37,6 +40,8 @@ const TXT = {
     cancelled: ['Bekor qilindi', ''],
     min: 'daqiqa', restaurant: 'Restoran', route: 'Yo‘nalish', you: 'Siz', courierOnWay: 'Kuryer yo‘lda',
     deliveries: 'ta yetkazib berish', orders: 'buyurtma', live: 'Jonli kuzatish', locWait: 'Joylashuv kutilmoqda',
+    arriveIn: 'daqiqada yetib keladi', arriving: 'Kuryer yetib keldi', passed: 'yo‘l bosildi', onWay: 'Kuryer yo‘lda',
+    alertsQ: 'Kuryer yo‘lga chiqqanini va yetib kelganini xabar qilaylikmi?', alertsSub: 'Telefon qulflangan bo‘lsa ham ovozli bildirishnoma keladi', alertsYes: 'Ha, xabar bering', alertsNo: 'Kerak emas', alertsOn: 'Bildirishnomalar yoqildi', alertsOff: 'Ruxsat berilmadi — sozlamalardan yoqish mumkin',
     etaLine: 'Taxminiy yetib kelish vaqti', call: 'Qo‘ng‘iroq', message: 'Xabar',
     steps: { accepted: 'Qabul qilindi', preparing: 'Tayyorlanmoqda', delivering: 'Kuryer yo‘lda', arrived: 'Yetib keldi', ready: 'Tayyor', delivered: 'Tugadi' },
     delivery: 'Yetkazib berish', total: 'Jami', ask: 'Savol berish', callRest: 'Restoran bilan bog‘lanish',
@@ -62,6 +67,8 @@ const TXT = {
     cancelled: ['Бекор қилинди', ''],
     min: 'дақиқа', restaurant: 'Ресторан', route: 'Йўналиш', you: 'Сиз', courierOnWay: 'Курьер йўлда',
     deliveries: 'та етказиб бериш', orders: 'буюртма', live: 'Жонли кузатиш', locWait: 'Жойлашув кутилмоқда',
+    arriveIn: 'дақиқада етиб келади', arriving: 'Курьер етиб келди', passed: 'йўл босилди', onWay: 'Курьер йўлда',
+    alertsQ: 'Курьер йўлга чиққани ва етиб келганини хабар қилайликми?', alertsSub: 'Телефон қулфланган бўлса ҳам овозли билдиришнома келади', alertsYes: 'Ҳа, хабар беринг', alertsNo: 'Керак эмас', alertsOn: 'Билдиришномалар ёқилди', alertsOff: 'Рухсат берилмади — созламалардан ёқиш мумкин',
     etaLine: 'Тахминий етиб келиш вақти', call: 'Қўнғироқ', message: 'Хабар',
     steps: { accepted: 'Қабул қилинди', preparing: 'Тайёрланмоқда', delivering: 'Курьер йўлда', arrived: 'Етиб келди', ready: 'Тайёр', delivered: 'Тугади' },
     delivery: 'Етказиб бериш', total: 'Жами', ask: 'Савол бериш', callRest: 'Ресторан билан боғланиш',
@@ -87,6 +94,8 @@ const TXT = {
     cancelled: ['Отменён', ''],
     min: 'мин', restaurant: 'Ресторан', route: 'Маршрут', you: 'Вы', courierOnWay: 'Курьер в пути',
     deliveries: 'доставок', orders: 'заказов', live: 'Онлайн-отслеживание', locWait: 'Ожидаем геопозицию',
+    arriveIn: 'мин — и приедет', arriving: 'Курьер на месте', passed: 'пути пройдено', onWay: 'Курьер в пути',
+    alertsQ: 'Сообщить, когда курьер выедет и приедет?', alertsSub: 'Звуковое уведомление придёт даже на заблокированный телефон', alertsYes: 'Да, сообщите', alertsNo: 'Не нужно', alertsOn: 'Уведомления включены', alertsOff: 'Разрешение не дано — можно включить в настройках',
     etaLine: 'Примерное время прибытия', call: 'Позвонить', message: 'Сообщение',
     steps: { accepted: 'Принят', preparing: 'Готовится', delivering: 'Курьер в пути', arrived: 'Прибыл', ready: 'Готов', delivered: 'Завершён' },
     delivery: 'Доставка', total: 'Итого', ask: 'Задать вопрос', callRest: 'Связаться с рестораном',
@@ -228,6 +237,33 @@ export function OrderTrackPage() {
     return () => { dead = true; };
   }, [cp?.lat, cp?.lng, lang]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  /*
+   * Bildirishnoma ruxsati — TRANZAKSION nuqtada (buyurtma berilgan, kuzatuv sahifasi), ilova ochilishida emas: bir marta,
+   * faqat iOS/Android ilovada va OS hali so'ramagan bo'lsa. Reklama roziligidan alohida (lib/promoPush.js).
+   */
+  const [askAlerts, setAskAlerts] = useState(false);
+  const liveStatus = tr?.status;
+  useEffect(() => {
+    if (!liveStatus || ['delivered', 'cancelled'].includes(liveStatus)) return undefined;
+    let dead = false;
+    shouldAskOrderAlerts().then((v) => { if (!dead) setAskAlerts(v); }).catch(() => {});
+    return () => { dead = true; };
+  }, [Boolean(liveStatus)]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // iOS qulf ekranidagi jonli blok: kuryer yo'lda — ochiladi/yangilanadi; yakunlansa — yopiladi (lib/liveActivity.js)
+  const laEta = etaMinutes ?? null;
+  const laName = tr?.courier?.name || '';
+  const laProg = liveStatus === 'delivering' ? courierProgress(tr?.restaurant?.point, tr?.customer?.point, tr?.courier?.location) : null;
+  const laArrived = tr?.currentStep === 'arrived';
+  useEffect(() => {
+    if (!tr?.id) return;
+    if (liveStatus === 'delivering') {
+      showCourierActivity(tr.id, { restaurantName: tr.restaurant?.name, etaMin: laEta, courierName: laName, progress: laProg ?? 0, label: tr.label || '', arrived: laArrived });
+    } else if (liveStatus === 'delivered' || liveStatus === 'cancelled') {
+      endCourierActivity(tr.id, liveStatus);
+    }
+  }, [tr?.id, liveStatus, laEta, laName, laProg, laArrived]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const itemsText = useMemo(
     () => (tr?.items || sub?.items?.map((i) => ({ name: i.dish?.name || i.name, quantity: i.quantity })) || []).map((i) => `${i.name} ×${i.quantity || 1}`).join(', '),
     [tr, sub],
@@ -291,6 +327,9 @@ export function OrderTrackPage() {
     setAnswering(false);
   };
   const showEta = etaMinutes != null && !finished;
+  // Kuryer yo'lda: yo'lning qancha qismi bosildi (restoran → mijoz, kuryer joyidan) — Yandex Go uslubidagi chiziq
+  const progress = status === 'delivering' ? courierProgress(rest?.point, tr?.customer?.point, courier?.location) : null;
+  const arrived = tr?.currentStep === 'arrived';
   const etaScheduled = tr?.eta?.basis === 'scheduled';
   const itemLabel = tr?.items?.[0]?.name || '';
 
@@ -425,16 +464,36 @@ export function OrderTrackPage() {
               )}
 
               {status === 'delivering' && (
-                <div className="ot-live">
-                  <span className="ot-live__icon"><Icon name="scooter" size={20} color="#17803F" strokeWidth={2.3} /></span>
-                  <div className="ot-live__text">
-                    <b>{T.delivering[1]}</b>
-                    {etaMinutes != null && <span>{T.etaLine}: {etaMinutes} {T.min}</span>}
+                /* Yandex Go uslubi: katta «~7 daqiqada yetib keladi» + yo'l chizig'ida skuter (kuryer joyidan, jonli) */
+                <div className={`ot-ride${arrived ? ' is-arrived' : ''}`} data-testid="ot-ride">
+                  <div className="ot-ride__head">
+                    <div className="ot-ride__eta">
+                      {arrived ? <b>{T.arriving}</b>
+                        : etaMinutes != null ? <><b className="ot-ride__num">{etaMinutes}</b><span>{T.arriveIn}</span></>
+                          : <b>{T.onWay}</b>}
+                    </div>
+                    <span className={`ot-live__badge${courier?.location ? '' : ' is-wait'}`}>
+                      <Icon name="radio" size={16} color={courier?.location ? 'var(--success)' : 'var(--muted)'} />
+                      {courier?.location ? T.live : T.locWait}
+                    </span>
                   </div>
-                  <span className={`ot-live__badge${courier?.location ? '' : ' is-wait'}`}>
-                    <Icon name="radio" size={16} color={courier?.location ? 'var(--success)' : 'var(--muted)'} />
-                    {courier?.location ? T.live : T.locWait}
-                  </span>
+                  <div className="ot-ride__track" aria-hidden="true">
+                    <span className="ot-ride__fill" style={{ width: `${Math.round((arrived ? 1 : progress ?? 0.04) * 100)}%` }} />
+                    <span className="ot-ride__bike" style={{ left: `${Math.round((arrived ? 1 : progress ?? 0.04) * 100)}%` }}><Icon name="scooter" size={16} color="#fff" strokeWidth={2.4} /></span>
+                    <span className="ot-ride__home"><Icon name="home" size={12} color="#111" strokeWidth={2.6} /></span>
+                  </div>
+                  {progress != null && !arrived && <div className="ot-ride__sub">{Math.round(progress * 100)}% {T.passed}{courier?.name ? ` · ${courier.name}` : ''}</div>}
+                </div>
+              )}
+
+              {askAlerts && (
+                <div className="ot-alerts" role="group" data-testid="ot-alerts">
+                  <span className="ot-alerts__icon"><Icon name="bell" size={20} color="var(--brand)" strokeWidth={2.3} /></span>
+                  <div className="ot-alerts__text"><b>{T.alertsQ}</b><span>{T.alertsSub}</span></div>
+                  <div className="ot-alerts__btns">
+                    <button type="button" className="ot-alerts__yes" onClick={async () => { haptic(); setAskAlerts(false); const r = await acceptOrderAlerts(); setHint(r === 'granted' ? T.alertsOn : T.alertsOff); }}>{T.alertsYes}</button>
+                    <button type="button" className="ot-alerts__no" onClick={() => { declineOrderAlerts(); setAskAlerts(false); }}>{T.alertsNo}</button>
+                  </div>
                 </div>
               )}
 

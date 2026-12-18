@@ -6,5 +6,6 @@ class MainViewController: CAPBridgeViewController {
     override open func capacitorDidLoad() {
         bridge?.registerPluginInstance(AppIconPlugin())
         bridge?.registerPluginInstance(AppleSignInPlugin())   // Sign in with Apple (faqat iOS; JS: registerPlugin('AppleSignIn'))
+        bridge?.registerPluginInstance(LiveActivityPlugin())  // qulf ekranida kuryer bloki (JS: registerPlugin('LiveActivity'))
     }
 }

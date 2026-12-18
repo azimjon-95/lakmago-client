@@ -64,6 +64,11 @@ yuboradi, standart yoqiq (lakmago-server services/promoPush.js).
 
 Ism, telefon, manzil, obuna va boshqa hech narsa ochilishda so'ralmaydi — istisno faqat shu ikkitasi.
 
+**Buyurtma holati bildirishnomasi (2026-12-18)** — bu ochilishdagi so'rov EMAS: faqat buyurtma berilgach, kuzatuv sahifasida
+(`OrderTrackPage`), iOS/Android ilovada, OS hali so'ramagan bo'lsa, BIR MARTA kartochka «Kuryer yo'lga chiqqanini xabar qilaylikmi?».
+OS ruxsati faqat «Ha» bosilganda (`lib/promoPush.js → acceptOrderAlerts`). Reklama roziligidan alohida — reklamaga jimgina yozilmaydi
+(token yuborilganda `optIn` faqat aniq tanlov bo'lsa). Ilova ichidagi «Kuryer yo'lga chiqdi» banneri (`components/OrderLive`) hech narsa so'ramaydi.
+
 Auth va obuna faqat **transactional nuqtada** so'raladi:
 
 | Hook | Modal | Qayerda |
