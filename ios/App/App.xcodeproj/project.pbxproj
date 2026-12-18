@@ -19,6 +19,9 @@
 		9A1C0002A1B2C3D4E5F60718 /* AppIconPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A1C0001A1B2C3D4E5F60718 /* AppIconPlugin.swift */; };
 		9A1C0004A1B2C3D4E5F60718 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A1C0003A1B2C3D4E5F60718 /* MainViewController.swift */; };
 		9A1C0006A1B2C3D4E5F60718 /* AppleSignInPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A1C0005A1B2C3D4E5F60718 /* AppleSignInPlugin.swift */; };
+		9A1C0009A1B2C3D4E5F60718 /* LiveActivityPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A1C0008A1B2C3D4E5F60718 /* LiveActivityPlugin.swift */; };
+		9A1C000BA1B2C3D4E5F60718 /* LokmaGoActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A1C000AA1B2C3D4E5F60718 /* LokmaGoActivityAttributes.swift */; };
+		9A1C000DA1B2C3D4E5F60718 /* courier.wav in Resources */ = {isa = PBXBuildFile; fileRef = 9A1C000CA1B2C3D4E5F60718 /* courier.wav */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -37,6 +40,9 @@
 		9A1C0005A1B2C3D4E5F60718 /* AppleSignInPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleSignInPlugin.swift; sourceTree = "<group>"; };
 		9A1C0007A1B2C3D4E5F60718 /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
 		958DCC722DB07C7200EA8C5F /* debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = debug.xcconfig; path = ../debug.xcconfig; sourceTree = SOURCE_ROOT; };
+		9A1C0008A1B2C3D4E5F60718 /* LiveActivityPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityPlugin.swift; sourceTree = "<group>"; };
+		9A1C000AA1B2C3D4E5F60718 /* LokmaGoActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LokmaGoActivityAttributes.swift; sourceTree = "<group>"; };
+		9A1C000CA1B2C3D4E5F60718 /* courier.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = courier.wav; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -75,6 +81,9 @@
 				9A1C0003A1B2C3D4E5F60718 /* MainViewController.swift */,
 				9A1C0001A1B2C3D4E5F60718 /* AppIconPlugin.swift */,
 				9A1C0005A1B2C3D4E5F60718 /* AppleSignInPlugin.swift */,
+				9A1C0008A1B2C3D4E5F60718 /* LiveActivityPlugin.swift */,
+				9A1C000AA1B2C3D4E5F60718 /* LokmaGoActivityAttributes.swift */,
+				9A1C000CA1B2C3D4E5F60718 /* courier.wav */,
 				9A1C0007A1B2C3D4E5F60718 /* App.entitlements */,
 				50379B222058CBB4000EE86E /* capacitor.config.json */,
 				504EC3071FED79650016851F /* AppDelegate.swift */,
@@ -159,6 +168,7 @@
 				50379B232058CBB4000EE86E /* capacitor.config.json in Resources */,
 				504EC30D1FED79650016851F /* Main.storyboard in Resources */,
 				2FAD9763203C412B000D30F8 /* config.xml in Resources */,
+				9A1C000DA1B2C3D4E5F60718 /* courier.wav in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -174,6 +184,8 @@
 				9A1C0004A1B2C3D4E5F60718 /* MainViewController.swift in Sources */,
 				9A1C0002A1B2C3D4E5F60718 /* AppIconPlugin.swift in Sources */,
 				9A1C0006A1B2C3D4E5F60718 /* AppleSignInPlugin.swift in Sources */,
+				9A1C0009A1B2C3D4E5F60718 /* LiveActivityPlugin.swift in Sources */,
+				9A1C000BA1B2C3D4E5F60718 /* LokmaGoActivityAttributes.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -1,0 +1,35 @@
+/* «Kuryer yo'lga chiqdi» — tepadan yumshoq tushadigan banner (Dynamic Island ostida, xavfsiz zona hisobga olinadi) */
+.olv {
+  position: fixed; left: 12px; right: 12px; z-index: 9000;
+  top: calc(env(safe-area-inset-top, 0px) + var(--tg-top-offset, 0px) + 10px);
+  display: flex; justify-content: center;
+  animation: olv-in .42s cubic-bezier(.2, .9, .25, 1.15) backwards;
+  pointer-events: none;
+}
+.olv__card {
+  pointer-events: auto; width: 100%; max-width: 460px;
+  display: flex; align-items: center; gap: 12px; text-align: left;
+  padding: 12px 14px; border: 0; border-radius: 22px;
+  background: rgba(20, 20, 18, .94); color: #fff;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .28), 0 0 0 1px rgba(255, 255, 255, .06) inset;
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  font: inherit; cursor: pointer;
+}
+.olv__icon { flex: none; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--brand, #FF5A00); }
+.olv__card.is-delivered .olv__icon { background: #16A34A; }
+.olv__card.is-delivering .olv__icon { animation: olv-ride 1.6s ease-in-out infinite; }
+.olv__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.olv__text b { font-size: 15.5px; font-weight: 750; letter-spacing: -.01em; }
+.olv__text small { font-size: 13px; opacity: .78; line-height: 1.3; }
+.olv__cta { flex: none; padding: 8px 12px; border-radius: 999px; background: #fff; color: #111; font-size: 13px; font-weight: 700; }
+.olv__x {
+  pointer-events: auto; position: absolute; top: -6px; right: max(-4px, calc(50% - 236px));
+  width: 24px; height: 24px; border-radius: 50%; border: 0; background: #fff; display: grid; place-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .2);
+}
+@keyframes olv-in { from { opacity: 0; transform: translateY(-120%) scale(.96); } }
+@keyframes olv-ride { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(3px); } }
+@media (prefers-reduced-motion: reduce) {
+  .olv { animation: none; }
+  .olv__card.is-delivering .olv__icon { animation: none; }
+}

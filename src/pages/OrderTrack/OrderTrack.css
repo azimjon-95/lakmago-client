@@ -221,3 +221,34 @@ button.tm-city { border: 0; font: inherit; text-align: left; cursor: pointer; -w
 @keyframes ot-enter { from { opacity: 0; } }
 @keyframes ot-sheet-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .ot, .ot-sheet, .ot-addr, .ot-addr__card { animation: none; } button.ot-rest { transition: none; } }
+
+/* ═══ Kuryer yo'lda — Yandex Go uslubidagi blok: katta daqiqa + yo'l chizig'ida skuter ═══ */
+.ot-ride { padding: 14px 14px 12px; border-radius: 20px; background: linear-gradient(180deg, #F1FAF4 0%, #fff 100%); border: 1px solid #DCEFE3; margin-bottom: 10px; }
+.ot-ride__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ot-ride__eta { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.ot-ride__eta b { font-size: 17px; font-weight: 800; color: #111; letter-spacing: -.02em; }
+.ot-ride__num { font-size: 34px !important; line-height: 1; font-variant-numeric: tabular-nums; }
+.ot-ride__eta span { font-size: 14px; font-weight: 600; color: #3B3B37; }
+.ot-ride__track { position: relative; height: 26px; margin: 12px 4px 2px 12px; }
+.ot-ride__track::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 6px; margin-top: -3px; border-radius: 6px; background: #E6E6E1; }
+.ot-ride__fill { position: absolute; left: 0; top: 50%; height: 6px; margin-top: -3px; border-radius: 6px; background: linear-gradient(90deg, #FFB37A, var(--brand, #FF5A00)); transition: width .9s cubic-bezier(.3, .8, .3, 1); }
+.ot-ride__bike {
+  position: absolute; top: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--brand, #FF5A00); box-shadow: 0 4px 12px rgba(255, 90, 0, .35), 0 0 0 3px #fff;
+  transition: left .9s cubic-bezier(.3, .8, .3, 1);
+}
+.ot-ride__home { position: absolute; right: -6px; top: 50%; width: 24px; height: 24px; margin-top: -12px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 2px solid #111; }
+.ot-ride__sub { margin-top: 6px; font-size: 12px; color: #5F6B63; }
+.ot-ride.is-arrived { background: linear-gradient(180deg, #E8F8EE 0%, #fff 100%); border-color: #9FDCB6; }
+.ot-ride.is-arrived .ot-ride__eta b { color: #157A3E; }
+
+/* Bildirishnoma ruxsati (tranzaksion nuqtada, bir marta) */
+.ot-alerts { display: grid; grid-template-columns: 40px 1fr; gap: 6px 10px; padding: 12px; border-radius: 18px; background: #FFF6EF; border: 1px solid #FFD9BF; margin-bottom: 10px; }
+.ot-alerts__icon { width: 40px; height: 40px; border-radius: 12px; background: #fff; display: grid; place-items: center; }
+.ot-alerts__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ot-alerts__text b { font-size: 13.5px; line-height: 1.3; color: #111; }
+.ot-alerts__text span { font-size: 12px; color: #6F6F69; }
+.ot-alerts__btns { grid-column: 1 / -1; display: flex; gap: 8px; }
+.ot-alerts__yes { flex: 1; height: 40px; border: 0; border-radius: 12px; background: var(--brand, #FF5A00); color: #fff; font-weight: 700; font-size: 14px; }
+.ot-alerts__no { flex: none; height: 40px; padding: 0 14px; border: 0; border-radius: 12px; background: #fff; color: #6F6F69; font-weight: 600; font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { .ot-ride__fill, .ot-ride__bike { transition: none; } }

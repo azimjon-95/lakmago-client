@@ -53,8 +53,9 @@ try {
   check('App: <PromoPush /> splash’dan keyin', /\{!showSplash && <PromoPush \/>\}/.test(app));
   check('Profil: <PushToggle />', src('src/pages/Profile/ProfilePage.jsx').includes('<PushToggle />'));
   const libSrc = src('src/lib/promoPush.js');
-  check('OS ruxsati faqat "Ha"/profil tugmasidan (requestPermissions boshqa joyda yo‘q)', (libSrc.match(/requestPermissions\(/g) || []).length === 1 && /export async function acceptConsent/.test(libSrc));
-  check('token faqat rozilik bo‘lsa serverga', /if \(!isOptedIn\(\) \|\| !token\) return;/.test(libSrc));
+  // 2026-12-18: OS ruxsati faqat ikki TUGMADAN — reklama «Ha» (acceptConsent) va buyurtma holati «Ha, xabar bering» (acceptOrderAlerts, kuzatuv sahifasi)
+  check('OS ruxsati faqat "Ha" tugmalaridan (reklama / buyurtma holati), boshqa joyda yo‘q', (libSrc.match(/requestPermissions\(/g) || []).length === 2 && /export async function acceptConsent/.test(libSrc) && /export async function acceptOrderAlerts[\s\S]*?requestPermissions/.test(libSrc));
+  check('token yoziladi, reklama roziligi FAQAT aniq tanlov bilan (tanlanmagan — optIn yuborilmaydi)', /const optIn = choice === '1' \? \{ optIn: true \} : choice === '0' \? \{ optIn: false \} : \{\};/.test(libSrc) && !/optIn: true, permission/.test(libSrc));
   mem.delete('lokma_push_optin_v1');
   check('standart YOQIQ: mijoz tanlamagan bo‘lsa — yoqiq', lib.isOptedIn() === true);
   mem.set('lokma_push_optin_v1', '0');

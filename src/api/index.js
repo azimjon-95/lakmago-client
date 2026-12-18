@@ -464,6 +464,8 @@ export const api = {
   getOrder: (id) => apiFetch(`/orders/${id}`, { method: 'GET' }),
   // Kuzatuv sahifasi uchun HAQIQIY ma'lumot (vaqt chizig'i, ETA, kuryer, joylashuv) — server: services/orderTrack.js
   getOrderTrack: (id, opts) => apiFetch(`/orders/${id}/track`, { method: 'GET', ...opts }),
+  // iOS qulf ekranidagi jonli blok (Live Activity) tokeni — server kuryer yo'lda yangilaydi
+  setLiveActivity: (id, body) => apiFetch(`/orders/${id}/live-activity`, { method: 'POST', body: JSON.stringify(body) }),
   // Restoran raqamini botdan Telegram kontakt kartasi sifatida yuboradi (server: services/restaurantContact.js)
   callRestaurant: (id) => apiFetch(`/orders/${id}/call-restaurant`, { method: 'POST' }),
   // "Kutyapman" — tasdiqlash tugmalari 15 daqiqaga yashiriladi (server: POST /orders/:id/delivery-wait)
