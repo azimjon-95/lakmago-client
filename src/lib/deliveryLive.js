@@ -28,6 +28,9 @@ function refresh() {
   }, 250);
 }
 
+/** Hozir qayta yuklash (buyurtma 409 «narx o'zgardi» qaytarganda) */
+export function refreshDeliveryNow() { refresh(); }
+
 export function startDeliveryLive() {
   if (started || typeof window === 'undefined') return;
   started = true;

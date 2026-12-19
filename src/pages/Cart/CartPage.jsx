@@ -29,7 +29,7 @@ import { useCartCleanup } from '@/hooks/useCartCleanup';
 import { api, getAuthToken } from '@/api';
 import { haptic, getTelegram } from '@/lib/telegram';
 import { useDishes, useRestaurants } from '@/hooks/queries';
-import { useDeliveryTick } from '@/lib/deliveryLive';
+import { useDeliveryTick, refreshDeliveryNow } from '@/lib/deliveryLive';
 import { savePendingPayment, getPendingPayments, clearPendingPayment } from '@/lib/pendingPayment';
 import { clearCheckoutKey } from '@/lib/checkoutKey';
 import { OrderNote } from '@/components/Cart/OrderNote';
@@ -1106,6 +1106,8 @@ export function CartPage() {
       ...(reward.promo?.code ? { promoCode: reward.promo.code } : {}),
       fulfillment,
       timingMode,
+      // Mijoz ko'rgan yetkazish narxi (server /maps/delivery-quote): orada o'zgarsa buyurtma 409 bilan to'xtaydi va savat yangilanadi
+      ...(!isPickup ? { expectedFees: Object.fromEntries(groups.map((g) => [String(g.restaurant?._id || g.restaurant?.id || ''), quotes[g.restaurant.id]?.deliveryAvailable ? Number(quotes[g.restaurant.id].deliveryPrice) : NaN]).filter(([, v]) => Number.isFinite(v))) } : {}),
       // Restoranlarga ixtiyoriy izoh (bo'sh bo'lsa umuman yuborilmaydi)
       notes: notesForGroups(notes, groups),
       scheduledFor: timingMode === 'scheduled' ? (scheduledFor || timeSlots[0]?.value) : undefined,
@@ -1235,6 +1237,12 @@ export function CartPage() {
           updateUser({ cashDisabled: { active: true, reason: e.data?.reason || '', at: e.data?.at || null } });
           if (providers.length) setPaymentMethod(providers[0].name);
           setCashLockedOpen(true);
+          return;
+        }
+        // Yetkazish narxi ko'rganidan keyin o'zgargan (kuryer smenasi / restoran narxi): savat jonli yangilanadi, mijoz qayta tasdiqlaydi
+        if (e?.code === 'DELIVERY_FEE_CHANGED') {
+          refreshDeliveryNow();
+          alert(t('deliveryFeeChanged'));
           return;
         }
         if (e?.code === 'USER_BLOCKED') return; // butun ekranli "bloklangan" oynasi ochiladi
