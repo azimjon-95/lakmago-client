@@ -29,6 +29,7 @@ import { useCartCleanup } from '@/hooks/useCartCleanup';
 import { api, getAuthToken } from '@/api';
 import { haptic, getTelegram } from '@/lib/telegram';
 import { useDishes, useRestaurants } from '@/hooks/queries';
+import { useDeliveryTick } from '@/lib/deliveryLive';
 import { savePendingPayment, getPendingPayments, clearPendingPayment } from '@/lib/pendingPayment';
 import { clearCheckoutKey } from '@/lib/checkoutKey';
 import { OrderNote } from '@/components/Cart/OrderNote';
@@ -851,6 +852,8 @@ export function CartPage() {
     return null;
   })();
 
+  const liveTick = useDeliveryTick();
+  const liveTickRef = useRef(liveTick);
   // Manzil yoki savat o'zgarganda yetkazish narxi serverdan
   // qayta so'raladi (masofaga qarab hisoblanadi).
   useEffect(() => {
@@ -860,12 +863,15 @@ export function CartPage() {
       return;
     }
     const keyForThisRequest = quoteKey;
+    // Jonli o'zgarish (kuryer smenasi/narx) — jimgina yangilanadi: «hisoblanmoqda» holati va tugmalar qotmaydi, eski narx yangisi kelguncha turadi
+    const silent = liveTickRef.current !== liveTick;
+    liveTickRef.current = liveTick;
 
     const ids = groups.map((g) => g.restaurant.id).filter(Boolean);
     if (!ids.length) return;
 
     let cancelled = false;
-    setQuoteLoading(true);
+    if (!silent) setQuoteLoading(true);
     Promise.all(
       ids.map((id) =>
         api.getDeliveryQuote(
@@ -879,7 +885,8 @@ export function CartPage() {
     )
       .then((pairs) => {
         if (cancelled) return;
-        setQuotes(Object.fromEntries(pairs.filter(([, q]) => q)));
+        const fresh = Object.fromEntries(pairs.filter(([, q]) => q));
+        setQuotes((prev) => (silent ? { ...prev, ...fresh } : fresh));       // jim yangilashda tarmoq xatosi eski narxni o'chirmasin
         setQuotesKey(keyForThisRequest);
       })
       .finally(() => { if (!cancelled) setQuoteLoading(false); });
@@ -887,7 +894,7 @@ export function CartPage() {
     // Manzil tez o'zgarsa eski javob yangisini bosib ketmasin
     return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedAddress?.lat, selectedAddress?.lng, isPickup, cartSignature]);
+  }, [selectedAddress?.lat, selectedAddress?.lng, isPickup, cartSignature, liveTick]);
 
   /*
    * ═══ TAKRORIY YUBORISHDAN QULF ═══
