@@ -36,7 +36,16 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <!-- PERFORMANCE: telegram-web-app.js tashqi domendan SINXRON yuklanardi — sekin/uzilgan tarmoqda butun ilova (iOS/Android WebView ham)
+         bo'sh ekranda qotardi. Endi faqat Telegram ichida (hash'da tgWebApp… bor) eski usulda sinxron; boshqa joyda async. -->
+    <script>
+      (function () {
+        var u = 'https://telegram.org/js/telegram-web-app.js';
+        var inTg = /tgWebApp/.test(location.hash + location.search) || !!window.TelegramWebviewProxy || /Telegram/i.test(navigator.userAgent);
+        if (inTg) { document.write('<script src="' + u + '"><\/script>'); }
+        else { var s = document.createElement('script'); s.src = u; s.async = true; document.head.appendChild(s); }
+      })();
+    </script>
     <!--
       ============================================================
       ERTA SOZLAMALAR — pastga surib yopilishni bloklash + ranglar
@@ -195,7 +204,9 @@
     <link rel="dns-prefetch" href="https://api-maps.yandex.ru" />
     <link rel="dns-prefetch" href="https://yastatic.net" />
     <link rel="dns-prefetch" href="https://core-renderer-tiles.maps.yandex.net" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <!-- Shrift CSS'i render'ni BLOKLAMAYDI (media=print → yuklangach all): tarmoq sekin bo'lsa ham ilova darhol chiziladi -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
     <!--
       BOOT-SPLASH: native ishga tushirish ekrani (iOS LaunchScreen / Android splash) bilan AYNAN bir xil kadr —
       faqat fon gradienti (logo YO'Q), FAQAT iOS/Android ilovada (veb-saytda yo'q). JS yuklanguncha shu turadi, so'ng React <Splash>
