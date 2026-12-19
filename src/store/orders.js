@@ -145,6 +145,8 @@ export const useOrders = create((set, get) => ({
         // Server bu qiymatlarni QAYTA hisoblaydi — bu faqat
         // ma'lumot uchun. Mantiq lib/pricing.js da.
         deliveryFee: calcDeliveryFee(g.subtotal, g.restaurant, opts.fulfillment === 'pickup'),
+        // Mijoz ekranda ko'rgan (serverdan olingan) narx: u orada o'zgarsa server 409 DELIVERY_FEE_CHANGED qaytaradi, jimgina boshqa narx yozmaydi
+        ...(Number.isFinite(opts.expectedFees?.[pickId(g.restaurant)]) ? { expectedDeliveryFee: opts.expectedFees[pickId(g.restaurant)] } : {}),
         serviceFee: calcServiceFee(g.subtotal, g.restaurant),
         // Taxminiy vaqt: restoran oralig'ining O'RTASI (tasodifiy emas); haqiqiy ETA serverda hisoblanadi
         etaMinutes: Math.round((g.restaurant.deliveryMin + g.restaurant.deliveryMax) / 2),

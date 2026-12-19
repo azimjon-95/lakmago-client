@@ -175,7 +175,50 @@ export function setTelegramSurfaceColor(color) {
  * yuboriladi — xato bermaydi.
  */
 export function haptic(strength = 'light') {
-  getTelegram()?.HapticFeedback?.impactOccurred(strength);
+  const hf = getTelegram()?.HapticFeedback;
+  if (hf) { hf.impactOccurred(strength); return; }
+  nativeImpact(strength);
+}
+
+/*
+ * iOS/Android ilovada (Capacitor) ham Telegramdagidek tebranish (2026-12-19): avval haptic() faqat Telegram ichida ishlardi,
+ * ilovada va brauzerda jim edi. @capacitor/haptics (Taptic Engine / Android vibratsiya) → boshqa holda navigator.vibrate (Android brauzer).
+ * 70 ms ichida ikkinchi chaqiruv tashlanadi (tugma + global tinglovchi qo'sh tebratmasin).
+ */
+let nativeMod;
+let lastNative = 0;
+const IMPACT = { light: 'Light', soft: 'Light', medium: 'Medium', rigid: 'Heavy', heavy: 'Heavy' };
+function nativeImpact(strength) {
+  const now = Date.now();
+  if (now - lastNative < 70) return;
+  lastNative = now;
+  try {
+    if (nativeMod === undefined) {
+      nativeMod = window.Capacitor?.isNativePlatform?.() ? import('@capacitor/haptics').catch(() => null) : null;
+    }
+    if (nativeMod) {
+      nativeMod.then((m) => { if (m) m.Haptics.impact({ style: m.ImpactStyle[IMPACT[strength] || 'Light'] }).catch(() => {}); });
+      return;
+    }
+    navigator.vibrate?.(strength === 'heavy' || strength === 'rigid' ? 16 : strength === 'medium' ? 12 : 8);
+  } catch { /* tebranish qo'llanmaydi — jim */ }
+}
+
+/**
+ * Ilovadagi HAR BIR tugma/havola bosilganda yengil tebranish (faqat iOS/Android ilovada — Telegram'da va veb'da o'z holicha).
+ * Tebranmasligi kerak joy: `data-no-haptic`. O'chirilgan (disabled) elementlar tebratmaydi.
+ */
+let globalHapticOn = false;
+export function installGlobalTapHaptic() {
+  if (globalHapticOn || typeof document === 'undefined') return;
+  if (!window.Capacitor?.isNativePlatform?.()) return;
+  globalHapticOn = true;
+  document.documentElement.classList.add('is-native');       // faqat iOS/Android ilova: silliq o'tish/bosish effektlari (styles/theme.css)
+  document.addEventListener('click', (e) => {
+    const el = e.target?.closest?.('button, a[href], [role="button"], [role="tab"], [role="switch"], [role="menuitem"], summary, label[for]');
+    if (!el || el.disabled || el.getAttribute('aria-disabled') === 'true' || el.closest('[data-no-haptic]')) return;
+    nativeImpact('light');
+  }, { capture: true, passive: true });
 }
 
 

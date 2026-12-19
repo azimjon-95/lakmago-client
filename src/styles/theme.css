@@ -741,3 +741,20 @@ ul { list-style: none; }
   .ptr-loader.is-ready { animation: none; }
   .ptr-loader.is-spinning svg { animation-duration: 1.8s; }
 }
+
+/*
+ * ═══ ILOVA (iOS/Android) UCHUN SILLIQ HARAKAT — 2026-12-19 ═══
+ * Faqat `html.is-native` (lib/telegram.js installGlobalTapHaptic): veb va Telegram o'zgarmaydi.
+ * Faqat opacity/transform — GPU'da ishlaydi, asosiy oqimni band qilmaydi. `transform` konteyner (app-shell)ga QO'YILMAYDI:
+ * u position:fixed bolalarning (pastki menyu, oynalar) joyini buzadi — shuning uchun sahifa kirishida faqat opacity.
+ */
+html { touch-action: manipulation; }
+@keyframes native-page-in { from { opacity: 0.55; } to { opacity: 1; } }
+html.is-native .app-shell { animation: native-page-in 0.18s ease-out both; }
+/* Bosilganda darhol javob: :where() — o'ziga xoslik 0, sahifalarning o'z :active uslublari ustun */
+html.is-native :where(button, [role="button"], a[href]):active { transform: scale(0.97); }
+html.is-native :where(button, [role="button"], a[href]) { transition: transform 0.12s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  html.is-native .app-shell { animation: none; }
+  html.is-native :where(button, [role="button"], a[href]):active { transform: none; }
+}

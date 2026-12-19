@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route, useLocation, useNavigate } from 'react-ro
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { queryClient } from '@/lib/queryClient';
+import { startDeliveryLive } from '@/lib/deliveryLive';
 import { HomePage } from '@/pages/Home/HomePage'; // asosiy sahifa — darhol yuklanadi
 // Qolgan sahifalar lazy — kerak bo'lganda yuklanadi (bundle kichrayadi, tez ochiladi)
 const RestaurantPage = lazy(() => import('@/pages/Restaurant/RestaurantPage').then((m) => ({ default: m.RestaurantPage })));
@@ -26,7 +27,7 @@ const MarketProductsPage = lazy(() => import('@/pages/Market/MarketProductsPage'
 // Lokma To'yxonalari — alohida sayt, Lokma ichida (iframe)
 const WeddingsPage = lazy(() => import('@/pages/Weddings/WeddingsPage').then((m) => ({ default: m.WeddingsPage })));
 import { useUser } from '@/store/user';
-import { authenticateWithTelegram, getStartParam, isTelegramEnv } from '@/lib/telegram';
+import { authenticateWithTelegram, getStartParam, isTelegramEnv, installGlobalTapHaptic } from '@/lib/telegram';
 import { shouldShowLanding } from '@/lib/surface';
 import LandingPage from '@/pages/Landing/LandingPage';
 import { api, getAuthToken, hasRefreshToken, restoreSession } from '@/api';
@@ -145,6 +146,8 @@ function preloadTabPages() {
 
 function AppInner({ authMode = 'telegram' }) {
   useEffect(() => { preloadTabPages(); }, []);
+  useEffect(() => { installGlobalTapHaptic(); }, []);                // iOS/Android ilova: har tugma bosilganda tebranish
+  useEffect(() => { startDeliveryLive(); }, []);        // kuryer smenasi / narx o'zgarsa narxlar jonli yangilanadi (lib/deliveryLive.js)
   const updateUser = useUser((s) => s.updateUser);
   const setAuthStatus = useUser((s) => s.setAuthStatus);
 
