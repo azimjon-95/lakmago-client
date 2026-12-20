@@ -1,4 +1,5 @@
-import { isFreeDelivery, hasDeliveryTerms } from '@/lib/deliveryInfo';
+import { deliveryTerms } from '@/lib/deliveryInfo';
+import { formatSom } from '@/lib/utils';
 import { useMemo, useState, useEffect, useRef, useCallback } from 'react';
 import { CATEGORIES } from '@/data/categories';
 import { useNavigate, useParams, useLocation } from 'react-router-dom';
@@ -86,20 +87,6 @@ export function RestaurantPage() {
   // Ish vaqti har daqiqada qayta hisoblanadi: restoran ochilganda
   // sahifa o'zi jonlanadi, mijoz yangilashi shart emas
   const { isOpen, hoursLabel, offToday, daysLabel, alertInfo, manualClosed, closedReason } = useOpenStatus(restaurant);
-
-  // Bo'sh ma'lumotlar ko'rsatilmasin — element umuman chizilmaydi
-  // Oyna ichida ko'rsatishga biror narsa bormi
-  //
-  // `restaurant?.phone` ATAYLAB olib tashlandi: server endi bu
-  // maydonni umuman qaytarmaydi (controllers/catalog.js,
-  // xavfsizlik tuzatishi) — restoranning shaxsiy telefon
-  // raqami mijoz brauzeriga tushmasin uchun.
-  const hasInfo = Boolean(
-    restaurant?.openTime || restaurant?.closeTime || restaurant?.legalName ||
-    restaurant?.legalAddress || restaurant?.inn || restaurant?.address ||
-    restaurant?.minOrderAmount > 0 ||
-    restaurant?.serviceFeePercent > 0 || hasDeliveryTerms(restaurant),
-  );
 
   /*
    * ═══ RESTORANGACHA YO'NALISH ═══
@@ -352,18 +339,28 @@ export function RestaurantPage() {
   // Stol bron qilish: restoranda yoqilgan bo'lsa va bu do'kon bo'lmasa
   const canReserve = restaurant.reservationEnabled !== false && !isStore;
   // Statistika kartasi: HAR DOIM 4 ta teng ustun (ma'lumot bo'lmasa ustun xiralashadi). Bepul yetkazish — birinchi ustun yorlig'ida
-  const freeDelivery = isFreeDelivery(restaurant);
-  const hasTime = Number.isFinite(restaurant.deliveryMin) && Number.isFinite(restaurant.deliveryMax);
+  const terms = deliveryTerms(restaurant);
   const hasRating = restaurant.rating > 0;
+  const reviewN = Number(restaurant.reviewCount) || 0;
+  // Yo'nalish bahosi — faqat server haqiqiy son bersa (routeRating); yo'q bo'lsa taxminiy son CHIZILMAYDI
+  const routeScore = Number(restaurant.routeRating);
+  const hasRouteScore = hasCoords && Number.isFinite(routeScore) && routeScore > 0;
+  const feeValue = terms.mode === 'off' ? '—'
+    : terms.mode === 'flat' ? (terms.free ? t('free') : formatSom(terms.fee))
+      : t('restFromAmount', { sum: formatSom(terms.basePrice || terms.perKm) });
+  const freeValue = terms.mode === 'off' ? '—'
+    : terms.mode === 'flat' && terms.free ? t('restFreeAll')
+      : terms.threshold > 0 ? t('restFromAmount', { sum: formatSom(terms.threshold) }) : '—';
   const statItems = [
+    { key: 'fee', tone: 'green', icon: 'bike', disabled: terms.mode === 'off', value: feeValue, label: t('restDeliveryFee') },
+    { key: 'free', tone: 'green', icon: 'gift', disabled: freeValue === '—', value: freeValue, label: t('restFreeFrom'), accentLabel: freeValue !== '—' },
     {
-      key: 'time', tone: 'accent', icon: 'time', disabled: !hasTime,
-      value: hasTime ? `${restaurant.deliveryMin}–${restaurant.deliveryMax} ${t('min')}` : '—',
-      label: freeDelivery ? `${t('free')} ${t('deliveryLower')}` : t('restDelivery'), accentLabel: freeDelivery,
+      key: 'rating', tone: 'gold', icon: 'star', disabled: !hasRating,
+      value: hasRating ? Number(restaurant.rating).toFixed(1) : t('restNoRating'),
+      label: reviewN > 0 ? t('restReviewsN', { n: reviewN.toLocaleString('ru-RU') }) : t('restRating'),
+      onClick: () => scrollTo(REVIEWS_TAB),
     },
-    { key: 'rating', tone: 'green', icon: 'star', disabled: !hasRating, value: hasRating ? Number(restaurant.rating).toFixed(1) : t('restNoRating'), label: t('restRating'), onClick: () => scrollTo(REVIEWS_TAB) },
-    { key: 'route', tone: 'accent', icon: 'nav', disabled: !hasCoords, value: t('routeLabel'), label: hasCoords ? t('routeSubLabel') : t('restNoRoute'), onClick: openRoute },
-    { key: 'info', tone: 'blue', icon: 'info', disabled: !hasInfo, value: t('termsLabel'), label: t('workingHoursLabel'), onClick: () => { haptic(); setInfoOpen(true); } },
+    { key: 'route', tone: 'blue', icon: 'nav', disabled: !hasCoords, value: t('routeLabel'), label: hasRouteScore ? routeScore.toFixed(1) : (hasCoords ? t('routeSubLabel') : t('restNoRoute')), onClick: openRoute },
   ];
 
   return (

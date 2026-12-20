@@ -61,7 +61,7 @@ test('sahifa: yagona dizayn komponentlari ulangan; gridLayout (restoranlar orasi
   assert.ok(p.includes('const canReserve = restaurant.reservationEnabled !== false && !isStore'));
   assert.ok(p.includes('style={brandVars(restaurant.brandColor)}') && p.includes('restaurant-page'));
   // statistika HAR DOIM 4 ta (ma'lumot yo'q bo'lsa xiralashadi)
-  assert.equal((p.match(/key: '(time|rating|route|info)'/g) || []).length, 4);
+  assert.equal((p.match(/key: '(fee|free|rating|route)'/g) || []).length, 4);
   assert.ok(p.includes('showFav') && p.includes('showCurrency') && p.includes('photoAspect="1 / 0.85"') && p.includes("addLabel={t('addToCart')}"));
 });
 
@@ -121,4 +121,14 @@ test('tarjimalar: yangi kalitlar uz/uzc/ru uchun', () => {
   for (const k of ['restOpenNow', 'restClosedNow', 'restOffToday', 'restDelivery', 'restRating', 'restCollapse', 'restVerified', 'restMore', 'restFavAdd', 'restFavRemove', 'restNoRating', 'restNoRoute']) {
     assert.equal((tr.match(new RegExp(`${k}:`, 'g')) || []).length, 3, k);
   }
+});
+
+test('ТЗ: dostavka narxi, bepul chegara, sharhlar soni, "Yo\'nalish" (Yandex reytingi yo\'q), taymer faqat ochiqda', () => {
+  const p = src('src/pages/Restaurant/RestaurantPage.jsx');
+  const h = src('src/components/RestaurantPage/RestaurantHeader.jsx');
+  assert.ok(p.includes('deliveryTerms(restaurant)') && p.includes('terms.threshold') && p.includes("t('restReviewsN'"));
+  assert.ok(p.includes("value: t('routeLabel')") && p.includes('onClick: openRoute'));
+  assert.ok(!/yandex\s*(rating|reyting|рейтинг)/i.test(p + h), 'Yandex reytingi chiqmasin');
+  assert.ok(!src('src/i18n/translations.js').includes('Biz'+'dagi yo'), '"Bizdagi yo\'nalish" yozilmasin');
+  assert.ok(h.includes('useClosingCountdown(restaurant, isOpen)'));
 });

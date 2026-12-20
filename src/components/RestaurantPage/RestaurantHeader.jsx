@@ -5,6 +5,7 @@ import { RestaurantCoverGallery } from './RestaurantCoverGallery';
 import { lightStatusBarIcons } from '@/lib/statusBar';
 import { usePullToGallery } from '@/hooks/usePullToGallery';
 import { monogram } from '@/lib/restaurantUi';
+import { useClosingCountdown } from '@/hooks/useClosingCountdown';
 import './RestaurantHeader.css';
 
 /*
@@ -29,6 +30,8 @@ const IcoStar = () => <S size={22} sw={2}><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1
 const IcoNav = () => <S size={22} sw={2}><path d="M12 3l7.5 17.5L12 16l-7.5 4.5z" /></S>;
 const IcoInfo = () => <S size={22} sw={2}><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></S>;
 const IcoClockBig = () => <IcoClock size={22} />;
+const IcoBike = () => <S size={22} sw={2}><circle cx="6" cy="16.5" r="3.2" /><circle cx="18" cy="16.5" r="3.2" /><path d="M6 16.5l3.5-7h5l3.5 7M9.5 9.5L8.5 7H6M14.5 9.5l-1-2.5h2" /></S>;
+const IcoGift = () => <S size={22} sw={2}><rect x="3.5" y="8.5" width="17" height="4" rx="1.2" /><path d="M5 12.5V20h14v-7.5M12 8.5V20M12 8.5C10 8.5 7.8 7.7 7.8 6a2 2 0 0 1 3.4-1.4C11.7 5.2 12 6.8 12 8.5zm0 0c2 0 4.2-.8 4.2-2.5a2 2 0 0 0-3.4-1.4C12.3 5.2 12 6.8 12 8.5z" /></S>;
 const IcoCalPlus = () => <S size={22} sw={2}><rect x="3.5" y="5" width="17" height="15.5" rx="3" /><path d="M8 3v4M16 3v4M3.5 10h17M12 13v5M9.5 15.5h5" /></S>;
 
 const VerifiedBadge = ({ label }) => (
@@ -102,6 +105,8 @@ export function RestaurantHero({ restaurant, isFav, onBack, onFav, backLabel, fa
 export function RestaurantIdentity({ restaurant, isOpen, offToday, hoursLabel, onHours, t }) {
   const logo = restaurant.logoUrl || restaurant.logo;
   const status = isOpen ? t('restOpenNow') : (offToday ? t('restOffToday') : t('restClosedNow'));
+  // Yopilishiga ≤60 daqiqa qolganda (faqat ochiq restoranda) — MM:SS taymer; server vaqti (serverNow) asosida
+  const closing = useClosingCountdown(restaurant, isOpen);
   return (
     <div className="rp-id" data-testid="rp-identity">
       <div className="rp-logo" aria-hidden="true">
@@ -113,9 +118,14 @@ export function RestaurantIdentity({ restaurant, isOpen, offToday, hoursLabel, o
         <h1 className="rp-name">
           <span className="rp-name__t">{restaurant.name}</span><VerifiedBadge label={t('restVerified')} />
         </h1>
-        {restaurant.cuisine && <div className="rp-cuisine"><IcoPin /><span>{restaurant.cuisine}</span></div>}
+        {restaurant.cuisine && <div className="rp-cuisine"><IcoPin /><span>{restaurant.cuisine}{Number.isFinite(restaurant.deliveryMin) && Number.isFinite(restaurant.deliveryMax) && restaurant.deliveryMax > 0 ? ` · ${restaurant.deliveryMin}–${restaurant.deliveryMax} ${t('min')}` : ''}</span></div>}
         <div className="rp-pills">
           <span className={`rp-status ${isOpen ? 'is-open' : 'is-closed'}`} data-testid="rp-status"><i />{status}</span>
+          {closing && (
+            <span className="rp-closing" role="timer" aria-label={`${t('closingIn')} ${closing.label}`} data-testid="rp-closing">
+              <IcoClock size={14} /><span>{t('closingIn')}</span><b>{closing.label}</b>
+            </span>
+          )}
           {hoursLabel && (
             <button type="button" className="rp-hours" onClick={onHours} data-testid="rp-hours">
               <IcoClock /><span>{hoursLabel}</span><IcoChevDown />
@@ -132,7 +142,7 @@ export function RestaurantIdentity({ restaurant, isOpen, offToday, hoursLabel, o
  * items: [{ key, tone, icon, value, label, onClick?, disabled? }] — ma'lumot bo'lmasa ustun o'chirilmaydi, xiralashadi (kolonkalar siljimaydi).
  */
 export function RestaurantStats({ items }) {
-  const ico = { time: <IcoClockBig />, star: <IcoStar />, nav: <IcoNav />, info: <IcoInfo /> };
+  const ico = { bike: <IcoBike />, gift: <IcoGift />, time: <IcoClockBig />, star: <IcoStar />, nav: <IcoNav />, info: <IcoInfo /> };
   return (
     <div className="rp-stats" data-testid="rp-stats" role="group">
       {items.map((it) => {

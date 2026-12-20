@@ -133,6 +133,7 @@ button.rp-stat:active .rp-stat__ico { transform: scale(0.92); }
 }
 .rp-stat__ico svg { width: 42%; height: 42%; }
 .rp-stat--accent .rp-stat__ico { background: #FFF1E8; color: #E8590C; }
+.rp-stat--gold .rp-stat__ico { background: #FFF6D6; color: #C98A00; }
 .rp-stat--green .rp-stat__ico { background: #E3F4EA; color: #17803F; }
 .rp-stat--blue .rp-stat__ico { background: #E8F0FB; color: #1F5FA8; }
 /* Uzun matn (yoki katta shrift) boshqa ustunni siqmaydi: 2 qatorgacha wrap */
@@ -194,3 +195,11 @@ button.rp-stat:active .rp-stat__ico { transform: scale(0.92); }
   box-shadow: 0 8px 20px rgba(var(--rp-accent-rgb), 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 .restaurant .mds-slide__store { color: var(--rp-accent-dark); }
+
+/* Yopilish taymeri: qizil fon + soat ikonkasi; tabular-nums — sekund o'zgarganda kenglik "titramaydi" */
+.rp-closing {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 30px; padding: 3px 10px 3px 8px; border-radius: 999px;
+  background: #FDECEC; color: #D92D20; font-size: clamp(11.5px, 3.2vw, 12.5px); font-weight: 700; line-height: 1.15;
+}
+.rp-closing svg { flex: none; }
+.rp-closing b { font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
