@@ -22,16 +22,40 @@ const S = ({ children, size = 20, sw = 2, ...p }) => (
 );
 export const IcoBack = () => <S size={20} sw={2.4}><path d="M19 12H5M11 6l-6 6 6 6" /></S>;
 export const IcoHeart = ({ filled }) => <S size={19} sw={2.2} fill={filled ? 'currentColor' : 'none'}><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8 3.3 5 6.4 5c1.9 0 3.5 1 4.3 2.4h.6C12.1 6 13.7 5 15.6 5c3.1 0 4.9 3 3.7 6.3C19.5 15.9 12 20.5 12 20.5z" /></S>;
+export const IcoShare = () => <S size={19} sw={2.2}><path d="M12 15V3.5M8 7l4-4 4 4M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12" /></S>;
 const IcoPin = () => <S size={16} sw={2}><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.4" /></S>;
 const IcoClock = ({ size = 17 }) => <S size={size} sw={2}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></S>;
-const IcoChevDown = () => <S size={16} sw={2.4}><path d="M6 9l6 6 6-6" /></S>;
 const IcoChevRight = () => <S size={18} sw={2.8}><path d="M9 5l7 7-7 7" /></S>;
-const IcoStar = () => <S size={22} sw={2}><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" /></S>;
-const IcoNav = () => <S size={22} sw={2}><path d="M12 3l7.5 17.5L12 16l-7.5 4.5z" /></S>;
 const IcoInfo = () => <S size={22} sw={2}><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></S>;
 const IcoClockBig = () => <IcoClock size={22} />;
-const IcoBike = () => <S size={22} sw={2}><circle cx="6" cy="16.5" r="3.2" /><circle cx="18" cy="16.5" r="3.2" /><path d="M6 16.5l3.5-7h5l3.5 7M9.5 9.5L8.5 7H6M14.5 9.5l-1-2.5h2" /></S>;
-const IcoGift = () => <S size={22} sw={2}><rect x="3.5" y="8.5" width="17" height="4" rx="1.2" /><path d="M5 12.5V20h14v-7.5M12 8.5V20M12 8.5C10 8.5 7.8 7.7 7.8 6a2 2 0 0 1 3.4-1.4C11.7 5.2 12 6.8 12 8.5zm0 0c2 0 4.2-.8 4.2-2.5a2 2 0 0 0-3.4-1.4C12.3 5.2 12 6.8 12 8.5z" /></S>;
+/* Statistika ikonkalari — ranglari bilan, doira fonsiz (maket bo'yicha): skuter, FREE yuk mashinasi, to'ldirilgan yulduz, joy belgisi */
+const SV = ({ children }) => <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">{children}</svg>;
+const IcoScooter = () => (
+  <SV>
+    <circle cx="8" cy="23.5" r="3.6" stroke="#F59E0B" strokeWidth="2.4" /><circle cx="25" cy="23.5" r="3.6" stroke="#F59E0B" strokeWidth="2.4" />
+    <path d="M8 23.5h7.5c1.6 0 2.6-.9 3.2-2.3l2.9-7.2M21.6 14H25M17 9.5h-4" stroke="#F59E0B" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M5.5 15.5h10.5a3 3 0 0 1 3 3v.5H5.5z" fill="#F59E0B" />
+  </SV>
+);
+const IcoTruckFree = () => (
+  <SV>
+    <path d="M3 8.5A1.5 1.5 0 0 1 4.5 7H18v13H3zM18 12h5l4 4.5V20h-9z" stroke="#1FA55B" strokeWidth="2" strokeLinejoin="round" />
+    <circle cx="9" cy="22" r="2.6" fill="#fff" stroke="#1FA55B" strokeWidth="2" /><circle cx="22.5" cy="22" r="2.6" fill="#fff" stroke="#1FA55B" strokeWidth="2" />
+    <text x="10.5" y="14.6" textAnchor="middle" fontSize="5.6" fontWeight="800" fill="#1FA55B" fontFamily="Arial, sans-serif">FREE</text>
+  </SV>
+);
+const IcoStarGold = () => (
+  <SV>
+    <path d="M16 3.5l3.6 7.5 8.2 1.1-6 5.8 1.5 8.1L16 21.9l-7.3 4.1 1.5-8.1-6-5.8L12.4 11z" fill="#FBBF24" stroke="#F59E0B" strokeWidth="1.6" strokeLinejoin="round" />
+    <path d="M16 9.2l2 4.2 4.6.6-3.4 3.2.9 4.6L16 19.4l-4.1 2.4.9-4.6-3.4-3.2 4.6-.6z" fill="#FDE68A" />
+  </SV>
+);
+const IcoPinGreen = () => (
+  <SV>
+    <path d="M16 29s-9-8.2-9-15.2a9 9 0 0 1 18 0C25 20.8 16 29 16 29z" fill="#1FA55B" />
+    <circle cx="16" cy="13.6" r="3.4" fill="#fff" />
+  </SV>
+);
 const IcoCalPlus = () => <S size={22} sw={2}><rect x="3.5" y="5" width="17" height="15.5" rx="3" /><path d="M8 3v4M16 3v4M3.5 10h17M12 13v5M9.5 15.5h5" /></S>;
 
 const VerifiedBadge = ({ label }) => (
@@ -41,7 +65,7 @@ const VerifiedBadge = ({ label }) => (
   </svg>
 );
 
-export function RestaurantHero({ restaurant, isFav, onBack, onFav, backLabel, favLabel }) {
+export function RestaurantHero({ restaurant, isFav, onBack, onFav, onShare, backLabel, favLabel, shareLabel }) {
   const heroRef = useRef(null);
   const fillRef = useRef(null);
   const [solid, setSolid] = useState(false);   // muqova ekrandan chiqdi → status bar ostida oq fon + qora ikonkalar
@@ -94,6 +118,7 @@ export function RestaurantHero({ restaurant, isFav, onBack, onFav, backLabel, fa
         <button type="button" className="rp-hbtn rp-hbtn--back" onClick={onBack} aria-label={backLabel}><IcoBack /></button>
         <div className="rp-hero__right">
           <button type="button" className={`rp-hbtn${isFav ? ' is-fav' : ''}`} onClick={onFav} aria-pressed={isFav} aria-label={favLabel}><IcoHeart filled={isFav} /></button>
+          {onShare && <button type="button" className="rp-hbtn" onClick={onShare} aria-label={shareLabel}><IcoShare /></button>}
         </div>
       </div>
       <div className={`rp-statusfill${solid ? ' is-on' : ''}`} ref={fillRef} aria-hidden="true" />
@@ -104,7 +129,7 @@ export function RestaurantHero({ restaurant, isFav, onBack, onFav, backLabel, fa
 
 export function RestaurantIdentity({ restaurant, isOpen, offToday, hoursLabel, onHours, t }) {
   const logo = restaurant.logoUrl || restaurant.logo;
-  const status = isOpen ? t('restOpenNow') : (offToday ? t('restOffToday') : t('restClosedNow'));
+  const status = isOpen ? t('restOpenShort') : (offToday ? t('restOffToday') : t('restClosedNow'));
   // Yopilishiga ≤60 daqiqa qolganda (faqat ochiq restoranda) — MM:SS taymer; server vaqti (serverNow) asosida
   const closing = useClosingCountdown(restaurant, isOpen);
   return (
@@ -118,18 +143,19 @@ export function RestaurantIdentity({ restaurant, isOpen, offToday, hoursLabel, o
         <h1 className="rp-name">
           <span className="rp-name__t">{restaurant.name}</span><VerifiedBadge label={t('restVerified')} />
         </h1>
-        {restaurant.cuisine && <div className="rp-cuisine"><IcoPin /><span>{restaurant.cuisine}{Number.isFinite(restaurant.deliveryMin) && Number.isFinite(restaurant.deliveryMax) && restaurant.deliveryMax > 0 ? ` · ${restaurant.deliveryMin}–${restaurant.deliveryMax} ${t('min')}` : ''}</span></div>}
+        {restaurant.cuisine && <div className="rp-cuisine"><IcoPin /><span>{restaurant.cuisine}</span></div>}
         <div className="rp-pills">
           <span className={`rp-status ${isOpen ? 'is-open' : 'is-closed'}`} data-testid="rp-status"><i />{status}</span>
-          {closing && (
-            <span className="rp-closing" role="timer" aria-label={`${t('closingIn')} ${closing.label}`} data-testid="rp-closing">
-              <IcoClock size={14} /><span>{t('closingIn')}</span><b>{closing.label}</b>
-            </span>
-          )}
           {hoursLabel && (
             <button type="button" className="rp-hours" onClick={onHours} data-testid="rp-hours">
-              <IcoClock /><span>{hoursLabel}</span><IcoChevDown />
+              <IcoClock /><span>{hoursLabel}</span>
             </button>
+          )}
+          {closing && (
+            <span className="rp-closing" role="timer" aria-label={`${t('closingIn')} ${closing.label}`} data-testid="rp-closing">
+              <span className="rp-closing__top"><IcoClock size={14} /><span>{t('closingIn')}</span></span>
+              <b>{closing.label}</b>
+            </span>
           )}
         </div>
       </div>
@@ -142,7 +168,7 @@ export function RestaurantIdentity({ restaurant, isOpen, offToday, hoursLabel, o
  * items: [{ key, tone, icon, value, label, onClick?, disabled? }] — ma'lumot bo'lmasa ustun o'chirilmaydi, xiralashadi (kolonkalar siljimaydi).
  */
 export function RestaurantStats({ items }) {
-  const ico = { bike: <IcoBike />, gift: <IcoGift />, time: <IcoClockBig />, star: <IcoStar />, nav: <IcoNav />, info: <IcoInfo /> };
+  const ico = { bike: <IcoScooter />, gift: <IcoTruckFree />, star: <IcoStarGold />, nav: <IcoPinGreen />, time: <IcoClockBig />, info: <IcoInfo /> };
   return (
     <div className="rp-stats" data-testid="rp-stats" role="group">
       {items.map((it) => {
@@ -153,7 +179,7 @@ export function RestaurantStats({ items }) {
             aria-label={`${it.value}, ${it.label}`}>
             <span className="rp-stat__ico">{ico[it.icon]}</span>
             <span className="rp-stat__val">{it.value}</span>
-            <span className={`rp-stat__lbl${it.accentLabel ? ' is-accent' : ''}`}>{it.label}</span>
+            <span className={`rp-stat__lbl${it.accentLabel ? ' is-accent' : ''}${it.strongLabel ? ' is-strong' : ''}`}>{it.label}</span>
           </Tag>
         );
       })}

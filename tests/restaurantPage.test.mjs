@@ -83,11 +83,11 @@ test('ТЗ qiymatlari: fluid clamp() tokenlari, 4 teng ustun, bron 76–90, chip
   const has = (s) => assert.ok(css.includes(s), s);
   has('--rp-accent: #17803F');                                   // standart yashil (ZIYNAT eталon); brendniki — brandVars
   has('--rp-pad: clamp(14px, 4vw, 24px)'); has('--rp-hero-h: clamp(140px, 44vw, 190px)'); has('text-size-adjust: 100%');
-  has('width: clamp(66px, 19.5vw, 80px); aspect-ratio: 1 / 1');   // logotip
+  has('width: clamp(60px, 17vw, 72px)');                          // logotip (taymer bilan bir qatorga sig'ishi uchun)
   has('font-size: clamp(19px, 5.6vw, 23px)');                    // nom (iPhone 13 Pro'da ~22 px)
   has('font-size: clamp(12.5px, 3.4vw, 14px)');                  // tur
-  has('grid-template-columns: repeat(4, minmax(0, 1fr))');       // statistika: 4 teng ustun
-  has('width: clamp(46px, 12.8vw, 56px)');                       // ikonka doirasi
+  has('flex: 1 1 auto; min-width: 0; min-height: 44px');         // statistika: 4 ustun, kengligi mazmunga qarab (maket)
+  has('.rp-stat__ico { flex: none; width: 30px; height: 30px');   // rangli ikonka, doira fonsiz
   has('min-height: clamp(66px, 18vw, 80px)');                    // bron banneri
   has('aspect-ratio: 640 / 413');                                // stol rasmi deformatsiyalanmaydi
   has('min-height: clamp(40px, 10.6vw, 46px)');                    // chip (bosish maydoni ::before bilan ≥44)

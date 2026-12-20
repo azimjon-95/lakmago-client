@@ -116,30 +116,24 @@
 
 /* ── Statistika: HAR DOIM 4 ta teng ustun; ikonka, qiymat, izoh markazda; ustunlar orasida divider ── */
 .rp-stats {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(8px, 2.6vw, 12px); padding: clamp(8px, 2.4vw, 12px) 2px;
+  display: flex; margin-top: clamp(8px, 2.6vw, 12px); padding: clamp(10px, 3vw, 14px) 2px;
   background: #fff; border-radius: clamp(16px, 5vw, 20px); border: 1px solid rgba(16, 40, 24, 0.05);
   box-shadow: 0 1px 2px rgba(16, 40, 24, 0.04), 0 8px 24px rgba(16, 40, 24, 0.08);
 }
+/* Ustun kengligi mazmunga qarab (maket): uzun "200 000 so'mdan" bir qatorga sig'sin */
 .rp-stat {
-  min-width: 0; min-height: 44px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0 3px; text-align: center;
+  flex: 1 1 auto; min-width: 0; min-height: 44px; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 0 clamp(3px, 1.2vw, 6px); text-align: center;
   background: none; border: 0; -webkit-tap-highlight-color: transparent; color: inherit; font: inherit;
 }
 .rp-stat + .rp-stat { box-shadow: -1px 0 0 rgba(16, 40, 24, 0.08); }
 button.rp-stat:active .rp-stat__ico { transform: scale(0.92); }
 .rp-stat.is-off { opacity: 0.55; }
-.rp-stat__ico {
-  flex: none; width: clamp(46px, 12.8vw, 56px); aspect-ratio: 1 / 1; border-radius: 50%; margin-bottom: 5px;
-  display: flex; align-items: center; justify-content: center; transition: transform 140ms ease;
-}
-.rp-stat__ico svg { width: 42%; height: 42%; }
-.rp-stat--accent .rp-stat__ico { background: #FFF1E8; color: #E8590C; }
-.rp-stat--gold .rp-stat__ico { background: #FFF6D6; color: #C98A00; }
-.rp-stat--green .rp-stat__ico { background: #E3F4EA; color: #17803F; }
-.rp-stat--blue .rp-stat__ico { background: #E8F0FB; color: #1F5FA8; }
+.rp-stat__ico { flex: none; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; transition: transform 140ms ease; }
 /* Uzun matn (yoki katta shrift) boshqa ustunni siqmaydi: 2 qatorgacha wrap */
 .rp-stat__val, .rp-stat__lbl { max-width: 100%; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; line-height: 1.15; }
-.rp-stat__val { font-size: clamp(12px, 3.3vw, 13.5px); font-weight: 800; color: var(--ink, #14201A); }
+.rp-stat__val { font-size: clamp(12.5px, 3.6vw, 14.5px); font-weight: 800; color: var(--ink, #14201A); }
 .rp-stat__lbl { font-size: clamp(10.5px, 2.85vw, 11.5px); color: var(--rp-text-2); }
+.rp-stat__lbl.is-strong { font-size: clamp(14px, 4vw, 16px); font-weight: 800; color: var(--ink, #14201A); }
 .rp-stat__lbl.is-accent { color: #136B34; font-weight: 700; }
 
 /* ── "Stol bron qilish" banneri: 76–90 px; chapda stol (aspect saqlanadi), markazda matn, o'ngda tugma ── */
@@ -196,10 +190,43 @@ button.rp-stat:active .rp-stat__ico { transform: scale(0.92); }
 }
 .restaurant .mds-slide__store { color: var(--rp-accent-dark); }
 
-/* Yopilish taymeri: qizil fon + soat ikonkasi; tabular-nums — sekund o'zgarganda kenglik "titramaydi" */
+/* Yopilish taymeri (maket): qizil blok, tepada soat + "Yopilishiga", pastda katta oq raqamlar; tabular-nums — sekund o'zgarganda kenglik "titramaydi" */
 .rp-closing {
-  display: inline-flex; align-items: center; gap: 5px; min-height: 30px; padding: 3px 10px 3px 8px; border-radius: 999px;
-  background: #FDECEC; color: #D92D20; font-size: clamp(11.5px, 3.2vw, 12.5px); font-weight: 700; line-height: 1.15;
+  display: inline-flex; flex-direction: column; align-items: center; gap: 1px; margin-left: auto; padding: 6px 12px 5px; border-radius: 16px;
+  background: #E5161B; color: #fff; box-shadow: 0 4px 12px rgba(229, 22, 27, 0.28); line-height: 1.1;
 }
-.rp-closing svg { flex: none; }
-.rp-closing b { font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+.rp-closing__top { display: inline-flex; align-items: center; gap: 4px; font-size: clamp(11px, 3vw, 12.5px); font-weight: 700; }
+.rp-closing__top svg { flex: none; }
+.rp-closing b { font-size: clamp(20px, 5.8vw, 24px); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+.rp-pills { align-items: center; }
+
+/* Maket: qiymat va izoh BIR qatorda; juda tor ekranda (≤340px) o'raladi */
+.rp-stat__val, .rp-stat__lbl { display: block; white-space: nowrap; -webkit-line-clamp: unset; }
+.rp-stat__val { font-size: clamp(12px, 3.35vw, 14px); }
+.rp-stat__lbl { font-size: clamp(10.5px, 2.95vw, 12px); }
+.rp-stat__lbl.is-strong { font-size: clamp(13.5px, 3.8vw, 15px); }
+.rp-stat { padding: 0 clamp(2px, 0.9vw, 5px); }
+@media (max-width: 340px) { .rp-stat__val, .rp-stat__lbl { white-space: normal; } }
+.rp-pills { flex-wrap: nowrap; gap: 6px; }
+.rp-pills > .rp-status, .rp-pills > .rp-hours { flex: 0 1 auto; min-width: 0; white-space: nowrap; }
+.rp-hours { padding-right: 10px; }
+@media (max-width: 350px) { .rp-pills { flex-wrap: wrap; } }
+
+.rp-pills > .rp-closing { flex: none; }
+.rp-pills > .rp-hours { padding-left: 8px; }
+.rp-pills > .rp-status { padding: 3px 9px; }
+
+/* Taymer bilan bir qatorga sig'ishi uchun ixcham (≥360px); undan tor ekranda taymer keyingi qatorga tushadi */
+.rp-pills > .rp-status, .rp-pills > .rp-hours { flex: none; }
+.rp-pills { gap: 5px; flex-wrap: wrap; }
+.rp-pills > .rp-status { padding: 3px 8px 3px 8px; gap: 5px; }
+.rp-pills > .rp-hours { padding: 3px 8px; gap: 4px; font-size: clamp(11px, 3vw, 12.5px); }
+.rp-closing { padding: 5px 9px 4px; }
+.rp-closing b { font-size: clamp(19px, 5.4vw, 23px); }
+.rp-closing__top { font-size: clamp(10.5px, 2.9vw, 12px); gap: 3px; }
+.rp-closing { padding: 4px 8px 3px; border-radius: 14px; }
+.rp-pills > .rp-hours { padding: 3px 7px; font-size: clamp(10.5px, 2.9vw, 12px); }
+.rp-pills > .rp-status { padding: 3px 7px; font-size: clamp(10.5px, 2.9vw, 12px); }
+.rp-logo { width: clamp(60px, 17vw, 72px); border-radius: clamp(16px, 4.8vw, 20px); }
+.rp-id { gap: 10px; }
+.rp-pills > .rp-hours svg { width: 13px; height: 13px; }

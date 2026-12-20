@@ -556,6 +556,31 @@ export async function copyDishLink(dish) {
   }
 }
 
+/** Restoran sahifasiga olib boruvchi Mini App havolasi (startapp=rest_<id> — parseStartParam qabul qiladi). */
+export function buildRestaurantShareLink(restaurantId) {
+  const base = WEBAPP_NAME ? `https://t.me/${BOT_USERNAME}/${WEBAPP_NAME}` : `https://t.me/${BOT_USERNAME}`;
+  return `${base}?startapp=rest_${restaurantId}`;
+}
+
+/** Restoranni ulashish: Telegram'da — do'stlar ro'yxati; boshqa joyda — tizim ulashish oynasi, bo'lmasa t.me/share. */
+export function shareRestaurant(restaurant) {
+  haptic();
+  const id = restaurant?.id || restaurant?._id;
+  if (!id) return;
+  const link = buildRestaurantShareLink(id);
+  const text = `🍽 ${restaurant.name || ''}`.trim();
+  const tg = getTelegram();
+  const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`;
+  try {
+    if (tg?.openTelegramLink) { tg.openTelegramLink(shareUrl); return; }
+    if (typeof navigator !== 'undefined' && navigator.share) {
+      navigator.share({ title: restaurant.name, text, url: link }).catch(() => {});
+      return;
+    }
+  } catch { /* zaxira quyida */ }
+  window.open(shareUrl, '_blank', 'noopener');
+}
+
 export function shareDish(dish) {
   haptic();
   const dishId = dish.id || dish._id;

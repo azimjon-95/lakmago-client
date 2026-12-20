@@ -20,7 +20,7 @@ import { marketCatLabel } from '@/data/market';
 import { DiscountSlider } from '@/components/MarketSlider/DiscountSlider';
 import { isDiscountedDish, discountPercent } from '@/lib/discount';
 import { useUser } from '@/store/user';
-import { haptic, getTelegram } from '@/lib/telegram';
+import { haptic, getTelegram, shareRestaurant } from '@/lib/telegram';
 import { useClosedAlert, useOpenStatus } from '@/hooks/useOpenStatus';
 import { ClosedAlert } from '@/components/ClosedAlert';
 import { useRestaurant, useDishes, useMarketCategories, useStoreMenuIndex, useStoreMenuSection } from '@/hooks/queries';
@@ -360,7 +360,7 @@ export function RestaurantPage() {
       label: reviewN > 0 ? t('restReviewsN', { n: reviewN.toLocaleString('ru-RU') }) : t('restRating'),
       onClick: () => scrollTo(REVIEWS_TAB),
     },
-    { key: 'route', tone: 'blue', icon: 'nav', disabled: !hasCoords, value: t('routeLabel'), label: hasRouteScore ? routeScore.toFixed(1) : (hasCoords ? t('routeSubLabel') : t('restNoRoute')), onClick: openRoute },
+    { key: 'route', tone: 'blue', icon: 'nav', disabled: !hasCoords, value: t('routeLabel'), label: hasRouteScore ? routeScore.toFixed(1) : (hasCoords ? t('routeSubLabel') : t('restNoRoute')), strongLabel: hasRouteScore, onClick: openRoute },
   ];
 
   return (
@@ -371,7 +371,9 @@ export function RestaurantPage() {
         onBack={goBack}
         onFav={() => { haptic(); toggleFavorite('restaurant', id); }}
         backLabel={t('back')}
+        onShare={() => shareRestaurant({ ...restaurant, id })}
         favLabel={t(isFav ? 'restFavRemove' : 'restFavAdd')}
+        shareLabel={t('share')}
       />
 
       {/* Oq varaq: belgi · NOM · holat · statistika · bron — hamma restoranda bir xil dizayn, har biri o'z ma'lumoti bilan */}
