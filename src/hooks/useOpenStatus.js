@@ -84,39 +84,6 @@ function subscribe(fn) {
   };
 }
 
-/* ═══ SEKUNDLIK TIK (yopilish taymeri uchun) ═══
- * Faqat kamida bitta obunachi bo'lganda ishlaydi (ya'ni ekranda "Yopilishiga MM:SS" bor), server vaqtining
- * sekund chegarasiga tekislangan — barcha taymerlar bir vaqtda, bitta umumiy setTimeout bilan yangilanadi. */
-const secListeners = new Set();
-let secTimer = null;
-function scheduleSecond() {
-  const ms = 1000 - serverNow().getMilliseconds();
-  secTimer = setTimeout(() => {
-    secTimer = null;
-    secListeners.forEach((fn) => fn());
-    if (secListeners.size > 0) scheduleSecond();
-  }, Math.max(20, ms));
-}
-function subscribeSecond(fn) {
-  secListeners.add(fn);
-  syncTime();
-  if (!secTimer) scheduleSecond();
-  return () => {
-    secListeners.delete(fn);
-    if (secListeners.size === 0 && secTimer) { clearTimeout(secTimer); secTimer = null; }
-  };
-}
-const getSecondSnapshot = () => Math.floor((Date.now() + serverOffset) / 1000);
-
-/** Komponentni har daqiqada (yoki everySecond bo'lsa har sekundda) qayta chizdiradi. */
-export function useClockTick(everySecond = false) {
-  return useSyncExternalStore(
-    everySecond ? subscribeSecond : subscribe,
-    everySecond ? getSecondSnapshot : getSnapshot,
-    everySecond ? getSecondSnapshot : getSnapshot,
-  );
-}
-
 // Har daqiqada o'zgaradigan "snapshot" — daqiqa raqami
 function getSnapshot() {
   return Math.floor((Date.now() + serverOffset) / 60000);

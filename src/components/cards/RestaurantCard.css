@@ -1,17 +1,14 @@
 .rcard {
   display: block; width: 100%; text-align: left;
-  background: #FFFFFF;
-  border: 0;
-  border-radius: 20px;
-  box-shadow: 0 2px 14px rgba(16, 24, 40, 0.08);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--card-lift);
   overflow: hidden;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
   transition: transform 0.1s var(--ease);
 }
-.rcard:focus-visible { outline: 2px solid var(--brand-400); outline-offset: 2px; }
 .rcard:active { transform: scale(0.99); }
-.rcard__banner { height: 170px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+.rcard__banner { height: 124px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
 .rcard__banner-glow { position: absolute; inset: 0; background: radial-gradient(ellipse at 25% 20%, rgba(255,255,255,0.28), transparent 55%); }
 .rcard__icon { position: relative; }
 
@@ -54,48 +51,43 @@
 
 /* ===== Uzum uslubidagi restoran kartasi ===== */
 
-/* Yetkazish vaqti — banner chap yuqorida, sariq belgi */
+/* Yetkazish vaqti — banner o'ng pastki burchagida */
 .rcard__eta {
-  position: absolute; left: 12px; top: 12px; z-index: 1;
-  display: inline-flex; align-items: center; gap: 6px;
-  background: #FFD60A; color: #1A1A1A;
-  font-size: 14px; font-weight: 700; line-height: 1;
-  padding: 8px 12px; border-radius: 999px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+  position: absolute; right: 10px; bottom: 10px;
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(4px);
+  color: #fff; font-size: 12px; font-weight: 600;
+  padding: 5px 11px; border-radius: 10px;
 }
-/* Admin pin belgisi ETA bilan to'qnashmasin — pastki chapga */
-.rcard__banner .pinbadge { top: auto; bottom: 10px; left: 12px; }
 
-/* Sevimli (❤️) — banner o'ng yuqorida */
-.rcard__fav {
-  position: absolute; right: 12px; top: 12px; z-index: 2;
-  width: 40px; height: 40px; border-radius: 50%;
-  display: inline-flex; align-items: center; justify-content: center;
-  background: rgba(20, 20, 20, 0.62); color: #fff;
-  border: 0; padding: 0; cursor: pointer;
-  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
-  transition: transform 0.12s var(--ease), color 0.15s;
-  -webkit-tap-highlight-color: transparent;
+/* Nom + reyting bir qatorda */
+.rcard__head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; margin-bottom: 3px;
 }
-.rcard__fav:active { transform: scale(0.88); }
-.rcard__fav.is-on { color: #FF3B57; }
-
-/* Ma'lumot qismi — ixcham, qatorlar bir-birini bosmaydi */
-.rcard__body { padding: 12px 16px 14px; }
-.rcard__body .rcard__name {
-  font-size: 20px; font-weight: 700; line-height: 1.2; color: var(--ink);
+.rcard__head .rcard__name {
+  font-size: 17px; font-weight: 700; color: var(--ink);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  margin: 0 0 4px;
+  margin: 0;
 }
+/* Reyting endi banner ustida emas — nom yonida */
+.rcard__body .rcard__rating {
+  position: static;
+  display: flex; align-items: center; gap: 4px;
+  background: transparent; padding: 0;
+  color: var(--ink); font-size: 14px; font-weight: 700;
+  flex: none;
+}
+
 .rcard__cuisine {
-  display: flex; align-items: center; gap: 6px;
-  font-size: 14px; color: var(--muted); margin-bottom: 8px; min-width: 0;
+  font-size: 13px; color: var(--muted);
+  margin-bottom: 8px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.rcard__cuisine span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .rcard__meta {
   display: flex; align-items: center; gap: 8px;
-  font-size: 14px; flex-wrap: wrap; margin-top: 8px;
+  font-size: 12.5px; flex-wrap: wrap;
 }
 .rcard__promo {
   display: flex; align-items: center; gap: 5px;
@@ -107,28 +99,15 @@
 
 /* Ish vaqti va holat */
 .rcard__hours {
-  display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px;
-  font-size: 14px; color: var(--ink);
-  margin-top: 0;
+  display: flex; align-items: center; gap: 5px;
+  font-size: 11.5px; color: var(--muted);
+  margin-top: 3px;
 }
-.rcard__hours .rcard__rating { position: static; background: transparent; padding: 0; display: inline-flex; align-items: center; gap: 4px; font-size: 15px; font-weight: 700; color: var(--ink); }
-.rcard__reviews { font-weight: 400; color: var(--muted); }
-.rcard__time { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
-.rcard__vsep { width: 1px; height: 14px; background: var(--line); flex: none; }
-/* Yopilishgacha jonli taymer — qizil, ixcham, raqamlar sakramasin */
-.rcard__closing {
-  display: inline-flex; align-items: center; gap: 5px;
-  color: #E5322D; background: rgba(229, 50, 45, 0.12);
-  font-size: 14px; font-weight: 700; line-height: 1;
-  padding: 5px 9px; border-radius: 999px; white-space: nowrap;
-}
-.rcard__closing-time { font-variant-numeric: tabular-nums; letter-spacing: 0.2px; }
-.rcard.is-closed .rcard__banner { filter: grayscale(0.55); }
 .rcard__status {
   font-weight: 700;
-  padding: 5px 9px;
+  padding: 1px 7px;
   border-radius: 999px;
-  font-size: 14px; line-height: 1;
+  font-size: 10.5px;
 }
 .rcard__status.is-open {
   color: var(--success);

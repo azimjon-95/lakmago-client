@@ -14,12 +14,10 @@ export function Skeleton({ w, h, r = 8, className = '', style = {} }) {
 export function RestaurantCardSkeleton() {
   return (
     <div className="skel-rcard">
-      <Skeleton w="100%" h={170} r={0} />
+      <Skeleton w="100%" h={124} r={14} />
       <div className="skel-rcard__body">
-        <Skeleton w="55%" h={20} />
-        <Skeleton w="75%" h={14} style={{ marginTop: 10 }} />
-        <Skeleton w="90%" h={14} style={{ marginTop: 10 }} />
-        <Skeleton w="40%" h={14} style={{ marginTop: 10 }} />
+        <Skeleton w="60%" h={16} />
+        <Skeleton w="85%" h={12} style={{ marginTop: 8 }} />
       </div>
     </div>
   );

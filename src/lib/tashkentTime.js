@@ -43,12 +43,6 @@ export function tashkentMinutesOfDay(date = new Date()) {
   return p.hour * 60 + p.minute;
 }
 
-/** Toshkent vaqtida kun boshidan necha MILLISEKUND o'tgani (0–86 399 999) — jonli taymer uchun. */
-export function tashkentMsOfDay(date = new Date()) {
-  const p = tashkentParts(date);
-  return ((p.hour * 60 + p.minute) * 60 + p.second) * 1000 + date.getMilliseconds();
-}
-
 /** Ikki lahza Toshkentda bir xil kalendar kunidami. */
 export function isSameTashkentDay(a, b) {
   const pa = tashkentParts(a);
