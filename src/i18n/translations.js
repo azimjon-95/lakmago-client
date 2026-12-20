@@ -172,6 +172,7 @@ export const translations = {
 
     // Restoran
     freeDelivery: 'Bepul yetkazish',
+    closingIn: 'Yopilishiga',
     freeDeliveryReached: "Bepul yetkazish qo'lga kiritildi!",
     freeDeliveryLeft: 'Bepul yetkazishgacha',
     delivery: 'Yetkazish',
@@ -1019,6 +1020,7 @@ export const translations = {
     restaurants: 'Ресторанлар',
 
     freeDelivery: 'Бепул етказиш',
+    closingIn: 'Ёпилишига',
     freeDeliveryReached: 'Бепул етказиш қўлга киритилди!',
     freeDeliveryLeft: 'Бепул етказишгача',
     delivery: 'Етказиш',
@@ -1841,6 +1843,7 @@ export const translations = {
     restaurants: 'Рестораны',
 
     freeDelivery: 'Бесплатная доставка',
+    closingIn: 'До закрытия',
     freeDeliveryReached: 'Бесплатная доставка получена!',
     freeDeliveryLeft: 'До бесплатной доставки',
     delivery: 'Доставка',

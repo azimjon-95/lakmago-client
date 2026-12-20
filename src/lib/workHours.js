@@ -9,7 +9,7 @@
  * Yarim tundan oshadigan vaqt ham to'g'ri hisoblanadi
  * (masalan 10:00–02:00).
  */
-import { tashkentMinutesOfDay } from './tashkentTime';
+import { tashkentMinutesOfDay, tashkentMsOfDay } from './tashkentTime';
 
 /** "HH:MM" → daqiqalarda. Noto'g'ri bo'lsa null. */
 function toMinutes(hhmm) {
@@ -117,6 +117,44 @@ export function isOpenNow(restaurant, now = new Date()) {
 
   // Yarim tundan oshadi: 10:00–02:00
   return cur >= open || cur < close;
+}
+
+/* ═══ YOPILISHGACHA TAYMER ═══
+ * Restoran OCHIQ bo'lsa va yopilishiga 60 daqiqadan kam qolsa — "MM:SS" ko'rinadi.
+ * Hisob Toshkent vaqtida va `now` (serverNow() — server bilan tuzatilgan) bo'yicha, shuning uchun sahifa
+ * yangilansa ham to'g'ri davom etadi. Yarim tundan oshadigan jadval (22:00–02:00) ham to'g'ri.
+ */
+export const CLOSING_WINDOW_MS = 60 * 60 * 1000;
+
+/** Yopilishigacha qolgan millisekund. Yopiq / 24 soat / vaqt belgilanmagan bo'lsa null. */
+export function msUntilClose(restaurant, now = new Date()) {
+  const open = toMinutes(restaurant?.openTime);
+  const close = toMinutes(restaurant?.closeTime);
+  if (open === null || close === null || open === close) return null;
+  if (!isOpenNow(restaurant, now)) return null;
+  const cur = tashkentMsOfDay(now);
+  const openMs = open * 60000;
+  const closeMs = close * 60000;
+  const DAY = 86400000;
+  let rem;
+  if (open < close) rem = closeMs - cur;
+  else rem = cur >= openMs ? DAY - cur + closeMs : closeMs - cur;
+  return rem > 0 ? rem : null;
+}
+
+/** Qolgan ms → "MM:SS" (soat yo'q; 59:59 … 00:00). */
+export function formatCountdown(ms) {
+  const sec = Math.max(0, Math.floor(ms / 1000));
+  const mm = Math.min(59, Math.floor(sec / 60));
+  const ss = sec % 60;
+  return `${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+}
+
+/** 60 daqiqadan kam qolgan bo'lsagina { ms, label }, aks holda null (taymer ko'rinmaydi). */
+export function closingCountdown(restaurant, now = new Date()) {
+  const ms = msUntilClose(restaurant, now);
+  if (ms === null || ms >= CLOSING_WINDOW_MS) return null;
+  return { ms, label: formatCountdown(ms) };
 }
 
 /** Ish vaqti matni: "09:00 – 23:00". Yo'q bo'lsa null. */
