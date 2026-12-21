@@ -26,36 +26,95 @@ export const IcoShare = () => <S size={19} sw={2.2}><path d="M12 15V3.5M8 7l4-4 
 const IcoPin = () => <S size={16} sw={2}><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.4" /></S>;
 const IcoClock = ({ size = 17 }) => <S size={size} sw={2}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></S>;
 const IcoChevRight = () => <S size={18} sw={2.8}><path d="M9 5l7 7-7 7" /></S>;
-const IcoInfo = () => <S size={22} sw={2}><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></S>;
-const IcoClockBig = () => <IcoClock size={22} />;
-/* Statistika ikonkalari — ranglari bilan, doira fonsiz (maket bo'yicha): skuter, FREE yuk mashinasi, to'ldirilgan yulduz, joy belgisi */
-const SV = ({ children }) => <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">{children}</svg>;
+/* Statistika ikonkalari — gradient, soya va tafsilotli (real ko'rinish), doira fonsiz.
+ * Gradient id'lari `rpg-` prefiksli: bir sahifada bir necha marta chizilsa ham bir xil ta'rif. */
+const SV = ({ children }) => <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">{children}</svg>;
+const Shadow = ({ w = 14 }) => <ellipse cx="20" cy="36" rx={w} ry="1.7" fill="#0B1F12" opacity="0.14" />;
+const Wheel = ({ cx, cy, r = 4.6 }) => (
+  <g>
+    <circle cx={cx} cy={cy} r={r} fill="#262A31" />
+    <circle cx={cx} cy={cy} r={r * 0.55} fill="url(#rpg-rim)" />
+    <circle cx={cx} cy={cy} r={r * 0.2} fill="#5B6370" />
+  </g>
+);
+const Defs = () => (
+  <defs>
+    <linearGradient id="rpg-or" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFBE3D" /><stop offset="1" stopColor="#F26B0F" /></linearGradient>
+    <linearGradient id="rpg-gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3BD58A" /><stop offset="1" stopColor="#0F8C47" /></linearGradient>
+    <linearGradient id="rpg-gr2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#25B86C" /><stop offset="1" stopColor="#0B7A3B" /></linearGradient>
+    <linearGradient id="rpg-gold" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stopColor="#FFE680" /><stop offset="0.55" stopColor="#FBBF24" /><stop offset="1" stopColor="#E58E00" /></linearGradient>
+    <linearGradient id="rpg-bl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#5C9BFF" /><stop offset="1" stopColor="#2358D8" /></linearGradient>
+    <linearGradient id="rpg-paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFFFFF" /><stop offset="1" stopColor="#E4EDFF" /></linearGradient>
+    <radialGradient id="rpg-rim" cx="0.4" cy="0.35" r="0.8"><stop offset="0" stopColor="#F2F5F9" /><stop offset="1" stopColor="#AEB6C2" /></radialGradient>
+  </defs>
+);
 const IcoScooter = () => (
   <SV>
-    <circle cx="8" cy="23.5" r="3.6" stroke="#F59E0B" strokeWidth="2.4" /><circle cx="25" cy="23.5" r="3.6" stroke="#F59E0B" strokeWidth="2.4" />
-    <path d="M8 23.5h7.5c1.6 0 2.6-.9 3.2-2.3l2.9-7.2M21.6 14H25M17 9.5h-4" stroke="#F59E0B" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-    <path d="M5.5 15.5h10.5a3 3 0 0 1 3 3v.5H5.5z" fill="#F59E0B" />
+    <Defs /><Shadow w={15} />
+    {/* orqa quti */}
+    <rect x="3.5" y="9.5" width="13" height="11.5" rx="2.4" fill="url(#rpg-or)" />
+    <path d="M3.5 14.2h13" stroke="#fff" strokeOpacity="0.55" strokeWidth="1.1" />
+    <rect x="8.2" y="16" width="3.6" height="1.8" rx="0.9" fill="#fff" fillOpacity="0.8" />
+    {/* o'rindiq va kuzov */}
+    <rect x="13" y="17" width="11.5" height="4" rx="2" fill="#2F343C" />
+    <path d="M10.5 22h15.6c1.5 0 2.8-.9 3.3-2.3l1.4-3.9 2.7 1.2-1.9 5.6c-.7 1.9-2.4 3.1-4.4 3.1H10.5z" fill="url(#rpg-or)" />
+    <path d="M12 23.2h14" stroke="#fff" strokeOpacity="0.35" strokeWidth="1" strokeLinecap="round" />
+    {/* rul va old oyna */}
+    <path d="M30.6 15.6l-2-7.2h-3.2" stroke="#2F343C" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M30 9.2h2.6" stroke="#2F343C" strokeWidth="2.2" strokeLinecap="round" />
+    <circle cx="33.6" cy="18.6" r="1.4" fill="#FFF3B0" />
+    {/* g'ildiraklar */}
+    <Wheel cx="9" cy="30.4" /><Wheel cx="30.8" cy="30.4" />
+    <path d="M26.2 29.2a5 5 0 0 1 9.2 0" stroke="#D95A07" strokeWidth="1.6" strokeLinecap="round" />
   </SV>
 );
 const IcoTruckFree = () => (
   <SV>
-    <path d="M3 8.5A1.5 1.5 0 0 1 4.5 7H18v13H3zM18 12h5l4 4.5V20h-9z" stroke="#1FA55B" strokeWidth="2" strokeLinejoin="round" />
-    <circle cx="9" cy="22" r="2.6" fill="#fff" stroke="#1FA55B" strokeWidth="2" /><circle cx="22.5" cy="22" r="2.6" fill="#fff" stroke="#1FA55B" strokeWidth="2" />
-    <text x="10.5" y="14.6" textAnchor="middle" fontSize="5.6" fontWeight="800" fill="#1FA55B" fontFamily="Arial, sans-serif">FREE</text>
+    <Defs /><Shadow w={16} />
+    {/* yuk bo'limi */}
+    <rect x="1.8" y="9" width="21.6" height="19" rx="2.6" fill="url(#rpg-gr)" />
+    <rect x="1.8" y="9" width="21.6" height="5" rx="2.6" fill="#fff" fillOpacity="0.16" />
+    <text x="12.6" y="22.6" textAnchor="middle" fontSize="6.6" fontWeight="900" fill="#fff" fontFamily="Arial Black, Arial, sans-serif" letterSpacing="0.2">FREE</text>
+    {/* kabina */}
+    <path d="M23.4 13.6h6.6c.9 0 1.7.5 2.2 1.2l4.4 6.3c.3.4.4.9.4 1.4V28H23.4z" fill="url(#rpg-gr2)" />
+    <path d="M25.6 15.8h4l3.3 4.8h-7.3z" fill="#D8F1FF" />
+    <path d="M25.6 15.8h4l.9 1.3h-4.9z" fill="#fff" fillOpacity="0.7" />
+    <rect x="35.6" y="23.4" width="2.2" height="2.2" rx="0.8" fill="#FFE27A" />
+    <rect x="1.8" y="27" width="36" height="2.2" rx="1" fill="#0B6B33" />
+    <Wheel cx="10" cy="29.4" r="4.2" /><Wheel cx="30" cy="29.4" r="4.2" />
   </SV>
 );
 const IcoStarGold = () => (
   <SV>
-    <path d="M16 3.5l3.6 7.5 8.2 1.1-6 5.8 1.5 8.1L16 21.9l-7.3 4.1 1.5-8.1-6-5.8L12.4 11z" fill="#FBBF24" stroke="#F59E0B" strokeWidth="1.6" strokeLinejoin="round" />
-    <path d="M16 9.2l2 4.2 4.6.6-3.4 3.2.9 4.6L16 19.4l-4.1 2.4.9-4.6-3.4-3.2 4.6-.6z" fill="#FDE68A" />
+    <Defs /><Shadow w={11} />
+    <path d="M20 3.6l4.9 10 11 1.6-8 7.7 1.9 10.9-9.8-5.2-9.8 5.2 1.9-10.9-8-7.7 11-1.6z" fill="url(#rpg-gold)" stroke="#D98200" strokeWidth="1" strokeLinejoin="round" />
+    <path d="M20 3.6l4.9 10-4.9 1.8-4.9-1.8z" fill="#fff" fillOpacity="0.45" />
+    <path d="M20 15.4l-4.9-1.8-11 1.6 8 7.7z" fill="#fff" fillOpacity="0.18" />
+    <path d="M20 29.4l9.8 5.2-1.9-10.9L20 15.4z" fill="#B96A00" fillOpacity="0.18" />
+  </SV>
+);
+const IcoInfoDoc = () => (
+  <SV>
+    <Defs /><Shadow w={12} />
+    <path d="M9 4.5h15l6 6V31a2.5 2.5 0 0 1-2.5 2.5h-18.5A2.5 2.5 0 0 1 6.5 31V7A2.5 2.5 0 0 1 9 4.5z" fill="url(#rpg-paper)" stroke="#9DB6E8" strokeWidth="1.3" strokeLinejoin="round" />
+    <path d="M24 4.5v4.3a1.7 1.7 0 0 0 1.7 1.7H30" fill="#CFDDF8" stroke="#9DB6E8" strokeWidth="1.3" strokeLinejoin="round" />
+    <rect x="10.5" y="14" width="13" height="2.2" rx="1.1" fill="#7FA6EE" />
+    <rect x="10.5" y="19" width="10" height="2.2" rx="1.1" fill="#A9C2F2" />
+    <rect x="10.5" y="24" width="7" height="2.2" rx="1.1" fill="#A9C2F2" />
+    <circle cx="28" cy="28.6" r="8" fill="url(#rpg-bl)" stroke="#fff" strokeWidth="2" />
+    <path d="M28 23.6v5.2l3.3 2" stroke="#fff" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
   </SV>
 );
 const IcoPinGreen = () => (
   <SV>
-    <path d="M16 29s-9-8.2-9-15.2a9 9 0 0 1 18 0C25 20.8 16 29 16 29z" fill="#1FA55B" />
-    <circle cx="16" cy="13.6" r="3.4" fill="#fff" />
+    <Defs /><Shadow w={7} />
+    <path d="M20 35.2s-11-9.6-11-18.2a11 11 0 0 1 22 0c0 8.6-11 18.2-11 18.2z" fill="url(#rpg-gr)" stroke="#0B7A3B" strokeWidth="1" />
+    <path d="M12.6 10.6a9 9 0 0 1 8-4.5" stroke="#fff" strokeOpacity="0.55" strokeWidth="1.8" strokeLinecap="round" />
+    <circle cx="20" cy="17" r="4.6" fill="#fff" />
+    <circle cx="20" cy="17" r="2" fill="#17803F" />
   </SV>
 );
+const IcoBasket = () => <S size={18} sw={2}><path d="M4 9h16l-1.4 10.2A2 2 0 0 1 16.6 21H7.4a2 2 0 0 1-2-1.8L4 9zM8 9l3-5M16 9l-3-5" /></S>;
 const IcoCalPlus = () => <S size={22} sw={2}><rect x="3.5" y="5" width="17" height="15.5" rx="3" /><path d="M8 3v4M16 3v4M3.5 10h17M12 13v5M9.5 15.5h5" /></S>;
 
 const VerifiedBadge = ({ label }) => (
@@ -168,7 +227,7 @@ export function RestaurantIdentity({ restaurant, isOpen, offToday, hoursLabel, o
  * items: [{ key, tone, icon, value, label, onClick?, disabled? }] — ma'lumot bo'lmasa ustun o'chirilmaydi, xiralashadi (kolonkalar siljimaydi).
  */
 export function RestaurantStats({ items }) {
-  const ico = { bike: <IcoScooter />, gift: <IcoTruckFree />, star: <IcoStarGold />, nav: <IcoPinGreen />, time: <IcoClockBig />, info: <IcoInfo /> };
+  const ico = { bike: <IcoScooter />, gift: <IcoTruckFree />, star: <IcoStarGold />, nav: <IcoPinGreen />, info: <IcoInfoDoc /> };
   return (
     <div className="rp-stats" data-testid="rp-stats" role="group">
       {items.map((it) => {
@@ -183,6 +242,18 @@ export function RestaurantStats({ items }) {
           </Tag>
         );
       })}
+    </div>
+  );
+}
+
+/** Minimal buyurtma summasi (statistika ostida). `near` — yaqin manzil minimalkasi (admin qoidasi), ixtiyoriy. */
+export function MinOrderBar({ label, value, none, nearLabel, nearValue }) {
+  return (
+    <div className="rp-minorder" data-testid="rp-minorder">
+      <IcoBasket />
+      <span className="rp-minorder__lbl">{label}</span>
+      <b className={`rp-minorder__val${none ? ' is-none' : ''}`}>{value}</b>
+      {nearLabel && <span className="rp-minorder__near">{nearLabel}: <b>{nearValue}</b></span>}
     </div>
   );
 }

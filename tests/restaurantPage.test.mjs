@@ -61,7 +61,7 @@ test('sahifa: yagona dizayn komponentlari ulangan; gridLayout (restoranlar orasi
   assert.ok(p.includes('const canReserve = restaurant.reservationEnabled !== false && !isStore'));
   assert.ok(p.includes('style={brandVars(restaurant.brandColor)}') && p.includes('restaurant-page'));
   // statistika HAR DOIM 4 ta (ma'lumot yo'q bo'lsa xiralashadi)
-  assert.equal((p.match(/key: '(fee|free|rating|route)'/g) || []).length, 4);
+  assert.equal((p.match(/key: '(fee|free|rating|info|route)'/g) || []).length, 5);
   assert.ok(p.includes('showFav') && p.includes('showCurrency') && p.includes('photoAspect="1 / 0.85"') && p.includes("addLabel={t('addToCart')}"));
 });
 
@@ -86,8 +86,10 @@ test('ТЗ qiymatlari: fluid clamp() tokenlari, 4 teng ustun, bron 76–90, chip
   has('width: clamp(60px, 17vw, 72px)');                          // logotip (taymer bilan bir qatorga sig'ishi uchun)
   has('font-size: clamp(19px, 5.6vw, 23px)');                    // nom (iPhone 13 Pro'da ~22 px)
   has('font-size: clamp(12.5px, 3.4vw, 14px)');                  // tur
-  has('flex: 1 1 auto; min-width: 0; min-height: 44px');         // statistika: 4 ustun, kengligi mazmunga qarab (maket)
-  has('.rp-stat__ico { flex: none; width: 30px; height: 30px');   // rangli ikonka, doira fonsiz
+  has('grid-template-columns: repeat(5, minmax(0, 1fr))');       // statistika: 5 teng ustun
+  has('grid-template-rows: subgrid');                            // ikonka/qiymat/izoh qatorlari ustunlar bo'ylab tekis
+  has('text-wrap: balance');                                     // uzun matn pastki qatorga tushadi
+  has('.rp-stat__ico { flex: none; width: 34px; height: 34px');  // rangli ikonka, doira fonsiz
   has('min-height: clamp(66px, 18vw, 80px)');                    // bron banneri
   has('aspect-ratio: 640 / 413');                                // stol rasmi deformatsiyalanmaydi
   has('min-height: clamp(40px, 10.6vw, 46px)');                    // chip (bosish maydoni ::before bilan ≥44)
@@ -131,4 +133,13 @@ test('ТЗ: dostavka narxi, bepul chegara, sharhlar soni, "Yo\'nalish" (Yandex r
   assert.ok(!/yandex\s*(rating|reyting|рейтинг)/i.test(p + h), 'Yandex reytingi chiqmasin');
   assert.ok(!src('src/i18n/translations.js').includes('Biz'+'dagi yo'), '"Bizdagi yo\'nalish" yozilmasin');
   assert.ok(h.includes('useClosingCountdown(restaurant, isOpen)'));
+});
+
+test('Shartlar kartasi (RestaurantInfoSheet) Yo\'nalishdan oldin qaytdi; minimal buyurtma summasi statistika ostida', () => {
+  const p = src('src/pages/Restaurant/RestaurantPage.jsx');
+  const iInfo = p.indexOf("key: 'info'"), iRoute = p.indexOf("key: 'route'");
+  assert.ok(iInfo > 0 && iRoute > iInfo, "info kartasi route'dan oldin");
+  assert.ok(/key: 'info'[^\n]*setInfoOpen\(true\)/.test(p));
+  assert.ok(p.includes('<MinOrderBar') && p.includes('restaurant.minOrderAmount') && p.includes("t('unlimited')"));
+  assert.ok(p.indexOf('<MinOrderBar') > p.indexOf('<RestaurantStats'));
 });

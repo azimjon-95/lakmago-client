@@ -1,4 +1,4 @@
-import { deliveryTerms } from '@/lib/deliveryInfo';
+import { deliveryTerms, hasDeliveryTerms } from '@/lib/deliveryInfo';
 import { formatSom } from '@/lib/utils';
 import { useMemo, useState, useEffect, useRef, useCallback } from 'react';
 import { CATEGORIES } from '@/data/categories';
@@ -11,7 +11,7 @@ import { BottomNav } from '@/components/BottomNav';
 import { useBack } from '@/hooks/useBack';
 import { useSyncSection } from '@/hooks/useSyncSection';
 import { isStoreRestaurant } from '@/lib/storeKind';
-import { RestaurantHero, RestaurantIdentity, RestaurantStats, ReserveBanner } from '@/components/RestaurantPage/RestaurantHeader';
+import { RestaurantHero, RestaurantIdentity, RestaurantStats, MinOrderBar, ReserveBanner } from '@/components/RestaurantPage/RestaurantHeader';
 import { SectionChips } from '@/components/RestaurantPage/SectionChips';
 import { brandVars } from '@/lib/restaurantUi';
 import { RestaurantInfoSheet } from '@/components/RestaurantInfoSheet';
@@ -339,6 +339,14 @@ export function RestaurantPage() {
   // Stol bron qilish: restoranda yoqilgan bo'lsa va bu do'kon bo'lmasa
   const canReserve = restaurant.reservationEnabled !== false && !isStore;
   // Statistika kartasi: HAR DOIM 4 ta teng ustun (ma'lumot bo'lmasa ustun xiralashadi). Bepul yetkazish — birinchi ustun yorlig'ida
+  // "Shartlar va ish vaqti" oynasi (RestaurantInfoSheet) — mijozga ko'rsatiladigan hech narsa bo'lmasa karta o'chiq
+  const hasInfo = Boolean(
+    restaurant.openTime || restaurant.closeTime || restaurant.legalName || restaurant.legalAddress || restaurant.inn || restaurant.address ||
+    restaurant.minOrderAmount > 0 || restaurant.serviceFeePercent > 0 || hasDeliveryTerms(restaurant),
+  );
+  const minOrder = Number(restaurant.minOrderAmount) || 0;
+  const near = restaurant.nearMinOrder;
+  const hasNear = Boolean(near && near.minOrderAmount < minOrder);
   const terms = deliveryTerms(restaurant);
   const hasRating = restaurant.rating > 0;
   const reviewN = Number(restaurant.reviewCount) || 0;
@@ -360,6 +368,7 @@ export function RestaurantPage() {
       label: reviewN > 0 ? t('restReviewsN', { n: reviewN.toLocaleString('ru-RU') }) : t('restRating'),
       onClick: () => scrollTo(REVIEWS_TAB),
     },
+    { key: 'info', tone: 'blue', icon: 'info', disabled: !hasInfo, value: t('termsLabel'), label: t('workingHoursLabel'), onClick: () => { haptic(); setInfoOpen(true); } },
     { key: 'route', tone: 'blue', icon: 'nav', disabled: !hasCoords, value: t('routeLabel'), label: hasRouteScore ? routeScore.toFixed(1) : (hasCoords ? t('routeSubLabel') : t('restNoRoute')), strongLabel: hasRouteScore, onClick: openRoute },
   ];
 
@@ -401,6 +410,13 @@ export function RestaurantPage() {
         )}
 
         <RestaurantStats items={statItems} />
+        <MinOrderBar
+          label={t('minOrderLabel')}
+          value={minOrder > 0 ? formatSom(minOrder) : t('unlimited')}
+          none={minOrder <= 0}
+          nearLabel={hasNear ? t('nearMinLabel').replace('{km}', Number(near.radiusKm).toLocaleString('ru-RU')) : null}
+          nearValue={hasNear ? formatSom(near.minOrderAmount) : null}
+        />
 
         {/* Stol bron qilish — do'konda stol yo'q (server isStore beradi; eski serverda kind/category bo'yicha ham yashiriladi) */}
         {canReserve && <ReserveBanner label={t('reserveTable')} onClick={() => {
