@@ -7,6 +7,7 @@ import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { queryClient } from '@/lib/queryClient';
 import { startDeliveryLive } from '@/lib/deliveryLive';
+import { setPaymeTester } from '@/config/features';
 import { HomePage } from '@/pages/Home/HomePage'; // asosiy sahifa — darhol yuklanadi
 // Qolgan sahifalar lazy — kerak bo'lganda yuklanadi (bundle kichrayadi, tez ochiladi)
 const RestaurantPage = lazy(() => import('@/pages/Restaurant/RestaurantPage').then((m) => ({ default: m.RestaurantPage })));
@@ -347,6 +348,7 @@ function StartParamHandler() {
 
     const param = getStartParam();
     if (!param) return;
+    if (param.type === 'payme_tester') { setPaymeTester(param.on); return; }
     // Bo'lim havolasi: t.me/<bot>/<app>?startapp=weddings | market
     if (param.type === 'section') { navigate(param.to, { replace: true }); return; }
     if (param.type !== 'dish') return;

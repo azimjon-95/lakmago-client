@@ -1,7 +1,7 @@
 /* Karta to'lovi: yoqilgan, faqat Click ko'rsatiladi (src/config/features.js). npm run test:card */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CARD_PAYMENT_ENABLED, CARD_PROVIDERS_ALLOWED, filterCardProviders } from '../src/config/features.js';
+import { CARD_PAYMENT_ENABLED, CARD_PROVIDERS_ALLOWED, filterCardProviders, setPaymeTester, isPaymeTester } from '../src/config/features.js';
 
 test('karta orqali to\'lov YOQILGAN va Click hamda Paynet ruxsat etilgan', () => {
   assert.equal(CARD_PAYMENT_ENABLED, true);
@@ -24,4 +24,18 @@ test('savat shu filtrdan foydalanadi va demo hisob kartadan chetlatilgan', async
   const { readFileSync } = await import('node:fs');
   const cart = readFileSync(new URL('../src/pages/Cart/CartPage.jsx', import.meta.url), 'utf8');
   assert.ok(cart.includes('filterCardProviders(st?.available)'));
+});
+
+test('Payme faqat sinovchi belgisi yoqilgan qurilmada ko\'rinadi, Click birinchi qoladi', () => {
+  const store = new Map();
+  globalThis.localStorage = { getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)), removeItem: (k) => store.delete(k) };
+  const server = [{ name: 'payme' }, { name: 'paynet' }, { name: 'click' }];
+  assert.equal(isPaymeTester(), false);
+  assert.deepEqual(filterCardProviders(server).map((p) => p.name), ['click', 'paynet'], 'oddiy mijoz: Payme yo\'q');
+  setPaymeTester(true);
+  assert.equal(isPaymeTester(), true);
+  assert.deepEqual(filterCardProviders(server).map((p) => p.name), ['click', 'paynet', 'payme'], 'sinovchi: Payme oxirida');
+  setPaymeTester(false);
+  assert.deepEqual(filterCardProviders(server).map((p) => p.name), ['click', 'paynet'], 'o\'chirilgach yana yo\'q');
+  delete globalThis.localStorage;
 });
