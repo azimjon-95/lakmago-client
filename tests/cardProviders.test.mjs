@@ -26,7 +26,7 @@ test('savat shu filtrdan foydalanadi va demo hisob kartadan chetlatilgan', async
   assert.ok(cart.includes('filterCardProviders(st?.available)'));
 });
 
-test('Payme faqat sinovchi belgisi yoqilgan qurilmada ko\'rinadi, Click birinchi qoladi', () => {
+test('Payme faqat sinovchi belgisi yoqilgan qurilmada ko\'rinadi va birinchi turadi', () => {
   const store = new Map();
   globalThis.localStorage = { getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)), removeItem: (k) => store.delete(k) };
   const server = [{ name: 'payme' }, { name: 'paynet' }, { name: 'click' }];
@@ -34,7 +34,7 @@ test('Payme faqat sinovchi belgisi yoqilgan qurilmada ko\'rinadi, Click birinchi
   assert.deepEqual(filterCardProviders(server).map((p) => p.name), ['click', 'paynet'], 'oddiy mijoz: Payme yo\'q');
   setPaymeTester(true);
   assert.equal(isPaymeTester(), true);
-  assert.deepEqual(filterCardProviders(server).map((p) => p.name), ['click', 'paynet', 'payme'], 'sinovchi: Payme oxirida');
+  assert.deepEqual(filterCardProviders(server).map((p) => p.name), ['payme', 'click', 'paynet'], 'sinovchi: Payme birinchi (buyurtma payme bilan yaratiladi)');
   setPaymeTester(false);
   assert.deepEqual(filterCardProviders(server).map((p) => p.name), ['click', 'paynet'], 'o\'chirilgach yana yo\'q');
   delete globalThis.localStorage;
