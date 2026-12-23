@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import { Icon } from './Icon';
 import { PHOTO_STYLES } from './DishPhoto';
 import { RestaurantBannerFallback } from './RestaurantBannerFallback';
-import { formatSomShort } from '@/lib/utils';
 import { cardDeliveryLabel } from '@/lib/deliveryInfo';
 import { useT } from '@/i18n';
 import { isOpenNow, workHoursLabel, isOffToday, workDaysLabel } from '@/lib/workHours';
@@ -117,29 +116,18 @@ export const RestaurantCard = memo(function RestaurantCard({ restaurant: r, show
             {manual && reason && <span className="rcard__reason">{reason}</span>}
           </div>
         )}
-        <div className="rcard__meta">
-          {r.discount > 0 && (
-            <>
+        {/* Yetkazish narxi kartochkada ko'rsatilmaydi (restoran sahifasida bor); faqat chegirma va "Bepul yetkazish" nishonlari */}
+        {(r.discount > 0 || freeDelivery) && (
+          <div className="rcard__meta">
+            {r.discount > 0 && (
               <span className="rcard__promo">
                 <Icon name="discount" size={13} color="var(--appetite)" /> Chegirma −{r.discount}%
               </span>
-              <span className="rcard__sep" />
-            </>
-          )}
-          {freeDelivery ? (
-            <span className="rcard__free"><Icon name="bike" size={13} color="var(--success)" /> {t('freeDelivery')}</span>
-          ) : (
-            delivery && (
-            <span className="rcard__meta-item">
-              <Icon name="bike" size={13} color="var(--muted)" />{' '}
-              {delivery.kind === 'flat' && `${formatSomShort(delivery.price)} ${t('som')}`}
-              {delivery.kind === 'from' && t('deliveryFromShort', { price: formatSomShort(delivery.price) })}
-              {delivery.kind === 'freeUpTo' && t('deliveryFreeUpToShort', { km: delivery.km })}
-              {delivery.kind === 'perKm' && t('deliveryPerKmShort', { price: formatSomShort(delivery.price) })}
-            </span>
-          )
-          )}
-        </div>
+            )}
+            {r.discount > 0 && freeDelivery && <span className="rcard__sep" />}
+            {freeDelivery && <span className="rcard__free"><Icon name="bike" size={13} color="var(--success)" /> {t('freeDelivery')}</span>}
+          </div>
+        )}
       </div>
     </button>
   );

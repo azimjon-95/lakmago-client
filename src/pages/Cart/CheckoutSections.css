@@ -430,7 +430,7 @@ button.co-pill:active { transform: scale(0.97); }
   margin: 6px 0 10px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 16px; font-weight: 700; letter-spacing: 0.3px; color: var(--ink);
-  overflow-wrap: anywhere; user-select: all; -webkit-user-select: all;
+  overflow-wrap: anywhere; user-select: none; -webkit-user-select: none;
 }
 .pp-code__row--sum { padding-top: 10px; border-top: 1px dashed var(--line); }
 .pp-code__row--sum b { font-size: 16px; color: var(--ink); font-variant-numeric: tabular-nums; }

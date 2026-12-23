@@ -3,12 +3,16 @@ import { createRoot } from 'react-dom/client';
 import App from './App';
 import './styles/theme.css';
 import { startTextScale } from './lib/textScale';
+import { installNoCopy } from './lib/noCopy';
 import { startAppIconSync } from './lib/appIcon';
 import { liveUpdateBoot } from './lib/liveUpdate';
 import { pushBoot } from './lib/promoPush';
 import { restoreLastHome } from './lib/lastHome';
 import { restoreResume } from './lib/resumeState';
 import { getStartParam } from './lib/telegram';
+
+// Matnni belgilash/nusxalash taqiqlangan (yozish maydonlaridan tashqari) — lib/noCopy.js, styles/theme.css
+installNoCopy();
 
 // Android shrift masshtabini render'dan OLDIN o'lchaymiz (lib/textScale.js)
 startTextScale();

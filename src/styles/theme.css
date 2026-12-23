@@ -758,3 +758,12 @@ html.is-native :where(button, [role="button"], a[href]) { transition: transform 
   html.is-native .app-shell { animation: none; }
   html.is-native :where(button, [role="button"], a[href]):active { transform: none; }
 }
+
+
+/* ═══ MATNNI BELGILASH / NUSXALASH TAQIQI (lib/noCopy.js bilan birga) ═══
+ * Hamma narsa belgilanmaydi, uzoq bosishda menyu (Nusxalash / Ulashish / Qidirish) chiqmaydi, rasm/havola sudralmaydi.
+ * Yozish maydonlari — istisno (iOS'da ular `user-select: text` bo'lmasa yozib bo'lmaydi). */
+html, body { -webkit-touch-callout: none; }
+body, body * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+input, textarea, [contenteditable=""], [contenteditable="true"] { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+img, a, svg { -webkit-user-drag: none; user-drag: none; }
