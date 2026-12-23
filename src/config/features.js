@@ -26,9 +26,13 @@ export function isPaymeTester() {
 export function setPaymeTester(on) {
   try { if (on) localStorage.setItem(PAYME_TESTER_KEY, '1'); else localStorage.removeItem(PAYME_TESTER_KEY); } catch { /* storage yo'q */ }
 }
-/** Hozir ruxsat etilgan provayderlar: sinovchida Payme oxirida qo'shiladi (Click birinchi qoladi). */
+/*
+ * Hozir ruxsat etilgan provayderlar. Sinovchida Payme BIRINCHI: savat buyurtmani birinchi provayder nomi bilan yaratadi
+ * (paymentMethod), server esa Payme havolasini faqat paymentMethod='payme' buyurtmaga beradi (aks holda 409 PAYME_METHOD_MISMATCH).
+ * Shuning uchun sinovchida buyurtma Payme bilan yaratiladi (Click/Paynet shu buyurtmada ishlamaydi — faqat sinov uchun).
+ */
 export function currentCardProviders() {
-  return isPaymeTester() ? [...CARD_PROVIDERS_ALLOWED, 'payme'] : CARD_PROVIDERS_ALLOWED;
+  return isPaymeTester() ? ['payme', ...CARD_PROVIDERS_ALLOWED] : CARD_PROVIDERS_ALLOWED;
 }
 
 /** Serverdan kelgan provayderlar ro'yxatidan faqat ruxsat etilganlarini qoldiradi (sof funksiya — tests/cardProviders.test.mjs). */
