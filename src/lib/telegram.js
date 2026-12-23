@@ -643,6 +643,8 @@ export function getStartParam() {
 
   if (!raw) return null;
 
+  // Payme sinovchi belgisi (features.js): startapp=paymetest yoqadi, paymeoff o'chiradi
+  if (raw === 'paymetest' || raw === 'paymeoff') return { type: 'payme_tester', on: raw === 'paymetest' };
   // Bo'lim havolalari (aniq ro'yxat — boshqa qiymat qabul qilinmaydi)
   const SECTIONS = { weddings: '/weddings', toyxonalar: '/weddings', market: '/market' };
   if (Object.prototype.hasOwnProperty.call(SECTIONS, String(raw))) return { type: 'section', to: SECTIONS[raw] };
