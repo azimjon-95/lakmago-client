@@ -1,22 +1,43 @@
-/* Taom modali ochiq: pastki menyu, savat paneli, operator va faol buyurtma belgisi yashirinadi. `node --test tests/dishModalChrome.test.mjs` */
+/* To'liq ekranli oynalar ochiq: pastki menyu, savat paneli, operator va faol buyurtma belgisi yashirinadi. `npm run test:dish-modal-chrome` */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const rd = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
 
-test('DishModal ochilganda <html> ga sinf qo‘yadi va yopilganda (hisoblagich 0) olib tashlaydi', () => {
-  const j = rd('../src/components/DishModal.jsx');
-  assert.ok(/classList\.add\('dish-modal-open'\)/.test(j) && /classList\.remove\('dish-modal-open'\)/.test(j));
-  assert.ok(/dishModalsOpen === 0/.test(j), 'hisoblagich: ikki modal almashganda erta o‘chmaydi');
-  assert.ok(/useHideChromeWhileOpen\(\);/.test(j));
+function fakeDom() {
+  const set = new Set();
+  globalThis.document = { documentElement: { classList: { add: (c) => set.add(c), remove: (c) => set.delete(c), contains: (c) => set.has(c) } } };
+  return set;
+}
+
+test('hisoblagich: oxirgi oyna yopilgandagina menyu qaytadi, qaytish paytida chrome-returning', async () => {
+  const set = fakeDom();
+  const { hideChromeAcquire } = await import('../src/hooks/useHideChrome.js');
+  const a = hideChromeAcquire(); assert.ok(set.has('chrome-hidden'));
+  const b = hideChromeAcquire(); a();
+  assert.ok(set.has('chrome-hidden'), 'ikkinchi oyna hali ochiq — menyu qaytmaydi');
+  b(); b(); // ikki marta chaqirish xavfsiz
+  assert.ok(!set.has('chrome-hidden') && set.has('chrome-returning'), 'yopilgach yumshoq qaytish boshlanadi');
+  const c = hideChromeAcquire(); assert.ok(set.has('chrome-hidden') && !set.has('chrome-returning'), 'tez qayta ochilsa — qaytish bekor');
+  c();
+  await new Promise((r) => setTimeout(r, 500));
+  assert.ok(!set.has('chrome-returning'), '450 ms dan keyin sinf tozalanadi');
 });
 
-test('CSS: menyu, savat paneli, operator va faol buyurtma belgisi yashiriladi', () => {
-  const c = rd('../src/components/cards/DishModal.css');
+test('4 ta oyna hookni ishlatadi', () => {
+  assert.ok(/useHideChrome\(\);/.test(rd('../src/components/DishModal.jsx')));
+  assert.ok(/useHideChrome\(\);/.test(rd('../src/components/RestaurantInfoSheet.jsx')));
+  assert.ok(/useHideChrome\(\);/.test(rd('../src/components/AddressFlow/AddressFlow.jsx')));
+  assert.ok(/useHideChrome\(open\);/.test(rd('../src/components/AuthGate/AuthGateModal.jsx')));
+});
+
+test('CSS: menyu, savat paneli, operator va faol buyurtma belgisi yashiriladi; qaytish yumshoq', () => {
+  const c = rd('../src/styles/theme.css');
   for (const sel of ['.bottom-nav--host', '.cart-bar-wrap', '.support-fab', '.aob', '.active-order-badge']) {
-    assert.ok(c.includes(`html.dish-modal-open ${sel}`), sel);
+    assert.ok(c.includes(`html.chrome-hidden ${sel}`), sel);
   }
-  assert.ok(/pointer-events: none !important/.test(c));
+  assert.ok(/html\.chrome-returning \.bottom-nav--host[\s\S]*cubic-bezier/.test(c), 'qaytish animatsiyasi');
+  assert.ok(/prefers-reduced-motion/.test(c.slice(c.indexOf('chrome-hidden'))));
 });
 
 test('selektorlar haqiqiy sinflarga mos', () => {

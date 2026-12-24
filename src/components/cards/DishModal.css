@@ -182,15 +182,3 @@
 /* Do'kon mahsuloti: "/ kg" */
 .dish-modal__unit { font-size: 0.6em; font-weight: 500; color: var(--muted); }
 
-/* Taom modali ochiq — pastdagi suzuvchi elementlar (menyu, savat paneli, operator, faol buyurtma) yashirinadi, yopilganda qaytadi */
-html.dish-modal-open .bottom-nav--host,
-html.dish-modal-open .cart-bar-wrap,
-html.dish-modal-open .support-fab {
-  opacity: 0 !important; transform: translateY(28px) !important; pointer-events: none !important; visibility: hidden;
-  transition: opacity 160ms ease, transform 220ms ease, visibility 0s linear 220ms;
-}
-/* Faol buyurtma belgisi markazlash uchun transform ishlatadi — unga tegmaymiz, faqat so'ndiramiz */
-html.dish-modal-open .aob,
-html.dish-modal-open .active-order-badge {
-  opacity: 0 !important; pointer-events: none !important; visibility: hidden; transition: opacity 160ms ease, visibility 0s linear 160ms;
-}

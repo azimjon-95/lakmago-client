@@ -6,6 +6,7 @@ import { useModalBackClose } from '@/hooks/useModalBackClose';
 import { api } from '@/api';
 import { loadYmaps } from '@/lib/yandexMaps';
 import './AddressFlow.css';
+import { useHideChrome } from '@/hooks/useHideChrome';
 
 /*
  * ═══════════════════════════════════════════════════════════
@@ -28,6 +29,7 @@ import './AddressFlow.css';
  * suradi. Aks holda kuryer noto'g'ri manzilga borardi.
  */
 export function AddressFlow({ onSave, onClose, startStep = 'permission' }) {
+  useHideChrome();
   // Eski 'search' qadami endi xaritaga yo'naltiriladi
   const [step, setStep] = useState(startStep === 'search' ? 'map' : startStep);
   const [location, setLocation] = useState(null);
