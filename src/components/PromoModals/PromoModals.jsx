@@ -74,7 +74,8 @@ const animVars = (p, calm) => {
 function PromoModalView({ promo, onDone }) {
   const t = useT();
   const navigate = useNavigate();
-  const fmt = formatOf(promo);
+  // «Rasm + matn» har doim pastdan chiqadigan, chap/o‘ng/past chetga tegib turuvchi varaq (ekranning ~58%)
+  const fmt = promo.template === 'media' ? 'sheet' : formatOf(promo);
   const calm = reduceMotion();
   const preset = calm ? 'minimal' : (promo.anim?.preset || 'soft');
   const vars = animVars(promo, calm);
