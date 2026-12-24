@@ -125,10 +125,9 @@ async function ensureChannel() {
 
 /*
  * Token har doim (OS ruxsati bo'lsa) serverga yoziladi — BUYURTMA holati push'i («Kuryer yo'lga chiqdi», lib/orderAlerts.js)
- * reklama roziligiga bog'liq emas (tranzaksion xabar). Reklama roziligi esa FAQAT aniq tanlov bilan yuboriladi:
- *   '1' (ilova ichida «Ha» / Profil'da yoqdi) → optIn: true;  '0' (rad etdi) → optIn: false;  tanlanmagan → umuman yuborilmaydi
- *   (server promoOptIn'ni o'zgartirmaydi). Avval tanlanmagan holatda ham `optIn: true` ketardi — buyurtma ruxsati orqali
- *   reklamaga jimgina yozib qo'ymaslik uchun (Apple 4.5.4) endi faqat aniq tanlov.
+ * reklama tanloviga bog'liq emas (tranzaksion xabar). Takliflar tanlovi:
+ *   '1' → optIn: true;  '0' → optIn: false;  tanlanmagan → umuman yuborilmaydi (server promoOptIn'ni o'zgartirmaydi).
+ *   Ruxsati bor, tanlovi yo'q qurilma keyingi ochilishda '1' bo'ladi (adoptGrantedPermission).
  */
 async function onToken(token) {
   if (!token) return;
@@ -187,12 +186,26 @@ export async function pushBoot() {
       if (navigateFn) navigateFn(url); else pendingUrl = url;
     });
     // Ruxsat bor — tokenni har ochilishda yangilaymiz (FCM tokeni o'zgarishi mumkin; buyurtma push'i uchun ham kerak)
-    if ((await permissionState()) === 'granted') {
+    const perm = await permissionState();
+    if (perm === 'granted') {
+      adoptGrantedPermission(perm); // register() dan OLDIN — token optIn bilan ketsin
       await ensureChannel();
       await ensureOrderChannels();
       await P.register();
     }
   } catch { /* plagin yo'q (eski native build) — jim */ }
+}
+
+/**
+ * OS ruxsati ALLAQACHON bor, lekin takliflar bo'yicha tanlov yo'q (Android 12 va eski — ruxsat o'z-o'zidan bor;
+ * buyurtma xabariga ruxsat berganlar; tizim sozlamasidan yoqqanlar) — tizim oynasi ularga chiqmaydi, shuning uchun
+ * obunaga yoziladi (egasi qarori, 2026-12-24). Profil'da o'chirgan ('0') mijozga tegilmaydi.
+ */
+export function adoptGrantedPermission(perm) {
+  if (perm !== 'granted' || read(OPTIN_KEY) !== null) return false;
+  write(ASKED_KEY, '1');
+  write(OPTIN_KEY, '1');
+  return true;
 }
 
 /**

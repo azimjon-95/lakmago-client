@@ -59,7 +59,8 @@ so'ralmaydi va ilova to'liq ishlayveradi. Koordinata faqat tumanni aniqlash uchu
 ilovada, ilova ochilgandan ~2.5 s keyin (boshqa oyna ochiq bo'lmasa) iOS/Android'ning O'Z bildirishnoma oynasi BIR MARTA chiqadi
 (`PromoPush.jsx` → `shouldAutoAskOs` → `acceptConsent`). Ilova ichidagi oraliq oyna (`PushConsentSheet`) OLIB TASHLANGAN. Ruxsat berilsa
 takliflar yoqiladi, rad etilsa hech narsa yuborilmaydi; keyin faqat Profil → «Taom takliflari». Mijoz Profil'da aniq o'chirgan ('0') bo'lsa
-so'ralmaydi. Ilovani **BLOKLAMAYDI**. Veb va Telegram'da umuman yo'q. ⚠️ Apple 4.5.4: reklama push'i uchun ilova ichida alohida rozilik
+so'ralmaydi. **OS ruxsati allaqachon bor va tanlov yo'q** (Android 12 va eski, buyurtma xabariga ruxsat berganlar) — oynasiz obunaga
+yoziladi (`adoptGrantedPermission`, egasi qarori 2026-12-24). Ilovani **BLOKLAMAYDI**. Veb va Telegram'da umuman yo'q. ⚠️ Apple 4.5.4: reklama push'i uchun ilova ichida alohida rozilik
 matni endi yo'q — App Review e'tiroz bildirsa, oraliq oynani qaytarish kerak (git tarixida: 01df736 dan oldingi `PushConsentSheet`).
 Server kuniga ko'pi bilan 2 ta yuboradi, standart yoqiq (lakmago-server services/promoPush.js).
 
@@ -67,8 +68,7 @@ Ism, telefon, manzil, obuna va boshqa hech narsa ochilishda so'ralmaydi — isti
 
 **Buyurtma holati bildirishnomasi (2026-12-18)** — bu ochilishdagi so'rov EMAS: faqat buyurtma berilgach, kuzatuv sahifasida
 (`OrderTrackPage`), iOS/Android ilovada, OS hali so'ramagan bo'lsa, BIR MARTA kartochka «Kuryer yo'lga chiqqanini xabar qilaylikmi?».
-OS ruxsati faqat «Ha» bosilganda (`lib/promoPush.js → acceptOrderAlerts`). Reklama roziligidan alohida — reklamaga jimgina yozilmaydi
-(token yuborilganda `optIn` faqat aniq tanlov bo'lsa). Ilova ichidagi «Kuryer yo'lga chiqdi» banneri (`components/OrderLive`) hech narsa so'ramaydi.
+OS ruxsati faqat «Ha» bosilganda (`lib/promoPush.js → acceptOrderAlerts`). Lekin ruxsat berilgach keyingi ochilishda taom takliflari ham yoqiladi (2026-12-24, `adoptGrantedPermission`); o'chirish — Profil'da.
 
 Auth va obuna faqat **transactional nuqtada** so'raladi:
 

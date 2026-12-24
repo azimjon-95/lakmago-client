@@ -42,6 +42,14 @@ try {
   check('vebda tizim oynasi so‘ralmaydi', (await lib.shouldAutoAskOs()) === false);
   check('vebda yoqish — o‘chiq qoladi', (await lib.setOptIn(true)) === 'off');
 
+  mem.delete('lokma_push_optin_v1'); mem.delete('lokma_push_asked_v1');
+  check('ruxsat yo‘q — obunaga yozilmaydi', lib.adoptGrantedPermission('prompt') === false && lib.adoptGrantedPermission('denied') === false && !mem.has('lokma_push_optin_v1'));
+  check('ruxsat bor, tanlov yo‘q — obunaga yoziladi', lib.adoptGrantedPermission('granted') === true && lib.isSubscribed('granted') === true && mem.get('lokma_push_asked_v1') === '1');
+  mem.set('lokma_push_optin_v1', '0');
+  check('mijoz o‘chirgan — ruxsat bo‘lsa ham qayta yoqilmaydi', lib.adoptGrantedPermission('granted') === false && mem.get('lokma_push_optin_v1') === '0');
+  mem.delete('lokma_push_optin_v1'); mem.delete('lokma_push_asked_v1');
+  check('pushBoot: obuna token ro‘yxatidan OLDIN', /adoptGrantedPermission\(perm\);[\s\S]*?await P\.register\(\);/.test(src('src/lib/promoPush.js')));
+
   console.log('\n[3] Ulanish');
   const main = src('src/main.jsx');
   check('pushBoot() render’dan OLDIN (sovuq ochilishda bosilgan bildirishnoma yo‘qolmaydi)', main.indexOf('pushBoot();') > 0 && main.indexOf('pushBoot();') < main.indexOf('createRoot('));
