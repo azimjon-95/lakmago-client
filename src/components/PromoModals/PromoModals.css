@@ -50,6 +50,14 @@
 .pmx--sheet .pm-t-media .pm-md-pic { flex: 1 1 auto; min-height: 0; aspect-ratio: 4 / 3; }
 .pmx--sheet .pm-t-media .pm-md-pic img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: center top; }
 .pmx--sheet .pm-t-media .pm-md-body { flex: none; }
+/* «Rasm + matn»: orqa fon YENGIL xiralashadi — elementlar ko'rinib turadi (admin blur/qoraytirish qiymatlariga nisbatan ~35% / ~60%) */
+.pmx--sheet:has(.pm-t-media) .pmx-backdrop {
+  background: rgba(12, 6, 2, calc(var(--pm-overlay, 0.5) * 0.6));
+  backdrop-filter: blur(calc(var(--pm-blur, 8px) * 0.35)) saturate(1.05); -webkit-backdrop-filter: blur(calc(var(--pm-blur, 8px) * 0.35)) saturate(1.05);
+  animation-name: pmx-bd-in-soft;
+}
+.pmx--out:has(.pm-t-media) .pmx-backdrop { animation-name: pmx-bd-out; }
+@keyframes pmx-bd-in-soft { from { opacity: 0; backdrop-filter: blur(0); -webkit-backdrop-filter: blur(0); } to { opacity: 1; backdrop-filter: blur(calc(var(--pm-blur, 8px) * 0.35)); -webkit-backdrop-filter: blur(calc(var(--pm-blur, 8px) * 0.35)); } }
 .pmx--pre-minimal.pmx--sheet { --pm-y0: 24px; --pm-y1: 24px; }
 .pmx-grab { position: absolute; z-index: 5; top: 8px; left: 50%; transform: translateX(-50%); width: 40px; height: 5px; border-radius: 99px; background: rgba(255, 255, 255, 0.78); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12), 0 1px 4px rgba(0, 0, 0, 0.25); pointer-events: none; }
 

@@ -60,6 +60,14 @@ test('media har doim pastki varaq: chetlarga tegadi, ~52dvh+', () => {
   assert.ok(/\.pmx--sheet \.pmx-stage:has\(\.pm-t-media\) \{[^}]*width: min\(100vw, 520px\)[^}]*min-height: min\(52dvh/.test(css));
 });
 
+test('2 tugma — do‘kon nishoni uslubi (qora fon, oq yozuv); orqa fon yengil blur', () => {
+  const card = readFileSync(new URL('../src/components/PromoModals/PromoCard.css', import.meta.url), 'utf8');
+  const mod = readFileSync(new URL('../src/components/PromoModals/PromoModals.css', import.meta.url), 'utf8');
+  assert.ok(/\.pm-md-btns\[data-n='2'\] \.pm-md-btn \{[^}]*color: #fff[^}]*background: #000/.test(card));
+  assert.ok(/\.pmx--sheet:has\(\.pm-t-media\) \.pmx-backdrop \{[^}]*\* 0\.35/.test(mod));
+  assert.ok(/@keyframes pmx-bd-in-soft/.test(mod));
+});
+
 test('admin nusxasi mijoz bilan bir xil (PromoCard.css)', () => {
   const a = readFileSync(new URL('../src/components/PromoModals/PromoCard.css', import.meta.url), 'utf8');
   try {
