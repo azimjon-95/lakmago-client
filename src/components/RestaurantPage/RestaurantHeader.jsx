@@ -94,24 +94,46 @@ const IcoStarGold = () => (
   </SV>
 );
 const IcoInfoDoc = () => (
+  /* Shartlar: klipbord (yog'och taxta + metall qisqich), qog'ozda yashil belgilar va muhr */
   <SV>
     <Defs /><Shadow w={12} />
-    <path d="M9 4.5h15l6 6V31a2.5 2.5 0 0 1-2.5 2.5h-18.5A2.5 2.5 0 0 1 6.5 31V7A2.5 2.5 0 0 1 9 4.5z" fill="url(#rpg-paper)" stroke="#9DB6E8" strokeWidth="1.3" strokeLinejoin="round" />
-    <path d="M24 4.5v4.3a1.7 1.7 0 0 0 1.7 1.7H30" fill="#CFDDF8" stroke="#9DB6E8" strokeWidth="1.3" strokeLinejoin="round" />
-    <rect x="10.5" y="14" width="13" height="2.2" rx="1.1" fill="#7FA6EE" />
-    <rect x="10.5" y="19" width="10" height="2.2" rx="1.1" fill="#A9C2F2" />
-    <rect x="10.5" y="24" width="7" height="2.2" rx="1.1" fill="#A9C2F2" />
-    <circle cx="28" cy="28.6" r="8" fill="url(#rpg-bl)" stroke="#fff" strokeWidth="2" />
-    <path d="M28 23.6v5.2l3.3 2" stroke="#fff" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+    <defs>
+      <linearGradient id="rpg-board" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#E9A55B" /><stop offset="1" stopColor="#B96F2A" /></linearGradient>
+      <linearGradient id="rpg-clip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#F4F6FA" /><stop offset="1" stopColor="#98A2B3" /></linearGradient>
+      <linearGradient id="rpg-sheet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFFFFF" /><stop offset="1" stopColor="#EAF0FB" /></linearGradient>
+    </defs>
+    <rect x="7" y="5.6" width="26" height="30" rx="3.6" fill="url(#rpg-board)" stroke="#9A5A1E" strokeWidth="1" />
+    <rect x="10" y="10" width="20" height="23.4" rx="1.8" fill="url(#rpg-sheet)" stroke="#C9D6EE" strokeWidth="0.8" />
+    <path d="M13 17.6l1.6 1.7 3-3.4" stroke="#1FA55B" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    <rect x="20" y="16.6" width="7.4" height="1.9" rx="0.95" fill="#9DB6E8" />
+    <path d="M13 24.2l1.6 1.7 3-3.4" stroke="#1FA55B" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    <rect x="20" y="23.2" width="7.4" height="1.9" rx="0.95" fill="#9DB6E8" />
+    <rect x="13" y="29" width="14.4" height="1.9" rx="0.95" fill="#C7D6F2" />
+    <path d="M14.2 5.2h11.6a1.6 1.6 0 0 1 1.6 1.6v2.2a1.2 1.2 0 0 1-1.2 1.2H13.8a1.2 1.2 0 0 1-1.2-1.2V6.8a1.6 1.6 0 0 1 1.6-1.6z" fill="url(#rpg-clip)" stroke="#7C8798" strokeWidth="0.9" />
+    <circle cx="20" cy="4.6" r="2" fill="url(#rpg-clip)" stroke="#7C8798" strokeWidth="0.9" />
+    <circle cx="20" cy="4.6" r="0.7" fill="#586274" />
+    <path d="M13.6 6.4h12.8" stroke="#fff" strokeOpacity="0.8" strokeWidth="0.9" strokeLinecap="round" />
   </SV>
 );
 const IcoPinGreen = () => (
+  /* Yo'nalish: buklangan xarita, punktir yo'l va yaltiroq qizil belgi */
   <SV>
-    <Defs /><Shadow w={7} />
-    <path d="M20 35.2s-11-9.6-11-18.2a11 11 0 0 1 22 0c0 8.6-11 18.2-11 18.2z" fill="url(#rpg-gr)" stroke="#0B7A3B" strokeWidth="1" />
-    <path d="M12.6 10.6a9 9 0 0 1 8-4.5" stroke="#fff" strokeOpacity="0.55" strokeWidth="1.8" strokeLinecap="round" />
-    <circle cx="20" cy="17" r="4.6" fill="#fff" />
-    <circle cx="20" cy="17" r="2" fill="#17803F" />
+    <Defs /><Shadow w={14} />
+    <defs>
+      <linearGradient id="rpg-map1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#E8F5D5" /><stop offset="1" stopColor="#C9E6A8" /></linearGradient>
+      <linearGradient id="rpg-map2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFF3D1" /><stop offset="1" stopColor="#F5DC9B" /></linearGradient>
+      <linearGradient id="rpg-map3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#D5ECFA" /><stop offset="1" stopColor="#A9D3EE" /></linearGradient>
+      <linearGradient id="rpg-pinred" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stopColor="#FF7A6B" /><stop offset="1" stopColor="#D61F2C" /></linearGradient>
+    </defs>
+    <path d="M3.5 12.2l9-3.2v22.6l-9 3.2z" fill="url(#rpg-map1)" stroke="#9CC27B" strokeWidth="0.9" strokeLinejoin="round" />
+    <path d="M12.5 9l15 3.2v22.6l-15-3.2z" fill="url(#rpg-map2)" stroke="#D9B867" strokeWidth="0.9" strokeLinejoin="round" />
+    <path d="M27.5 12.2l9-3.2v22.6l-9 3.2z" fill="url(#rpg-map3)" stroke="#7DB3D6" strokeWidth="0.9" strokeLinejoin="round" />
+    <path d="M6 28c3-5 5-1 8-5s4-3 7-6" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" strokeDasharray="0.1 3.1" opacity="0.95" />
+    <ellipse cx="22" cy="31.4" rx="4.6" ry="1.3" fill="#7A1017" opacity="0.28" />
+    <path d="M22 31s-7.4-6.3-7.4-12.2a7.4 7.4 0 0 1 14.8 0C29.4 24.7 22 31 22 31z" fill="url(#rpg-pinred)" stroke="#A3121D" strokeWidth="0.9" />
+    <path d="M16.9 14.6a5.9 5.9 0 0 1 5.2-3.2" stroke="#fff" strokeOpacity="0.6" strokeWidth="1.5" strokeLinecap="round" />
+    <circle cx="22" cy="18.6" r="3" fill="#fff" />
+    <circle cx="22" cy="18.6" r="1.3" fill="#B3161F" />
   </SV>
 );
 const IcoBasket = () => <S size={18} sw={2}><path d="M4 9h16l-1.4 10.2A2 2 0 0 1 16.6 21H7.4a2 2 0 0 1-2-1.8L4 9zM8 9l3-5M16 9l-3-5" /></S>;
@@ -223,13 +245,13 @@ export function RestaurantIdentity({ restaurant, isOpen, offToday, hoursLabel, o
 }
 
 /**
- * Har doim 4 ta TENG ustun (yetkazish · reyting · yo'nalish · shartlar).
- * items: [{ key, tone, icon, value, label, onClick?, disabled? }] — ma'lumot bo'lmasa ustun o'chirilmaydi, xiralashadi (kolonkalar siljimaydi).
+ * TENG ustunlar (yetkazish · bepul · reyting · yo'nalish · shartlar). Soni `items.length` ga teng (CSS --rp-cols).
+ * items: [{ key, tone, icon, value, label, onClick?, disabled? }] — ma'lumot yo'q ustun xiralashadi; «Bepul yetkazish» bo'sh bo'lsa sahifa uni umuman bermaydi.
  */
 export function RestaurantStats({ items }) {
   const ico = { bike: <IcoScooter />, gift: <IcoTruckFree />, star: <IcoStarGold />, nav: <IcoPinGreen />, info: <IcoInfoDoc /> };
   return (
-    <div className="rp-stats" data-testid="rp-stats" role="group">
+    <div className="rp-stats" data-testid="rp-stats" role="group" style={{ '--rp-cols': items.length }}>
       {items.map((it) => {
         const interactive = Boolean(it.onClick) && !it.disabled;
         const Tag = interactive ? 'button' : 'div';

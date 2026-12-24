@@ -4,11 +4,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const rd = (p) => readFileSync(new URL(`../src/${p}`, import.meta.url), 'utf8');
 
-test('savat, restoran sahifasi va restoran ma‘lumotida ko‘rsatiladi (server viaTaxi belgisi bo‘yicha)', () => {
+test('savat va restoran ma‘lumotida ko‘rsatiladi (restoran sahifasida chiqmaydi) (server viaTaxi belgisi bo‘yicha)', () => {
   const cart = rd('pages/Cart/CartPage.jsx');
   assert.ok(/g\.quote \? g\.quote\.viaTaxi === true : g\.restaurant\?\.viaTaxi === true/.test(cart), 'quote ustun, kelguncha katalog belgisi');
   assert.ok(/!isPickup && taxiRests\.length > 0 && \(\s*<TaxiNotice/.test(cart), 'olib ketishda ko‘rsatilmaydi');
-  assert.ok(/restaurant\?\.viaTaxi && \(\s*<TaxiNotice variant="page"/.test(rd('pages/Restaurant/RestaurantPage.jsx')));
+  assert.ok(!rd('pages/Restaurant/RestaurantPage.jsx').includes('TaxiNotice'), 'restoran sahifasida yozuv yo‘q');
   assert.ok(/r\.viaTaxi && \(\s*<div className="rinfo-taxi">/.test(rd('components/RestaurantInfoSheet.jsx')));
 });
 

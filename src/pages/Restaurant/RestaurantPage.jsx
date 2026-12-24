@@ -11,7 +11,6 @@ import { BottomNav } from '@/components/BottomNav';
 import { useBack } from '@/hooks/useBack';
 import { useSyncSection } from '@/hooks/useSyncSection';
 import { isStoreRestaurant } from '@/lib/storeKind';
-import TaxiNotice from '@/components/TaxiNotice/TaxiNotice';
 import { RestaurantHero, RestaurantIdentity, RestaurantStats, MinOrderBar, ReserveBanner } from '@/components/RestaurantPage/RestaurantHeader';
 import { SectionChips } from '@/components/RestaurantPage/SectionChips';
 import { brandVars } from '@/lib/restaurantUi';
@@ -359,15 +358,16 @@ export function RestaurantPage() {
       : terms.threshold > 0 ? t('restFromAmount', { sum: formatSom(terms.threshold) }) : '—';
   const statItems = [
     { key: 'fee', tone: 'green', icon: 'bike', disabled: terms.mode === 'off', value: feeValue, label: t('restDeliveryFee') },
-    { key: 'free', tone: 'green', icon: 'gift', disabled: freeValue === '—', value: freeValue, label: t('restFreeFrom'), accentLabel: freeValue !== '—' },
+    // «Bepul yetkazish» qiymati bo'sh bo'lsa (—) kartochka umuman ko'rsatilmaydi; qolganlar teng kenglikda
+    ...(freeValue === '—' ? [] : [{ key: 'free', tone: 'green', icon: 'gift', value: freeValue, label: t('restFreeFrom'), accentLabel: true }]),
     {
       key: 'rating', tone: 'gold', icon: 'star', disabled: !hasRating,
       value: hasRating ? Number(restaurant.rating).toFixed(1) : t('restNoRating'),
       label: reviewN > 0 ? t('restReviewsN', { n: reviewN.toLocaleString('ru-RU') }) : t('restRating'),
       onClick: () => scrollTo(REVIEWS_TAB),
     },
-    { key: 'info', tone: 'blue', icon: 'info', disabled: !hasInfo, value: t('termsLabel'), label: t('workingHoursLabel'), onClick: () => { haptic(); setInfoOpen(true); } },
     { key: 'route', tone: 'blue', icon: 'nav', disabled: !hasCoords, value: t('routeLabel'), label: hasRouteScore ? routeScore.toFixed(1) : (hasCoords ? t('routeSubLabel') : t('restNoRoute')), strongLabel: hasRouteScore, onClick: openRoute },
+    { key: 'info', tone: 'blue', icon: 'info', disabled: !hasInfo, value: t('termsLabel'), label: t('workingHoursLabel'), onClick: () => { haptic(); setInfoOpen(true); } },
   ];
 
   return (
@@ -408,10 +408,6 @@ export function RestaurantPage() {
         )}
 
         <RestaurantStats items={statItems} />
-        {/* Admin «Taksi yetkazish» jadvali yonib turganda: taomlar taksida yetkaziladi */}
-        {restaurant?.viaTaxi && (
-          <TaxiNotice variant="page" text={t('taxiDeliveryNote')} sub={restaurant.taxiEndTime ? t('taxiUntil', { time: restaurant.taxiEndTime }) : ''} />
-        )}
         <MinOrderBar
           label={t('minOrderLabel')}
           value={minOrder > 0 ? formatSom(minOrder) : t('unlimited')}
