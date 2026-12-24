@@ -24,11 +24,13 @@ test('hisoblagich: oxirgi oyna yopilgandagina menyu qaytadi, qaytish paytida chr
   assert.ok(!set.has('chrome-returning'), '450 ms dan keyin sinf tozalanadi');
 });
 
-test('4 ta oyna hookni ishlatadi', () => {
-  assert.ok(/useHideChrome\(\);/.test(rd('../src/components/DishModal.jsx')));
-  assert.ok(/useHideChrome\(\);/.test(rd('../src/components/RestaurantInfoSheet.jsx')));
-  assert.ok(/useHideChrome\(\);/.test(rd('../src/components/AddressFlow/AddressFlow.jsx')));
-  assert.ok(/useHideChrome\(open\);/.test(rd('../src/components/AuthGate/AuthGateModal.jsx')));
+test('hamma ochiladigan oyna/varaq umumiy ikki ilgak orqali menyuni yashiradi', () => {
+  assert.ok(/useHideChrome\(\);/.test(rd('../src/hooks/useSheetDrag.js')), 'pastdan chiqadigan varaqlar (taom, manzillar, shartlar, yangilanish...)');
+  assert.ok(/useHideChrome\(isOpen\);/.test(rd('../src/hooks/useModalBackClose.js')), 'orqaga tugmasi bilan yopiladigan oynalar (manzil oqimi, kirish, filtr, to‘lov...)');
+  // takrorlanuvchi qo‘lda chaqiruvlar qolmagan
+  for (const f of ['DishModal.jsx', 'RestaurantInfoSheet.jsx', 'AddressFlow/AddressFlow.jsx', 'AuthGate/AuthGateModal.jsx']) {
+    assert.ok(!/useHideChrome/.test(rd(`../src/components/${f}`)), f);
+  }
 });
 
 test('CSS: menyu, savat paneli, operator va faol buyurtma belgisi yashiriladi; qaytish yumshoq', () => {

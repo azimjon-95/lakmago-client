@@ -12,7 +12,6 @@ import { haptic, shareDish } from '@/lib/telegram';
 import { useI18n } from '@/i18n';
 import { unitSuffix, isMarketProduct } from '@/data/market';
 import './cards/DishModal.css';
-import { useHideChrome } from '@/hooks/useHideChrome';
 
 export function DishModal({ dish, restaurant, onClose, onClosedAlert }) {
   const { t, lang } = useI18n();
@@ -130,7 +129,6 @@ export function DishModal({ dish, restaurant, onClose, onClosedAlert }) {
 
   // Pastga tortib yopish
   const { dragProps, overlayStyle } = useSheetDrag(onClose);
-  useHideChrome();
 
   return (
     <div className="dish-modal-overlay" onClick={onClose} style={overlayStyle}>

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { lockScroll, unlockScroll } from '@/lib/scrollLock';
 import { useUI } from '@/store/ui';
+import { useHideChrome } from '@/hooks/useHideChrome';
 
 /*
  * ═══════════════════════════════════════════════════════════
@@ -35,6 +36,7 @@ const SPRING = 'transform 260ms cubic-bezier(0.22, 1, 0.36, 1)';
 const EXIT = 'transform 220ms cubic-bezier(0.4, 0, 1, 1), opacity 220ms ease';
 
 export function useSheetDrag(onClose) {
+  useHideChrome(); // pastdan chiqadigan har qanday varaq: menyu/operator tugmalarni yopmasin
   const panelRef = useRef(null);
   const start = useRef(null);
   const [dy, setDy] = useState(0);

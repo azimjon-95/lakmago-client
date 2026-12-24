@@ -5,7 +5,6 @@ import { deliveryTerms, hasDeliveryTerms } from '@/lib/deliveryInfo';
 import { useOpenStatus } from '@/hooks/useOpenStatus';
 import { useT } from '@/i18n';
 import './cards/RestaurantInfoSheet.css';
-import { useHideChrome } from '@/hooks/useHideChrome';
 
 /**
  * Restoran ma'lumot oynasi.
@@ -18,7 +17,6 @@ import { useHideChrome } from '@/hooks/useHideChrome';
  */
 export function RestaurantInfoSheet({ restaurant, onClose }) {
   const t = useT();
-  useHideChrome();
   const r = restaurant || {};
   const { isOpen, hoursLabel, nextOpen, offToday, daysLabel, offDaysLabel, manualClosed, closedReason } = useOpenStatus(r);
 

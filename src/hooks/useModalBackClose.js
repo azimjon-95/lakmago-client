@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useUI } from '@/store/ui';
+import { useHideChrome } from '@/hooks/useHideChrome';
 
 /**
  * Modalni Android tizim / Telegram "orqaga" tugmasi bilan
@@ -24,6 +25,7 @@ import { useUI } from '@/store/ui';
 export function useModalBackClose(isOpen, onBack) {
   const ref = useRef(onBack);
   ref.current = onBack;
+  useHideChrome(isOpen); // ochiq oyna = menyu/operator tugmalar yashirin (hooks/useHideChrome.js)
 
   useEffect(() => {
     if (!isOpen) return undefined;
