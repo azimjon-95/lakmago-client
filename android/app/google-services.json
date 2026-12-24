@@ -1,0 +1,105 @@
+{
+  "project_info": {
+    "project_number": "919295424605",
+    "project_id": "date-4729d",
+    "storage_bucket": "date-4729d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:919295424605:android:0ae634b4469f5a829035b4",
+        "android_client_info": {
+          "package_name": "lokma.uz"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD7xJnFThX64VCyrmE22qvxWVNBMiXnaNU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:919295424605:android:bdc079f2d029f3359035b4",
+        "android_client_info": {
+          "package_name": "uz.lgobusiness.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD7xJnFThX64VCyrmE22qvxWVNBMiXnaNU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:919295424605:android:5736a55f65f5d1799035b4",
+        "android_client_info": {
+          "package_name": "uz.lgobusiness.app.debug"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD7xJnFThX64VCyrmE22qvxWVNBMiXnaNU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:919295424605:android:61b9ea5a0669c19b9035b4",
+        "android_client_info": {
+          "package_name": "uz.lokmago.restaurant"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD7xJnFThX64VCyrmE22qvxWVNBMiXnaNU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:919295424605:android:d4f9b5a6f81c76ee9035b4",
+        "android_client_info": {
+          "package_name": "uz.lokmago.restaurant.debug"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD7xJnFThX64VCyrmE22qvxWVNBMiXnaNU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
