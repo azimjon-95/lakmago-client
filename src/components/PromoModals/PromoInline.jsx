@@ -6,6 +6,7 @@ import { PromoBanner } from './PromoBanner';
 import { markSeen } from './promoSeen';
 import { formatOf, usePromoStore } from './promoStore';
 import './PromoModals.css';
+import { openLink as openExternalLink } from '@/lib/openLink';
 
 /*
  * ═══ SAHIFA ICHIDAGI REKLAMA (inline) ═══
@@ -41,8 +42,7 @@ export function PromoInline() {
     if (!link) return;
     api.trackPromoModal?.(promo.id, 'click')?.catch?.(() => {});
     if (link.startsWith('/')) navigate(link);
-    else if (window.Telegram?.WebApp?.openLink) window.Telegram.WebApp.openLink(link);
-    else window.open(link, '_blank', 'noopener');
+    else openExternalLink(link);
   };
   return (
     <div ref={ref} className="pmi" data-testid="promo-inline">

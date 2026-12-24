@@ -99,6 +99,7 @@
   display: flex; align-items: center; gap: 11px;
   padding: 12px 13px;
   border-radius: 16px;
+  background: var(--surface-2); /* color-mix bilmaydigan eski WebView uchun zaxira */
   background: color-mix(in srgb, var(--success) 12%, var(--surface));
 }
 .co-hint__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
@@ -168,6 +169,7 @@ button.co-pill:active { transform: scale(0.97); }
 .co-phone__icon {
   flex: none; width: 42px; height: 42px; border-radius: 13px;
   display: inline-flex; align-items: center; justify-content: center;
+  background: var(--surface-2); /* color-mix bilmaydigan eski WebView uchun zaxira */
   background: color-mix(in srgb, var(--success) 14%, var(--surface));
 }
 .co-phone.is-required .co-phone__icon { background: var(--brand-tint); }
@@ -211,6 +213,7 @@ button.co-pill:active { transform: scale(0.97); }
 .co-pay:active:not(:disabled) { transform: scale(0.99); }
 .co-pay.is-active {
   border-color: var(--brand);
+  background: var(--brand-tint); /* zaxira */
   background: linear-gradient(180deg, var(--brand-tint) 0%, color-mix(in srgb, var(--brand-tint) 55%, var(--surface)) 100%);
   box-shadow: 0 6px 18px rgba(var(--brand-rgb), 0.12);
 }
@@ -234,6 +237,7 @@ button.co-pill:active { transform: scale(0.97); }
 .co-pay__radio {
   flex: none;
   width: 22px; height: 22px; border-radius: 50%;
+  border: 1.8px solid var(--line); /* zaxira */
   border: 1.8px solid color-mix(in srgb, var(--muted) 55%, var(--line));
   box-sizing: border-box;
 }
@@ -244,6 +248,7 @@ button.co-pill:active { transform: scale(0.97); }
 .co-pay__extra {
   display: block;
   padding: 8px 14px 9px;
+  border-top: 1px solid var(--line); /* zaxira */
   border-top: 1px solid color-mix(in srgb, var(--brand) 14%, var(--line));
 }
 .co-pay:not(.is-active) .co-pay__extra { border-top-color: var(--line); }
@@ -366,6 +371,7 @@ button.co-pill:active { transform: scale(0.97); }
 .pp-row:active:not(:disabled) { transform: scale(0.99); }
 .pp-row.is-active {
   border-color: var(--brand);
+  background: var(--brand-tint); /* zaxira */
   background: linear-gradient(180deg, var(--brand-tint) 0%, color-mix(in srgb, var(--brand-tint) 55%, var(--surface)) 100%);
 }
 .pp-row.is-off { cursor: default; }

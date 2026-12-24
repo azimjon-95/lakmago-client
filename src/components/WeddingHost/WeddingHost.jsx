@@ -9,6 +9,7 @@ import { api } from '@/api';
 import { getTelegram, haptic } from '@/lib/telegram';
 import { syncPhoneToServer } from '@/lib/syncPhone';
 import './WeddingHost.css';
+import { openLink as openExternalLink } from '@/lib/openLink';
 
 /*
  * ═══ LOKMA TO'YXONALARI — Lokma Go ICHIDA (doimiy iframe) ═══
@@ -187,8 +188,7 @@ export function WeddingHost() {
         const info = await api.getReferralInfo();
         if (!info?.referralLink) throw new Error('Havola mavjud emas');
         const url = `https://t.me/share/url?url=${encodeURIComponent(info.referralLink)}&text=${encodeURIComponent(t('referralShareText'))}`;
-        const tg = getTelegram();
-        if (tg?.openTelegramLink) tg.openTelegramLink(url); else window.open(url, '_blank');
+        openExternalLink(url);
         return true;
       }
       case 'myBookings': return api.getWeddingBookings();

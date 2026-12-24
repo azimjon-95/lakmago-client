@@ -69,7 +69,7 @@
   position: fixed; z-index: 102; left: 0; right: 0; margin: 0 auto;
   width: 100%; max-width: var(--app-width, 480px);
   top: var(--sc-top);
-  height: calc(var(--sc-vh, var(--tg-viewport-height, 100dvh)) - var(--sc-top));
+  height: calc(var(--sc-vh, var(--tg-viewport-height, 100vh)) - var(--sc-top)); height: calc(var(--sc-vh, var(--tg-viewport-height, 100dvh)) - var(--sc-top));
   display: flex; flex-direction: column;
   font-family: inherit;
   animation: sc-up 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;

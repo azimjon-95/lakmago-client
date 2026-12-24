@@ -8,6 +8,7 @@ import { useDistrict } from '@/store/district';
 import { loadYmaps } from '@/lib/yandexMaps';
 import { haptic } from '@/lib/telegram';
 import { useT } from '@/i18n';
+import { openLink as openExternalLink } from '@/lib/openLink';
 
 
 /**
@@ -264,7 +265,7 @@ export function MapAddressPicker({ start = null, onPick, onBack }) {
                         const [la, ln] = mapRef.current?.getCenter() || [];
                         if (!Number.isFinite(la)) return;
                         haptic();
-                        window.open(a.url(la.toFixed(6), ln.toFixed(6)), '_blank', 'noopener');
+                        openExternalLink(a.url(la.toFixed(6), ln.toFixed(6)));
                       }}>
                       {a.label}
                     </button>

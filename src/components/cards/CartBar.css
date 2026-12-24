@@ -33,8 +33,10 @@
   border: 0;
   border-radius: 999px;
   /* 3D: yuqoridan yorug', pastga to'qroq gradient; tugma atrofida bir tekis soya (4 qatlam) */
+  background: var(--cb-soft); /* color-mix bilmaydigan eski WebView uchun zaxira */
   background: linear-gradient(180deg, color-mix(in srgb, #fff 55%, var(--cb-soft)) 0%, var(--cb-soft) 58%, color-mix(in srgb, var(--cb-soft) 84%, #000) 100%);
   color: #101418;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9), 0 14px 30px -10px rgba(16, 24, 40, 0.32); /* zaxira */
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.9),
     0 0 0 4px color-mix(in srgb, var(--cb-accent) 10%, transparent),
@@ -57,7 +59,7 @@
   box-shadow: 0 0 0 2px var(--cb-soft);
 }
 .cart-bar__label { flex: 1; min-width: 0; text-align: left; font-size: 14px; font-weight: 600; color: #101418; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cart-bar__div { flex: none; width: 1px; height: 22px; background: color-mix(in srgb, var(--cb-accent) 30%, transparent); }
+.cart-bar__div { flex: none; width: 1px; height: 22px; background: rgba(16, 24, 40, 0.14); background: color-mix(in srgb, var(--cb-accent) 30%, transparent); }
 .cart-bar__total { flex: none; font-size: 14px; font-weight: 700; color: var(--cb-accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .cart-bar > svg:last-child { flex: none; color: var(--cb-accent); }
 
@@ -91,7 +93,7 @@
 .cart-bar-spacer { height: 66px; flex: none; }
 
 /* Ixchamlashgan (pastga scroll): savat ham pastki menyu bilan birga kichrayadi */
-html.is-compact .cart-bar { padding: 0 11px 0 10px; gap: 8px; box-shadow: 0 0 0 1px rgba(255,255,255,0.9), 0 0 0 3px color-mix(in srgb, var(--cb-accent) 9%, transparent), 0 4px 12px -4px color-mix(in srgb, var(--cb-accent) 28%, transparent), 0 10px 22px -8px rgba(16,24,40,0.28), inset 0 1px 0 rgba(255,255,255,0.8), inset 0 -2px 3px rgba(0,0,0,0.06); }
+html.is-compact .cart-bar { padding: 0 11px 0 10px; gap: 8px; box-shadow: 0 0 0 1px rgba(255,255,255,0.9), 0 10px 22px -8px rgba(16,24,40,0.28); box-shadow: 0 0 0 1px rgba(255,255,255,0.9), 0 0 0 3px color-mix(in srgb, var(--cb-accent) 9%, transparent), 0 4px 12px -4px color-mix(in srgb, var(--cb-accent) 28%, transparent), 0 10px 22px -8px rgba(16,24,40,0.28), inset 0 1px 0 rgba(255,255,255,0.8), inset 0 -2px 3px rgba(0,0,0,0.06); }
 html.is-compact .cart-bar__label { font-size: 12.5px; }
 html.is-compact .cart-bar__total { font-size: 12.5px; }
 html.is-compact .cart-bar__ic svg { transform: scale(0.9); }

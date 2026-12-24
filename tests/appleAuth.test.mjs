@@ -103,13 +103,13 @@ test('Apple moduli Telegram auth modullariga BOG\'LIQ EMAS (faqat getDeviceId o\
   assert.deepEqual(users.sort(), ['components/AuthGate/LokmaSignIn.jsx'], `Apple modulini kutilmagan joy import qiladi: ${users}`);
 });
 
-test('LokmaSignIn: Telegram kirish oqimi saqlangan; Apple faqat QO\'SHIMCHA (tugma idle holatda, Telegram CTA'dan keyin)', () => {
+test('LokmaSignIn: Telegram kirish oqimi saqlangan; Apple faqat QO\'SHIMCHA (tugma idle holatda, Telegram CTA\'dan keyin)', () => {
   const s = src('src/components/AuthGate/LokmaSignIn.jsx');
   for (const k of ['prefetchTgLogin', 'pollTgLogin', 'openExternal(r.appLink)', 'applyLoginTokens(data)', "fail('cancelled')", 'onOtherMethod', 'const go = async () =>']) assert.ok(s.includes(k), `Telegram oqimi o'zgargan: ${k}`);
   // Demo kirish butunlay olib tashlangan — qaytib kelmasin
   assert.ok(!/demo/i.test(s), 'LokmaSignIn ichida demo qoldig\'i bor');
   assert.equal((s.match(/<AppleSignInButton/g) || []).length, 1);
-  // tugma boshlang'ich (idle) ko'rinishda, Telegram CTA'dan keyin
+  // tugma boshlang'ich (idle) ko'rinishda, Telegram CTA\'dan keyin
   const idle = s.slice(s.lastIndexOf("/* ───"), s.indexOf('export function GuestHero'));
   assert.ok(idle.indexOf('onClick={go}') < idle.indexOf('<AppleSignInButton'));
 });
@@ -136,7 +136,7 @@ test('iOS native: plugin, ro\'yxatdan o\'tkazish, entitlements, Xcode loyihasi, 
   assert.equal((proj.match(/AppleSignInPlugin\.swift/g) || []).length, 6);                      // fileRef(1)+buildFile(1)+group(1)+sources(1) + 2 izoh ichidagi
   assert.equal((proj.match(/CODE_SIGN_ENTITLEMENTS = App\/App\.entitlements;/g) || []).length, 2);   // ilova target: Debug + Release
   assert.ok(proj.includes('App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements'));
-  assert.ok(proj.includes('PRODUCT_BUNDLE_IDENTIFIER = uz.lokmago.app;'));
+  assert.ok(proj.includes('PRODUCT_BUNDLE_IDENTIFIER = uz.lokma.go;'));
   assert.ok(existsSync(new URL('../ios/App/App/App.entitlements', import.meta.url)));
   // SPM paket ro'yxati (Capacitor boshqaradigan) o'zgarmagan — Apple uchun paket qo'shilmagan
   assert.ok(!/apple/i.test(src('ios/App/CapApp-SPM/Package.swift')));

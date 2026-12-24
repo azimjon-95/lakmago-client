@@ -41,7 +41,7 @@ test('tugma kiritilmagan: havola bo‘lsa bitta asosiy tugma (pastki yozuv nomi)
 test('CSS: yonma-yon bir xil o‘lcham, uzun matn o‘raladi, X tugmasi rasm ustida', () => {
   const css = readFileSync(new URL('../src/components/PromoModals/PromoCard.css', import.meta.url), 'utf8');
   assert.ok(/\.pm-md-btns \{[^}]*display: flex/.test(css));
-  assert.ok(/\.pm-md-btn \{[^}]*flex: 1 1 0[^}]*min-height: 11\.4cqw/.test(css), 'ikkala tugma teng');
+  assert.ok(/\.pm-md-btn \{[^}]*flex: 1 1 0[^}]*min-height: calc\(11\.4 \* var\(--cq\)\)/.test(css), 'ikkala tugma teng');
   assert.ok(/text-wrap: balance/.test(css) && /overflow-wrap: anywhere/.test(css));
   assert.ok(css.includes('.pm-t-media .pm-close'));
 });
@@ -49,22 +49,22 @@ test('CSS: yonma-yon bir xil o‘lcham, uzun matn o‘raladi, X tugmasi rasm ust
 test('CSS: rasm kesilmaydi, banner chetlarga yopishgan va rasm ustiga ozgina chiqadi', () => {
   const css = readFileSync(new URL('../src/components/PromoModals/PromoCard.css', import.meta.url), 'utf8');
   assert.ok(/\.pm-md-pic img \{[^}]*width: 100%[^}]*height: auto/.test(css), 'rasm nisbati saqlanadi');
-  assert.ok(/\.pm-md-body \{[^}]*margin-top: -\d+cqw[^}]*border-radius: \d+cqw \d+cqw 0 0/.test(css), 'banner yopishgan, tepa burchaklari yumaloq');
-  assert.ok(!/\.pm-md-body \{[^}]*margin: [^;]*3cqw/.test(css), 'yon/past bo‘shliq yo‘q');
+  assert.ok(/\.pm-md-body \{[^}]*margin-top: calc\(-\d+ \* var\(--cq\)\)[^}]*border-radius: calc\(\d+ \* var\(--cq\)\) calc\(\d+ \* var\(--cq\)\) 0 0/.test(css), 'banner yopishgan, tepa burchaklari yumaloq');
+  assert.ok(!/\.pm-md-body \{[^}]*margin: [^;]*3 \* var\(--cq\)/.test(css), 'yon/past bo‘shliq yo‘q');
 });
 
 test('media har doim pastki varaq: chetlarga tegadi, ~52dvh+', () => {
   const jsx = readFileSync(new URL('../src/components/PromoModals/PromoModals.jsx', import.meta.url), 'utf8');
   const css = readFileSync(new URL('../src/components/PromoModals/PromoModals.css', import.meta.url), 'utf8');
   assert.ok(/promo\.template === 'media' \? 'sheet'/.test(jsx));
-  assert.ok(/\.pmx--sheet \.pmx-stage:has\(\.pm-t-media\) \{[^}]*width: min\(100vw, 520px\)[^}]*min-height: min\(52dvh/.test(css));
+  assert.ok(/\.pmx--sheet\.pmx--tpl-media \.pmx-stage \{[^}]*width: min\(100vw, 520px\)[^}]*min-height: min\(52vh[^}]*min-height: min\(52dvh/.test(css));
 });
 
 test('2 tugma — do‘kon nishoni uslubi (qora fon, oq yozuv); orqa fon yengil blur', () => {
   const card = readFileSync(new URL('../src/components/PromoModals/PromoCard.css', import.meta.url), 'utf8');
   const mod = readFileSync(new URL('../src/components/PromoModals/PromoModals.css', import.meta.url), 'utf8');
   assert.ok(/\.pm-md-btns\[data-n='2'\] \.pm-md-btn \{[^}]*color: #fff[^}]*background: #000/.test(card));
-  assert.ok(/\.pmx--sheet:has\(\.pm-t-media\) \.pmx-backdrop \{[^}]*\* 0\.35/.test(mod));
+  assert.ok(/\.pmx--sheet\.pmx--tpl-media \.pmx-backdrop \{[^}]*\* 0\.35/.test(mod));
   assert.ok(/@keyframes pmx-bd-in-soft/.test(mod));
 });
 

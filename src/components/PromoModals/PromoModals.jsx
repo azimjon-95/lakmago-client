@@ -13,6 +13,7 @@ import { PromoBanner } from './PromoBanner';
 import { markSeen } from './promoSeen';
 import { MODAL_FORMATS, formatOf, loadPromos, preloadImage, usePromoStore, watchPromoDistrict } from './promoStore';
 import './PromoModals.css';
+import { openLink as openExternalLink } from '@/lib/openLink';
 
 export { resolveInstallPromos } from './promoStore';
 
@@ -54,8 +55,7 @@ export function blockedReason(pathname, { allowPaths = ['/'] } = {}) {
 function openLink(link, navigate) {
   if (!link) return;
   if (link.startsWith('/')) navigate(link);
-  else if (window.Telegram?.WebApp?.openLink) window.Telegram.WebApp.openLink(link);
-  else window.open(link, '_blank', 'noopener');
+  else openExternalLink(link);
 }
 
 const animVars = (p, calm) => {
@@ -195,7 +195,7 @@ function PromoModalView({ promo, onDone }) {
   return createPortal(
     <div
       ref={dialogRef}
-      className={`pmx pmx--${fmt} pmx--pre-${preset} pmx--${phase}${calm ? ' pmx--calm' : ''}`}
+      className={`pmx pmx--${fmt} pmx--tpl-${promo.template || 'standard'} pmx--pre-${preset} pmx--${phase}${calm ? ' pmx--calm' : ''}`}
       style={vars}
       role="dialog" aria-modal="true" aria-label={label} tabIndex={-1}
     >

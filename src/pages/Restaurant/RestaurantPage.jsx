@@ -20,13 +20,14 @@ import { marketCatLabel } from '@/data/market';
 import { DiscountSlider } from '@/components/MarketSlider/DiscountSlider';
 import { isDiscountedDish, discountPercent } from '@/lib/discount';
 import { useUser } from '@/store/user';
-import { haptic, getTelegram, shareRestaurant } from '@/lib/telegram';
+import { haptic, shareRestaurant } from '@/lib/telegram';
 import { useClosedAlert, useOpenStatus } from '@/hooks/useOpenStatus';
 import { ClosedAlert } from '@/components/ClosedAlert';
 import { useRestaurant, useDishes, useMarketCategories, useStoreMenuIndex, useStoreMenuSection } from '@/hooks/queries';
 import { StoreMenuSection } from '@/components/RestaurantPage/StoreMenuSection';
 import { api } from '@/api';
 import './Restaurant.css';
+import { openLink as openExternalLink } from '@/lib/openLink';
 
 const REVIEWS_TAB = '__reviews__';
 const SALE_TAB = '__sale__';
@@ -118,11 +119,7 @@ export function RestaurantPage() {
      */
     const url = `https://yandex.uz/maps/?rtext=~${dest}&rtt=auto&z=16`;
 
-    const tg = getTelegram();
-    try {
-      if (tg?.openLink) { tg.openLink(url); return; }
-    } catch { /* zaxira quyida */ }
-    window.open(url, '_blank', 'noopener');
+    openExternalLink(url);
   };
 
   // Taomlarga restoran meta'sini biriktiramiz (savatга to'g'ri o'tishi uchun)

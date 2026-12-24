@@ -17,7 +17,7 @@
 @keyframes pmx-bd-in { from { opacity: 0; backdrop-filter: blur(0); -webkit-backdrop-filter: blur(0); } to { opacity: 1; backdrop-filter: blur(var(--pm-blur, 8px)); -webkit-backdrop-filter: blur(var(--pm-blur, 8px)); } }
 @keyframes pmx-bd-out { from { opacity: 1; } to { opacity: 0; backdrop-filter: blur(0); -webkit-backdrop-filter: blur(0); } }
 
-.pmx-stage { position: relative; width: min(88vw, 380px, calc((100dvh - 96px) * 2 / 3)); will-change: transform, opacity; }
+.pmx-stage { position: relative; width: min(88vw, 380px, calc((100vh - 96px) * 2 / 3)); width: min(88vw, 380px, calc((100dvh - 96px) * 2 / 3)); will-change: transform, opacity; }
 .pmx-stage--in { animation: pmx-in var(--pm-open, 400ms) var(--pm-ease) both; }
 .pmx-stage--out { animation: pmx-out var(--pm-close, 260ms) cubic-bezier(0.4, 0, 0.7, 0.2) both; pointer-events: none; }
 .pmx-stage--open { animation: none; }
@@ -37,26 +37,26 @@
 .pmx--sheet .pmx-backdrop { background: rgba(12, 6, 2, calc(var(--pm-overlay, 0.5) * 0.9)); }
 .pmx--sheet .pmx-stage {
   /* Rasm CHETDAN-CHETGACHA: oq ramka (padding) yo'q — karta varaqning o'zi. Pastda faqat xavfsiz zona (iPhone chizig'i) qoladi. */
-  width: min(100vw, 520px, calc((88dvh - 40px) * 2 / 3)); padding: 0 0 env(safe-area-inset-bottom);
+  width: min(100vw, 520px, calc((88vh - 40px) * 2 / 3)); width: min(100vw, 520px, calc((88dvh - 40px) * 2 / 3)); padding: 0 0 env(safe-area-inset-bottom);
   background: #fff; border-radius: 28px 28px 0 0; touch-action: none; box-shadow: 0 -12px 40px -12px rgba(0, 0, 0, 0.35);
   overflow: hidden;
 }
-.pmx--sheet .pmx-stage:has(.pm-t-image) { background: #000; }
+.pmx--sheet.pmx--tpl-image .pmx-stage { background: #000; }
 .pmx--sheet .pmx-stage > .pm-card { width: 100%; border-radius: 28px 28px 0 0; box-shadow: none; }
 /* «Rasm + matn» varag'i: ekran eniga to'liq, chap/o'ng/past chetga tegadi, balandligi rasm (4:3) + ixcham banner, kamida ekranning ~52% (matn uzun bo'lsa o'sadi).
  * Rasm qolgan joyni to'ldiradi (cover), oq banner pastda chetlarga yopishgan. */
-.pmx--sheet .pmx-stage:has(.pm-t-media) { width: min(100vw, 520px); display: flex; flex-direction: column; min-height: min(52dvh, calc(100dvh - 24px)); max-height: calc(100dvh - 24px); }
+.pmx--sheet.pmx--tpl-media .pmx-stage { width: min(100vw, 520px); display: flex; flex-direction: column; min-height: min(52vh, calc(100vh - 24px)); min-height: min(52dvh, calc(100dvh - 24px)); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); }
 .pmx--sheet .pmx-stage > .pm-t-media { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
 .pmx--sheet .pm-t-media .pm-md-pic { flex: 1 1 auto; min-height: 0; aspect-ratio: 4 / 3; }
 .pmx--sheet .pm-t-media .pm-md-pic img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: center top; }
 .pmx--sheet .pm-t-media .pm-md-body { flex: none; }
 /* «Rasm + matn»: orqa fon YENGIL xiralashadi — elementlar ko'rinib turadi (admin blur/qoraytirish qiymatlariga nisbatan ~35% / ~60%) */
-.pmx--sheet:has(.pm-t-media) .pmx-backdrop {
+.pmx--sheet.pmx--tpl-media .pmx-backdrop {
   background: rgba(12, 6, 2, calc(var(--pm-overlay, 0.5) * 0.6));
   backdrop-filter: blur(calc(var(--pm-blur, 8px) * 0.35)) saturate(1.05); -webkit-backdrop-filter: blur(calc(var(--pm-blur, 8px) * 0.35)) saturate(1.05);
   animation-name: pmx-bd-in-soft;
 }
-.pmx--out:has(.pm-t-media) .pmx-backdrop { animation-name: pmx-bd-out; }
+.pmx--out.pmx--tpl-media .pmx-backdrop { animation-name: pmx-bd-out; }
 @keyframes pmx-bd-in-soft { from { opacity: 0; backdrop-filter: blur(0); -webkit-backdrop-filter: blur(0); } to { opacity: 1; backdrop-filter: blur(calc(var(--pm-blur, 8px) * 0.35)); -webkit-backdrop-filter: blur(calc(var(--pm-blur, 8px) * 0.35)); } }
 .pmx--pre-minimal.pmx--sheet { --pm-y0: 24px; --pm-y1: 24px; }
 .pmx-grab { position: absolute; z-index: 5; top: 8px; left: 50%; transform: translateX(-50%); width: 40px; height: 5px; border-radius: 99px; background: rgba(255, 255, 255, 0.78); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12), 0 1px 4px rgba(0, 0, 0, 0.25); pointer-events: none; }
@@ -66,7 +66,7 @@
 .pmx--fullscreen .pmx-backdrop { background: rgb(8, 4, 1); backdrop-filter: none; -webkit-backdrop-filter: none; }
 .pmx--fullscreen { --pm-y0: 0px; --pm-s0: 1.06; --pm-y1: 0px; --pm-s1: 0.98; }
 .pmx--fullscreen .pmx-backdrop { animation-duration: 200ms; }
-.pmx--fullscreen .pmx-stage { width: min(100vw, calc(100dvh * 2 / 3)); }
+.pmx--fullscreen .pmx-stage { width: min(100vw, calc(100vh * 2 / 3)); width: min(100vw, calc(100dvh * 2 / 3)); }
 .pmx-fullclose {
   position: fixed; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); z-index: 2;
   width: 40px; height: 40px; border-radius: 99px; border: 0; color: #fff; background: rgba(28, 16, 8, 0.6);

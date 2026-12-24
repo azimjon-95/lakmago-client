@@ -55,7 +55,7 @@
 .rcard__eta {
   position: absolute; right: 10px; bottom: 10px;
   background: rgba(0, 0, 0, 0.62);
-  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
   color: #fff; font-size: 12px; font-weight: 600;
   padding: 5px 11px; border-radius: 10px;
 }

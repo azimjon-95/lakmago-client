@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Icon } from './Icon';
 import { useT } from '@/i18n';
 import './cards/BannerSlider.css';
+import { openLink as openExternalLink } from '@/lib/openLink';
 
 /*
  * ═══ ASOSIY BANNER ═══
@@ -82,11 +83,8 @@ export function BannerSlider({ banners, onAdClick, shuffleKey = 0 }) {
 
   // Havolani Telegram ichida yoki brauzerda ochamiz
   const openLink = (url) => {
-    const tg = window.Telegram?.WebApp;
     if (!url) return;
-    if (url.includes('t.me/') && tg?.openTelegramLink) tg.openTelegramLink(url);
-    else if (tg?.openLink) tg.openLink(url);
-    else window.open(url, '_blank');
+    openExternalLink(url);
   };
 
   const handleClick = (b) => {

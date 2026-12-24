@@ -8,7 +8,7 @@ import { LangSwitch } from '@/components/LangSwitch/LangSwitch';
 import { useUser } from '@/store/user';
 import { useT } from '@/i18n';
 import { api } from '@/api';
-import { getTelegram, haptic } from '@/lib/telegram';
+import { haptic } from '@/lib/telegram';
 import { useRequireAuth } from '@/hooks/useRequireAuth';
 import { GuestHero } from '@/components/AuthGate/LokmaSignIn';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
@@ -16,6 +16,7 @@ import { useCapabilities } from '@/lib/capabilities';
 import { signOut } from '@/lib/session';
 import { BonusWalletCard } from '@/components/BonusWallet/BonusWalletCard';
 import './Profile.css';
+import { openLink as openExternalLink } from '@/lib/openLink';
 
 // Hozircha yashirin (egasi qarori, 2026-11-27). Qaytarish uchun true qiling. Eslatma: App Store 5.1.1(v) hisob o'chirishni talab qiladi.
 const SHOW_ACCOUNT_DELETE = false;
@@ -331,9 +332,7 @@ function ReferralCard() {
     if (!info?.referralLink) return;
     const text = t('referralShareText');
     const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(info.referralLink)}&text=${encodeURIComponent(text)}`;
-    const tg = getTelegram();
-    if (tg?.openTelegramLink) tg.openTelegramLink(shareUrl);
-    else window.open(shareUrl, '_blank');
+    openExternalLink(shareUrl);
   };
 
   const copy = async () => {

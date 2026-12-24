@@ -2,9 +2,10 @@ import { useState, useEffect } from 'react';
 import { Icon } from '@/components/Icon';
 import { api } from '@/api';
 import { useUser } from '@/store/user';
-import { getTelegram, haptic } from '@/lib/telegram';
+import { haptic } from '@/lib/telegram';
 import { useT } from '@/i18n';
 import './SubscriptionGate.css';
+import { openLink as openExternalLink } from '@/lib/openLink';
 
 // Asosiy kanалга obuna bo'lmaguncha webapp'ни bloklaydi.
 // Obuna talab qilinmasa (kanал sozlanmagan) — hech nima ko'rsatmaydi.
@@ -43,9 +44,7 @@ export function SubscriptionGate({ children }) {
 
   const openChannel = () => {
     haptic();
-    const tg = getTelegram();
-    if (tg?.openTelegramLink && state.channelUrl) tg.openTelegramLink(state.channelUrl);
-    else if (state.channelUrl) window.open(state.channelUrl, '_blank');
+    if (state.channelUrl) openExternalLink(state.channelUrl);
 
     // Foydalanuvchi kanalga o'tdi — qaytganda avtomatik tekshiramiz.
     // Telegram avtomatik obuna qilishga ruxsat bermaydi, lekin bu

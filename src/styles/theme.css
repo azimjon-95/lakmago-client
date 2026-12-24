@@ -187,7 +187,7 @@ ul { list-style: none; }
 .app-shell {
   /* Telegram Mini App viewport balandligи (JS o'rnatadi), aks holда 100vh.
      100dvh — mobil brauzerда panel ochilganда ham to'g'ri ishlaydi. */
-  min-height: var(--tg-viewport-height, 100dvh);
+  min-height: var(--tg-viewport-height, 100vh); min-height: var(--tg-viewport-height, 100dvh);
   max-width: var(--app-width);
   margin: 0 auto;
   background: var(--surface);

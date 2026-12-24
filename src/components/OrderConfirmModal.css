@@ -375,7 +375,7 @@
  */
 .ocm-sheet--map {
   /* Telegram tugmalari ostidan boshlanadi (handle va qadam nuqtalari yopilmaydi) — boshqa oynalar kabi */
-  height: calc(100dvh - var(--tg-top-offset, 0px) - 6px);
+  height: calc(100vh - var(--tg-top-offset, 0px) - 6px); height: calc(100dvh - var(--tg-top-offset, 0px) - 6px);
   max-height: 860px;
   padding: 8px 18px calc(10px + var(--tg-bottom-offset, 0px));
 }

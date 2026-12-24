@@ -162,7 +162,7 @@ export function DiscountSlider({ items, loading, closedIds, onOpen, title, emoji
               role="tab"
               aria-selected={i === index}
               aria-label={`${i + 1} / ${n}`}
-              className={`mds__dot${i === index ? ' is-active' : ''}`}
+              className={`mds__dot${i === index ? ' is-active' : ''}${i === index && !motion ? ' is-still' : ''}`}
               onClick={() => { pause(); goTo(i); }}
             >
               {/* Faol chiziq AUTO_MS davomida to'lib boradi (taymer) */}

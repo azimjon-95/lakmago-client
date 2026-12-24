@@ -18,6 +18,7 @@ import { courierProgress } from '@/lib/courierProgress';
 import { showCourierActivity, endCourierActivity } from '@/lib/liveActivity';
 import { shouldAskOrderAlerts, acceptOrderAlerts, declineOrderAlerts } from '@/lib/promoPush';
 import './OrderTrack.css';
+import { openLink as openExternalLink } from '@/lib/openLink';
 
 /*
  * ═══ BUYURTMA KUZATUVI ═══
@@ -337,7 +338,7 @@ export function OrderTrackPage() {
     const p = rest?.point;
     if (!p) return;
     haptic();
-    window.open(`https://yandex.com/maps/?rtext=~${p.lat},${p.lng}&rtt=auto`, '_blank', 'noopener');
+    openExternalLink(`https://yandex.com/maps/?rtext=~${p.lat},${p.lng}&rtt=auto`);
   };
 
   return (

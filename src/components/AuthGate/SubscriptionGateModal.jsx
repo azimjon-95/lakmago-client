@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Icon } from '@/components/Icon';
 import { api } from '@/api';
-import { getTelegram, haptic } from '@/lib/telegram';
+import { haptic } from '@/lib/telegram';
 import { useT } from '@/i18n';
 import { useLockScroll } from '@/hooks/useLockScroll';
 import { useModalBackClose } from '@/hooks/useModalBackClose';
 import '@/components/SubscriptionGate/SubscriptionGate.css';
 import './SubscriptionGateModal.css';
+import { openLink as openExternalLink } from '@/lib/openLink';
 
 /*
  * Order/booking submit vaqtida (checkout/booking bosqichida)
@@ -77,9 +78,7 @@ export function SubscriptionGateModal({ open, onSuccess, onClose }) {
 
   const openChannel = () => {
     haptic();
-    const tg = getTelegram();
-    if (tg?.openTelegramLink && state.channelUrl) tg.openTelegramLink(state.channelUrl);
-    else if (state.channelUrl) window.open(state.channelUrl, '_blank');
+    if (state.channelUrl) openExternalLink(state.channelUrl);
     setAutoChecking(true);
   };
 

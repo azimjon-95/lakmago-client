@@ -1,4 +1,6 @@
 import { setAuthToken, setRefreshToken } from '@/api';
+import { isNativeApp } from '@/lib/clientInfo';
+import { openLink } from '@/lib/openLink';
 // Telegram Mini App — global tip deklaratsiyasi va auto-auth mantiqi.
 // TZ: WebApp ochilganda Telegram.WebApp.ready() chaqiriladi, initData va
 // initDataUnsafe.user o'qiladi, backendga yuboriladi (POST /api/auth/telegram).
@@ -572,13 +574,14 @@ export function shareRestaurant(restaurant) {
   const tg = getTelegram();
   const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`;
   try {
+    if (isNativeApp()) { openLink(shareUrl); return; } // ilova ichida window.open bloklanadi — tizim orqali (Telegram ilovasi)
     if (tg?.openTelegramLink) { tg.openTelegramLink(shareUrl); return; }
     if (typeof navigator !== 'undefined' && navigator.share) {
       navigator.share({ title: restaurant.name, text, url: link }).catch(() => {});
       return;
     }
   } catch { /* zaxira quyida */ }
-  window.open(shareUrl, '_blank', 'noopener');
+  openLink(shareUrl);
 }
 
 export function shareDish(dish) {
@@ -619,8 +622,8 @@ export function shareDish(dish) {
     `https://t.me/share/url?url=${encodeURIComponent(link)}`
     + `&text=${encodeURIComponent(lines.join('\n'))}`;
 
-  if (tg?.openTelegramLink) tg.openTelegramLink(shareUrl);
-  else window.open(shareUrl, '_blank');
+  if (!isNativeApp() && tg?.openTelegramLink) tg.openTelegramLink(shareUrl);
+  else openLink(shareUrl);
 }
 
 
