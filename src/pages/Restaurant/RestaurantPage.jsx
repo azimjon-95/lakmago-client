@@ -11,6 +11,7 @@ import { BottomNav } from '@/components/BottomNav';
 import { useBack } from '@/hooks/useBack';
 import { useSyncSection } from '@/hooks/useSyncSection';
 import { isStoreRestaurant } from '@/lib/storeKind';
+import TaxiNotice from '@/components/TaxiNotice/TaxiNotice';
 import { RestaurantHero, RestaurantIdentity, RestaurantStats, MinOrderBar, ReserveBanner } from '@/components/RestaurantPage/RestaurantHeader';
 import { SectionChips } from '@/components/RestaurantPage/SectionChips';
 import { brandVars } from '@/lib/restaurantUi';
@@ -407,6 +408,10 @@ export function RestaurantPage() {
         )}
 
         <RestaurantStats items={statItems} />
+        {/* Admin «Taksi yetkazish» jadvali yonib turganda: taomlar taksida yetkaziladi */}
+        {restaurant?.viaTaxi && (
+          <TaxiNotice variant="page" text={t('taxiDeliveryNote')} sub={restaurant.taxiEndTime ? t('taxiUntil', { time: restaurant.taxiEndTime }) : ''} />
+        )}
         <MinOrderBar
           label={t('minOrderLabel')}
           value={minOrder > 0 ? formatSom(minOrder) : t('unlimited')}

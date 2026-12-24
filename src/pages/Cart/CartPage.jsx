@@ -33,6 +33,7 @@ import { useDeliveryTick, refreshDeliveryNow } from '@/lib/deliveryLive';
 import { savePendingPayment, getPendingPayments, clearPendingPayment } from '@/lib/pendingPayment';
 import { clearCheckoutKey } from '@/lib/checkoutKey';
 import { OrderNote } from '@/components/Cart/OrderNote';
+import TaxiNotice from '@/components/TaxiNotice/TaxiNotice';
 import { loadNoteDrafts, saveNoteDrafts, clearNoteDrafts, notesForGroups, limitTyping } from '@/lib/orderNote';
 import { setPendingIntent, clearPendingIntent } from '@/lib/pendingIntent';
 import { useRequireAuth } from '@/hooks/useRequireAuth';
@@ -724,6 +725,8 @@ export function CartPage() {
   const pricing = useMemo(() => applyFreeDeliveryPromo(basePricing, giftQuote, isPickup), [basePricing, giftQuote, isPickup]);
 
   // Bepul yetkazishgacha qolgan eng kichik summa
+  // Taksida yetkaziladigan restoranlar: server javobi (quote) USTUN; u kelguncha katalogdagi `viaTaxi` belgisi
+  const taxiRests = pricing.perRestaurant.filter((g) => (g.quote ? g.quote.viaTaxi === true : g.restaurant?.viaTaxi === true));
   const gapToFree = useMemo(() => {
     const gaps = pricing.perRestaurant
       .map((r) => r.freeGap)
@@ -1766,6 +1769,16 @@ export function CartPage() {
             </span>
           </div>
         </div>
+
+        {/* TAKSI jadvali yonib turgan restoranlar: buyurtma taksida yetkaziladi (server /maps/delivery-quote `viaTaxi`) */}
+        {!isPickup && taxiRests.length > 0 && (
+          <TaxiNotice
+            variant="cart"
+            text={taxiRests.length === pricing.perRestaurant.length
+              ? t('taxiCartNote')
+              : t('taxiCartNoteNamed', { names: taxiRests.map((g) => g.restaurant?.name).filter(Boolean).join(', ') })}
+          />
+        )}
 
         {/* Bepul yetkazishgacha qolgan summa */}
         {gapToFree > 0 && (

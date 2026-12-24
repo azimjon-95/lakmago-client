@@ -54,6 +54,7 @@
     "test:version-policy": "node tests/versionPolicy.test.mjs",
     "test:app-update": "node tests/appUpdate.render.mjs",
     "test:district-promo": "node tests/districtPromo.test.mjs",
+    "test:taxi-notice": "node --test tests/taxiNotice.test.mjs",
     "test:native-parity": "node --test tests/nativeParity.test.mjs",
     "test:dish-modal-chrome": "node --test tests/dishModalChrome.test.mjs"
   },

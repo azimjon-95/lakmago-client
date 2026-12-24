@@ -1,0 +1,19 @@
+/* «Taksida yetkaziladi» — sariq taksi belgisi (TaxiNotice.jsx) */
+.taxi-notice {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px; border-radius: 14px;
+  background: #FFF6DD; border: 1px solid #F6DFA0; color: #5C3B00;
+  font-size: clamp(12px, 3.3vw, 13.5px); line-height: 1.25;
+}
+.taxi-notice__ic {
+  flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px;
+  background: #FFC21A; color: #2B1B00;
+}
+.taxi-notice__txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; text-wrap: balance; }
+.taxi-notice__txt b { font-weight: 800; }
+.taxi-notice__sub { font-size: 0.9em; color: #8A5E10; }
+.taxi-notice--page { margin-top: 8px; }
+.taxi-notice--cart { margin: 2px 0 8px; padding: 7px 10px; border-radius: 12px; }
+.taxi-notice--cart .taxi-notice__ic { width: 28px; height: 28px; border-radius: 9px; }
+.taxi-notice--sheet { margin: 0 0 10px; }
+.rinfo-taxi { margin-top: 12px; }

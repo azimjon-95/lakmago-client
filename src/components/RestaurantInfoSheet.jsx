@@ -1,3 +1,4 @@
+import TaxiNotice from '@/components/TaxiNotice/TaxiNotice';
 import { Icon } from './Icon';
 import { useSheetDrag } from '@/hooks/useSheetDrag';
 import { formatSom, formatSomShort } from '@/lib/utils';
@@ -80,6 +81,13 @@ export function RestaurantInfoSheet({ restaurant, onClose }) {
           )}
           {!isOpen && nextOpen && (
             <p className="rinfo-note rinfo-note--tight">{nextOpen}</p>
+          )}
+
+          {/* Admin «Taksi yetkazish» jadvali yonib turganda */}
+          {r.viaTaxi && (
+            <div className="rinfo-taxi">
+              <TaxiNotice variant="sheet" text={t('taxiDeliveryNote')} sub={r.taxiEndTime ? t('taxiUntil', { time: r.taxiEndTime }) : ''} />
+            </div>
           )}
 
           {hasFees && (
