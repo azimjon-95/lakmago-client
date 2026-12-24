@@ -46,11 +46,11 @@ test('CSS: yonma-yon bir xil o‘lcham, uzun matn o‘raladi, X tugmasi rasm ust
   assert.ok(css.includes('.pm-t-media .pm-close'));
 });
 
-test('CSS: rasm butun kartani qoplaydi (bir katak), matn bloki pastda ustiga tushadi, karta 3:4', () => {
+test('CSS: rasm kesilmaydi, banner chetlarga yopishgan va rasm ustiga ozgina chiqadi', () => {
   const css = readFileSync(new URL('../src/components/PromoModals/PromoCard.css', import.meta.url), 'utf8');
-  assert.ok(/\.pm-t-media \{[^}]*display: grid[^}]*minmax\(0, 1fr\)/.test(css), 'bir kataklik grid, kenglik portlamaydi');
-  assert.ok(/\.pm-t-media::before \{[^}]*aspect-ratio: 3 \/ 4/.test(css));
-  assert.ok(/\.pm-md-pic \{[^}]*grid-area: 1 \/ 1/.test(css) && /\.pm-md-body \{[^}]*grid-area: 1 \/ 1[^}]*align-self: end[^}]*z-index: 1/.test(css));
+  assert.ok(/\.pm-md-pic img \{[^}]*width: 100%[^}]*height: auto/.test(css), 'rasm nisbati saqlanadi');
+  assert.ok(/\.pm-md-body \{[^}]*margin-top: -\d+cqw[^}]*border-radius: \d+cqw \d+cqw 0 0/.test(css), 'banner yopishgan, tepa burchaklari yumaloq');
+  assert.ok(!/\.pm-md-body \{[^}]*margin: [^;]*3cqw/.test(css), 'yon/past bo‘shliq yo‘q');
 });
 
 test('admin nusxasi mijoz bilan bir xil (PromoCard.css)', () => {
