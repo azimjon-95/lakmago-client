@@ -1,6 +1,6 @@
 /*
  * TAOM TAKLIFLARI PUSH'I (ilova tomoni, 2026-11-26)
- *  [1] Rozilik oynasi: bildirishnoma namunasi, aniq rozilik matni (Apple 4.5.4), "Ha" / "Hozir emas"
+ *  [1] Rozilik: ilova ichidagi oyna yo'q — tizimning o'z oynasi ilova ochilganda avtomatik chiqadi
  *  [2] Xavfsizlik: bildirishnomadagi url — faqat ilova ichidagi taom/restoran yo'li
  *  [3] Ulanish: pushBoot render'dan oldin; App'da ko'prik; profil tugmasi; native sozlamalar (iOS/Android)
  *  [4] i18n 3 til muvozanati
@@ -24,18 +24,14 @@ const src = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 try {
   const { I18nProvider } = await server.ssrLoadModule('/src/i18n/index.jsx');
   const { translations } = await server.ssrLoadModule('/src/i18n/translations.js');
-  const { PushConsentSheet } = await server.ssrLoadModule('/src/components/PromoPush/PromoPush.jsx');
   const { PushToggle } = await server.ssrLoadModule('/src/components/PromoPush/PushToggle.jsx');
   const lib = await server.ssrLoadModule('/src/lib/promoPush.js');
   const wrap = (el) => renderToString(React.createElement(I18nProvider, null, el));
 
-  console.log('\n[1] Rozilik oynasi');
-  const html = wrap(React.createElement(PushConsentSheet, { onDone() {} }));
-  const text = html.replace(/<!-- -->/g, '').replace(/<[^>]+>/g, ' ').replace(/&#x27;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
-  check('dialog (aria-modal) va sarlavha', html.includes('role="dialog"') && html.includes('aria-modal="true"') && text.includes(translations.uz.pushAskTitle));
-  check('namuna bildirishnoma: ilova nomi, sarlavha, matn', text.includes('Lokma Go') && text.includes(translations.uz.pushPreviewTitle) && text.includes('35 000'));
-  check('aniq rozilik: chastota (2 marta) va o‘chirish joyi aytilgan', /2 marta/.test(text) && /Profilda o'chirasiz/.test(text));
-  check('"Ha, yuboring" va "Hozir emas" tugmalari', text.includes('Ha, yuboring') && text.includes('Hozir emas'));
+  console.log('\n[1] Rozilik: ilova ichidagi oyna yo‘q, tizim oynasi o‘zi chiqadi (2026-12-24)');
+  const pp = src('src/components/PromoPush/PromoPush.jsx');
+  check('PushConsentSheet olib tashlangan', !pp.includes('PushConsentSheet') && !pp.includes('pp-sheet') && !/pushAsk|pushPreview/.test(pp));
+  check('ilova ochilganda tizim oynasi o‘zi so‘raladi (shouldAutoAskOs → acceptConsent)', /shouldAutoAskOs\(\)/.test(pp) && /acceptConsent\(\);/.test(pp));
   check('vebda profil tugmasi chizilmaydi', wrap(React.createElement(PushToggle)) === '');
 
   console.log('\n[2] Bildirishnoma url xavfsizligi');
@@ -43,7 +39,7 @@ try {
   for (const bad of ['https://evil.uz', '//evil.uz/food/1', '/cart', '/food/../admin', 'javascript:alert(1)', '/food/', null, 42]) {
     check(`rad etiladi: ${String(bad)}`, lib.safePushUrl(bad) === null);
   }
-  check('vebda rozilik so‘ralmaydi', (await lib.shouldAskConsent()) === false);
+  check('vebda tizim oynasi so‘ralmaydi', (await lib.shouldAutoAskOs()) === false);
   check('vebda yoqish — o‘chiq qoladi', (await lib.setOptIn(true)) === 'off');
 
   console.log('\n[3] Ulanish');
@@ -53,8 +49,8 @@ try {
   check('App: <PromoPush /> splash’dan keyin', /\{!showSplash && <PromoPush \/>\}/.test(app));
   check('Profil: <PushToggle />', src('src/pages/Profile/ProfilePage.jsx').includes('<PushToggle />'));
   const libSrc = src('src/lib/promoPush.js');
-  // 2026-12-18: OS ruxsati faqat ikki TUGMADAN — reklama «Ha» (acceptConsent) va buyurtma holati «Ha, xabar bering» (acceptOrderAlerts, kuzatuv sahifasi)
-  check('OS ruxsati faqat "Ha" tugmalaridan (reklama / buyurtma holati), boshqa joyda yo‘q', (libSrc.match(/requestPermissions\(/g) || []).length === 2 && /export async function acceptConsent/.test(libSrc) && /export async function acceptOrderAlerts[\s\S]*?requestPermissions/.test(libSrc));
+  // OS ruxsati faqat acceptConsent (ochilishda avtomatik + Profil tugmasi) va acceptOrderAlerts (kuzatuv sahifasi) ichida
+  check('OS ruxsati faqat acceptConsent / acceptOrderAlerts ichida, boshqa joyda yo‘q', (libSrc.match(/requestPermissions\(/g) || []).length === 2 && /export async function acceptConsent/.test(libSrc) && /export async function acceptOrderAlerts[\s\S]*?requestPermissions/.test(libSrc));
   check('token yoziladi, reklama roziligi FAQAT aniq tanlov bilan (tanlanmagan — optIn yuborilmaydi)', /const optIn = choice === '1' \? \{ optIn: true \} : choice === '0' \? \{ optIn: false \} : \{\};/.test(libSrc) && !/optIn: true, permission/.test(libSrc));
   mem.delete('lokma_push_optin_v1');
   check('standart YOQIQ: mijoz tanlamagan bo‘lsa — yoqiq', lib.isOptedIn() === true);
@@ -81,14 +77,9 @@ try {
   const keys = Object.keys(translations.uz).filter((k) => k.startsWith('push'));
   const miss = keys.filter((k) => !(k in translations.uzc) || !(k in translations.ru));
   check('push* kalitlari uchala tilda', keys.length >= 10 && miss.length === 0, miss.join(','));
-  // 2026-12-14: "Hozir emas" — abadiy rad emas: 14 va 30 kundan keyin yana, jami 3 marta
-  const D = 86_400_000; const t0 = 1_000_000_000_000;
-  check('qayta so‘rash: birinchi marta — darhol mumkin', lib.reaskDue([], t0));
-  check('qayta so‘rash: 1 rad → 14 kundan oldin yo‘q, keyin bor', !lib.reaskDue([t0], t0 + 13 * D) && lib.reaskDue([t0], t0 + 14 * D));
-  check('qayta so‘rash: 2 rad → 30 kun', !lib.reaskDue([t0, t0 + 14 * D], t0 + 40 * D) && lib.reaskDue([t0, t0 + 14 * D], t0 + 44 * D));
-  check('qayta so‘rash: 3 rad → boshqa hech qachon', !lib.reaskDue([t0, t0 + D, t0 + 2 * D], t0 + 999 * D));
-  check('Apple 4.5.4: OS ruxsati faqat "Ha" bosilganda (acceptConsent) so‘raladi', /export async function acceptConsent[\s\S]*?requestPermissions/.test(readFileSync(new URL('../src/lib/promoPush.js', import.meta.url), 'utf8'))
-    && !/shouldAskConsent[\s\S]{0,600}requestPermissions/.test(readFileSync(new URL('../src/lib/promoPush.js', import.meta.url), 'utf8')));
+  const lsrc = src('src/lib/promoPush.js');
+  check('avtomatik so‘rash: bir marta, ilova, mijoz oldin o‘chirmagan bo‘lsa', /export async function shouldAutoAskOs[\s\S]*?read\(ASKED_KEY\)[\s\S]*?OPTIN_KEY\) === '0'[\s\S]*?prompt/.test(lsrc));
+  check('eski rozilik oynasi / qayta so‘rash mantig‘i olib tashlangan', !/shouldAskConsent|declineConsent|reaskDue|DECLINES_KEY/.test(lsrc));
   check('uch til kalitlari soni teng', Object.keys(translations.uz).length === Object.keys(translations.uzc).length && Object.keys(translations.uz).length === Object.keys(translations.ru).length);
 } finally {
   await server.close();
