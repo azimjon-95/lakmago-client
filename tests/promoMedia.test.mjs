@@ -46,6 +46,13 @@ test('CSS: yonma-yon bir xil o‘lcham, uzun matn o‘raladi, X tugmasi rasm ust
   assert.ok(css.includes('.pm-t-media .pm-close'));
 });
 
+test('CSS: rasm butun kartani qoplaydi (bir katak), matn bloki pastda ustiga tushadi, karta 3:4', () => {
+  const css = readFileSync(new URL('../src/components/PromoModals/PromoCard.css', import.meta.url), 'utf8');
+  assert.ok(/\.pm-t-media \{[^}]*display: grid[^}]*minmax\(0, 1fr\)/.test(css), 'bir kataklik grid, kenglik portlamaydi');
+  assert.ok(/\.pm-t-media::before \{[^}]*aspect-ratio: 3 \/ 4/.test(css));
+  assert.ok(/\.pm-md-pic \{[^}]*grid-area: 1 \/ 1/.test(css) && /\.pm-md-body \{[^}]*grid-area: 1 \/ 1[^}]*align-self: end[^}]*z-index: 1/.test(css));
+});
+
 test('admin nusxasi mijoz bilan bir xil (PromoCard.css)', () => {
   const a = readFileSync(new URL('../src/components/PromoModals/PromoCard.css', import.meta.url), 'utf8');
   try {
