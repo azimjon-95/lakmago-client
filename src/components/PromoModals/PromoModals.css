@@ -43,12 +43,12 @@
 }
 .pmx--sheet .pmx-stage:has(.pm-t-image) { background: #000; }
 .pmx--sheet .pmx-stage > .pm-card { width: 100%; border-radius: 28px 28px 0 0; box-shadow: none; }
-/* «Rasm + matn» varag'i: ekran eniga to'liq, chap/o'ng/past chetga tegadi, balandligi ekranning ~58% (matn uzun bo'lsa o'sadi).
+/* «Rasm + matn» varag'i: ekran eniga to'liq, chap/o'ng/past chetga tegadi, balandligi rasm (4:3) + ixcham banner, kamida ekranning ~52% (matn uzun bo'lsa o'sadi).
  * Rasm qolgan joyni to'ldiradi (cover), oq banner pastda chetlarga yopishgan. */
-.pmx--sheet .pmx-stage:has(.pm-t-media) { width: min(100vw, 520px); display: flex; flex-direction: column; min-height: min(58dvh, calc(100dvh - 24px)); max-height: calc(100dvh - 24px); }
+.pmx--sheet .pmx-stage:has(.pm-t-media) { width: min(100vw, 520px); display: flex; flex-direction: column; min-height: min(52dvh, calc(100dvh - 24px)); max-height: calc(100dvh - 24px); }
 .pmx--sheet .pmx-stage > .pm-t-media { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
-.pmx--sheet .pm-t-media .pm-md-pic { flex: 1 1 0; min-height: 40cqw; aspect-ratio: auto; }
-.pmx--sheet .pm-t-media .pm-md-pic img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: center 30%; }
+.pmx--sheet .pm-t-media .pm-md-pic { flex: 1 1 auto; min-height: 0; aspect-ratio: 4 / 3; }
+.pmx--sheet .pm-t-media .pm-md-pic img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: center top; }
 .pmx--sheet .pm-t-media .pm-md-body { flex: none; }
 .pmx--pre-minimal.pmx--sheet { --pm-y0: 24px; --pm-y1: 24px; }
 .pmx-grab { position: absolute; z-index: 5; top: 8px; left: 50%; transform: translateX(-50%); width: 40px; height: 5px; border-radius: 99px; background: rgba(255, 255, 255, 0.78); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12), 0 1px 4px rgba(0, 0, 0, 0.25); pointer-events: none; }

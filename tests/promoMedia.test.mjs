@@ -41,7 +41,7 @@ test('tugma kiritilmagan: havola bo‘lsa bitta asosiy tugma (pastki yozuv nomi)
 test('CSS: yonma-yon bir xil o‘lcham, uzun matn o‘raladi, X tugmasi rasm ustida', () => {
   const css = readFileSync(new URL('../src/components/PromoModals/PromoCard.css', import.meta.url), 'utf8');
   assert.ok(/\.pm-md-btns \{[^}]*display: flex/.test(css));
-  assert.ok(/\.pm-md-btn \{[^}]*flex: 1 1 0[^}]*min-height: 13cqw/.test(css), 'ikkala tugma teng');
+  assert.ok(/\.pm-md-btn \{[^}]*flex: 1 1 0[^}]*min-height: 11\.4cqw/.test(css), 'ikkala tugma teng');
   assert.ok(/text-wrap: balance/.test(css) && /overflow-wrap: anywhere/.test(css));
   assert.ok(css.includes('.pm-t-media .pm-close'));
 });
@@ -53,11 +53,11 @@ test('CSS: rasm kesilmaydi, banner chetlarga yopishgan va rasm ustiga ozgina chi
   assert.ok(!/\.pm-md-body \{[^}]*margin: [^;]*3cqw/.test(css), 'yon/past bo‘shliq yo‘q');
 });
 
-test('media har doim pastki varaq: chetlarga tegadi, ~58dvh', () => {
+test('media har doim pastki varaq: chetlarga tegadi, ~52dvh+', () => {
   const jsx = readFileSync(new URL('../src/components/PromoModals/PromoModals.jsx', import.meta.url), 'utf8');
   const css = readFileSync(new URL('../src/components/PromoModals/PromoModals.css', import.meta.url), 'utf8');
   assert.ok(/promo\.template === 'media' \? 'sheet'/.test(jsx));
-  assert.ok(/\.pmx--sheet \.pmx-stage:has\(\.pm-t-media\) \{[^}]*width: min\(100vw, 520px\)[^}]*min-height: min\(58dvh/.test(css));
+  assert.ok(/\.pmx--sheet \.pmx-stage:has\(\.pm-t-media\) \{[^}]*width: min\(100vw, 520px\)[^}]*min-height: min\(52dvh/.test(css));
 });
 
 test('admin nusxasi mijoz bilan bir xil (PromoCard.css)', () => {
