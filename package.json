@@ -53,7 +53,8 @@
     "test:promo-system": "node tests/promoSystem.test.mjs",
     "test:version-policy": "node tests/versionPolicy.test.mjs",
     "test:app-update": "node tests/appUpdate.render.mjs",
-    "test:district-promo": "node tests/districtPromo.test.mjs"
+    "test:district-promo": "node tests/districtPromo.test.mjs",
+    "test:dish-modal-chrome": "node --test tests/dishModalChrome.test.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.5.1",

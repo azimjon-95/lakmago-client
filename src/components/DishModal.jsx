@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { dishUnitPrice, isVariantGroup, cheapestOption } from '@/lib/dishPricing';
 import { useSheetDrag } from '@/hooks/useSheetDrag';
 import { Icon } from './Icon';
@@ -12,6 +12,21 @@ import { haptic, shareDish } from '@/lib/telegram';
 import { useI18n } from '@/i18n';
 import { unitSuffix, isMarketProduct } from '@/data/market';
 import './cards/DishModal.css';
+
+/* Taom modali ochiq: pastki menyu, savat paneli, operator va faol buyurtma belgisi yashirinadi (tugmalar ustiga chiqmasin).
+ * <html class="dish-modal-open"> — CSS (cards/DishModal.css) boshqaradi; hisoblagich: ikki modal almashganda sinf erta o'chmasin. */
+let dishModalsOpen = 0;
+function useHideChromeWhileOpen() {
+  useEffect(() => {
+    const root = document.documentElement;
+    dishModalsOpen += 1;
+    root.classList.add('dish-modal-open');
+    return () => {
+      dishModalsOpen = Math.max(0, dishModalsOpen - 1);
+      if (dishModalsOpen === 0) root.classList.remove('dish-modal-open');
+    };
+  }, []);
+}
 
 export function DishModal({ dish, restaurant, onClose, onClosedAlert }) {
   const { t, lang } = useI18n();
@@ -129,6 +144,7 @@ export function DishModal({ dish, restaurant, onClose, onClosedAlert }) {
 
   // Pastga tortib yopish
   const { dragProps, overlayStyle } = useSheetDrag(onClose);
+  useHideChromeWhileOpen();
 
   return (
     <div className="dish-modal-overlay" onClick={onClose} style={overlayStyle}>
