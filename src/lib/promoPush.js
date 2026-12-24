@@ -55,9 +55,14 @@ const withTimeout = (p, ms, fallback) => Promise.race([
 ]);
 
 let PN = null;
+/*
+ * ⚠️ Plaginni async funksiyadan TO'G'RIDAN-TO'G'RI qaytarmang va `await` qilmang: Capacitor proxy'sida `then` bor deb
+ * ko'rinadi, JS uni promise deb chaqiradi va `await` HECH QACHON tugamaydi (2026-12: shu sabab birorta token yozilmagan).
+ * Shuning uchun { P } qutisida qaytariladi.
+ */
 async function plugin() {
   if (!PN) PN = (await import('@capacitor/push-notifications')).PushNotifications;
-  return PN;
+  return { P: PN };
 }
 
 /** Buyurtma push'i: faqat kuzatuv sahifasi */
@@ -79,7 +84,7 @@ const ORDERS_CH = {
 export async function ensureOrderChannels() {
   try {
     if (Capacitor.getPlatform() !== 'android') return;
-    const P = await plugin();
+    const { P } = await plugin();
     const [n1, d1, n2, d2] = ORDERS_CH[lang()];
     await P.createChannel({ id: 'orders', name: n1, description: d1, importance: 5, visibility: 1, sound: 'courier.wav', vibration: true, lights: true, lightColor: '#FF5A00' });
     await P.createChannel({ id: 'orders_live', name: n2, description: d2, importance: 2, visibility: 1, vibration: false });
@@ -128,7 +133,7 @@ async function ensureChannel() {
   try {
     const { Capacitor } = await import('@capacitor/core');
     if (Capacitor.getPlatform() !== 'android') return;
-    const P = await plugin();
+    const { P } = await plugin();
     // importance 3 = DEFAULT (ovoz bor, ekranni bosib chiqmaydi) — reklama uchun to'g'ri daraja
     await P.createChannel({ id: 'promo', name: CHANNEL_NAME[lang()], description: CHANNEL_DESC[lang()], importance: 3, visibility: 1 });
   } catch { /* */ }
@@ -159,7 +164,7 @@ async function onToken(token) {
 
 export async function permissionState() {
   if (!pushAvailable()) return 'unsupported';
-  const r = await withTimeout((async () => (await (await plugin()).checkPermissions()).receive)(), 5000, 'unknown');
+  const r = await withTimeout((async () => (await (await plugin()).P.checkPermissions()).receive)(), 5000, 'unknown');
   return r || 'unknown';
 }
 
@@ -169,7 +174,7 @@ export async function pushBoot() {
   if (!pushAvailable() || booted) return;
   booted = true;
   try {
-    const P = await plugin();
+    const { P } = await plugin();
     await P.addListener('registration', (t) => { onToken(t?.value); });
     await P.addListener('registrationError', () => { /* jim */ });
     // Ilova ochiq turganda kelgan buyurtma push'i — ilova ichida banner + ovoz (lib/orderAlerts.js)
@@ -216,6 +221,8 @@ export async function shouldAskConsent() {
     if (read(OPTIN_KEY) !== '0' || !reaskDue(readDeclines())) return false;
     return p === 'prompt' || p === 'prompt-with-rationale' || p === 'granted';
   }
+  // OS ruxsati bor (masalan buyurtma xabari orqali), lekin taklif tanlovi yo'q — server obuna deb bilmaydi, so'raymiz
+  if (p === 'granted') return read(OPTIN_KEY) === null;
   return p === 'prompt' || p === 'prompt-with-rationale';
 }
 
@@ -224,7 +231,7 @@ export async function acceptConsent() {
   write(ASKED_KEY, '1');
   write(OPTIN_KEY, '1');
   try {
-    const P = await plugin();
+    const { P } = await plugin();
     // OS oynasi mijoz javobini kutadi — vaqt chegarasi uzun (u o'ylab turishi mumkin)
     const r = await withTimeout(P.requestPermissions(), 120_000, null);
     if (r?.receive === 'granted') {
@@ -247,6 +254,12 @@ export function declineConsent() {
 
 /** Standart YOQIQ: faqat mijoz aniq o'chirgan bo'lsa ('0') — o'chiq */
 export const isOptedIn = () => read(OPTIN_KEY) !== '0';
+
+/**
+ * Haqiqatan obunami: server faqat aniq «Ha» ('1') + OS ruxsati bor qurilmaga yuboradi. Profil tugmasi SHUNI ko'rsatadi —
+ * aks holda tugma «yoqiq» turib, bildirishnoma hech qachon kelmasdi (tanlanmagan holat serverda obuna emas).
+ */
+export const isSubscribed = (perm) => read(OPTIN_KEY) === '1' && perm === 'granted';
 
 /**
  * Profil tugmasi. Yoqish: ruxsat yo'q bo'lsa so'raladi; rad etilgan bo'lsa — sozlamalar ochiladi.
@@ -276,7 +289,7 @@ export async function setOptIn(on) {
   }
   write(OPTIN_KEY, '1');
   await ensureChannel();
-  try { await withTimeout((await plugin()).register(), 8000, null); } catch { /* */ }
+  try { await withTimeout((await plugin()).P.register(), 8000, null); } catch { /* */ }
   withTimeout(clientReady, 3000, null).then(() => api.pushPrefs({ optIn: true })).catch(() => {});
   return 'on';
 }
@@ -285,7 +298,7 @@ export async function setOptIn(on) {
 export async function refreshPushRegistration() {
   if (!pushAvailable()) return;
   if ((await permissionState()) !== 'granted') return;
-  try { await (await plugin()).register(); } catch { /* */ }
+  try { await (await plugin()).P.register(); } catch { /* */ }
 }
 
 /*
@@ -303,7 +316,7 @@ export async function shouldAskOrderAlerts() {
 export async function acceptOrderAlerts() {
   write(ORDER_ASK_KEY, '1');
   try {
-    const P = await plugin();
+    const { P } = await plugin();
     const r = await withTimeout(P.requestPermissions(), 120_000, null);
     if (r?.receive === 'granted') {
       await ensureOrderChannels();

@@ -59,10 +59,11 @@ export function toPluginManifest(manifest, base = OTA_BASE) {
     }));
 }
 
+/* ⚠️ Capacitor plagini async funksiyadan yalang'och qaytarilmaydi: `await` hech qachon tugamaydi (lib/promoPush.js) — { U } qutisida */
 let plugin = null;
 async function updater() {
   if (!plugin) plugin = (await import('@capgo/capacitor-updater')).CapacitorUpdater;
-  return plugin;
+  return { U: plugin };
 }
 
 /**
@@ -73,7 +74,7 @@ async function updater() {
 export async function liveUpdateBoot() {
   if (!isNativeApp()) return;
   try {
-    const U = await updater();
+    const { U } = await updater();
     await U.notifyAppReady();
     const ready = read(READY_KEY);
     if (!ready) return;
@@ -110,7 +111,7 @@ export async function checkLiveUpdate({ fetchImpl = fetch } = {}) {
     const ready = read(READY_KEY);
     if (ready?.version === manifest.version) return 'ready';
 
-    const U = await updater();
+    const { U } = await updater();
     const existing = ((await U.list().catch(() => ({ bundles: [] }))).bundles || [])
       .find((x) => x.version === manifest.version && x.status !== 'error' && x.status !== 'deleted' && x.status !== 'downloading');
     const bundle = existing || await U.download({ url: `${OTA_BASE}/index.html`, version: manifest.version, manifest: toPluginManifest(manifest) });
@@ -126,5 +127,5 @@ export async function applyIfIdle({ backgroundMs, onHome }) {
   if (!isNativeApp() || !onHome || backgroundMs < APPLY_AFTER_BACKGROUND_MS) return false;
   const ready = read(READY_KEY);
   if (!ready || ready.version === CURRENT_VERSION) return false;
-  try { return await applyReady(await updater(), ready); } catch { return false; }
+  try { return await applyReady((await updater()).U, ready); } catch { return false; }
 }

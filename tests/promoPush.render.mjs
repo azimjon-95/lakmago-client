@@ -61,6 +61,11 @@ try {
   mem.set('lokma_push_optin_v1', '0');
   check('mijoz o‘chirgan bo‘lsa ("Hozir emas"/profil) — o‘chiq qoladi', lib.isOptedIn() === false);
   mem.delete('lokma_push_optin_v1');
+  check('Profil kaliti: tanlanmagan holat — obuna EMAS', lib.isSubscribed('granted') === false);
+  mem.set('lokma_push_optin_v1', '1');
+  check('Profil kaliti: «Ha» + OS ruxsati — obuna', lib.isSubscribed('granted') === true && lib.isSubscribed('prompt') === false && lib.isSubscribed('denied') === false);
+  mem.delete('lokma_push_optin_v1');
+  check('Capacitor plagini async funksiyadan yalang‘och qaytarilmaydi (await osilib qoladi)', /return \{ P: PN \};/.test(libSrc) && !/return PN;/.test(libSrc) && !/const P = await plugin\(\)/.test(libSrc));
   check('native chaqiruvlar vaqt chegarasi bilan (tugma qotib qolmaydi)', /withTimeout\(/.test(libSrc) && !/disabled=\{busy\}/.test(src('src/components/PromoPush/PushToggle.jsx')));
   check('eski native build (plagin yo‘q) — "yangilang" holati', /pushAvailable\(\)/.test(src('src/components/PromoPush/PushToggle.jsx')) && /isPluginAvailable\('PushNotifications'\)/.test(libSrc));
   check('Android kanal id = server (promo)', libSrc.includes("id: 'promo'"));

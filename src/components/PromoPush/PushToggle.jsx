@@ -3,13 +3,13 @@ import { useI18n } from '@/i18n';
 import { Icon } from '@/components/Icon';
 import { haptic } from '@/lib/telegram';
 import { isNativeApp, storeUrlFor } from '@/lib/clientInfo';
-import { isOptedIn, permissionState, pushAvailable, setOptIn } from '@/lib/promoPush';
+import { isSubscribed, permissionState, pushAvailable, refreshPushRegistration, setOptIn } from '@/lib/promoPush';
 import { api } from '@/api';
 import './PromoPush.css';
 
 /**
  * Profil → "Taom takliflari": reklama push'ini yoqish/o'chirish (Apple 4.5.4: o'chirish imkoni ilova ichida).
- * Faqat iOS/Android ilovada ko'rinadi. Standart — YOQIQ (mijoz o'chirmagan bo'lsa).
+ * Faqat iOS/Android ilovada ko'rinadi. Kalit haqiqiy obunani ko'rsatadi: aniq rozilik + OS ruxsati (isSubscribed).
  *  • Bosilganda kalit DARHOL suriladi (kutib qolmaydi), natija kelgach haqiqiy holatga keltiriladi.
  *  • Tizimda rad etilgan bo'lsa — telefon sozlamalari ochiladi.
  *  • Eski ilova build'ida push plagini yo'q — "ilovani yangilang" va do'kon ochiladi.
@@ -17,22 +17,21 @@ import './PromoPush.css';
 export function PushToggle() {
   const { t } = useI18n();
   const available = pushAvailable();
-  const [on, setOn] = useState(isOptedIn());
+  const [on, setOn] = useState(false);
   const [denied, setDenied] = useState(false);
   const busy = useRef(false);
 
   const sync = useCallback(async () => {
     const p = await permissionState();
     setDenied(p === 'denied');
-    // Ruxsat hali so'ralmagan bo'lsa ham tanlov ko'rinadi (yoqiq) — bosilganda ruxsat so'raladi
-    setOn(isOptedIn() && p !== 'denied' && p !== 'unsupported');
+    setOn(isSubscribed(p));
   }, []);
 
   useEffect(() => {
     if (!isNativeApp() || !available) return undefined;
     sync();
     // Sozlamalardan qaytganda holat yangilanadi
-    const onVis = () => { if (!document.hidden) sync(); };
+    const onVis = () => { if (!document.hidden) { sync(); refreshPushRegistration(); } };
     document.addEventListener('visibilitychange', onVis);
     return () => document.removeEventListener('visibilitychange', onVis);
   }, [sync, available]);
