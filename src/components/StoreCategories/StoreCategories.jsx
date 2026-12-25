@@ -1,5 +1,6 @@
 import { memo } from 'react';
 import { Icon } from '@/components/Icon';
+import { layoutStoreRows } from '@/lib/storeCategories';
 import './StoreCategories.css';
 
 /*
@@ -13,11 +14,14 @@ function Art({ card, size }) {
     : <span className="scat__emoji" aria-hidden="true">{card.emoji}</span>;
 }
 
-const Card = memo(function Card({ card, index, onPick, countLabel }) {
+const ART = { 1: 64, 2: 56, 3: 64, 4: 50, 5: 40 };   // qator hajmi → rasm o'lchami (px)
+
+const Card = memo(function Card({ card, index, size, onPick, countLabel }) {
+  const art = ART[size] || 56;
   return (
-    <button type="button" className={`scat ${card.all ? 'scat--all' : ''}`} style={{ '--i': index }} onClick={() => onPick(card)} data-testid={`scat-${card.id}`}>
+    <button type="button" className={`scat ${card.all ? 'scat--all' : ''}`} style={{ '--i': index, '--art': `${art}px` }} data-tone={index % 5} onClick={() => onPick(card)} data-testid={`scat-${card.id}`}>
       <span className="scat__art">
-        {card.all ? <Icon name="layoutGrid" size={30} strokeWidth={2.1} /> : <Art card={card} size={72} />}
+        {card.all ? <Icon name="layoutGrid" size={Math.round(art * 0.5)} strokeWidth={2.1} /> : <Art card={card} size={art} />}
       </span>
       <span className="scat__name">{card.label}</span>
       <span className="scat__count">{countLabel(card.count)}</span>
@@ -28,14 +32,24 @@ const Card = memo(function Card({ card, index, onPick, countLabel }) {
 export function StoreCategoryGrid({ cards, onPick, countLabel, loading = false }) {
   if (loading) {
     return (
-      <div className="scat-grid" aria-busy="true">
-        {Array.from({ length: 6 }).map((_, i) => <div key={i} className="scat scat--sk" />)}
+      <div className="scat-rows" aria-busy="true">
+        {[2, 3, 3].map((n, r) => (
+          <div key={r} className="scat-row" data-size={n}>
+            {Array.from({ length: n }).map((_, i) => <div key={i} className="scat-cell"><div className="scat scat--sk" /></div>)}
+          </div>
+        ))}
       </div>
     );
   }
   return (
-    <div className="scat-grid" role="list" data-testid="store-cats">
-      {cards.map((c, i) => <div role="listitem" key={c.id} className="scat-cell"><Card card={c} index={i} onPick={onPick} countLabel={countLabel} /></div>)}
+    <div className="scat-rows" role="list" data-testid="store-cats">
+      {layoutStoreRows(cards).map((row, r) => (
+        <div key={r} className="scat-row" data-size={row.size} role="presentation">
+          {row.items.map(({ card, index }) => (
+            <div role="listitem" key={card.id} className="scat-cell"><Card card={card} index={index} size={row.size} onPick={onPick} countLabel={countLabel} /></div>
+          ))}
+        </div>
+      ))}
     </div>
   );
 }

@@ -11,7 +11,7 @@ import { BottomNav } from '@/components/BottomNav';
 import { useBack } from '@/hooks/useBack';
 import { useSyncSection } from '@/hooks/useSyncSection';
 import { isStoreRestaurant } from '@/lib/storeKind';
-import { RestaurantHero, RestaurantIdentity, RestaurantStats, MinOrderBar, ReserveBanner } from '@/components/RestaurantPage/RestaurantHeader';
+import { RestaurantHero, StoreTopBar, RestaurantIdentity, RestaurantStats, MinOrderBar, ReserveBanner } from '@/components/RestaurantPage/RestaurantHeader';
 import { SectionChips } from '@/components/RestaurantPage/SectionChips';
 import { brandVars } from '@/lib/restaurantUi';
 import { RestaurantInfoSheet } from '@/components/RestaurantInfoSheet';
@@ -396,20 +396,32 @@ export function RestaurantPage() {
   ];
 
   return (
-    <div className="app-shell restaurant restaurant-page" style={brandVars(restaurant.brandColor)}>
-      <RestaurantHero
-        restaurant={restaurant}
-        isFav={isFav}
-        onBack={openCat ? closeCat : goBack}
-        onFav={() => { haptic(); toggleFavorite('restaurant', id); }}
-        backLabel={t('back')}
-        onShare={() => shareRestaurant({ ...restaurant, id })}
-        favLabel={t(isFav ? 'restFavRemove' : 'restFavAdd')}
-        shareLabel={t('share')}
-      />
+    <div className={`app-shell restaurant restaurant-page${isStore ? ' restaurant-page--store' : ''}`} style={brandVars(restaurant.brandColor)}>
+      {isStore ? (
+        <StoreTopBar
+          isFav={isFav}
+          onBack={openCat ? closeCat : goBack}
+          onFav={() => { haptic(); toggleFavorite('restaurant', id); }}
+          backLabel={t('back')}
+          onShare={() => shareRestaurant({ ...restaurant, id })}
+          favLabel={t(isFav ? 'restFavRemove' : 'restFavAdd')}
+          shareLabel={t('share')}
+        />
+      ) : (
+        <RestaurantHero
+          restaurant={restaurant}
+          isFav={isFav}
+          onBack={openCat ? closeCat : goBack}
+          onFav={() => { haptic(); toggleFavorite('restaurant', id); }}
+          backLabel={t('back')}
+          onShare={() => shareRestaurant({ ...restaurant, id })}
+          favLabel={t(isFav ? 'restFavRemove' : 'restFavAdd')}
+          shareLabel={t('share')}
+        />
+      )}
 
       {/* Oq varaq: belgi · NOM · holat · statistika · bron — hamma restoranda bir xil dizayn, har biri o'z ma'lumoti bilan */}
-      <div className="rp-sheet">
+      <div className={`rp-sheet${isStore ? ' rp-sheet--plain' : ''}`}>
         <RestaurantIdentity
           restaurant={restaurant}
           isOpen={isOpen}
@@ -449,7 +461,8 @@ export function RestaurantPage() {
         }} />}
       </div>
 
-      {/* Bo'limlar — ikonkali chiplar */}
+      {/* Bo'limlar — ikonkali chiplar (do'konda yo'q: kategoriyalar to'g'ridan-to'g'ri pastda) */}
+      {!isStore && (
       <SectionChips
         sections={sections.filter(([name]) => name !== LOADING_SECTION)}
         active={active}
@@ -458,6 +471,7 @@ export function RestaurantPage() {
         kindOf={(name) => (name === REVIEWS_TAB ? 'reviews' : name === SALE_TAB ? 'sale' : 'dish')}
         labelOf={(name) => (name === CATS_TAB ? t('storeCategoriesTitle') : name === REVIEWS_TAB ? (restIsPreview ? t('reviewsLabel') : `${t('reviewsLabel')} (${restaurantReviews.length})`) : name === SALE_TAB ? (isStore ? t('saleTab') : t('discountedDishes')) : name)}
       />
+      )}
 
       {/* Menyu + sharhlar */}
       <div className="rest-content">

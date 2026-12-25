@@ -208,6 +208,19 @@ export function RestaurantHero({ restaurant, isFav, onBack, onFav, onShare, back
   );
 }
 
+/** Do'kon: muqova (banner) YO'Q — oq fonda faqat orqaga / sevimli / ulashish tugmalari */
+export function StoreTopBar({ isFav, onBack, onFav, onShare, backLabel, favLabel, shareLabel }) {
+  return (
+    <div className="rp-topbar" data-testid="store-topbar">
+      <button type="button" className="rp-hbtn" onClick={onBack} aria-label={backLabel}><IcoBack /></button>
+      <div className="rp-topbar__right">
+        <button type="button" className={`rp-hbtn${isFav ? ' is-fav' : ''}`} onClick={onFav} aria-pressed={isFav} aria-label={favLabel}><IcoHeart filled={isFav} /></button>
+        {onShare && <button type="button" className="rp-hbtn" onClick={onShare} aria-label={shareLabel}><IcoShare /></button>}
+      </div>
+    </div>
+  );
+}
+
 export function RestaurantIdentity({ restaurant, isOpen, offToday, hoursLabel, onHours, t }) {
   const logo = restaurant.logoUrl || restaurant.logo;
   const status = isOpen ? t('restOpenShort') : (offToday ? t('restOffToday') : t('restClosedNow'));

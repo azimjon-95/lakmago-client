@@ -1,51 +1,79 @@
 /* ═══ Do'kon: kategoriya kartochkalari (Lokma Market) ═══
  * Rang — bo'lim rangi (var(--brand): Market'da yashil). Animatsiya: kartochkalar pog'onali paydo bo'ladi, bosilganda
  * bosiladi (scale), rasm sekin "sakraydi"; kategoriya ko'rinishi o'ngdan silliq suriladi. Harakatni kamaytirish — hammasi o'chadi. */
-.scat-grid {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
-  padding: 2px 16px 18px;
-}
-@media (max-width: 339px) { .scat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 560px) { .scat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } }
-.scat-cell { min-width: 0; }
+/* Qatorlar har xil: 2 · 3 · 5 · 3 · 4 … (lib/storeCategories.js → layoutStoreRows). Kartochka kengligi qatordagi soniga qarab o'zgaradi. */
+.scat-rows { display: flex; flex-direction: column; gap: 8px; padding: 2px 14px 18px; }
+.scat-row { display: flex; align-items: stretch; gap: 8px; }
+.scat-cell { flex: 1 1 0; min-width: 0; display: flex; }
+.scat-cell > .scat { flex: 1; }
+/* Zig-zag: o'rtadagi (3 ta) yoki juft (5 ta) kartochkalar biroz pastroqdan boshlanadi — setka "tekis" ko'rinmaydi */
+.scat-row[data-size="3"] .scat-cell:nth-child(2) { margin-top: 12px; }
+.scat-row[data-size="4"] .scat-cell:nth-child(even) { margin-top: 10px; }
+.scat-row[data-size="5"] .scat-cell:nth-child(even) { margin-top: 9px; }
+@media (min-width: 560px) { .scat-rows { gap: 10px; } .scat-row { gap: 10px; } }
 
 .scat {
-  position: relative; display: flex; flex-direction: column; align-items: center; width: 100%; height: 100%;
-  padding: 12px 6px 11px; border: 1px solid var(--line); border-radius: 20px; cursor: pointer; text-align: center;
-  background: linear-gradient(180deg, var(--brand-50, #F6FBF8) 0%, var(--surface) 62%);
-  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --tone: #EAF6EE;
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; width: 100%;
+  padding: 11px 5px 10px; border: 0; border-radius: 22px; cursor: pointer; text-align: center;
+  background: var(--tone); color: var(--ink);
   -webkit-tap-highlight-color: transparent; touch-action: manipulation;
   opacity: 0; transform: translateY(14px) scale(0.96);
   animation: scat-in 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-  animation-delay: calc(min(var(--i, 0), 14) * 34ms);
-  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+  animation-delay: calc(min(var(--i, 0), 16) * 34ms);
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease;
 }
+.scat[data-tone="0"] { --tone: #E8F5EC; }
+.scat[data-tone="1"] { --tone: #FFF3DD; }
+.scat[data-tone="2"] { --tone: #E8F0FB; }
+.scat[data-tone="3"] { --tone: #FCE9EF; }
+.scat[data-tone="4"] { --tone: #F0EBFA; }
 @keyframes scat-in { to { opacity: 1; transform: none; } }
-.scat:active { transform: scale(0.95); box-shadow: none; border-color: var(--brand); }
-@media (hover: hover) { .scat:hover { border-color: var(--brand); box-shadow: 0 8px 20px rgba(16, 24, 40, 0.1); transform: translateY(-2px); } }
+.scat:active { transform: scale(0.95); }
+@media (hover: hover) { .scat:hover { box-shadow: 0 8px 20px rgba(16, 24, 40, 0.12); transform: translateY(-2px); } }
 .scat:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 
-.scat__art {
-  display: flex; align-items: center; justify-content: center; width: 72px; height: 72px; margin-bottom: 8px; border-radius: 22px;
-  color: var(--brand);
-}
-.scat__img { width: 72px; height: 72px; object-fit: contain; filter: drop-shadow(0 5px 7px rgba(16, 24, 40, 0.18)); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.scat__art { display: flex; align-items: center; justify-content: center; width: var(--art, 56px); height: var(--art, 56px); margin-bottom: 6px; border-radius: 18px; color: var(--brand); }
+.scat__img { width: var(--art, 56px); height: var(--art, 56px); object-fit: contain; filter: drop-shadow(0 4px 6px rgba(16, 24, 40, 0.18)); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .scat:active .scat__img { transform: scale(1.1) rotate(-4deg); }
 @media (hover: hover) { .scat:hover .scat__img { transform: scale(1.1) rotate(-4deg); } }
-.scat__emoji { font-size: 44px; line-height: 1; filter: drop-shadow(0 4px 6px rgba(16, 24, 40, 0.16)); }
-.scat--all .scat__art { background: var(--brand-tint, #E8F7EE); }
+.scat__emoji { font-size: calc(var(--art, 56px) * 0.7); line-height: 1; filter: drop-shadow(0 3px 5px rgba(16, 24, 40, 0.16)); }
 
 .scat__name {
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
-  min-height: 2.5em; font-size: 12.5px; line-height: 1.25; font-weight: 650; color: var(--ink); word-break: break-word;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
+  font-size: 12.5px; line-height: 1.22; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; hyphens: auto;
 }
 .scat__count {
-  margin-top: 6px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; line-height: 1.5;
-  color: var(--brand-100, var(--brand)); background: var(--brand-tint, #E8F7EE);
+  margin-top: auto; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 650; line-height: 1.5;
+  color: var(--ink); background: rgba(255, 255, 255, 0.78);
 }
+.scat__name + .scat__count { margin-top: 6px; }
+
+/* "Barcha mahsulot" — brend rangida, ajralib turadi */
+.scat--all, .scat--all[data-tone] { --tone: var(--brand); color: #fff; }
+.scat--all .scat__art { color: #fff; background: rgba(255, 255, 255, 0.2); }
+.scat--all .scat__name { color: #fff; }
+.scat--all .scat__count { color: var(--brand); background: #fff; }
+
+/* 1–2 ta qator: keng, gorizontal (rasm chapda, nom + soni o'ngda ustma-ust) */
+.scat-row[data-size="1"] .scat, .scat-row[data-size="2"] .scat {
+  display: grid; grid-template-columns: var(--art, 56px) minmax(0, 1fr); grid-template-areas: "art name" "art count";
+  align-items: center; column-gap: 10px; row-gap: 5px; padding: 12px; text-align: left;
+}
+.scat-row[data-size="1"] .scat__art, .scat-row[data-size="2"] .scat__art { grid-area: art; margin: 0; }
+.scat-row[data-size="1"] .scat__name, .scat-row[data-size="2"] .scat__name { grid-area: name; align-self: end; font-size: 13.5px; -webkit-line-clamp: 2; line-clamp: 2; overflow-wrap: break-word; }
+.scat-row[data-size="1"] .scat__count, .scat-row[data-size="2"] .scat__count { grid-area: count; align-self: start; justify-self: start; margin: 0; }
+/* 4–5 ta qator: kichik */
+.scat-row[data-size="4"] .scat { padding: 9px 4px 8px; border-radius: 18px; }
+.scat-row[data-size="4"] .scat__name { font-size: 10.8px; }
+.scat-row[data-size="5"] .scat { padding: 8px 2px 7px; border-radius: 16px; }
+.scat-row[data-size="5"] .scat__art { margin-bottom: 4px; }
+.scat-row[data-size="5"] .scat__name { font-size: 9.5px; line-height: 1.2; font-weight: 700; }
+.scat-row[data-size="5"] .scat__count, .scat-row[data-size="4"] .scat__count { padding: 1px 6px; font-size: 10px; }
+.scat-row[data-size="5"] .scat__name + .scat__count { margin-top: 5px; }
 
 /* Skeleton */
-.scat--sk { min-height: 140px; animation: scat-pulse 1.3s ease-in-out infinite; opacity: 1; transform: none; background: var(--surface-2); border-color: transparent; }
+.scat--sk { min-height: 110px; animation: scat-pulse 1.3s ease-in-out infinite; opacity: 1; transform: none; background: var(--surface-2); }
 @keyframes scat-pulse { 50% { opacity: 0.55; } }
 
 /* Tanlangan kategoriya sarlavhasi */
