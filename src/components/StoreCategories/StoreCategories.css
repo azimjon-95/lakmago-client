@@ -1,79 +1,51 @@
-/* ═══ Do'kon: kategoriya kartochkalari (Lokma Market) ═══
- * Rang — bo'lim rangi (var(--brand): Market'da yashil). Animatsiya: kartochkalar pog'onali paydo bo'ladi, bosilganda
- * bosiladi (scale), rasm sekin "sakraydi"; kategoriya ko'rinishi o'ngdan silliq suriladi. Harakatni kamaytirish — hammasi o'chadi. */
-/* Qatorlar har xil: 2 · 3 · 5 · 3 · 4 … (lib/storeCategories.js → layoutStoreRows). Kartochka kengligi qatordagi soniga qarab o'zgaradi. */
-.scat-rows { display: flex; flex-direction: column; gap: 8px; padding: 2px 14px 18px; }
-.scat-row { display: flex; align-items: stretch; gap: 8px; }
-.scat-cell { flex: 1 1 0; min-width: 0; display: flex; }
-.scat-cell > .scat { flex: 1; }
-/* Zig-zag: o'rtadagi (3 ta) yoki juft (5 ta) kartochkalar biroz pastroqdan boshlanadi — setka "tekis" ko'rinmaydi */
-.scat-row[data-size="3"] .scat-cell:nth-child(2) { margin-top: 12px; }
-.scat-row[data-size="4"] .scat-cell:nth-child(even) { margin-top: 10px; }
-.scat-row[data-size="5"] .scat-cell:nth-child(even) { margin-top: 9px; }
-@media (min-width: 560px) { .scat-rows { gap: 10px; } .scat-row { gap: 10px; } }
+/* ═══ Do'kon: kategoriya kartochkalari — asimmetrik mozaika ═══
+ * --u: namuna birligi (sahifa kengligi / 853). Hamma o'lcham (joy, matn, rasm) shu birlikda → har ekranda kompozitsiya BIR XIL, gorizontal skroll yo'q.
+ * Kenglik chegaralari .restaurant.app-shell bilan bir xil (RestaurantHeader.css: 601px → 640, 769px → 720). */
+.scat-mosaic {
+  --u: calc(100vw / 853);
+  display: flex; flex-direction: column; gap: calc(16 * var(--u)); width: 100%; padding: 2px 0 20px; overflow-x: clip;
+}
+@media (min-width: 601px) { .scat-mosaic { --u: calc(640px / 853); } }
+@media (min-width: 769px) { .scat-mosaic { --u: calc(720px / 853); } }
+.scat-block { display: grid; width: 100%; }
 
 .scat {
-  --tone: #EAF6EE;
-  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; width: 100%;
-  padding: 11px 5px 10px; border: 0; border-radius: 22px; cursor: pointer; text-align: center;
-  background: var(--tone); color: var(--ink);
+  position: relative; min-width: 0; min-height: 0; padding: 0; border: 0; background: none; color: #14181A; text-align: left; cursor: pointer;
   -webkit-tap-highlight-color: transparent; touch-action: manipulation;
-  opacity: 0; transform: translateY(14px) scale(0.96);
-  animation: scat-in 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-  animation-delay: calc(min(var(--i, 0), 16) * 34ms);
-  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease;
+  animation: scat-in 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(min(var(--i, 0), 12) * 32ms);
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.scat[data-tone="0"] { --tone: #E8F5EC; }
-.scat[data-tone="1"] { --tone: #FFF3DD; }
-.scat[data-tone="2"] { --tone: #E8F0FB; }
-.scat[data-tone="3"] { --tone: #FCE9EF; }
-.scat[data-tone="4"] { --tone: #F0EBFA; }
-@keyframes scat-in { to { opacity: 1; transform: none; } }
-.scat:active { transform: scale(0.95); }
-@media (hover: hover) { .scat:hover { box-shadow: 0 8px 20px rgba(16, 24, 40, 0.12); transform: translateY(-2px); } }
-.scat:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.scat.is-dark { color: #fff; }
+@keyframes scat-in { from { opacity: 0; transform: translateY(14px) scale(0.96); } }
+.scat:active { transform: scale(0.97); }
+.scat:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: calc(48 * var(--u)); }
+.scat__shape { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 calc(5 * var(--u)) calc(9 * var(--u)) rgba(16, 24, 40, 0.1)); }
 
-.scat__art { display: flex; align-items: center; justify-content: center; width: var(--art, 56px); height: var(--art, 56px); margin-bottom: 6px; border-radius: 18px; color: var(--brand); }
-.scat__img { width: var(--art, 56px); height: var(--art, 56px); object-fit: contain; filter: drop-shadow(0 4px 6px rgba(16, 24, 40, 0.18)); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
-.scat:active .scat__img { transform: scale(1.1) rotate(-4deg); }
-@media (hover: hover) { .scat:hover .scat__img { transform: scale(1.1) rotate(-4deg); } }
-.scat__emoji { font-size: calc(var(--art, 56px) * 0.7); line-height: 1; filter: drop-shadow(0 3px 5px rgba(16, 24, 40, 0.16)); }
+.scat__art { position: absolute; display: flex; align-items: center; justify-content: center; pointer-events: none; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.scat__img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.scat__emoji { line-height: 1; }
+.scat:active .scat__art { transform: scale(1.04); }
+.scat[data-slot="hero"]:active .scat__art { transform: none; }
 
+.scat__text { position: absolute; display: flex; flex-direction: column; align-items: flex-start; gap: calc(13 * var(--u)); pointer-events: none; }
+.scat--top .scat__text { gap: calc(18 * var(--u)); }
+.scat--center .scat__text { align-items: center; }
 .scat__name {
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
-  font-size: 12.5px; line-height: 1.22; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; hyphens: auto;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; max-width: 100%;
+  padding-bottom: 0.14em; margin-bottom: -0.14em; line-height: 1.16; font-weight: 700; letter-spacing: -0.01em; overflow-wrap: anywhere;
 }
+.scat--center .scat__name { text-align: center; }
 .scat__count {
-  margin-top: auto; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 650; line-height: 1.5;
-  color: var(--ink); background: rgba(255, 255, 255, 0.78);
+  display: flex; align-items: center; height: calc(41 * var(--u)); padding: calc(3 * var(--u)) calc(19 * var(--u)) 0; border-radius: 999px; white-space: nowrap;
+  font-size: calc(23.5 * var(--u)); line-height: 1; font-weight: 700; color: #1F7A34; background: rgba(255, 255, 255, 0.92);
 }
-.scat__name + .scat__count { margin-top: 6px; }
+.scat__go { position: absolute; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: #14181A; background: rgba(255, 255, 255, 0.88); pointer-events: none; }
+.scat__go svg { width: 58%; height: 58%; }
 
-/* "Barcha mahsulot" — brend rangida, ajralib turadi */
-.scat--all, .scat--all[data-tone] { --tone: var(--brand); color: #fff; }
-.scat--all .scat__art { color: #fff; background: rgba(255, 255, 255, 0.2); }
-.scat--all .scat__name { color: #fff; }
-.scat--all .scat__count { color: var(--brand); background: #fff; }
-
-/* 1–2 ta qator: keng, gorizontal (rasm chapda, nom + soni o'ngda ustma-ust) */
-.scat-row[data-size="1"] .scat, .scat-row[data-size="2"] .scat {
-  display: grid; grid-template-columns: var(--art, 56px) minmax(0, 1fr); grid-template-areas: "art name" "art count";
-  align-items: center; column-gap: 10px; row-gap: 5px; padding: 12px; text-align: left;
-}
-.scat-row[data-size="1"] .scat__art, .scat-row[data-size="2"] .scat__art { grid-area: art; margin: 0; }
-.scat-row[data-size="1"] .scat__name, .scat-row[data-size="2"] .scat__name { grid-area: name; align-self: end; font-size: 13.5px; -webkit-line-clamp: 2; line-clamp: 2; overflow-wrap: break-word; }
-.scat-row[data-size="1"] .scat__count, .scat-row[data-size="2"] .scat__count { grid-area: count; align-self: start; justify-self: start; margin: 0; }
-/* 4–5 ta qator: kichik */
-.scat-row[data-size="4"] .scat { padding: 9px 4px 8px; border-radius: 18px; }
-.scat-row[data-size="4"] .scat__name { font-size: 10.8px; }
-.scat-row[data-size="5"] .scat { padding: 8px 2px 7px; border-radius: 16px; }
-.scat-row[data-size="5"] .scat__art { margin-bottom: 4px; }
-.scat-row[data-size="5"] .scat__name { font-size: 9.5px; line-height: 1.2; font-weight: 700; }
-.scat-row[data-size="5"] .scat__count, .scat-row[data-size="4"] .scat__count { padding: 1px 6px; font-size: 10px; }
-.scat-row[data-size="5"] .scat__name + .scat__count { margin-top: 5px; }
-
-/* Skeleton */
-.scat--sk { min-height: 110px; animation: scat-pulse 1.3s ease-in-out infinite; opacity: 1; transform: none; background: var(--surface-2); }
+/* Skeleton — aynan shu kompozitsiyada (yuklangach sakrash yo'q) */
+.scat--sk { animation: scat-pulse 1.3s ease-in-out infinite; cursor: default; }
+.scat--sk .scat__shape { filter: none; }
 @keyframes scat-pulse { 50% { opacity: 0.55; } }
 
 /* Tanlangan kategoriya sarlavhasi */
@@ -87,13 +59,13 @@
 }
 .scat-head__back:active { transform: scale(0.9); background: var(--surface-2); }
 .scat-head__art { flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 14px; background: var(--brand-tint, #E8F7EE); color: var(--brand); }
-.scat-head__art .scat__img { width: 34px; height: 34px; filter: none; }
-.scat-head__art .scat__emoji { font-size: 24px; filter: none; }
+.scat-head__img { width: 34px; height: 34px; object-fit: contain; }
+.scat-head__emoji { font-size: 24px; line-height: 1; }
 .scat-head__title { flex: 1; min-width: 0; margin: 0; font-size: 18px; line-height: 1.2; font-weight: 700; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .scat-head__count { flex: none; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 650; color: var(--brand-100, var(--brand)); background: var(--brand-tint, #E8F7EE); }
 
 @media (prefers-reduced-motion: reduce) {
-  .scat, .scat-view { animation: none; opacity: 1; transform: none; }
-  .scat, .scat__img, .scat-head__back { transition: none; }
+  .scat, .scat-view { animation: none; }
+  .scat, .scat__art, .scat-head__back { transition: none; }
   .scat--sk { animation: none; }
 }

@@ -238,6 +238,7 @@ export function RestaurantPage() {
   const catCards = useMemo(() => (isStore && market && menuIndex
     ? buildStoreCategoryCards({ menuIndex, market, lang, otherLabel: t('otherProducts') }) : []), [isStore, market, menuIndex, lang, t]);
   const allCard = useMemo(() => ({ id: '__all__', all: true, section: '', label: t('storeAllProducts'), emoji: '🛒', image: '', count: menuIndex?.total || 0 }), [menuIndex, t]);
+  const gridCards = useMemo(() => [allCard, ...catCards], [allCard, catCards]);
   const catCount = useCallback((n) => t('storeCatCount', { n: Number(n).toLocaleString('ru-RU') }), [t]);
   const closeCat = useCallback(() => {
     setOpenCat(null);
@@ -535,7 +536,7 @@ export function RestaurantPage() {
                 ) : (
                   <>
                     <div className="rp-sec__head"><h2 className="rp-sec__title">{t('storeCategoriesTitle')}</h2><span className="rp-sec__count">{catCards.length}</span></div>
-                    <StoreCategoryGrid cards={[allCard, ...catCards]} onPick={pickCat} countLabel={catCount} loading={!menuIndex || !market} />
+                    <StoreCategoryGrid cards={gridCards} onPick={pickCat} countLabel={catCount} loading={!menuIndex || !market} />
                   </>
                 )}
               </div>

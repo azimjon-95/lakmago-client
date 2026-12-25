@@ -1,5 +1,6 @@
 import { catImage, homeCatLabel } from '@/data/marketHomeCategories';
 import { marketCatLabel } from '@/data/market';
+import { CATALOG_LABEL_FROM } from '@/data/storeCatMosaic';
 
 /*
  * Do'kon sahifasi: mahsulotlar KATEGORIYA KARTOCHKALARI bo'lib chiqadi (bosilganda shu kategoriya mahsulotlari).
@@ -29,7 +30,10 @@ export function buildStoreCategoryCards({ menuIndex, market, lang = 'uz', otherL
     };
     meta.forEach((c) => push(c.key, homeCatLabel(c, lang) || humanize(c.key), c.emoji, c.imageUrl || catImage(c.key)));
     // Ro'yxatda yo'q (nofaol/eski) kalitlar — baribir mahsuloti bor, yo'qolib qolmasin
-    [...counts.keys()].filter((k) => k !== OTHER_KEY).forEach((k) => push(k, humanize(k), '🛒', catImage(k)));
+    [...counts.keys()].filter((k) => k !== OTHER_KEY).forEach((k) => {
+      const m = (market?.categories || []).find((c) => c.value === CATALOG_LABEL_FROM[k]);
+      push(k, m ? marketCatLabel(m, lang) : humanize(k), m?.emoji || '🛒', catImage(k));
+    });
     push(OTHER_KEY, otherLabel, '🛍️', '');
     return out;
   }
@@ -43,28 +47,4 @@ export function buildStoreCategoryCards({ menuIndex, market, lang = 'uz', otherL
   byKey.forEach((n, key) => { if (key !== OTHER_KEY && n > 0) out.push({ id: key, section: key, label: humanize(key), emoji: '🛒', image: '', count: n }); });
   if (byKey.get(OTHER_KEY) > 0) out.push({ id: OTHER_KEY, section: OTHER_KEY, label: otherLabel, emoji: '🛍️', image: '', count: byKey.get(OTHER_KEY) });
   return out;
-}
-
-/*
- * Kartochkalarni "tartibsiz" qatorlarga bo'lish: 2 · 3 · 5 · 3 · 4 · 3 · 5 · 2 … (takrorlanadi).
- * Tor qatorga (5 yoki 4 ta) uzun nomli kartochka tushmasin — nom sig'maydi: shunda qator kichraytiriladi.
- * Birinchi qator doim 2 ta ("Barcha mahsulot" keng). Natija: [{ size, items: [{ card, index }] }]; index — umumiy tartib (animatsiya kechikishi).
- */
-export const ROW_PATTERN = [2, 3, 5, 3, 4, 3, 5, 2];
-const maxWord = (s) => String(s || '').split(/\s+/).reduce((m, w) => Math.max(m, w.length), 0);
-function fits(chunk, size) {
-  if (size >= 5) return chunk.every((c) => maxWord(c.label) <= 10 && String(c.label).length <= 20);
-  if (size === 4) return chunk.every((c) => maxWord(c.label) <= 11 && String(c.label).length <= 24);
-  return true;
-}
-export function layoutStoreRows(cards) {
-  const rows = [];
-  let at = 0; let p = 0;
-  while (at < cards.length) {
-    let size = Math.min(ROW_PATTERN[p % ROW_PATTERN.length], cards.length - at);
-    while (size > 3 && !fits(cards.slice(at, at + size), size)) size -= 1;
-    rows.push({ size, items: cards.slice(at, at + size).map((card, k) => ({ card, index: at + k })) });
-    at += size; p += 1;
-  }
-  return rows;
 }

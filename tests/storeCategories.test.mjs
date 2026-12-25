@@ -1,11 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { createServer } from 'vite';
 
 const src = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const server = await createServer({ root: process.cwd(), server: { middlewareMode: true }, appType: 'custom', logLevel: 'error', optimizeDeps: { noDiscovery: true, include: [] } });
-const { buildStoreCategoryCards, layoutStoreRows } = await server.ssrLoadModule('/src/lib/storeCategories.js');
+const { buildStoreCategoryCards } = await server.ssrLoadModule('/src/lib/storeCategories.js');
+const { layoutStoreMosaic, fitLabel } = await server.ssrLoadModule('/src/lib/storeMosaic.js');
+const { SLOTS, CONCEPTS, SHAPES } = await server.ssrLoadModule('/src/data/storeCatMosaic.js');
 const { translations } = await server.ssrLoadModule('/src/i18n/translations.js');
 await server.close();
 
@@ -40,7 +42,7 @@ test('eski server (catalog yo‘q): marketCategory bo‘limlari — avvalgi sect
 test('RestaurantPage: do‘konda kartochkalar, kategoriya ko‘rinishi, orqaga tugmasi', () => {
   const p = src('src/pages/Restaurant/RestaurantPage.jsx');
   assert.ok(/out\.push\(\[CATS_TAB, \{ key: CATS_TAB, count: menuIndex\.total \}\]\)/.test(p));
-  assert.ok(/<StoreCategoryGrid cards=\{\[allCard, \.\.\.catCards\]\}/.test(p));
+  assert.ok(/<StoreCategoryGrid cards=\{gridCards\}/.test(p) && /\[allCard, \.\.\.catCards\]/.test(p));
   assert.ok(/sectionKey=\{openCat\.section\}[\s\S]{0,200}expanded[\s\S]{0,80}hideHead/.test(p), 'tanlangan kategoriya — yoyilgan setka, o‘z sarlavhasi bilan');
   assert.ok(/onBack=\{openCat \? closeCat : goBack\}/.test(p), 'tepadagi orqaga — avval kategoriyadan');
   assert.ok(/pushModal\(closeCatRef\)/.test(p), 'tizim/Telegram orqaga');
@@ -51,7 +53,7 @@ test('RestaurantPage: do‘konda kartochkalar, kategoriya ko‘rinishi, orqaga t
 
 test('animatsiya: pog‘onali paydo bo‘lish, bosilish, silliq ko‘rinish almashishi, harakatni kamaytirish', () => {
   const css = src('src/components/StoreCategories/StoreCategories.css');
-  for (const s of ['@keyframes scat-in', '@keyframes scat-slide', 'animation-delay: calc(min(var(--i, 0), 16) * 34ms)', '.scat:active', 'prefers-reduced-motion: reduce', '.scat-row[data-size="5"]', '.scat-row[data-size="3"] .scat-cell:nth-child(2)']) assert.ok(css.includes(s), s);
+  for (const s of ['@keyframes scat-in', '@keyframes scat-slide', 'animation-delay: calc(min(var(--i, 0), 12) * 32ms)', '.scat:active', 'prefers-reduced-motion: reduce', '--u: calc(100vw / 853)']) assert.ok(css.includes(s), s);
   assert.ok(!/color-mix|:has\(/.test(css));
 });
 
@@ -61,24 +63,59 @@ test('i18n: yangi kalitlar uch tilda', () => {
   assert.equal(Object.keys(translations.uz).length, Object.keys(translations.uzc).length);
 });
 
-test('qatorlar tartibsiz: 2 · 3 · 5 · 3 · 4 …, hamma kartochka bir martadan, tartibi saqlanadi', () => {
-  const cards = Array.from({ length: 29 }, (_, i) => ({ id: `c${i}`, label: `Nom ${i}` }));
-  const rows = layoutStoreRows(cards);
-  assert.deepEqual(rows.slice(0, 5).map((r) => r.size), [2, 3, 5, 3, 4]);
-  assert.deepEqual(rows.flatMap((r) => r.items.map((x) => x.card.id)), cards.map((c) => c.id));
-  assert.deepEqual(rows.flatMap((r) => r.items.map((x) => x.index)), cards.map((_, i) => i));
-  assert.ok(rows.every((r) => r.size >= 1 && r.size <= 5));
+const mk = (ids) => [{ id: '__all__', all: true, label: 'Barcha mahsulot', count: 9 }, ...ids.map((id) => ({ id, label: id, count: 1 }))];
+const rects = (b) => b.items.map((i) => [i.slot.x, i.slot.y, i.slot.x + i.slot.w, i.slot.y + i.slot.h]);
+
+test('mozaika: namunadagi kategoriyalar (eski va yangi server kalitlari) AYNAN o‘z joyida, kelish tartibidan qat’i nazar', () => {
+  const old = ['pechenye', 'non', 'saryog', 'pishloq', 'sut', 'dengiz', 'kokat', 'kolbasa', 'gosht', 'sabzavot', 'choy', 'meva'];
+  const neu = ['choy', 'pechenye', 'yangi_meva', 'yangi_sabzavot', 'gosht_mahsulotlari', 'kolbasa_sosiska', 'kokatlar', 'baliq_dengiz_mahsulotlari', 'sut_mahsulotlari', 'pishloq_mahsulotlari', 'sariyog_margarin', 'non_mahsulotlari'];
+  for (const ids of [old, neu]) {
+    const [first, second] = layoutStoreMosaic(mk(ids));
+    assert.equal(first.items.length, 12);
+    assert.ok(first.items.every((i) => i.atHome), 'hammasi o‘z slotida');
+    assert.deepEqual(second.items.map((i) => [i.card.id, i.slot.id]), [['choy', 'full']]);
+  }
+  assert.deepEqual([0, 1, 2, 3, 4].map((r) => SLOTS.filter((s) => s.row === r).length), [3, 2, 2, 2, 3]);
+  for (const c of CONCEPTS) assert.ok(existsSync(new URL(`../src/assets/store-cats/${c.id}.webp`, import.meta.url)), c.id);
+  for (const s of SLOTS) assert.ok(!s.shape || SHAPES[s.shape], s.id);
 });
 
-test('uzun nomli kartochka tor (5/4 talik) qatorga tushmaydi — qator kichraytiriladi', () => {
-  const short = (i) => ({ id: `s${i}`, label: 'Choy' });
-  const long = { id: 'l', label: 'Konserva mahsulotlari' };
-  const rows = layoutStoreRows([short(0), short(1), short(2), short(3), long, short(5), short(6), short(7)]);
-  // 2-qator 3 ta; 3-qator (5 talik) ichida "Konserva mahsulotlari" bor → 4 yoki 3 ga tushadi
-  assert.ok(rows[2].size < 5);
-  assert.ok(!rows.some((r) => r.size >= 5 && r.items.some((x) => x.card.id === 'l')));
-  assert.deepEqual(layoutStoreRows([]), []);
-  assert.equal(layoutStoreRows([short(0)])[0].size, 1);
+test('mozaika: 1…60 kartochkada hech biri yo‘qolmaydi, ustma-ust tushmaydi, ekrandan chiqmaydi, teshik qolmaydi', () => {
+  const pool = ['meva', 'gosht', 'sut', ...Array.from({ length: 56 }, (_, i) => `k${i}`)];
+  for (let n = 0; n <= pool.length; n += 1) {
+    const cards = mk(pool.slice(0, n)); const blocks = layoutStoreMosaic(cards);
+    assert.deepEqual(blocks.flatMap((b) => b.items.map((i) => i.card.id)).sort(), cards.map((c) => c.id).sort());
+    assert.equal(blocks[0].items[0].card.id, '__all__');
+    for (const b of blocks) {
+      const rs = rects(b);
+      rs.forEach((r, i) => {
+        assert.ok(r[0] >= 0 && r[2] <= 853);
+        // To'lqin konturlar qirrasi namunadagidek 14 birlikkacha (≈6px) kirishadi — bundan ko'p emas
+        rs.slice(i + 1).forEach((q) => assert.ok(Math.min(Math.min(r[2], q[2]) - Math.max(r[0], q[0]), Math.min(r[3], q[3]) - Math.max(r[1], q[1])) <= 14, `n=${n}`));
+      });
+      b.items.forEach((i) => assert.ok(/^\d+ \/ \d+$/.test(i.col) && /^\d+ \/ \d+$/.test(i.row) && !/^0| 0/.test(i.col)));
+      assert.ok(Math.max(...rs.filter((r) => r[3] > Math.max(...rs.map((x) => x[3])) - 40).map((r) => r[2])) > 800, `oxirgi qator to‘liq, n=${n}`);
+    }
+  }
+});
+
+test('bitta namuna rasmi ikki kategoriyada takrorlanmaydi (pechenye bor bo‘lsa, shirinliklar o‘z rasmi bilan)', () => {
+  const items = layoutStoreMosaic(mk(['shirinliklar', 'pechenye', 'baliq'])).flatMap((b) => b.items);
+  const c = (id) => items.find((i) => i.card.id === id).concept?.id;
+  assert.deepEqual([c('pechenye'), c('shirinliklar'), c('baliq')], ['qandolat', undefined, undefined]);
+});
+
+test('nom o‘lchami: uzun so‘z sig‘adi, ko‘pi bilan 2 qator', () => {
+  assert.equal(fitLabel('Mevalar', 160, 27).fs, 27);
+  const f = fitLabel('Замороженные продукты', 160, 27);
+  assert.ok(f.fs < 27 && f.fs >= 16 && 12 * 0.7 * f.fs <= 161 && f.lines === 2);
+});
+
+test('yangi server: admin ro‘yxatida yo‘q katalog kaliti ham to‘g‘ri nom oladi (uch tilda)', () => {
+  const m = { catalogCategories: [], categories: [{ value: 'gosht', label: "Mol va qo'y go'shti", ru: 'Говядина и баранина', emoji: '🥩' }] };
+  const idx = { total: 1, catalog: [{ key: 'gosht_mahsulotlari', count: 1 }] };
+  assert.equal(buildStoreCategoryCards({ menuIndex: idx, market: m, lang: 'uz' })[0].label, "Mol va qo'y go'shti");
+  assert.equal(buildStoreCategoryCards({ menuIndex: idx, market: m, lang: 'ru' })[0].label, 'Говядина и баранина');
 });
 
 test('do‘kon sahifasi: banner yo‘q (StoreTopBar), tablar (chips) yo‘q, oq fon; restoranda hammasi avvalgidek', () => {
