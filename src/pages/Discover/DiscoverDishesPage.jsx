@@ -12,6 +12,7 @@ import { useOpenPartition, useClosedAlert } from '@/hooks/useOpenStatus';
 import { isDiscountedDish } from '@/lib/discount';
 import { api } from '@/api';
 import './Discover.css';
+import { hasTelegramBack } from '@/lib/telegram';
 
 /*
  * ═══════════════════════════════════════════════════════════
@@ -215,9 +216,11 @@ export function DiscoverDishesPage() {
   return (
     <div className="app-shell discover">
       <header className="discover-header">
-        <button type="button" onClick={goBack} className="discover-header__back" aria-label={t('back')}>
-          <Icon name="arrowLeft" size={20} color="var(--ink)" />
-        </button>
+        {hasTelegramBack() ? <span className="discover-header__spacer" aria-hidden="true" /> : (
+          <button type="button" onClick={goBack} className="discover-header__back" aria-label={t('back')}>
+            <Icon name="arrowLeft" size={20} color="var(--ink)" />
+          </button>
+        )}
         <h1 className="discover-header__title">{title}</h1>
         {/* O'ng tomon bo'sh — sarlavha markazda muvozanatli tursin */}
         <span className="discover-header__spacer" aria-hidden="true" />

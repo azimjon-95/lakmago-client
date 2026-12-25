@@ -27,7 +27,7 @@ import { calcDeliveryFee, calcServiceFee, checkMinOrder, freeDeliveryGap, calcPi
 import { isOpenNow, isOffToday, workDaysLabel } from '@/lib/workHours';
 import { useCartCleanup } from '@/hooks/useCartCleanup';
 import { api, getAuthToken } from '@/api';
-import { haptic, getTelegram } from '@/lib/telegram';
+import { haptic, getTelegram, hasTelegramBack } from '@/lib/telegram';
 import { useDishes, useRestaurants } from '@/hooks/queries';
 import { useDeliveryTick, refreshDeliveryNow } from '@/lib/deliveryLive';
 import { savePendingPayment, getPendingPayments, clearPendingPayment } from '@/lib/pendingPayment';
@@ -1283,9 +1283,11 @@ export function CartPage() {
     <div className="app-shell cart">
       {sentOverlay}
       <header className="cart-header">
-        <button onClick={goBack} aria-label={t('back')} className="cart-header__btn">
-          <Icon name="arrowLeft" size={21} color="var(--ink)" />
-        </button> 
+        {hasTelegramBack() ? <span className="cart-header__btn" style={{ visibility: 'hidden' }} aria-hidden="true" /> : (
+          <button onClick={goBack} aria-label={t('back')} className="cart-header__btn">
+            <Icon name="arrowLeft" size={21} color="var(--ink)" />
+          </button>
+        )} 
 
         {/* Sarlavha o'rniga foydali ma'lumot: vaqt va muassasa */}
         <div className="cart-header__center">

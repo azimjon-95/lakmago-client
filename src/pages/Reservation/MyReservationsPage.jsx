@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { Icon } from '@/components/Icon';
 import { BottomNav } from '@/components/BottomNav';
 import { api } from '@/api';
-import { haptic } from '@/lib/telegram';
+import { haptic, hasTelegramBack } from '@/lib/telegram';
 import { useT } from '@/i18n';
 import './MyReservations.css';
 
@@ -56,9 +56,11 @@ export function MyReservationsPage() {
   return (
     <div className="app-shell">
       <header className="myresv-header">
-        <button onClick={goBack} aria-label={t('back')} className="myresv-header__btn">
-          <Icon name="arrowLeft" size={22} color="var(--ink)" />
-        </button>
+        {!hasTelegramBack() && (
+          <button onClick={goBack} aria-label={t('back')} className="myresv-header__btn">
+            <Icon name="arrowLeft" size={22} color="var(--ink)" />
+          </button>
+        )}
         <h1 className="myresv-header__title">{t('myReservations')}</h1>
       </header>
 

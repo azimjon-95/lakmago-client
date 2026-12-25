@@ -17,7 +17,7 @@
   background: linear-gradient(#fff calc(100% - 60 * var(--u)), rgba(255, 255, 255, 0));
 }
 .sp-top.is-scrolled::before { opacity: 1; }
-.sp-top__right { display: flex; gap: calc(16 * var(--u)); }
+.sp-top__right { display: flex; gap: calc(16 * var(--u)); margin-left: auto; }
 .sp-btn {
   position: relative; pointer-events: auto; display: flex; align-items: center; justify-content: center; height: calc(69 * var(--u)); padding: 0; border: 0; border-radius: 999px;
   color: var(--sp-ink); background: #FBFCFB; box-shadow: 0 0 0 1px rgba(16, 60, 30, 0.06), 0 calc(4 * var(--u)) calc(12 * var(--u)) rgba(16, 60, 30, 0.14);

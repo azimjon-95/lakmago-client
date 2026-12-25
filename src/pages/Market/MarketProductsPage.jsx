@@ -18,6 +18,7 @@ import { homeCatLabel } from '@/data/marketHomeCategories';
 import '@/pages/Home/Home.css';
 import './Market.css';
 import './MarketProducts.css';
+import { hasTelegramBack } from '@/lib/telegram';
 
 const PAGE = 24;           // bir so'rovda keladigan mahsulotlar
 const SKELETON_COUNT = 6;  // dastlabki yuklashda
@@ -93,9 +94,11 @@ export function MarketProductsPage() {
   return (
     <div className="app-shell market-products-page">
       <header className="mpp-head">
-        <button type="button" className="mpp-back" onClick={goBack} aria-label={t('back')}>
-          <Icon name="arrowLeft" size={20} color="#13803F" strokeWidth={2.4} />
-        </button>
+        {!hasTelegramBack() && (
+          <button type="button" className="mpp-back" onClick={goBack} aria-label={t('back')}>
+            <Icon name="arrowLeft" size={20} color="#13803F" strokeWidth={2.4} />
+          </button>
+        )}
         <h1 className="mpp-title">{catTitle || t('all')}</h1>
         {items.length > 0 && <span className="mpp-count" data-testid="mpp-count">{items.length}{hasNextPage ? '+' : ''}</span>}
       </header>

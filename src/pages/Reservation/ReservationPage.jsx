@@ -1,9 +1,10 @@
 import { useMemo, useState, useEffect, useRef } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Icon } from '@/components/Icon';
-import { haptic } from '@/lib/telegram';
+import { haptic, hasTelegramBack } from '@/lib/telegram';
 import { useT } from '@/i18n';
 import { api } from '@/api';
+import { useUI } from '@/store/ui';
 import { useUser } from '@/store/user';
 import { formatSomShort, formatUzDate, uzWeekday } from '@/lib/utils';
 import { useRestaurant } from '@/hooks/queries';
@@ -69,6 +70,10 @@ export function ReservationPage() {
   // Tasdiqlash oynasidagi izoh va tanlangan taomlar — formaga qaytib-kelganda yo'qolmasin
   const [note, setNote] = useState('');
   const selectionsRef = useRef({});
+  // Telegram / Android orqaga: taom tanlash qadamidan sahifadan chiqmay, formaga qaytadi
+  const backToFormRef = useRef(null);
+  backToFormRef.current = () => setStep('form');
+  useEffect(() => (step === 'preorder' ? useUI.getState().pushModal(backToFormRef) : undefined), [step]);
 
   const selectedDate = days[dayIdx].date;
 
@@ -217,9 +222,11 @@ export function ReservationPage() {
             Aks holda Restoran<->Bron orasida bir necha marta
             o'tilsa, stek o'sib ketib, boshqa sahifalardagi
             "orqaga" tugmalari kutilmagan joyga olib borardi. */}
-        <button onClick={() => navigate(`/restaurant/${id}`, { replace: true })} aria-label={t('back')}>
-          <Icon name="arrowLeft" size={22} color="var(--ink)" />
-        </button>
+        {!hasTelegramBack() && (
+          <button onClick={() => navigate(`/restaurant/${id}`, { replace: true })} aria-label={t('back')}>
+            <Icon name="arrowLeft" size={22} color="var(--ink)" />
+          </button>
+        )}
         <h1>{t('reserveTable')}</h1>
       </header>
 

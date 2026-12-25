@@ -7,6 +7,7 @@ import { usePullToGallery } from '@/hooks/usePullToGallery';
 import { monogram } from '@/lib/restaurantUi';
 import { useClosingCountdown } from '@/hooks/useClosingCountdown';
 import './RestaurantHeader.css';
+import { hasTelegramBack } from '@/lib/telegram';
 
 /*
  * RESTORAN / DO'KON SAHIFASI — YAGONA SARLAVHA DIZAYNI (hamma restoranda bir xil).
@@ -196,7 +197,9 @@ export function RestaurantHero({ restaurant, isFav, onBack, onFav, onShare, back
         </span>
         <div className="rp-hero__dim" aria-hidden="true" />
         <div className="rp-hero__shade" aria-hidden="true" />
-        <button type="button" className="rp-hbtn rp-hbtn--back" onClick={onBack} aria-label={backLabel}><IcoBack /></button>
+        {!hasTelegramBack() && (
+          <button type="button" className="rp-hbtn rp-hbtn--back" onClick={onBack} aria-label={backLabel}><IcoBack /></button>
+        )}
         <div className="rp-hero__right">
           <button type="button" className={`rp-hbtn${isFav ? ' is-fav' : ''}`} onClick={onFav} aria-pressed={isFav} aria-label={favLabel}><IcoHeart filled={isFav} /></button>
           {onShare && <button type="button" className="rp-hbtn" onClick={onShare} aria-label={shareLabel}><IcoShare /></button>}

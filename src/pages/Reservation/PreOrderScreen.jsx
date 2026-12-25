@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Icon } from '@/components/Icon';
 import { DishPhoto } from '@/components/DishPhoto';
-import { haptic } from '@/lib/telegram';
+import { haptic, hasTelegramBack } from '@/lib/telegram';
 import { formatSom, formatSomShort } from '@/lib/utils';
 import { usePreOrderMenu } from '@/hooks/queries';
 import { CATEGORIES } from '@/data/categories';
@@ -89,9 +89,11 @@ export function PreOrderScreen({
       */}
       <div className="resv-preorder-sticky">
         <header className="page-header">
-          <button onClick={onBack} aria-label={t('back')}>
-            <Icon name="arrowLeft" size={22} color="var(--ink)" />
-          </button>
+          {!hasTelegramBack() && (
+            <button onClick={onBack} aria-label={t('back')}>
+              <Icon name="arrowLeft" size={22} color="var(--ink)" />
+            </button>
+          )}
           <h1>{t('extras')}</h1>
         </header>
 

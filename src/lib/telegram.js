@@ -688,3 +688,12 @@ export function isTelegramEnv() {
   const realPlatform = tg.platform && tg.platform !== 'unknown';
   return hasInitData || realPlatform;
 }
+
+/*
+ * Telegram o'zining «Назад» tugmasini ko'rsata oladimi (useTelegramBack). true bo'lsa sahifadagi orqaga tugmasi
+ * chizilmaydi — aks holda ikkita bo'ladi. iOS/Android ilova, brauzer va eski Telegram (<6.1) da false.
+ */
+export function hasTelegramBack() {
+  const tg = window.Telegram?.WebApp;
+  return isTelegramEnv() && Boolean(tg.BackButton) && Boolean(tg.isVersionAtLeast?.('6.1'));
+}

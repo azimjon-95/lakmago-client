@@ -10,7 +10,7 @@ import { useCart } from '@/store/cart';
 import { useUser } from '@/store/user';
 import { api } from '@/api';
 import { formatSom } from '@/lib/utils';
-import { haptic, shareDish, copyDishLink } from '@/lib/telegram';
+import { haptic, shareDish, copyDishLink, hasTelegramBack } from '@/lib/telegram';
 import { useOpenStatus, useClosedAlert } from '@/hooks/useOpenStatus';
 import { ClosedAlert } from '@/components/ClosedAlert';
 import { useT } from '@/i18n';
@@ -150,9 +150,11 @@ export function FoodPage() {
       <div className="food-photo">
         <DishPhoto dish={dish} fill fit="cover" radius={0} iconSize={72} />
 
-        <button onClick={goBack} className="food-photo__btn food-photo__btn--back">
-          <Icon name="arrowLeft" size={20} color="#fff" />
-        </button>
+        {!hasTelegramBack() && (
+          <button onClick={goBack} className="food-photo__btn food-photo__btn--back">
+            <Icon name="arrowLeft" size={20} color="#fff" />
+          </button>
+        )}
 
         <div className="food-photo__actions">
           <button onClick={() => { haptic(); toggleFavorite('dish', String(id)); }} className="food-photo__btn">

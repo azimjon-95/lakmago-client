@@ -9,6 +9,7 @@ import { useUser } from '@/store/user';
 import { useRestaurants, useAllDishes } from '@/hooks/queries';
 import { useT } from '@/i18n';
 import './Favorites.css';
+import { hasTelegramBack } from '@/lib/telegram';
 
 export function FavoritesPage() {
   const t = useT();
@@ -35,9 +36,11 @@ export function FavoritesPage() {
   return (
     <div className="app-shell fav">
       <header className="fav-header">
-        <button onClick={goBack} aria-label={t('back')} className="fav-header__btn">
-          <Icon name="arrowLeft" size={22} color="var(--ink)" />
-        </button>
+        {!hasTelegramBack() && (
+          <button onClick={goBack} aria-label={t('back')} className="fav-header__btn">
+            <Icon name="arrowLeft" size={22} color="var(--ink)" />
+          </button>
+        )}
         <h1 className="fav-header__title">{t('favoritesTitle')}</h1>
       </header>
 

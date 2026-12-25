@@ -6,7 +6,7 @@ import { useClosingCountdown } from '@/hooks/useClosingCountdown';
 import { useCart } from '@/store/cart';
 import { useT } from '@/i18n';
 import { isNativeApp } from '@/lib/clientInfo';
-import { haptic, restoreTelegramHeaderTone, setTelegramHeaderTone } from '@/lib/telegram';
+import { haptic, restoreTelegramHeaderTone, setTelegramHeaderTone, hasTelegramBack } from '@/lib/telegram';
 import { fitLabel } from '@/lib/storeMosaic';
 import { storeCheckoutState } from '@/lib/storeCheckout';
 import { formatSom } from '@/lib/utils';
@@ -47,9 +47,11 @@ export function StoreTopBar({ isFav, onBack, onFav, onShare, backLabel, favLabel
   useEffect(() => { setTelegramHeaderTone('#FFFFFF'); return restoreTelegramHeaderTone; }, []);
   return (
     <div className="sp-top" ref={ref} data-testid="store-topbar">
-      <button type="button" className="sp-btn sp-btn--back" onClick={back} data-testid="store-back">
-        <S sw={3.4}><path d="M15 5l-7 7 7 7" /></S><span>{isNativeApp() ? backLabel : 'Назад'}</span>
-      </button>
+      {!hasTelegramBack() && (
+        <button type="button" className="sp-btn sp-btn--back" onClick={back} data-testid="store-back">
+          <S sw={3.4}><path d="M15 5l-7 7 7 7" /></S><span>{isNativeApp() ? backLabel : 'Назад'}</span>
+        </button>
+      )}
       <div className="sp-top__right">
         <button type="button" className={`sp-btn sp-btn--ic${isFav ? ' is-fav' : ''}`} onClick={onFav} aria-pressed={isFav} aria-label={favLabel}>
           <S sw={2.5} fill={isFav ? 'currentColor' : 'none'}><path d="M12 20.3C7 16.4 3 13 3 8.8 3 6.1 5 4.2 7.5 4.2c1.8 0 3.5 1 4.5 2.7 1-1.7 2.7-2.7 4.5-2.7C19 4.2 21 6.1 21 8.8c0 4.2-4 7.6-9 11.5z" /></S>

@@ -10,6 +10,7 @@ const { layoutStoreMosaic, fitLabel } = await server.ssrLoadModule('/src/lib/sto
 const { SLOTS, CONCEPTS, SHAPES } = await server.ssrLoadModule('/src/data/storeCatMosaic.js');
 const { storeCheckoutState: st } = await server.ssrLoadModule('/src/lib/storeCheckout.js');
 const { translations } = await server.ssrLoadModule('/src/i18n/translations.js');
+const { hasTelegramBack } = await server.ssrLoadModule('/src/lib/telegram.js');
 await server.close();
 
 const market = {
@@ -147,4 +148,22 @@ test('pastki panel: minimalka faqat shu do‘kon mahsulotlaridan, yaqin manzil m
   assert.equal(st({ ...base, nearMin: null, items: [it('s1', 20000, 1)] }).ready, false);
   assert.equal(st({ restaurantId: 's1', minOrder: 0, items: [] }).ready, false);
   assert.equal(st({ restaurantId: 's1', minOrder: 0, items: [it('s1', 1000, 1)] }).ready, true);
+});
+
+test("Telegram'da faqat Telegram'ning o'z «Назад» tugmasi qoladi; iOS/Android va brauzerda — sahifaniki", async () => {
+  const prev = globalThis.window;
+  const make = (over) => ({ Telegram: { WebApp: { initData: 'x', platform: 'ios', BackButton: {}, isVersionAtLeast: () => true, ...over } } });
+  try {
+    for (const [name, win, expected] of [
+      ['Telegram', make(), true],
+      ['ilova / brauzer (SDK yo\'q)', {}, false],
+      ['brauzer (SDK bor, Telegram emas)', make({ initData: '', platform: 'unknown' }), false],
+      ['eski Telegram', make({ isVersionAtLeast: () => false }), false],
+    ]) { globalThis.window = win; assert.equal(hasTelegramBack(), expected, name); }
+  } finally { globalThis.window = prev; }
+  for (const f of ['components/StorePage/StorePage', 'components/RestaurantPage/RestaurantHeader', 'pages/Food/FoodPage', 'pages/Favorites/FavoritesPage',
+    'pages/Market/MarketProductsPage', 'pages/Reservation/MyReservationsPage', 'pages/Reservation/ReservationPage', 'pages/Reservation/PreOrderScreen',
+    'pages/Discover/DiscoverDishesPage', 'pages/Cart/CartPage']) {
+    assert.ok(readFileSync(new URL(`../src/${f}.jsx`, import.meta.url), 'utf8').includes('hasTelegramBack()'), f);
+  }
 });
