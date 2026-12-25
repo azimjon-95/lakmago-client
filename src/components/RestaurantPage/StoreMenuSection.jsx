@@ -21,7 +21,7 @@ const idOf = (d) => String(d.id || d._id);
 
 export function StoreMenuSection({
   restaurantId, sectionKey, name, count, eager = false, expanded, canExpand, onToggle,
-  expandLabel, collapseLabel, attach, onOpen, addLabel, disabled, onDisabledTap, priorityCount = 0,
+  expandLabel, collapseLabel, attach, onOpen, addLabel, disabled, onDisabledTap, priorityCount = 0, hideHead = false,
 }) {
   const wrapRef = useRef(null);
   const rowRef = useRef(null);
@@ -99,16 +99,18 @@ export function StoreMenuSection({
 
   return (
     <div ref={wrapRef} id={`sec-${name}`} className="rest-section" data-section-key={sectionKey}>
-      <div className="rp-sec__head">
-        <h2 className="rp-sec__title">{name}</h2>
-        <span className="rp-sec__count">{count}</span>
-        {canExpand && (
-          <button type="button" className="rp-sec__all" onClick={onToggle} aria-expanded={expanded}>
-            {expanded ? collapseLabel : expandLabel}
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={expanded ? { transform: 'rotate(-90deg)' } : undefined}><path d="M9 5l7 7-7 7" /></svg>
-          </button>
-        )}
-      </div>
+      {!hideHead && (
+        <div className="rp-sec__head">
+          <h2 className="rp-sec__title">{name}</h2>
+          <span className="rp-sec__count">{count}</span>
+          {canExpand && (
+            <button type="button" className="rp-sec__all" onClick={onToggle} aria-expanded={expanded}>
+              {expanded ? collapseLabel : expandLabel}
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={expanded ? { transform: 'rotate(-90deg)' } : undefined}><path d="M9 5l7 7-7 7" /></svg>
+            </button>
+          )}
+        </div>
+      )}
 
       <div
         ref={rowRef}

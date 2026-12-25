@@ -24,6 +24,9 @@ import { haptic, shareRestaurant } from '@/lib/telegram';
 import { useClosedAlert, useOpenStatus } from '@/hooks/useOpenStatus';
 import { ClosedAlert } from '@/components/ClosedAlert';
 import { useRestaurant, useDishes, useMarketCategories, useStoreMenuIndex, useStoreMenuSection } from '@/hooks/queries';
+import { StoreCategoryGrid, StoreCategoryHead } from '@/components/StoreCategories/StoreCategories';
+import { buildStoreCategoryCards } from '@/lib/storeCategories';
+import { useUI } from '@/store/ui';
 import { StoreMenuSection } from '@/components/RestaurantPage/StoreMenuSection';
 import { api } from '@/api';
 import './Restaurant.css';
@@ -33,6 +36,8 @@ const REVIEWS_TAB = '__reviews__';
 const SALE_TAB = '__sale__';
 // Do'kon bo'limlari hali kelmagan — nomsiz skeleton (avval "Boshqa mahsulotlar" deb chiqib, chalg'itardi)
 const LOADING_SECTION = '__loading__';
+// Do'kon: mahsulotlar kategoriya kartochkalari (bitta bo'lim; ichida kartochkalar yoki tanlangan kategoriya mahsulotlari)
+const CATS_TAB = '__cats__';
 // Do'kon qoidasi — server services/storeRules.js bilan bir xil (eski serverda isStore bo'lmasa ham)
 
 export function RestaurantPage() {
@@ -142,17 +147,10 @@ export function RestaurantPage() {
     if (isStore) {
       // Bo'limlar ro'yxati/kategoriyalar hali kelmagan — vaqtincha bitta skeletonli guruh
       if (!market || !menuIndex) return [[LOADING_SECTION, { key: '__loading__', count: 0, loading: true }], [REVIEWS_TAB, []]];
-      const byKey = new Map((menuIndex.sections || []).map((s) => [s.key, s.count]));
       const out = [];
       if (menuIndex.sale > 0) out.push([SALE_TAB, { key: '__sale__', count: menuIndex.sale }]);
-      // Market kategoriyalari — serverdagi (barcha do'konda bir xil) tartibda
-      (market.categories || []).forEach((c) => {
-        const n = byKey.get(c.value);
-        if (n > 0) { out.push([`${c.emoji} ${marketCatLabel(c, lang)}`, { key: c.value, count: n }]); byKey.delete(c.value); }
-      });
-      // Ro'yxatda yo'q (eski/boshqa) kalitlar — o'z nomi bilan; kategoriyasizlar — oxirida
-      byKey.forEach((n, key) => { if (key !== '__other__' && n > 0) out.push([key, { key, count: n }]); });
-      if (byKey.get('__other__') > 0) out.push([t('otherProducts'), { key: '__other__', count: byKey.get('__other__') }]);
+      // Mahsulotlar — kategoriya kartochkalari (lib/storeCategories.js); mahsulot yo'q do'konda bo'lim chiqmaydi
+      if (menuIndex.total > 0) out.push([CATS_TAB, { key: CATS_TAB, count: menuIndex.total }]);
       out.push([REVIEWS_TAB, []]);
       return out;
     }
@@ -233,6 +231,33 @@ export function RestaurantPage() {
   const [active, setActive] = useState('');
   // "Barchasini ko'rish": bo'lim karuseldan 2 ustunli setkaga yoyiladi (tanlanmagan bo'lsa — standart qoida pastda)
   const [expanded, setExpanded] = useState({});
+
+  // Do'kon: kategoriya kartochkalari → tanlangan kategoriya mahsulotlari
+  const [openCat, setOpenCat] = useState(null);
+  const catScrollY = useRef(0);
+  const catCards = useMemo(() => (isStore && market && menuIndex
+    ? buildStoreCategoryCards({ menuIndex, market, lang, otherLabel: t('otherProducts') }) : []), [isStore, market, menuIndex, lang, t]);
+  const allCard = useMemo(() => ({ id: '__all__', all: true, section: '', label: t('storeAllProducts'), emoji: '🛒', image: '', count: menuIndex?.total || 0 }), [menuIndex, t]);
+  const catCount = useCallback((n) => t('storeCatCount', { n: Number(n).toLocaleString('ru-RU') }), [t]);
+  const closeCat = useCallback(() => {
+    setOpenCat(null);
+    // Kartochkalar ro'yxatidagi joyga silliq qaytadi
+    requestAnimationFrame(() => window.scrollTo({ top: catScrollY.current, behavior: 'smooth' }));
+  }, []);
+  const pickCat = useCallback((card) => {
+    haptic();
+    catScrollY.current = window.scrollY;
+    setOpenCat(card);
+    requestAnimationFrame(() => document.getElementById(`sec-${CATS_TAB}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  }, []);
+  // Tizim/Telegram "orqaga" — avval kategoriyadan chiqadi (sahifadan emas); boshqa do'konga o'tilsa yopiladi
+  const closeCatRef = useRef(closeCat);
+  closeCatRef.current = closeCat;
+  useEffect(() => {
+    if (!openCat) return undefined;
+    return useUI.getState().pushModal(closeCatRef);
+  }, [openCat]);
+  useEffect(() => { setOpenCat(null); }, [id]);
   const tabsRef = useRef(null);
   // Bosilgandan keyin kuzatuvchi darhol boshqa bo'limga
   // o'tkazib yubormasligi uchun qisqa muddat to'xtatiladi
@@ -243,7 +268,7 @@ export function RestaurantPage() {
    * Bo'limlar 1–2 ta bo'lsa karusel boshidan YOYILGAN (2 ustunli setka) — sahifada bo'sh joy bor, surish shart emas.
    * Mijoz istalgan bo'limni "Barchasini ko'rish" / "Yig'ish" bilan almashtira oladi.
    */
-  const dishSectionNames = sections.filter(([name]) => name !== REVIEWS_TAB && name !== SALE_TAB).map(([name]) => name);
+  const dishSectionNames = sections.filter(([name]) => name !== REVIEWS_TAB && name !== SALE_TAB && name !== CATS_TAB).map(([name]) => name);
   const dishSections = dishSectionNames.length;
   const defaultExpanded = dishSections > 0 && dishSections <= 2;
   const toggleSection = (name) => { haptic(); setExpanded((m) => ({ ...m, [name]: !(m[name] ?? defaultExpanded) })); };
@@ -375,7 +400,7 @@ export function RestaurantPage() {
       <RestaurantHero
         restaurant={restaurant}
         isFav={isFav}
-        onBack={goBack}
+        onBack={openCat ? closeCat : goBack}
         onFav={() => { haptic(); toggleFavorite('restaurant', id); }}
         backLabel={t('back')}
         onShare={() => shareRestaurant({ ...restaurant, id })}
@@ -431,7 +456,7 @@ export function RestaurantPage() {
         onPick={scrollTo}
         innerRef={tabsRef}
         kindOf={(name) => (name === REVIEWS_TAB ? 'reviews' : name === SALE_TAB ? 'sale' : 'dish')}
-        labelOf={(name) => (name === REVIEWS_TAB ? (restIsPreview ? t('reviewsLabel') : `${t('reviewsLabel')} (${restaurantReviews.length})`) : name === SALE_TAB ? (isStore ? t('saleTab') : t('discountedDishes')) : name)}
+        labelOf={(name) => (name === CATS_TAB ? t('storeCategoriesTitle') : name === REVIEWS_TAB ? (restIsPreview ? t('reviewsLabel') : `${t('reviewsLabel')} (${restaurantReviews.length})`) : name === SALE_TAB ? (isStore ? t('saleTab') : t('discountedDishes')) : name)}
       />
 
       {/* Menyu + sharhlar */}
@@ -467,6 +492,38 @@ export function RestaurantPage() {
                   emojiOf={() => '🍽️'}
                   onOpen={onOpenSale}
                 />
+              </div>
+            );
+          }
+          if (name === CATS_TAB) {
+            return (
+              <div key={name} id={`sec-${name}`} className="rest-section">
+                {openCat ? (
+                  <div key={openCat.id} className="scat-view">
+                    <StoreCategoryHead card={openCat} onBack={closeCat} backLabel={t('storeCatBack')} countLabel={catCount} />
+                    <StoreMenuSection
+                      restaurantId={id}
+                      sectionKey={openCat.section}
+                      name={openCat.label}
+                      count={openCat.count}
+                      eager
+                      priorityCount={4}
+                      expanded
+                      canExpand={false}
+                      hideHead
+                      attach={attachMeta}
+                      onOpen={setModalDish}
+                      addLabel={t('addToCart')}
+                      disabled={!isOpen}
+                      onDisabledTap={() => showClosed({ name: restaurant?.name, ...alertInfo })}
+                    />
+                  </div>
+                ) : (
+                  <>
+                    <div className="rp-sec__head"><h2 className="rp-sec__title">{t('storeCategoriesTitle')}</h2><span className="rp-sec__count">{catCards.length}</span></div>
+                    <StoreCategoryGrid cards={[allCard, ...catCards]} onPick={pickCat} countLabel={catCount} loading={!menuIndex || !market} />
+                  </>
+                )}
               </div>
             );
           }

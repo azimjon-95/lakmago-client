@@ -152,8 +152,9 @@ export const useAllDishes = () =>
  * borilganda keyingi sahifa olinadi.
  */
 export const STORE_MENU_PAGE = 24;
-// Indeks bilan birga keladigan bo'limlar soni (ekranga birinchi tushadiganlari)
-export const STORE_MENU_PREVIEW = 3;
+// Indeks bilan birga keladigan bo'limlar soni. 0 — yo'q: do'konda mahsulotlar kategoriya kartochkalari orqasida (bosilganda yuklanadi),
+// shuning uchun birinchi bo'limlarni oldindan olishning foydasi yo'q (server ortiqcha so'rov bajarmaydi).
+export const STORE_MENU_PREVIEW = 0;
 
 /*
  * Indeks + birinchi bo'limlar BITTA so'rovda (server ?preview). Kelgan sahifalar o'sha
