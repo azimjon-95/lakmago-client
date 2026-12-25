@@ -8,6 +8,7 @@ const server = await createServer({ root: process.cwd(), server: { middlewareMod
 const { buildStoreCategoryCards } = await server.ssrLoadModule('/src/lib/storeCategories.js');
 const { layoutStoreMosaic, fitLabel } = await server.ssrLoadModule('/src/lib/storeMosaic.js');
 const { SLOTS, CONCEPTS, SHAPES } = await server.ssrLoadModule('/src/data/storeCatMosaic.js');
+const { storeCheckoutState: st } = await server.ssrLoadModule('/src/lib/storeCheckout.js');
 const { translations } = await server.ssrLoadModule('/src/i18n/translations.js');
 await server.close();
 
@@ -118,11 +119,32 @@ test('yangi server: admin ro‘yxatida yo‘q katalog kaliti ham to‘g‘ri nom
   assert.equal(buildStoreCategoryCards({ menuIndex: idx, market: m, lang: 'ru' })[0].label, 'Говядина и баранина');
 });
 
-test('do‘kon sahifasi: banner yo‘q (StoreTopBar), tablar (chips) yo‘q, oq fon; restoranda hammasi avvalgidek', () => {
+test('do‘kon sahifasi: yagona dizayn — doimiy tepa/past panel, tablar yo‘q; restoran avvalgidek', () => {
   const p = src('src/pages/Restaurant/RestaurantPage.jsx');
   assert.ok(/\{isStore \? \(\s*<StoreTopBar/.test(p) && /<RestaurantHero/.test(p));
   assert.ok(/\{!isStore && \(\s*<SectionChips/.test(p));
-  assert.ok(p.includes("restaurant-page--store") && p.includes("rp-sheet--plain"));
-  const css = src('src/components/RestaurantPage/RestaurantHeader.css');
-  for (const s of ['.restaurant-page--store', '.rp-topbar', '.rp-sheet--plain']) assert.ok(css.includes(s), s);
+  assert.ok(/\{isStore \? \(\s*<StoreCheckout[\s\S]*?\) : \(\s*<>\s*<CartBar \/>\s*<BottomNav \/>/.test(p));
+  assert.ok(p.includes('<StoreHeader restaurant={restaurant}') && p.includes('<StoreCatsTitle'));
+  const css = src('src/components/StorePage/StorePage.css');
+  for (const c of ['.sp-top', '.sp-checkout']) assert.ok(new RegExp(`\\${c} \\{[^}]*position: fixed`).test(css), c);
+  assert.ok(css.includes('--tg-top-offset') && css.includes('--tg-bottom-offset'));
+  // Platformalar farqi FAQAT orqaga matnida; nom qattiq yozilmagan
+  const jsx = src('src/components/StorePage/StorePage.jsx');
+  assert.equal((jsx.match(/isNativeApp\(\)/g) || []).length, 1);
+  assert.ok(jsx.includes("isNativeApp() ? backLabel : 'Назад'") && !/AVAKADO/.test(jsx) && jsx.includes('{restaurant.name}'));
+  const theme = src('src/styles/theme.css');
+  assert.ok(theme.includes('html.chrome-hidden .sp-checkout'));   // oyna ochiqda panel tugmalarni yopmasin
+});
+
+test('pastki panel: minimalka faqat shu do‘kon mahsulotlaridan, yaqin manzil minimalkasi va bo‘sh savat', () => {
+  const it = (rid, unitPrice, quantity) => ({ dish: { restaurantId: rid }, unitPrice, quantity });
+  const base = { restaurantId: 's1', minOrder: 50000 };
+  assert.deepEqual(st({ ...base, items: [] }), { subtotal: 0, count: 0, min: 50000, missing: 50000, ready: false });
+  assert.equal(st({ ...base, items: [it('s1', 49999, 1)] }).ready, false);
+  assert.equal(st({ ...base, items: [it('s1', 25000, 2)] }).ready, true);
+  assert.equal(st({ ...base, items: [it('s2', 90000, 1)] }).ready, false);
+  assert.equal(st({ ...base, nearMin: 20000, items: [it('s1', 20000, 1)] }).ready, true);
+  assert.equal(st({ ...base, nearMin: null, items: [it('s1', 20000, 1)] }).ready, false);
+  assert.equal(st({ restaurantId: 's1', minOrder: 0, items: [] }).ready, false);
+  assert.equal(st({ restaurantId: 's1', minOrder: 0, items: [it('s1', 1000, 1)] }).ready, true);
 });

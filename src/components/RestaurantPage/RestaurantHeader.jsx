@@ -24,7 +24,7 @@ export const IcoBack = () => <S size={20} sw={2.4}><path d="M19 12H5M11 6l-6 6 6
 export const IcoHeart = ({ filled }) => <S size={19} sw={2.2} fill={filled ? 'currentColor' : 'none'}><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8 3.3 5 6.4 5c1.9 0 3.5 1 4.3 2.4h.6C12.1 6 13.7 5 15.6 5c3.1 0 4.9 3 3.7 6.3C19.5 15.9 12 20.5 12 20.5z" /></S>;
 export const IcoShare = () => <S size={19} sw={2.2}><path d="M12 15V3.5M8 7l4-4 4 4M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12" /></S>;
 const IcoPin = () => <S size={16} sw={2}><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.4" /></S>;
-const IcoClock = ({ size = 17 }) => <S size={size} sw={2}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></S>;
+export const IcoClock = ({ size = 17 }) => <S size={size} sw={2}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></S>;
 const IcoChevRight = () => <S size={18} sw={2.8}><path d="M9 5l7 7-7 7" /></S>;
 /* Statistika ikonkalari — gradient, soya va tafsilotli (real ko'rinish), doira fonsiz.
  * Gradient id'lari `rpg-` prefiksli: bir sahifada bir necha marta chizilsa ham bir xil ta'rif. */
@@ -84,7 +84,7 @@ const IcoTruckFree = () => (
     <Wheel cx="10" cy="29.4" r="4.2" /><Wheel cx="30" cy="29.4" r="4.2" />
   </SV>
 );
-const IcoStarGold = () => (
+export const IcoStarGold = () => (
   <SV>
     <Defs /><Shadow w={11} />
     <path d="M20 3.6l4.9 10 11 1.6-8 7.7 1.9 10.9-9.8-5.2-9.8 5.2 1.9-10.9-8-7.7 11-1.6z" fill="url(#rpg-gold)" stroke="#D98200" strokeWidth="1" strokeLinejoin="round" />
@@ -205,19 +205,6 @@ export function RestaurantHero({ restaurant, isFav, onBack, onFav, onShare, back
       <div className={`rp-statusfill${solid ? ' is-on' : ''}`} ref={fillRef} aria-hidden="true" />
       {gallery && <RestaurantCoverGallery images={gallery.images} startIndex={gallery.index} name={restaurant.name} onClose={() => setGallery(null)} />}
     </>
-  );
-}
-
-/** Do'kon: muqova (banner) YO'Q — oq fonda faqat orqaga / sevimli / ulashish tugmalari */
-export function StoreTopBar({ isFav, onBack, onFav, onShare, backLabel, favLabel, shareLabel }) {
-  return (
-    <div className="rp-topbar" data-testid="store-topbar">
-      <button type="button" className="rp-hbtn" onClick={onBack} aria-label={backLabel}><IcoBack /></button>
-      <div className="rp-topbar__right">
-        <button type="button" className={`rp-hbtn${isFav ? ' is-fav' : ''}`} onClick={onFav} aria-pressed={isFav} aria-label={favLabel}><IcoHeart filled={isFav} /></button>
-        {onShare && <button type="button" className="rp-hbtn" onClick={onShare} aria-label={shareLabel}><IcoShare /></button>}
-      </div>
-    </div>
   );
 }
 

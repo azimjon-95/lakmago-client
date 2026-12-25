@@ -16,7 +16,7 @@ import './cards/RestaurantInfoSheet.css';
  * ustiga sahifada ikkita alohida havola joy egallardi.
  * Endi hammasi bitta oynada, tartib bilan.
  */
-export function RestaurantInfoSheet({ restaurant, onClose }) {
+export function RestaurantInfoSheet({ restaurant, onClose, onRoute }) {
   const t = useT();
   const r = restaurant || {};
   const { isOpen, hoursLabel, nextOpen, offToday, daysLabel, offDaysLabel, manualClosed, closedReason } = useOpenStatus(r);
@@ -144,6 +144,8 @@ export function RestaurantInfoSheet({ restaurant, onClose }) {
               </div>
             </>
           )}
+          {/* Do'kon sahifasida yo'nalish tugmasi shu yerda (statistika kartasi yo'q) */}
+          {onRoute && <button type="button" className="rinfo-route" onClick={onRoute}>{t('routeLabel')} · {t('routeSubLabel')}</button>}
         </div>
       </div>
     </div>

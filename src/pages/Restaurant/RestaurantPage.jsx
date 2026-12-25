@@ -11,7 +11,8 @@ import { BottomNav } from '@/components/BottomNav';
 import { useBack } from '@/hooks/useBack';
 import { useSyncSection } from '@/hooks/useSyncSection';
 import { isStoreRestaurant } from '@/lib/storeKind';
-import { RestaurantHero, StoreTopBar, RestaurantIdentity, RestaurantStats, MinOrderBar, ReserveBanner } from '@/components/RestaurantPage/RestaurantHeader';
+import { RestaurantHero, RestaurantIdentity, RestaurantStats, MinOrderBar, ReserveBanner } from '@/components/RestaurantPage/RestaurantHeader';
+import { StoreCatsTitle, StoreCheckout, StoreHeader, StoreTopBar } from '@/components/StorePage/StorePage';
 import { SectionChips } from '@/components/RestaurantPage/SectionChips';
 import { brandVars } from '@/lib/restaurantUi';
 import { RestaurantInfoSheet } from '@/components/RestaurantInfoSheet';
@@ -148,9 +149,10 @@ export function RestaurantPage() {
       // Bo'limlar ro'yxati/kategoriyalar hali kelmagan — vaqtincha bitta skeletonli guruh
       if (!market || !menuIndex) return [[LOADING_SECTION, { key: '__loading__', count: 0, loading: true }], [REVIEWS_TAB, []]];
       const out = [];
-      if (menuIndex.sale > 0) out.push([SALE_TAB, { key: '__sale__', count: menuIndex.sale }]);
       // Mahsulotlar — kategoriya kartochkalari (lib/storeCategories.js); mahsulot yo'q do'konda bo'lim chiqmaydi
       if (menuIndex.total > 0) out.push([CATS_TAB, { key: CATS_TAB, count: menuIndex.total }]);
+      // Chegirmalar kategoriyalardan KEYIN: namunada sahifa kategoriyalar bilan boshlanadi
+      if (menuIndex.sale > 0) out.push([SALE_TAB, { key: '__sale__', count: menuIndex.sale }]);
       out.push([REVIEWS_TAB, []]);
       return out;
     }
@@ -396,6 +398,18 @@ export function RestaurantPage() {
     { key: 'info', tone: 'blue', icon: 'info', disabled: !hasInfo, value: t('termsLabel'), label: t('workingHoursLabel'), onClick: () => { haptic(); setInfoOpen(true); } },
   ];
 
+  const closedNote = !isOpen && (
+    <div className="rest-closed">
+      <Icon name="clock" size={16} color="var(--danger)" />
+      <span>
+        {manualClosed ? 'Hozir yopiq' : offToday ? 'Bugun ishlamaydi (dam olish kuni)' : 'Hozir yopiq'}
+        {manualClosed && closedReason && <> · {closedReason}</>}
+        {hoursLabel && <> · Ish vaqti {hoursLabel}</>}
+        {daysLabel && <> · Ish kunlari {daysLabel}</>}
+      </span>
+    </div>
+  );
+
   return (
     <div className={`app-shell restaurant restaurant-page${isStore ? ' restaurant-page--store' : ''}`} style={brandVars(restaurant.brandColor)}>
       {isStore ? (
@@ -421,46 +435,44 @@ export function RestaurantPage() {
         />
       )}
 
-      {/* Oq varaq: belgi · NOM · holat · statistika · bron — hamma restoranda bir xil dizayn, har biri o'z ma'lumoti bilan */}
-      <div className={`rp-sheet${isStore ? ' rp-sheet--plain' : ''}`}>
-        <RestaurantIdentity
-          restaurant={restaurant}
-          isOpen={isOpen}
-          offToday={offToday}
-          hoursLabel={hoursLabel}
-          onHours={() => { haptic(); setInfoOpen(true); }}
-          t={t}
-        />
+      {/* Oq varaq: belgi · NOM · holat · statistika · bron (do'kon — StoreHeader); har biri o'z ma'lumoti bilan */}
+      {isStore ? (
+        <>
+          <StoreHeader restaurant={restaurant} isOpen={isOpen} offToday={offToday} hoursLabel={hoursLabel} onInfo={() => { haptic(); setInfoOpen(true); }} onReviews={() => scrollTo(REVIEWS_TAB)} />
+          {/* "Hozir yopiq" holat belgisida bor — bu yerda faqat qo'shimcha ma'lumot (sabab, ish kunlari) bo'lsa */}
+          {closedNote && ((manualClosed && closedReason) || daysLabel) && <div className="sp-notice">{closedNote}</div>}
+        </>
+      ) : (
+        <div className="rp-sheet">
+          <RestaurantIdentity
+            restaurant={restaurant}
+            isOpen={isOpen}
+            offToday={offToday}
+            hoursLabel={hoursLabel}
+            onHours={() => { haptic(); setInfoOpen(true); }}
+            t={t}
+          />
 
-        {/* Yopiq bo'lsa sababni aytamiz (ish vaqti/kunlari) */}
-        {!isOpen && (
-          <div className="rest-closed">
-            <Icon name="clock" size={16} color="var(--danger)" />
-            <span>
-              {manualClosed ? 'Hozir yopiq' : offToday ? 'Bugun ishlamaydi (dam olish kuni)' : 'Hozir yopiq'}
-              {manualClosed && closedReason && <> · {closedReason}</>}
-              {hoursLabel && <> · Ish vaqti {hoursLabel}</>}
-              {daysLabel && <> · Ish kunlari {daysLabel}</>}
-            </span>
-          </div>
-        )}
+          {/* Yopiq bo'lsa sababni aytamiz (ish vaqti/kunlari) */}
+          {closedNote}
 
-        <RestaurantStats items={statItems} />
-        <MinOrderBar
-          label={t('minOrderLabel')}
-          value={minOrder > 0 ? formatSom(minOrder) : t('unlimited')}
-          none={minOrder <= 0}
-          nearLabel={hasNear ? t('nearMinLabel').replace('{km}', Number(near.radiusKm).toLocaleString('ru-RU')) : null}
-          nearValue={hasNear ? formatSom(near.minOrderAmount) : null}
-        />
+          <RestaurantStats items={statItems} />
+          <MinOrderBar
+            label={t('minOrderLabel')}
+            value={minOrder > 0 ? formatSom(minOrder) : t('unlimited')}
+            none={minOrder <= 0}
+            nearLabel={hasNear ? t('nearMinLabel').replace('{km}', Number(near.radiusKm).toLocaleString('ru-RU')) : null}
+            nearValue={hasNear ? formatSom(near.minOrderAmount) : null}
+          />
 
-        {/* Stol bron qilish — do'konda stol yo'q (server isStore beradi; eski serverda kind/category bo'yicha ham yashiriladi) */}
-        {canReserve && <ReserveBanner label={t('reserveTable')} onClick={() => {
-          // Lokma admini yopgan restoranda bron qabul qilinmaydi
-          if (manualClosed) { haptic(); showClosed({ name: restaurant?.name, ...alertInfo }); return; }
-          navigate(`/restaurant/${id}/reserve`);
-        }} />}
-      </div>
+          {/* Stol bron qilish — do'konda stol yo'q (server isStore beradi; eski serverda kind/category bo'yicha ham yashiriladi) */}
+          {canReserve && <ReserveBanner label={t('reserveTable')} onClick={() => {
+            // Lokma admini yopgan restoranda bron qabul qilinmaydi
+            if (manualClosed) { haptic(); showClosed({ name: restaurant?.name, ...alertInfo }); return; }
+            navigate(`/restaurant/${id}/reserve`);
+          }} />}
+        </div>
+      )}
 
       {/* Bo'limlar — ikonkali chiplar (do'konda yo'q: kategoriyalar to'g'ridan-to'g'ri pastda) */}
       {!isStore && (
@@ -535,7 +547,7 @@ export function RestaurantPage() {
                   </div>
                 ) : (
                   <>
-                    <div className="rp-sec__head"><h2 className="rp-sec__title">{t('storeCategoriesTitle')}</h2><span className="rp-sec__count">{catCards.length}</span></div>
+                    <StoreCatsTitle title={t('storeCategoriesTitle')} />
                     <StoreCategoryGrid cards={gridCards} onPick={pickCat} countLabel={catCount} loading={!menuIndex || !market} />
                   </>
                 )}
@@ -670,8 +682,15 @@ export function RestaurantPage() {
         })}
       </div>
 
-      <CartBar />
-      <BottomNav />
+      {/* Do'kon: pastda faqat minimal buyurtma + savat paneli (menyu o'rnida); restoran — avvalgidek */}
+      {isStore ? (
+        <StoreCheckout restaurantId={restaurant.id || restaurant._id || id} minOrder={minOrder} nearMin={hasNear ? near.minOrderAmount : null} pending={restIsPreview && restaurant.minOrderAmount == null} />
+      ) : (
+        <>
+          <CartBar />
+          <BottomNav />
+        </>
+      )}
       {modalDish && (
         <DishModal
           dish={modalDish}
@@ -687,6 +706,7 @@ export function RestaurantPage() {
         <RestaurantInfoSheet
           restaurant={restaurant}
           onClose={() => setInfoOpen(false)}
+          onRoute={isStore && hasCoords ? openRoute : undefined}
         />
       )}
     </div>

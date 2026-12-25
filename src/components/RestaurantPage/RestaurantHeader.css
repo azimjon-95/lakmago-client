@@ -239,11 +239,3 @@ button.rp-stat:active .rp-stat__ico { transform: scale(0.92); }
 .rp-minorder__val.is-none { font-weight: 600; color: var(--rp-text-2); }
 .rp-minorder__near { flex-basis: 100%; margin: 1px 0 0 27px; font-size: 0.88em; color: var(--rp-text-2); }
 .rp-minorder { flex-wrap: wrap; }
-
-/* ── Do'kon: banner yo'q, to'liq oq fon ── */
-.restaurant-page--store { background: var(--surface, #fff); }
-.rp-topbar { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: calc(var(--tg-top-offset, 0px) + clamp(10px, 3vw, 14px)) var(--rp-pad) 4px; background: var(--surface, #fff); }
-.rp-topbar__right { display: flex; gap: 8px; }
-.rp-topbar .rp-hbtn { color: var(--ink, #14201A); background: var(--surface-2, #F1F4F2); -webkit-backdrop-filter: none; backdrop-filter: none; }
-.rp-topbar .rp-hbtn.is-fav { color: var(--rp-accent); background: var(--rp-accent-soft); }
-.rp-sheet--plain { margin-top: 0; padding-top: 6px; border-radius: 0; box-shadow: none; }

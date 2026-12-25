@@ -122,3 +122,5 @@
 .rinfo-sub__note {
   margin: 6px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--muted-2);
 }
+
+.rinfo-route { width: 100%; min-height: 48px; margin-top: 16px; border-radius: 14px; font-size: 15px; font-weight: 600; color: #0D4A25; background: #E1EFE6; }

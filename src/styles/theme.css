@@ -771,7 +771,7 @@ img, a, svg { -webkit-user-drag: none; user-drag: none; }
 /* ═══ To'liq ekranli oyna ochiq: pastki menyu, savat paneli, operator, faol buyurtma belgisi yashirinadi (hooks/useHideChrome.js) ═══
  * Yashirinish — tez (opacity 140 ms) va pastga siljiydi; qaytish — yumshoq (260 ms, "chiqib keladi"). Bosilmaydi, ekran o'qiydigichlar ko'rmaydi. */
 html.chrome-hidden .bottom-nav--host,
-html.chrome-hidden .cart-bar-wrap,
+html.chrome-hidden .cart-bar-wrap, html.chrome-hidden .sp-checkout,
 html.chrome-hidden .support-fab {
   opacity: 0 !important; transform: translateY(28px) !important; pointer-events: none !important; visibility: hidden;
   transition: opacity 140ms ease, transform 200ms ease, visibility 0s linear 200ms !important;
@@ -781,15 +781,15 @@ html.chrome-hidden .active-order-badge {
   opacity: 0 !important; pointer-events: none !important; visibility: hidden; transition: opacity 140ms ease, visibility 0s linear 140ms !important;
 }
 html.chrome-returning .bottom-nav--host,
-html.chrome-returning .cart-bar-wrap,
+html.chrome-returning .cart-bar-wrap, html.chrome-returning .sp-checkout,
 html.chrome-returning .support-fab {
   transition: opacity 200ms ease-out, transform 280ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 html.chrome-returning .aob,
 html.chrome-returning .active-order-badge { transition: opacity 200ms ease-out !important; }
 @media (prefers-reduced-motion: reduce) {
-  html.chrome-hidden .bottom-nav--host, html.chrome-hidden .cart-bar-wrap, html.chrome-hidden .support-fab,
+  html.chrome-hidden .bottom-nav--host, html.chrome-hidden .cart-bar-wrap, html.chrome-hidden .sp-checkout, html.chrome-hidden .support-fab,
   html.chrome-hidden .aob, html.chrome-hidden .active-order-badge,
-  html.chrome-returning .bottom-nav--host, html.chrome-returning .cart-bar-wrap, html.chrome-returning .support-fab,
+  html.chrome-returning .bottom-nav--host, html.chrome-returning .cart-bar-wrap, html.chrome-returning .sp-checkout, html.chrome-returning .support-fab,
   html.chrome-returning .aob, html.chrome-returning .active-order-badge { transition: none !important; }
 }
