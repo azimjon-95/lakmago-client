@@ -97,7 +97,8 @@ try {
   api.getMenuIndex = async (id, opts) => { asked = opts; return { total: 40, sale: 0, sections: [{ key: 'meva', count: 30 }, { key: 'sut', count: 10 }], preview: { meva: pageMeva }, previewLimit: 24 }; };
   const c = new QueryClient();
   const idx = await c.fetchQuery(Q.storeMenuIndexQuery(c, RID));
-  check('indeks preview=3 bilan so‘raladi', asked?.preview === Q.STORE_MENU_PREVIEW && Q.STORE_MENU_PREVIEW === 3);
+  // 2026-12-25: do'konda mahsulotlar kategoriya kartochkalari ortida — oldindan olinmaydi (preview=0); server preview bersa kesh baribir to'ladi
+  check('indeks preview’siz so‘raladi (kartochkalar ortida mahsulot oldindan olinmaydi)', asked?.preview === Q.STORE_MENU_PREVIEW && Q.STORE_MENU_PREVIEW === 0);
   check('indeks javobi avvalgi shaklda (preview ichida qolmaydi)', idx.total === 40 && idx.sections.length === 2 && !('preview' in idx));
   const seeded = c.getQueryData(['store-menu', RID, 'items', 'meva']);
   check('“meva” bo‘limi keshida 1-sahifa tayyor (alohida so‘rov kerak emas)', seeded?.pages?.[0]?.items?.[0]?.name === 'Olma' && seeded.pageParams[0] === '');

@@ -87,7 +87,8 @@ test('Restoran/do‘kon sahifasi: pastki menyu, bo‘lim do‘kon turiga qarab, 
   assert.ok(p.includes("<BottomNav />") && p.includes("import { BottomNav }"));
   assert.ok(p.includes('useSyncSection(restaurant ? isStore : undefined)') && p.includes('isStoreRestaurant(restaurant)'));
   // Orqaga o'qi: sahifa goBack (yagona qoida) ni RestaurantHero ga beradi, qahramon uni bosilganda chaqiradi
-  assert.ok(p.includes('onBack={goBack}') && !/navigate\('\/'\)\} className="rest-banner__btn--back/.test(p));
+  assert.ok(p.includes('onBack={openCat ? closeCat : goBack}') &&   // do'kon: ochiq kategoriyadan avval chiqadi, aks holda yagona goBack
+     !/navigate\('\/'\)\} className="rest-banner__btn--back/.test(p));
   assert.ok(readFileSync(new URL('../src/components/RestaurantPage/RestaurantHeader.jsx', import.meta.url), 'utf8').includes('onClick={onBack}'));
 });
 
