@@ -65,14 +65,15 @@ export function writeSnooze(version, days = 3, now = Date.now()) {
 export const appleIdFromUrl = (url) => (String(url || '').match(/\/id(\d{5,})/) || [])[1] || '';
 
 let plugin = null;
+/* ⚠️ Capacitor plagini async funksiyadan yalang'och qaytarilmaydi: proxy'da `then` bor, `await` HECH QACHON tugamaydi — { AppUpdate } qutisida */
 async function updater() {
   if (!plugin) plugin = (await import('@capawesome/capacitor-app-update')).AppUpdate;
-  return plugin;
+  return { AppUpdate: plugin };
 }
 
 /** Do'kondan ma'lumot (xato — "yangilanish yo'q") */
 export async function storeInfo() {
-  const AppUpdate = await updater();
+  const { AppUpdate } = await updater();
   const info = await AppUpdate.getAppUpdateInfo({ country: 'UZ' });
   return {
     current: info.currentVersionName || clientInfo().appVersion,
@@ -122,7 +123,7 @@ async function openExternal(url) {
 export async function openStore(storeUrl) {
   const ios = clientInfo().channel === 'ios';
   try {
-    const AppUpdate = await updater();
+    const { AppUpdate } = await updater();
     if (ios) {
       const appId = appleIdFromUrl(storeUrl) || await lookupAppleId();
       if (appId) { await AppUpdate.openAppStore({ appId }); return true; }
@@ -141,7 +142,7 @@ export async function openStore(storeUrl) {
 
 /** Android: Google Play'ning o'z oynasi orqali darhol (majburiy) yangilash */
 export async function immediateUpdate() {
-  const AppUpdate = await updater();
+  const { AppUpdate } = await updater();
   return AppUpdate.performImmediateUpdate();
 }
 
@@ -150,7 +151,7 @@ export async function immediateUpdate() {
  * Google Play mijozdan bir marta rozilik so'raydi, keyin ilova ishlayveradi.
  */
 export async function flexibleUpdate(onReady, { onProgress, onFail } = {}) {
-  const AppUpdate = await updater();
+  const { AppUpdate } = await updater();
   let handle = null;
   const done = () => { handle?.remove?.(); handle = null; };
   handle = await AppUpdate.addListener('onFlexibleUpdateStateChange', (s) => {
@@ -164,7 +165,7 @@ export async function flexibleUpdate(onReady, { onProgress, onFail } = {}) {
 }
 
 export async function completeFlexible() {
-  const AppUpdate = await updater();
+  const { AppUpdate } = await updater();
   return AppUpdate.completeFlexibleUpdate();
 }
 
