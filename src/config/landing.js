@@ -11,7 +11,7 @@ const env = (k) => String(import.meta.env[k] ?? '').trim();
 export const LANDING = {
   // Do'kon havolalari. Bo'sh bo'lsa — tugma «Tez orada» bo'lib turadi (bosilmaydi).
   appStoreUrl: env('VITE_APP_STORE_URL') || 'https://apps.apple.com/uz/app/lokma-go/id6824279044?l=ru',
-  googlePlayUrl: env('VITE_GOOGLE_PLAY_URL'), // https://play.google.com/store/apps/details?id=...
+  googlePlayUrl: env('VITE_GOOGLE_PLAY_URL') || 'https://play.google.com/store/apps/details?id=lokma.uz',
 
   // Telegram mini ilova (egasi bergan havola)
   telegramUrl: 'https://t.me/lokmagobot?startapp',

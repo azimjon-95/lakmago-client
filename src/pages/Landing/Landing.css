@@ -216,38 +216,65 @@ html:has(.lnd) { scroll-behavior: smooth; background: #fff9f3; }
   box-shadow: 0 12px 24px -12px rgba(150, 70, 10, 0.55);
 }
 
-/* ═══ RESTORANLAR UCHUN ═══ */
-.lnd-partner {
-  position: relative; display: grid; overflow: hidden; border-radius: var(--r-xl);
-  background: linear-gradient(160deg, #fffaf4 0%, #ffeedc 70%, #ffe3c6 100%);
-  border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: var(--shadow);
+/* ═══ RESTORANLAR UCHUN — panelning o'z jigarrangi, ichida haqiqiy ekranlar ═══ */
+.lnd-panelx {
+  --panel: #3f1d00; --amber: #ee9d27; --cream: #fff3e4; --dim: #d9bd9f;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 28px 16px 24px; border-radius: var(--r-xl); background: var(--panel); color: var(--cream);
 }
-.lnd-partner__awning {
-  --sw: 34px;
-  position: absolute; top: 0; left: 0; right: 0; height: 64px; pointer-events: none;
-  background: linear-gradient(#c98a5a, #b0744a) top / 100% 10px no-repeat,
-    repeating-linear-gradient(90deg, #ff7a1a 0 var(--sw), #fff6ec var(--sw) calc(var(--sw) * 2)) 0 10px / 100% 40px no-repeat;
-  -webkit-mask: linear-gradient(#000 0 0) top / 100% 50px no-repeat, radial-gradient(circle calc(var(--sw) / 2) at 50% 0, #000 96%, transparent) 0 50px / var(--sw) 14px repeat-x;
-  mask: linear-gradient(#000 0 0) top / 100% 50px no-repeat, radial-gradient(circle calc(var(--sw) / 2) at 50% 0, #000 96%, transparent) 0 50px / var(--sw) 14px repeat-x;
-  filter: drop-shadow(0 6px 8px rgba(150, 60, 0, 0.18)); opacity: 0.9;
+.lnd-panelx__tag { display: flex; align-items: center; gap: 8px; color: var(--amber); font-size: 0.92rem; font-weight: 700; }
+.lnd-panelx__title { margin-top: 10px; font-size: clamp(1.7rem, 7.6vw, 2.2rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; }
+.lnd-panelx__desc { margin-top: 10px; max-width: 42ch; color: var(--dim); font-size: 0.96rem; font-weight: 500; }
+
+/* bosqichlar — haqiqiy ketma-ketlik; telefonda uch bo'lakli tugma, tavsif faqat tanlanganida */
+.lnd-panelx__steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.lnd-panelx__steps button {
+  display: grid; justify-items: start; align-content: start; gap: 6px; width: 100%; height: 100%; min-height: 76px; padding: 10px;
+  border: 1px solid rgba(255, 226, 194, 0.18); border-radius: 14px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
-/* kafe chiroqlari (yumshoq bokeh) */
-.lnd-partner__bokeh {
-  position: absolute; inset: 64px 0 0; pointer-events: none; opacity: 0.8;
-  background:
-    radial-gradient(circle at 78% 14%, rgba(255, 196, 120, 0.55) 0 10px, transparent 34px),
-    radial-gradient(circle at 92% 22%, rgba(255, 196, 120, 0.45) 0 8px, transparent 30px),
-    radial-gradient(circle at 62% 10%, rgba(255, 196, 120, 0.4) 0 7px, transparent 26px),
-    radial-gradient(60% 50% at 85% 70%, rgba(255, 150, 60, 0.18), transparent 70%);
+.lnd-panelx__steps b { color: var(--amber); font-size: 0.86rem; font-weight: 800; }
+.lnd-panelx__steps strong { min-width: 0; font-size: 0.84rem; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+.lnd-panelx__steps small { display: none; font-size: 0.88rem; font-weight: 500; line-height: 1.4; }
+.lnd-panelx__steps button[aria-pressed='true'] { background: var(--amber); border-color: var(--amber); color: #2b1408; }
+.lnd-panelx__steps button[aria-pressed='true'] b { color: inherit; }
+
+.lnd-panelx__screen { margin: 0; min-width: 0; }
+.lnd-panelx__frame { display: grid; max-width: 390px; margin-inline: auto; overflow: hidden; border-radius: 14px; background: #f7f5ef; box-shadow: 0 30px 50px -28px rgba(0, 0, 0, 0.7); }
+.lnd-panelx__frame picture { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0.25s; }
+.lnd-panelx__frame picture.is-on { opacity: 1; visibility: visible; }
+.lnd-panelx__frame img { width: 100%; height: auto; }
+.lnd-panelx__screen figcaption { margin-top: 10px; color: var(--dim); font-size: 0.78rem; text-align: center; }
+
+.lnd-panelx__foot ul { display: grid; border-top: 1px solid rgba(255, 226, 194, 0.18); }
+.lnd-panelx__foot li { padding: 12px 0; border-bottom: 1px solid rgba(255, 226, 194, 0.18); font-size: 0.92rem; font-weight: 700; }
+
+@media (max-width: 359px) {
+  .lnd-panelx { padding-inline: 12px; }
+  .lnd-panelx__steps button { padding: 8px 6px; }
+  .lnd-panelx__steps strong { font-size: 0.7rem; }
 }
-.lnd-partner__copy { position: relative; padding: 92px 20px 0; }
-.lnd-tag { display: inline-flex; align-items: center; gap: 9px; padding: 6px 14px 6px 6px; border-radius: 999px; background: var(--card-solid); color: var(--ink); font-size: 0.84rem; font-weight: 700; box-shadow: 0 6px 14px -10px rgba(196, 84, 10, 0.6); }
-.lnd-partner__title { margin-top: 16px; color: var(--ink); font-size: clamp(1.75rem, 8vw, 2.2rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.035em; }
-.lnd-partner__title span { display: block; color: var(--orange); }
-.lnd-partner__desc { margin-top: 12px; max-width: 40ch; color: var(--text); font-size: 0.96rem; font-weight: 500; }
-.lnd-btn { margin-top: 20px; min-height: 52px; padding: 0 24px; font-size: 0.96rem; }
-.lnd-partner__visual { position: relative; padding: 18px 8px 6px; }
-.lnd-partner__visual svg { width: 100%; max-width: 440px; height: auto; margin-inline: auto; }
+@media (min-width: 480px) { .lnd-panelx { padding-inline: 28px; } }
+@media (min-width: 768px) {
+  .lnd-panelx { padding: 40px 32px 32px; gap: 28px; }
+  .lnd-panelx__steps { gap: 10px; }
+  .lnd-panelx__steps button { padding: 16px; }
+  .lnd-panelx__steps strong { font-size: 1rem; }
+  .lnd-panelx__steps small { display: block; opacity: 0.85; }
+  .lnd-panelx__frame { max-width: none; aspect-ratio: 1600 / 1075; }
+  .lnd-panelx__foot ul { grid-template-columns: 1fr 1fr; column-gap: 32px; }
+}
+@media (min-width: 1024px) {
+  .lnd-panelx { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); grid-template-rows: auto auto 1fr; column-gap: 36px; padding: 48px; }
+  .lnd-panelx__head { grid-column: 1; }
+  .lnd-panelx__title { font-size: 2.5rem; }
+  .lnd-panelx__steps { grid-column: 1; grid-template-columns: 1fr; align-content: start; }
+  .lnd-panelx__steps button { grid-template-columns: auto 1fr; column-gap: 12px; min-height: 0; }
+  .lnd-panelx__steps small { grid-column: 2; }
+  .lnd-panelx__screen { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+  .lnd-panelx__foot { grid-column: 1 / -1; }
+  .lnd-panelx__foot ul { grid-template-columns: repeat(4, 1fr); column-gap: 24px; border-bottom: 0; }
+  .lnd-panelx__foot li { border-bottom: 0; }
+}
 
 /* ═══ BIZ HAQIMIZDA ═══ */
 .lnd-about { display: grid; grid-template-columns: 1fr 1fr; padding: 6px; }
@@ -302,7 +329,6 @@ html:has(.lnd) { scroll-behavior: smooth; background: #fff9f3; }
   .lnd-lead { font-size: 1.08rem; }
   .lnd-store__text strong { font-size: 0.98rem; }
   .lnd-feats li, .lnd-about li { padding: 18px 16px; }
-  .lnd-partner__copy { padding-inline: 28px; }
   .lnd-band { grid-template-columns: 150px 1fr auto; padding-right: 24px; }
   .lnd-band__courier { width: 150px; }
 }
@@ -335,10 +361,6 @@ html:has(.lnd) { scroll-behavior: smooth; background: #fff9f3; }
   .lnd-feats li + li, .lnd-about li + li { border-left: 1px solid var(--line) !important; }
 
 
-  .lnd-partner { grid-template-columns: 1fr 1fr; align-items: center; min-height: 400px; }
-  .lnd-partner__awning { left: 46%; --sw: 40px; }
-  .lnd-partner__copy { padding: 44px 0 44px 40px; }
-  .lnd-partner__visual { padding: 84px 20px 24px 0; }
 
   .lnd-band { grid-template-columns: 220px 1fr auto; min-height: 190px; padding: 18px 40px 18px 18px; }
   .lnd-band__courier { width: 220px; margin-block: -10px -26px; }
@@ -362,10 +384,6 @@ html:has(.lnd) { scroll-behavior: smooth; background: #fff9f3; }
   .lnd-feats li, .lnd-about li { padding: 22px 26px; }
   .lnd-about li { flex-direction: row; align-items: center; gap: 14px; }
   .lnd-ico { width: 56px; height: 56px; font-size: 30px; border-radius: 17px; }
-  .lnd-partner { min-height: 460px; }
-  .lnd-partner__copy { padding-left: 56px; }
-  .lnd-partner__title { font-size: 2.8rem; }
-  .lnd-partner__desc { font-size: 1.05rem; }
   .lnd-band { grid-template-columns: 300px 1fr auto; padding-right: 56px; }
   .lnd-band__courier { width: 300px; }
   .lnd-band__text { font-size: 2.5rem; }

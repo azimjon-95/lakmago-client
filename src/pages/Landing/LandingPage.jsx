@@ -6,7 +6,7 @@ import { TEXT } from './landingText';
 import {
   LandingDefs, IcBolt, IcShield, IcPin, IcGift, IcDish, IcBasket, IcRings, IcArea, IcStore,
   IcArrow, IcChevron, IcChevronR, IcDownload, IcMenu, IcClose, IcGlobe, IcApple, IcPlay, IcTelegram,
-  IllCourier, IllTablet,
+  IllCourier,
 } from './icons';
 import './Landing.css';
 
@@ -22,6 +22,9 @@ const LANG_KEY = 'lgo_landing_lang';
 const LANGS = ['uz', 'uzc', 'ru'];
 const HTML_LANG = { uz: 'uz', uzc: 'uz-Cyrl', ru: 'ru' };
 const PAYMENTS = 'Click, Payme, Paynet'; // brend nomlari — tarjima qilinmaydi
+/* Restoran panelidagi haqiqiy buyurtmaning uch bosqichi (rasmlar: public/landing/panel-*.webp, namunaviy ma'lumot) */
+const PANEL_STEPS = [['pending', 'p1t', 'p1d'], ['accepted', 'p2t', 'p2d'], ['ready', 'p3t', 'p3d']];
+const PANEL_TOOLS = ['pf1', 'pf2', 'pf3', 'pf4'];
 const NAV = [['top', 'navHome'], ['imkoniyatlar', 'navFeatures'], ['restoranlar', 'navRestaurants'], ['biz-haqimizda', 'navAbout']];
 
 function initialLang() {
@@ -77,6 +80,54 @@ function Store({ href, icon, title, sub, soon, soonLabel, wide, chevron }) {
     return <span className={`${cls} is-soon`} role="link" aria-disabled="true">{inner}</span>;
   }
   return <a className={cls} href={href} target="_blank" rel="noopener noreferrer">{inner}</a>;
+}
+
+function RestaurantPanel({ t }) {
+  const [step, setStep] = useState(PANEL_STEPS[0][0]);
+  return (
+    <div className="lnd-panelx" data-reveal>
+      <div className="lnd-panelx__head">
+        <p className="lnd-panelx__tag"><IcStore />{t('pTag')}</p>
+        <h2 className="lnd-panelx__title">{t('pA')} {t('pB')}</h2>
+        <p className="lnd-panelx__desc">{t('pD')}</p>
+      </div>
+
+      <ol className="lnd-panelx__steps">
+        {PANEL_STEPS.map(([id, title, desc], i) => (
+          <li key={id}>
+            <button type="button" aria-pressed={step === id} onClick={() => setStep(id)}>
+              <b>{i + 1}</b>
+              <strong>{t(title)}</strong>
+              <small>{t(desc)}</small>
+            </button>
+          </li>
+        ))}
+      </ol>
+
+      <figure className="lnd-panelx__screen">
+        <div className="lnd-panelx__frame">
+          {PANEL_STEPS.map(([id, title]) => (
+            <picture key={id} className={step === id ? 'is-on' : undefined} aria-hidden={step !== id}>
+              <source media="(min-width: 768px)" srcSet={`/landing/panel-desk-${id}.webp`} width="1600" height="1075" />
+              <img src={`/landing/panel-card-${id}.webp`} width="780" height="1035" alt={`${t('panelT')}: ${t(title)}`} loading="lazy" decoding="async" />
+            </picture>
+          ))}
+        </div>
+        <figcaption>{t('pNote')}</figcaption>
+      </figure>
+
+      <div className="lnd-panelx__foot">
+        <ul>
+          {PANEL_TOOLS.map((k) => <li key={k}>{t(k)}</li>)}
+        </ul>
+        {LANDING.partnerUrl && (
+          <a className="lnd-btn" href={LANDING.partnerUrl} target="_blank" rel="noopener noreferrer">
+            {t('pBtn')} <IcArrow />
+          </a>
+        )}
+      </div>
+    </div>
+  );
 }
 
 export default function LandingPage() {
@@ -302,25 +353,7 @@ export default function LandingPage() {
 
         {/* ═══ RESTORANLAR UCHUN ═══ */}
         <section className="lnd-wrap lnd-sec" id="restoranlar">
-          <div className="lnd-partner" data-reveal>
-            <span className="lnd-partner__awning" aria-hidden="true" />
-            <span className="lnd-partner__bokeh" aria-hidden="true" />
-            <div className="lnd-partner__copy">
-              <p className="lnd-tag"><span className="lnd-ico lnd-ico--sm"><IcStore /></span>{t('pTag')}</p>
-              <h2 className="lnd-partner__title">
-                {t('pA')} <span>{t('pB')}</span>
-              </h2>
-              <p className="lnd-partner__desc">{t('pD')}</p>
-              {LANDING.partnerUrl && (
-                <a className="lnd-btn" href={LANDING.partnerUrl} target="_blank" rel="noopener noreferrer">
-                  {t('pBtn')} <IcArrow />
-                </a>
-              )}
-            </div>
-            <div className="lnd-partner__visual">
-              <IllTablet label={t('panelT')} />
-            </div>
-          </div>
+          <RestaurantPanel t={t} />
         </section>
 
         {/* ═══ BIZ HAQIMIZDA ═══ */}

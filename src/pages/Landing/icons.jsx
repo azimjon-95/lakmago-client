@@ -188,29 +188,3 @@ export const IllCourier = (p) => (
   </svg>
 );
 
-/** Hamkorlik: restoran paneli (planshet) */
-export const IllTablet = ({ label, ...p }) => (
-  <svg {...ill('0 0 320 240')} {...p}>
-    <ellipse cx="160" cy="120" rx="150" ry="100" fill="url(#lg-glow)" />
-    <Shadow cx={170} cy={226} rx={110} />
-    <path fill="#3A2C24" d="M150 224l18-46h20l-8 46z" />
-    <rect x="128" y="218" width="78" height="8" rx="4" fill="#2A1E18" />
-    <g transform="rotate(-8 160 110)">
-      <rect x="22" y="22" width="276" height="180" rx="20" fill="url(#lg-dark)" />
-      <rect x="33" y="33" width="254" height="158" rx="11" fill="url(#lg-screen)" />
-      <path fill="url(#lg-or)" d="M58 70c0-9 7.4-15 16.4-15S90.8 61 90.8 70z" />
-      <rect x="55" y="71" width="38" height="5" rx="2.5" fill="url(#lg-or-deep)" />
-      <text x="102" y="68" fill="#fff" fontFamily="Manrope, system-ui, sans-serif" fontSize="21" fontWeight="800" fontStyle="italic">Lokma Go</text>
-      <text x="103" y="84" fill="#fff" fillOpacity=".7" fontFamily="Manrope, system-ui, sans-serif" fontSize="11.5" fontWeight="600">{label}</text>
-      {[0, 1, 2].map((i) => (
-        <g key={i} transform={`translate(0 ${i * 29})`}>
-          <rect x="55" y="104" width="212" height="21" rx="7" fill="#fff" fillOpacity=".07" />
-          <rect x="66" y="112" width={[104, 86, 120][i]} height="5" rx="2.5" fill="#fff" fillOpacity=".75" />
-          <rect x="241" y="107" width="16" height="15" rx="4" fill="#22C55E" />
-          <path fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" d="m245 114.6 2.6 2.6 5-5" />
-        </g>
-      ))}
-      <path fill="#fff" opacity=".06" d="M33 44c0-6 5-11 11-11h120L33 150z" />
-    </g>
-  </svg>
-);
