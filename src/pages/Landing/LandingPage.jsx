@@ -3,10 +3,11 @@ import { latinToCyrillic } from '@/lib/translitUz';
 import { LEGAL } from '@/config/legal';
 import { LANDING } from '@/config/landing';
 import { TEXT } from './landingText';
+import { ContactDialog } from './ContactDialog';
 import {
   LandingDefs, IcBolt, IcShield, IcPin, IcGift, IcDish, IcBasket, IcRings, IcArea, IcStore,
   IcArrow, IcChevron, IcChevronR, IcDownload, IcMenu, IcClose, IcGlobe, IcApple, IcPlay, IcTelegram,
-  IllCourier,
+  IllCourier, IcPhone,
 } from './icons';
 import './Landing.css';
 
@@ -82,7 +83,7 @@ function Store({ href, icon, title, sub, soon, soonLabel, wide, chevron }) {
   return <a className={cls} href={href} target="_blank" rel="noopener noreferrer">{inner}</a>;
 }
 
-function RestaurantPanel({ t }) {
+function RestaurantPanel({ t, onContact }) {
   const [step, setStep] = useState(PANEL_STEPS[0][0]);
   return (
     <div className="lnd-panelx" data-reveal>
@@ -120,10 +121,12 @@ function RestaurantPanel({ t }) {
         <ul>
           {PANEL_TOOLS.map((k) => <li key={k}>{t(k)}</li>)}
         </ul>
-        {LANDING.partnerUrl && (
+        {LANDING.partnerUrl ? (
           <a className="lnd-btn" href={LANDING.partnerUrl} target="_blank" rel="noopener noreferrer">
             {t('pBtn')} <IcArrow />
           </a>
+        ) : (
+          <button type="button" className="lnd-btn" onClick={onContact}>{t('pBtn')} <IcArrow /></button>
         )}
       </div>
     </div>
@@ -134,6 +137,7 @@ export default function LandingPage() {
   const rootRef = useRef(null);
   const [lang, setLang] = useState(initialLang);
   const [menu, setMenu] = useState(false);
+  const [contact, setContact] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const t = makeT(lang);
   useReveal(rootRef);
@@ -225,6 +229,9 @@ export default function LandingPage() {
           </nav>
 
           <div className="lnd-head__tools">
+            <button type="button" className="lnd-call" aria-haspopup="dialog" aria-label={t('hkTitle')} onClick={() => { setMenu(false); setContact(true); }}>
+              <IcPhone />
+            </button>
             <label className="lnd-lang">
               <span className="lnd-sr">{t('langLabel')}</span>
               <IcGlobe className="lnd-lang__globe" />
@@ -353,7 +360,7 @@ export default function LandingPage() {
 
         {/* ═══ RESTORANLAR UCHUN ═══ */}
         <section className="lnd-wrap lnd-sec" id="restoranlar">
-          <RestaurantPanel t={t} />
+          <RestaurantPanel t={t} onContact={() => setContact(true)} />
         </section>
 
         {/* ═══ BIZ HAQIMIZDA ═══ */}
@@ -390,6 +397,8 @@ export default function LandingPage() {
           <a href="/privacy">{t('privacy')}</a>
         </div>
       </footer>
+
+      <ContactDialog open={contact} onClose={() => setContact(false)} t={t} />
     </div>
   );
 }

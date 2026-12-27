@@ -117,6 +117,7 @@ export const IcChevron = (p) => (<svg {...ico} {...p} {...line}><path d="m6 9 6 
 export const IcChevronR = (p) => (<svg {...ico} {...p} {...line}><path d="m9 6 6 6-6 6" /></svg>);
 export const IcDownload = (p) => (<svg {...ico} {...p} {...line}><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" /></svg>);
 export const IcMenu = (p) => (<svg {...ico} {...p} {...line}><path d="M4 7h16M4 12h16M4 17h16" /></svg>);
+export const IcPhone = (p) => (<svg {...ico} {...p} {...line}><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" /></svg>);
 export const IcClose = (p) => (<svg {...ico} {...p} {...line}><path d="m6 6 12 12M18 6 6 18" /></svg>);
 export const IcGlobe = (p) => (
   <svg {...ico} {...p} {...line} strokeWidth="1.7">

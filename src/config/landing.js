@@ -16,7 +16,11 @@ export const LANDING = {
   // Telegram mini ilova (egasi bergan havola)
   telegramUrl: 'https://t.me/lokmagobot?startapp',
 
-  // «Hamkor bo'lish» tugmasi (restoran qo'shilishi). Bo'sh bo'lsa — tugma ko'rinmaydi.
+  // Hamkorlik aloqasi (egasi bergan): tepadagi telefon tugmasi ochadigan oyna
+  phone: '+998508047844',
+  telegramContact: 'Lokma_go',
+
+  // «Hamkor bo'lish» tugmasi (restoran qo'shilishi). Bo'sh bo'lsa — tugma aloqa oynasini ochadi.
   partnerUrl: env('VITE_PARTNER_URL'),
 
   /*
