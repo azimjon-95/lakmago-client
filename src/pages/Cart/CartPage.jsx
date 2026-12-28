@@ -278,6 +278,7 @@ export function CartPage() {
           if (!cancelled) {
             setPendingCheck(null);
             setPayOrder(null);   // to'lov oynasi yopiladi — o'tish oynasi ko'rinsin
+            setCheckout(null);
             // Karta to'lovi TASDIQLANDI (isPaid) — endi kuzatuv sahifasiga yumshoq o'tkazamiz
             goTrack(paid.pending.orderId, 'paid');
           }
@@ -321,7 +322,7 @@ export function CartPage() {
   const retryPendingPayment = () => {
     if (!pendingCheck?.orderId || retrying) return;
     haptic();
-    setPayOrder({ orderId: pendingCheck.orderId, amount: null });
+    setPayOrder({ orderId: pendingCheck.orderId, amount: null, method: pendingCheck.provider === 'payme' ? 'payme' : 'click' });
   };
 
   /*
@@ -1082,6 +1083,13 @@ export function CartPage() {
     submitLock.current = true;
 
     /*
+     * Buyurtma mijoz TANLAGAN tizim bilan yaratiladi: server Payme havolasini faqat 'payme' buyurtmaga beradi.
+     * Paynet server ro'yxatida alohida usul emas — u 'click' buyurtmasida to'lanadi.
+     */
+    const provider = paymentMethod === 'cash' ? null : (opts?.provider || paymentMethod);
+    const orderMethod = !provider ? 'cash' : provider === 'payme' ? 'payme' : 'click';
+
+    /*
      * MODAL ENDI DARHOL YOPILMAYDI.
      *
      * ILGARI: setCheckout(null) birinchi qator edi. Modal
@@ -1103,7 +1111,7 @@ export function CartPage() {
     // To'lov o'tgach server paymentMethod'ga haqiqiy tizim nomini yozadi.
     const paymentLabel = paymentMethod === 'cash' ? t('cash') : t('byCard');
     // Backendga yuboradi (async). Xato bo'lsa ham local rejim ishlaydi.
-    placeOrder(groups, total, addrLabel, paymentLabel, paymentMethod, user.phone, bonusApplied, {
+    placeOrder(groups, total, addrLabel, paymentLabel, orderMethod, user.phone, bonusApplied, {
       ...(reward.promo?.code ? { promoCode: reward.promo.code } : {}),
       fulfillment,
       timingMode,
@@ -1192,7 +1200,7 @@ export function CartPage() {
         }
 
         try {
-          savePendingPayment(orderId, paymentMethod);
+          savePendingPayment(orderId, provider);
 
           /*
            * Tartib MUHIM: avval havola ochiladi, keyin holat
@@ -1203,7 +1211,7 @@ export function CartPage() {
           // Yagona to'lov oynasi: tizim (Click/Paynet) shu yerda tanlanadi, havolalar oynada oldindan olinadi
           setPayOrder({ orderId, amount: total });
           setPaying(false);
-          setCheckout(null);
+          // Oyna yopilmaydi: o'sha oynada havola olinadi va ochiladi
           submitLock.current = false;
 
           /*
@@ -1890,6 +1898,7 @@ export function CartPage() {
         <PaymentPickerSheet
           orderId={payOrder?.orderId}
           amount={payOrder?.amount}
+          orderMethod={payOrder?.method}
           available={providers.map((p) => p.name)}
           openUrl={openPaymentUrl}
           onChoose={(name) => payOrder && savePendingPayment(payOrder.orderId, name)}

@@ -34,7 +34,7 @@ test('KARTA: o‘tish faqat isPaid tasdiqlangach (paid bloki), to‘lov kutilayo
   assert.ok(!/goTrack\(|navigate\(/.test(cardBlock.replace(/NAVIGATE QILINMAYDI/g, '')), 'karta to‘lovi boshlanganda o‘tish yo‘q');
   // pendingPayment.js ga tegilmagan: CartPage importi va savePendingPayment chaqiruvi avvalgidek
   assert.match(cart, /import \{ savePendingPayment, getPendingPayments, clearPendingPayment \} from '@\/lib\/pendingPayment';/);
-  assert.match(cart, /savePendingPayment\(orderId, paymentMethod\);/);
+  assert.match(cart, /savePendingPayment\(orderId, provider\);/);
 });
 
 test('o‘tish oynasi: faqat 2 tur, portal, ~1 soniya, reduced-motion', () => {

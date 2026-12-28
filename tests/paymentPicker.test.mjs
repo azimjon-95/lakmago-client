@@ -64,7 +64,7 @@ test('savat: yagona oyna ulangan, eski ikki oyna va buyurtmadan keyingi await yo
   assert.ok(cart.includes('<PaymentPickerSheet'), 'yagona oyna');
   assert.ok(!cart.includes('PaymentRedirectSheet') && !cart.includes('PaynetInstructionSheet'), 'eski oynalar olib tashlangan');
   assert.ok(!/(^|[^`])await api\.getPaymentLink\(/m.test(cart), 'havola oynada oldindan olinadi (bosish ichida ochish uchun)');
-  assert.ok(cart.includes('savePendingPayment(orderId, paymentMethod)'), 'kutilayotgan to\'lov avvalgidek yoziladi');
+  assert.ok(cart.includes('savePendingPayment(orderId, provider)'), 'kutilayotgan to\'lov avvalgidek yoziladi');
   assert.ok(cart.includes('openUrl={openPaymentUrl}'), 'ochish — mavjud openPaymentUrl orqali');
   assert.ok(cart.includes('if (paymentMethod === providers[0].name) return;'), 'karta tanlansa — doim birinchi tizim (eski saqlangan paynet qolib ketmaydi)');
   assert.ok(!/clearCart|clear\(\)/.test(read('src/pages/Cart/PaymentPickerSheet.jsx')), 'oyna savatni TOZALAMAYDI (3-qoida)');
@@ -72,7 +72,7 @@ test('savat: yagona oyna ulangan, eski ikki oyna va buyurtmadan keyingi await yo
 
 test('to\'lov usuli savatda emas, to\'lov oynasida: naqd / karta → Click, Payme, Paynet', () => {
   const sheet = read('src/pages/Cart/PaymentPickerSheet.jsx');
-  for (const id of ['co-pay-cash', 'co-pay-card', 'pay-method-submit']) assert.ok(sheet.includes(id), id);
+  for (const id of ['co-pay-cash', 'co-pay-card', 'pay-picker-pay']) assert.ok(sheet.includes(id), id);
   const cart = read('src/pages/Cart/CartPage.jsx');
   assert.ok(!cart.includes('co-pay-card'), 'savatda to\'lov bo\'limi yo\'q');
   assert.ok(sheet.includes('if (!orderId) return undefined;'), 'buyurtma yaratilmaguncha havola so\'ralmaydi');
