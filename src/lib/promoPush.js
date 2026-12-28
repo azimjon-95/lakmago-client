@@ -174,6 +174,11 @@ export async function pushBoot() {
         if (navigateFn) navigateFn(url); else pendingUrl = url;
         return;
       }
+      // «LokmaGo sizga keshbek berdi»: Profil — bonus balansi kartasi
+      if (d.type === 'bonus') {
+        if (navigateFn) navigateFn('/profile'); else pendingUrl = '/profile';
+        return;
+      }
       if (d.type === 'update') {
         updatePushPending = true;
         try { window.dispatchEvent(new Event(UPDATE_PUSH_EVENT)); } catch { /* */ }
