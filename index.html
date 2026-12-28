@@ -182,15 +182,15 @@
     <!--
       SPLASH MEDIASI — HTML bilan BIRGA yuklanadi.
 
-      Avval GIF faqat React yuklanib, Splash komponenti render
-      bo'lgandan keyin so'ralardi. Ya'ni ~1 MB lik fayl navbatda
+      Avval media faqat React yuklanib, Splash komponenti render
+      bo'lgandan keyin so'ralardi. Ya'ni og'ir fayl navbatda
       eng oxirida turardi va sekin internetda foydalanuvchi
       animatsiyani umuman ko'rmasdi.
 
       `preload` brauzerga uni DARHOL, eng yuqori ustuvorlik bilan
       yuklashni aytadi — JS kutilmaydi.
     -->
-    <link rel="preload" as="image" href="/splash-courier.gif" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/svg+xml" href="/splash-courier.svg" fetchpriority="high" />
 
     <!--
       Taom/mahsulot rasmlari Cloudinary'dan. Ulanish (DNS + TCP + TLS) HTML bilan birga

@@ -27,40 +27,21 @@ import './Splash.css';
  *
  * ─── MEDIA ───
  *
- * Video (webm/mp4) bo'lsa — o'sha ishlatiladi, chunki u GIF'dan
- * ~10 barobar yengil va sifatliroq. Fayl hali qo'yilmagan bo'lsa
- * avtomatik GIF'ga qaytadi — kodga tegish shart emas.
+ * Animatsiyali SVG (video ham, GIF ham emas): kuryer bo'laklarga ajratilgan, oyoq, g'ildirak va zanjir
+ * faylning ichidagi CSS bilan harakatlanadi. Foni shaffof — orqada Splash.css gradienti ko'rinadi.
+ * Kadri 360×267, kuryer avvalgi GIF'dagi o'lcham va joyda. Yuklanmasa faqat fon qoladi, splash baribir yopiladi.
  */
 
 const MIN_MS = 1200;
 const MAX_MS = 3500;
 const FADE_MS = 400;
 
-/*
- * Video manbalari. Brauzer birinchi qo'llab-quvvatlaganini oladi
- * (webm yengilroq, mp4 — iOS uchun kafolat).
- *
- * Shu fayllar public/ ga qo'yilishi bilan splash o'zi videoga
- * o'tadi. Yo'q bo'lsa — GIF.
- */
-const VIDEO_SOURCES = [
-  { src: '/splash-courier.webm', type: 'video/webm' },
-  { src: '/splash-courier.mp4', type: 'video/mp4' },
-];
-
-const GIF_SRC = '/splash-courier.gif';
-
-/*
- * Video yo'qligi bir marta aniqlansa, shu sessiyada qayta
- * urinilmaydi — ortiqcha so'rov ketmasin.
- */
-let videoUnavailable = false;
+const MEDIA_SRC = '/splash-courier.svg'; // index.html'dagi preload bilan bir xil
 
 export function Splash({ onDone }) {
   const queryClient = useQueryClient();
 
   const [leaving, setLeaving] = useState(false);
-  const [useGif, setUseGif] = useState(videoUnavailable);
 
   const doneRef = useRef(false);
   const leftRef = useRef(false);
@@ -137,46 +118,17 @@ export function Splash({ onDone }) {
     return () => { cancelAnimationFrame(raf); timers.forEach(clearTimeout); };
   }, [prefetch, leave, finish]);
 
-  /** Video topilmadi yoki ochilmadi — GIF'ga qaytamiz. */
-  const handleVideoError = useCallback(() => {
-    videoUnavailable = true;
-    setUseGif(true);
-  }, []);
-
   return (
     <div className={`splash ${leaving ? 'splash--leaving' : ''}`} aria-hidden="true">
-      {useGif ? (
-        <img
-          className="splash__media"
-          src={GIF_SRC}
-          alt=""
-          draggable="false"
-          /*
-           * fetchPriority — brauzer GIF'ni birinchi navbatda yuklaydi.
-           * decoding="async" — dekodlash asosiy oqimni bloklamaydi.
-           */
-          fetchPriority="high"
-          decoding="async"
-        />
-      ) : (
-        <video
-          className="splash__media"
-          /*
-           * poster QO'YILMAYDI: splash-poster.jpg — eski splashning
-           * boshqa surati. Video yuklanguncha fon rangi ko'rinadi,
-           * u GIF/video foni bilan bir xil.
-           */
-          autoPlay
-          muted
-          playsInline
-          preload="auto"
-          onError={handleVideoError}
-        >
-          {VIDEO_SOURCES.map((s) => (
-            <source key={s.src} src={s.src} type={s.type} onError={handleVideoError} />
-          ))}
-        </video>
-      )}
+      <img
+        className="splash__media"
+        src={MEDIA_SRC}
+        alt=""
+        draggable="false"
+        // brauzer uni birinchi navbatda yuklaydi; dekodlash asosiy oqimni bloklamaydi
+        fetchPriority="high"
+        decoding="async"
+      />
     </div>
   );
 }

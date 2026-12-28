@@ -13,16 +13,10 @@
   overflow: hidden;
 
   /*
-   * FON = GIF'ning o'z foni.
+   * FON — butun ekran uchun yagona gradient.
    *
-   * Telefon ekrani GIF'dan uzunroq, shuning uchun tepa va pastda
-   * bo'sh joy qoladi. U joy GIF foni bilan bir xil bo'lsa,
-   * chegara umuman sezilmaydi va rasm butun ekranga yoyilgandek
-   * ko'rinadi.
-   *
-   * Ranglar GIF'ning o'zidan olingan: tepasi #022935, pasti
-   * #073846 (yengil gradient). Shuning uchun bu yerda ham
-   * gradient — bir tekis rang qo'yilsa chegara chizig'i bilinardi.
+   * Kuryer SVG'sining foni shaffof, shuning uchun bu gradient uning orqasida ham ko'rinadi va chegara bo'lmaydi.
+   * index.html #boot va native ishga tushirish ekrani bilan bir xil bo'lishi SHART (tepasi #022935, pasti #073846).
    *
    * MUHIM: bu yerga rasm (background-image) QO'YILMAYDI.
    * Avval splash-poster.jpg fon qilingandi, lekin u butunlay
@@ -46,16 +40,13 @@
 
   object-fit: contain;
 
-  /* FAQAT GIFning ko'rinadigan chetlariga */
-  border-radius: 15px;
-
   margin: 0;
   padding: 0;
   border: 0;
 
   outline: none;
 
-  /* GIF animatsiyasini yengilroq render qilish */
+  /* Animatsiyani yengilroq render qilish */
   transform: translateZ(0);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
