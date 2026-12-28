@@ -246,7 +246,7 @@
     -->
     <script>
       window.__splash = (function () {
-        var worker, timer, onResize, started = false;
+        var worker, timer, onResize, started = false, api = { start: start, stop: stop, shownAt: 0 };
         var slow = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 3 : 1;
         function stop() {
           clearTimeout(timer);
@@ -258,6 +258,8 @@
           if (started || !stage) return;
           started = true;
           var poster = new Image();
+          /* Kuryer ko'ringan payt — kamida 2 soniya shundan sanaladi (lib/splashGate.js). Rasm yuklanmasa ham sanoq boshlanadi */
+          poster.onload = poster.onerror = function () { api.shownAt = Date.now(); };
           poster.alt = ''; poster.fetchPriority = 'high'; poster.src = '/splash/poster.webp';
           stage.appendChild(poster);
           function svg() {
@@ -292,7 +294,7 @@
           } catch (e) { svg(); }
         }
         if (document.documentElement.classList.contains('boot-on')) start();
-        return { start: start, stop: stop };
+        return api;
       })();
     </script>
     <div id="root"></div>

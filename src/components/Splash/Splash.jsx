@@ -6,8 +6,9 @@ import { useUser } from '@/store/user';
 import { useDistrictMeta } from '@/store/district';
 import { initSectionTheme } from '@/store/section';
 import { DISTRICT_SELECTOR_ENABLED } from '@/lib/districtFlags';
+import { isTelegramEnv } from '@/lib/telegram';
 import { splashStatusBar } from '@/lib/statusBar';
-import { isContentReady, isPageMounted, markPageMounted, shouldLeave } from '@/lib/splashGate';
+import { isContentReady, isPageMounted, markPageMounted, shouldLeave, visibleSince } from '@/lib/splashGate';
 
 /*
  * ═══════════════════════════════════════════════════════════
@@ -46,7 +47,8 @@ export function Splash({ onDone }) {
     const root = document.documentElement;
     root.classList.add('boot-on');   // odatda index.html skripti qo'ygan
     window.__splash?.start();
-    const startedAt = Date.now();
+    const mountedAt = Date.now();
+    const inTelegram = isTelegramEnv();
     let readySince = null;
     let fade = 0;
 
@@ -59,7 +61,8 @@ export function Splash({ onDone }) {
         queries: queryClient.getQueryCache().getAll(),
       });
       readySince = ready ? readySince ?? now : null;
-      if (!shouldLeave({ now, startedAt, readySince })) return;
+      const shownAt = visibleSince({ posterAt: window.__splash?.shownAt, mountedAt, inTelegram });
+      if (!shouldLeave({ now, mountedAt, shownAt, readySince })) return;
 
       clearInterval(tick);
       root.classList.replace('boot-on', 'boot-leaving');

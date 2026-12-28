@@ -9,7 +9,7 @@
  * + ekrandagi birorta so'rov ma'lumotsiz yuklanayotgan emas. Bular QUIET_MS davomida uzluksiz saqlanishi kerak: tuman
  * almashganda so'rovlar bir lahza "tinch" ko'rinib, keyin qayta boshlanadi.
  */
-export const MIN_MS = 1200;    // brend ko'rinsin, ekran "chaqnab" o'tmasin
+export const MIN_MS = 2000;    // ma'lumot tez kelsa ham mijoz kuryerni ko'rib ulguradi (egasi qarori, 2026-12-29); KO'RINGAN paytdan sanaladi
 export const MAX_MS = 8000;    // server javob bermasa ham ilova ochiladi (sahifada skeletlar bor)
 export const QUIET_MS = 250;
 
@@ -28,11 +28,20 @@ export function isContentReady({ pageMounted, districtReady, authStatus, queries
   return Boolean(pageMounted && districtReady) && authStatus !== 'pending' && !queries.some(isBlocking);
 }
 
-/** Splash hozir yopilsinmi. readySince — uzluksiz tayyor bo'lgan payt (yoki null). */
-export function shouldLeave({ now, startedAt, readySince }) {
-  const age = now - startedAt;
-  if (age >= MAX_MS) return true;
-  return age >= MIN_MS && readySince !== null && now - readySince >= QUIET_MS;
+/**
+ * Kuryer mijozga qachondan beri ko'rinib turibdi (yoki null — hali chizilmagan).
+ * posterAt — index.html posterni chizgan payt: odatda React'dan oldin, shuning uchun kod yuklanishiga ketgan vaqt 2 soniyaga KIRADI.
+ * Telegram'da esa ready() chaqirilguncha (React ishga tushguncha) o'zining yuklash oynasi ustida turadi — undan oldingi vaqt hisoblanmaydi.
+ */
+export function visibleSince({ posterAt, mountedAt, inTelegram }) {
+  if (!posterAt) return null;
+  return inTelegram ? Math.max(posterAt, mountedAt) : posterAt;
+}
+
+/** Splash hozir yopilsinmi. readySince — uzluksiz tayyor bo'lgan payt (yoki null). Ma'lumot kelmasa MIN_MS dan keyin ham turadi. */
+export function shouldLeave({ now, mountedAt, shownAt, readySince }) {
+  if (now - mountedAt >= MAX_MS) return true;
+  return shownAt !== null && now - shownAt >= MIN_MS && readySince !== null && now - readySince >= QUIET_MS;
 }
 
 /* Sahifa kodi (lazy) yuklanib chizilganini <PageMounted/> bildiradi — u App'dagi Suspense ICHIDA turadi. */
