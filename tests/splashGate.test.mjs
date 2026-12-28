@@ -26,19 +26,19 @@ test('kutilmaydi: keshdagi ma’lumot fonda yangilanyapti, xato, oflayn, ekranda
   ];
   assert.equal(isContentReady({ ...ok, queries }), true);
 });
-test('yopilish: kamida 2 soniya, ma’lumot kelmasa davom etadi, MAX_MS dan ortiq ushlab turmaydi', () => {
-  assert.equal(MIN_MS, 2000);
+test('yopilish: kamida 2.5 soniya, ma’lumot kelmasa davom etadi, MAX_MS dan ortiq ushlab turmaydi', () => {
+  assert.equal(MIN_MS, 2500);
   const at = (now, readySince, shownAt = 0) => shouldLeave({ now, mountedAt: 0, shownAt, readySince });
-  assert.equal(at(1999, 0), false);                        // ma'lumot darhol keldi — baribir 2 soniya
-  assert.equal(at(2000, 0), true);
-  assert.equal(at(5000, null), false);                     // 2 soniyada kelmadi — davom etadi
+  assert.equal(at(2499, 0), false);                        // ma'lumot darhol keldi — baribir 2.5 soniya
+  assert.equal(at(2500, 0), true);
+  assert.equal(at(5000, null), false);                     // 2.5 soniyada kelmadi — davom etadi
   assert.equal(at(5000, 5000 - QUIET_MS + 1), false);
   assert.equal(at(5000, 5000 - QUIET_MS), true);           // keldi — yopiladi
   assert.equal(at(3000, 0, null), false);                  // kuryer hali ko'rinmagan — sanoq boshlanmagan
   assert.equal(at(MAX_MS - 1, null), false);
   assert.equal(at(MAX_MS, null, null), true);
 });
-test('2 soniya kuryer KO‘RINGAN paytdan: kod yuklanishi kiradi, Telegram o‘z oynasi ortidagi vaqt — yo‘q', () => {
+test('2.5 soniya kuryer KO‘RINGAN paytdan: kod yuklanishi kiradi, Telegram o‘z oynasi ortidagi vaqt — yo‘q', () => {
   assert.equal(visibleSince({ posterAt: 100, mountedAt: 900, inTelegram: false }), 100);
   assert.equal(visibleSince({ posterAt: 100, mountedAt: 900, inTelegram: true }), 900);
   assert.equal(visibleSince({ posterAt: 1200, mountedAt: 900, inTelegram: true }), 1200);

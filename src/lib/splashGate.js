@@ -9,7 +9,7 @@
  * + ekrandagi birorta so'rov ma'lumotsiz yuklanayotgan emas. Bular QUIET_MS davomida uzluksiz saqlanishi kerak: tuman
  * almashganda so'rovlar bir lahza "tinch" ko'rinib, keyin qayta boshlanadi.
  */
-export const MIN_MS = 2000;    // ma'lumot tez kelsa ham mijoz kuryerni ko'rib ulguradi (egasi qarori, 2026-12-29); KO'RINGAN paytdan sanaladi
+export const MIN_MS = 2500;    // ma'lumot tez kelsa ham mijoz kuryerni ko'rib ulguradi (egasi qarori, 2026-12-29); KO'RINGAN paytdan sanaladi
 export const MAX_MS = 8000;    // server javob bermasa ham ilova ochiladi (sahifada skeletlar bor)
 export const QUIET_MS = 250;
 
@@ -30,7 +30,7 @@ export function isContentReady({ pageMounted, districtReady, authStatus, queries
 
 /**
  * Kuryer mijozga qachondan beri ko'rinib turibdi (yoki null — hali chizilmagan).
- * posterAt — index.html posterni chizgan payt: odatda React'dan oldin, shuning uchun kod yuklanishiga ketgan vaqt 2 soniyaga KIRADI.
+ * posterAt — index.html posterni chizgan payt: odatda React'dan oldin, shuning uchun kod yuklanishiga ketgan vaqt MIN_MS ga KIRADI.
  * Telegram'da esa ready() chaqirilguncha (React ishga tushguncha) o'zining yuklash oynasi ustida turadi — undan oldingi vaqt hisoblanmaydi.
  */
 export function visibleSince({ posterAt, mountedAt, inTelegram }) {

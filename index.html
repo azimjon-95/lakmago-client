@@ -258,7 +258,7 @@
           if (started || !stage) return;
           started = true;
           var poster = new Image();
-          /* Kuryer ko'ringan payt — kamida 2 soniya shundan sanaladi (lib/splashGate.js). Rasm yuklanmasa ham sanoq boshlanadi */
+          /* Kuryer ko'ringan payt — kamida 2.5 soniya shundan sanaladi (lib/splashGate.js). Rasm yuklanmasa ham sanoq boshlanadi */
           poster.onload = poster.onerror = function () { api.shownAt = Date.now(); };
           poster.alt = ''; poster.fetchPriority = 'high'; poster.src = '/splash/poster.webp';
           stage.appendChild(poster);
