@@ -70,13 +70,13 @@ test('savat: yagona oyna ulangan, eski ikki oyna va buyurtmadan keyingi await yo
   assert.ok(!/clearCart|clear\(\)/.test(read('src/pages/Cart/PaymentPickerSheet.jsx')), 'oyna savatni TOZALAMAYDI (3-qoida)');
 });
 
-test('to\'lov bo\'limi: logolar faqat ko\'rinish (alohida tugma emas), fayllar mavjud', () => {
-  const parts = read('src/pages/Cart/CheckoutParts.jsx');
-  const row = parts.slice(parts.indexOf('export function PayLogosRow'), parts.indexOf('export function SecureBadge'));
-  assert.ok(!/<button|onClick/.test(row), 'logolar qatorida tugma/bosish yo\'q');
-  for (const n of ['click', 'payme', 'paynet']) assert.ok(existsSync(new URL(`../public/pay/${n}.png`, import.meta.url)), `${n}.png`);
+test('to\'lov usuli savatda emas, to\'lov oynasida: naqd / karta → Click, Payme, Paynet', () => {
+  const sheet = read('src/pages/Cart/PaymentPickerSheet.jsx');
+  for (const id of ['co-pay-cash', 'co-pay-card', 'pay-method-submit']) assert.ok(sheet.includes(id), id);
   const cart = read('src/pages/Cart/CartPage.jsx');
-  assert.ok(cart.includes("const CARD_LOGOS = ['click', 'payme', 'paynet']"));
+  assert.ok(!cart.includes('co-pay-card'), 'savatda to\'lov bo\'limi yo\'q');
+  assert.ok(sheet.includes('if (!orderId) return undefined;'), 'buyurtma yaratilmaguncha havola so\'ralmaydi');
+  for (const n of ['click', 'payme', 'paynet']) assert.ok(existsSync(new URL(`../public/pay/${n}.png`, import.meta.url)), `${n}.png`);
 });
 
 test('Paynet havolasi: buyurtma raqami `i` parametri bilan, boshqa hostga tegilmaydi', async () => {

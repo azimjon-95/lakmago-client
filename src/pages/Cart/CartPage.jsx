@@ -6,7 +6,7 @@ import { DishPhoto } from '@/components/DishPhoto';
 import { AddressSheet } from '@/components/AddressSheet';
 import { OrderConfirmModal } from '@/components/OrderConfirmModal';
 import { AddressEditSheet } from '@/components/AddressEditSheet';
-import { CoCard, CoOption, ScooterBadge, CashArt, PayMethodCard, PayLogosRow, PayFeatures, SecureBadge, CardStackArt, DocIcon, TruckIcon, ClockIcon, ArrowRightIcon } from './CheckoutParts';
+import { CoCard, CoOption, ScooterBadge, DocIcon, TruckIcon, ClockIcon, ArrowRightIcon } from './CheckoutParts';
 import { PaymentPickerSheet } from './PaymentPickerSheet';
 import { CashLockedSheet } from '@/components/Restrictions/Restrictions';
 import { syncPhoneToServer } from '@/lib/syncPhone';
@@ -50,7 +50,6 @@ import { CARD_PAYMENT_ENABLED, filterCardProviders } from '@/config/features';
 
 // Karta ichidagi logolar (faqat ko'rinish) — dizayndagi tartib.
 // Tizim nomlari va logolar bitta joyda: CheckoutParts.jsx → PAY_LOGOS.
-const CARD_LOGOS = ['click', 'payme', 'paynet'];
 
 /*
  * To'lov sahifasini ochish — ZAXIRA YO'L BILAN.
@@ -132,7 +131,8 @@ export function CartPage() {
   // "Rendered fewer hooks than expected" xatosi shu tufayli
   // chiqardi. Endi barcha shart-sharoitlarda bir xil sonda
   // hook chaqiriladi.
-  const [showConfirm, setShowConfirm] = useState(false);
+  // Rasmiylashtirish oynasi: null | 'address' (manzilni tasdiqlash) | 'pay' (to'lov usuli)
+  const [checkout, setCheckout] = useState(null);
   /*
    * Restoranlarga IXTIYORIY izohlar { restaurantId: matn } — qoralama saqlanadi (karta to'lovida savat ham saqlanadi, 3-qoida).
    * Faqat savat bo'shaganda/buyurtma yakunlanganda o'chadi (resetNotes). Yuborishda bo'shlari tashlab ketiladi.
@@ -1020,12 +1020,10 @@ export function CartPage() {
     if (!subscribed) { clearPendingIntent(); return; }
 
     /*
-     * Bu yerda ENDI to'g'ridan-to'g'ri yubormaymiz — avval
-     * SO'NGGI TEKSHIRUV modali ochiladi (OrderConfirmModal).
-     * Haqiqiy yuborish confirmAndSubmit() da, mijoz "Ha,
-     * yuborish" bosgandan keyin bo'ladi.
+     * Bu yerda to'g'ridan-to'g'ri yubormaymiz: yetkazishda avval manzil tasdiqlanadi, keyin to'lov usuli tanlanadi.
+     * Haqiqiy yuborish confirmAndSubmit() da — mijoz to'lov oynasidagi tugmani bosgandan keyin.
      */
-    setShowConfirm(true);
+    setCheckout(isPickup ? 'pay' : 'address');
   }
 
   placeOrderRef.current = handlePlaceOrder; // kirishdan keyin eng so'nggi (yangi holatli) versiya chaqiriladi
@@ -1043,7 +1041,7 @@ export function CartPage() {
      * oldin yana bir bor. Qulf (submitLock) hali O'RNATILMAGAN.
      */
     if (!isPickup && (!selectedAddress || !hasValidCoords(selectedAddress))) {
-      setShowConfirm(false);
+      setCheckout(null);
       if (!selectedAddress) setShowAddressSheet(true);
       else promptAddressPoint();
       return;
@@ -1076,7 +1074,7 @@ export function CartPage() {
 
     // Naqd o'chirilgan mijoz — sababini ko'rsatamiz (server baribir rad etardi)
     if (paymentMethod === 'cash' && cashBlock) {
-      setShowConfirm(false);
+      setCheckout(null);
       setCashLockedOpen(true);
       return;
     }
@@ -1086,7 +1084,7 @@ export function CartPage() {
     /*
      * MODAL ENDI DARHOL YOPILMAYDI.
      *
-     * ILGARI: setShowConfirm(false) birinchi qator edi. Modal
+     * ILGARI: setCheckout(null) birinchi qator edi. Modal
      * ko'zdan yo'qolardi, uning `submitting` holati esa hech
      * qachon ko'rinmasdi. Mijoz uchun manzara shunday edi:
      * "Ha, yuborish" bosdim -> oyna yopildi -> bir necha soniya
@@ -1153,7 +1151,7 @@ export function CartPage() {
           clearCheckoutKey(); // to'lov yakunlandi — keyingi savat yangi key oladi
           resetNotes(); // izoh qoralamalari ham tozalanadi
           setPaying(false);
-          setShowConfirm(false);
+          setCheckout(null);
           submitLock.current = false;
           // Buyurtma restoranga yuborildi — "Buyurtma #G…" kuzatuv sahifasi avtomatik ochiladi
           goTrack(created?.orderId, 'sent');
@@ -1187,7 +1185,7 @@ export function CartPage() {
           // Buyurtma ID kelmadi — to'lovni boshlab bo'lmaydi.
           // Savat saqlanadi, mijoz qayta urinishi mumkin.
           setPaying(false);
-          setShowConfirm(false);
+          setCheckout(null);
           submitLock.current = false;
           alert(t('orderCreatedPaymentFailed'));
           return;
@@ -1205,7 +1203,7 @@ export function CartPage() {
           // Yagona to'lov oynasi: tizim (Click/Paynet) shu yerda tanlanadi, havolalar oynada oldindan olinadi
           setPayOrder({ orderId, amount: total });
           setPaying(false);
-          setShowConfirm(false);
+          setCheckout(null);
           submitLock.current = false;
 
           /*
@@ -1221,7 +1219,7 @@ export function CartPage() {
           // Buyurtma 'awaiting_payment' holatida qoladi va
           // restoranga ko'rinmaydi. Mijoz qayta urinishi mumkin.
           setPaying(false);
-          setShowConfirm(false);
+          setCheckout(null);
           submitLock.current = false;
           alert(
             (e.message && e.message !== 'STALE_CART_ID' ? e.message : t('paymentConnectionFailed'))
@@ -1233,7 +1231,7 @@ export function CartPage() {
         // Buyurtma YARATILMADI — savat saqlanadi, mijoz
         // taomlarini yo'qotmaydi va qayta urinishi mumkin.
         setPaying(false);
-        setShowConfirm(false);
+        setCheckout(null);
         submitLock.current = false;
         // Admin naqdni hozirgina o'chirgan (ilova eski ma'lumotda edi) — qulflaymiz va sababini ko'rsatamiz
         if (e?.code === 'CUSTOMER_CASH_DISABLED') {
@@ -1595,74 +1593,9 @@ export function CartPage() {
           info={cashBlock}
           cardAvailable={providers.length > 0}
           onClose={() => setCashLockedOpen(false)}
-          onPickCard={() => { if (providers.length) setPaymentMethod(providers[0].name); setCashLockedOpen(false); }}
+          onPickCard={() => { if (providers.length) setPaymentMethod(providers[0].name); setCashLockedOpen(false); setCheckout('pay'); }}
         />
       )}
-
-      {/*
-        To'lov usuli — dizayn: to'liq kenglikdagi Naqd / Karta kartalari, karta ichida logolar
-        (Click · Payme · Paynet — faqat ko'rinish, tugma EMAS). Aniq tizim buyurtma yaratilgach
-        BITTA to'lov oynasida tanlanadi (PaymentPickerSheet). Holat va shartlar avvalgidek.
-      */}
-      <CoCard icon="wallet" title={t('payMethodTitle')} aside={<SecureBadge label={t('paySecure')} />}>
-        <div className="co-paylist">
-          {/*
-            Restoran naqdni qabul qilmasa tugma KO'RSATILMAYDI —
-            mijoz tanlab, keyin serverda rad javobini olmasin.
-          */}
-          {cashAllowed && (cashBlock ? (
-            <PayMethodCard
-              testId="co-pay-cash"
-              locked
-              active={false}
-              onClick={() => { haptic(); setCashLockedOpen(true); }}
-              media={<CashArt />}
-              title={t('payCashTitle')}
-              sub={t('cashLockedSub')}
-            />
-          ) : (
-            <PayMethodCard
-              testId="co-pay-cash"
-              active={paymentMethod === 'cash'}
-              onClick={() => { haptic(); setPaymentMethod('cash'); }}
-              media={<CashArt />}
-              title={t('payCashTitle')}
-              sub={t('payCashSub')}
-            />
-          ))}
-
-          <PayMethodCard
-            testId="co-pay-card"
-            active={isCard}
-            disabled={!onlineAvailable}
-            onClick={pickCardProvider}
-            media={<CardStackArt />}
-            title={t('payCardTitle')}
-            sub={CARD_PAYMENT_ENABLED ? t('payCardSub') : t('cardTemporarilyOffShort')}
-          >
-            <PayLogosRow names={CARD_LOGOS} label={t('payLogosLabel')} />
-          </PayMethodCard>
-        </div>
-
-        {/*
-          Onlayn to'lov mavjud emasligini tushuntiramiz.
-
-          IKKI XIL SABAB, IKKI XIL XABAR:
-          • providersFailed — serverga ulanib bo'lmadi. Karta
-            aslida ishlayotgan bo'lishi mumkin, shunchaki
-            ro'yxatni ololmadik. Mijozga "ulanib bo'lmadi" deb
-            aytish to'g'ri (ilgari bu holat "karta mavjud emas"
-            deb ko'rsatilardi — chalg'ituvchi edi).
-          • aks holda — hech qanday shlyuz ulanmagan, naqd qoladi.
-        */}
-        {!onlineAvailable && (
-          <p className="cart-payment__note">
-            {!CARD_PAYMENT_ENABLED ? t('cardTemporarilyOff') : providersFailed ? t('paymentConnectionFailed') : t('cardPaymentUnavailable')}
-          </p>
-        )}
-
-        <PayFeatures fast={t('payFeatFast')} safe={t('payFeatSafe')} data={t('payFeatData')} />
-      </CoCard>
 
       {/* Qo'shimcha tavsiya — "Hech narsani unutmadingizmi?" */}
       <CartUpsell groups={groups} />
@@ -1679,6 +1612,7 @@ export function CartPage() {
           <span className="cs2__head-ic" aria-hidden="true"><DocIcon /></span>
           <span className="cs2__head-title">{t('accountLabel')}</span>
         </div>
+        {groups.length === 1 && <ReceiptItems group={groups[0]} />}
         <Row label={t('productsLabel')} value={formatSom(pricing.subtotal)} />
         {giftItems.length > 0 && <GiftLines items={giftItems} />}
         {!isPickup && (
@@ -1727,6 +1661,7 @@ export function CartPage() {
               return (
                 <div className="cart-summary__split-item" key={r.restaurant.id || r.restaurant._id}>
                   <div className="cart-summary__split-name">{r.restaurant.name}</div>
+                  <ReceiptItems group={groups.find((g) => String(g.restaurant.id) === String(r.restaurant.id || r.restaurant._id))} hideName />
                   <Row label={t('productsLabel')} value={formatSom(r.subtotal)} />
                   {!isPickup && (
                     <Row label={t('delivery')} value={r.deliveryFee === 0 ? t('free') : formatSom(r.deliveryFee)} />
@@ -1928,31 +1863,15 @@ export function CartPage() {
         </div>
       )}
 
-      {/* Yagona to'lov oynasi — Click / Payme / Paynet (savat to'lov tasdiqlanmaguncha saqlanadi) */}
-      {payOrder && (
-        <PaymentPickerSheet
-          orderId={payOrder.orderId}
-          amount={payOrder.amount}
-          available={providers.map((p) => p.name)}
-          openUrl={openPaymentUrl}
-          onChoose={(name) => savePendingPayment(payOrder.orderId, name)}
-          onClose={() => setPayOrder(null)}
-        />
-      )}
-
-      {/* SO'NGGI TEKSHIRUV — chek ko'rinishida, ongli tasdiqlash */}
-
-      {showConfirm && (
+      {/* Manzilni tasdiqlash (faqat yetkazishda) */}
+      {checkout === 'address' && !isPickup && (
         <OrderConfirmModal
-          groups={groups}
-          notes={notesForGroups(notes, groups)}
           pricing={pricing}
           total={total}
           submitting={paying}
-          onClose={() => setShowConfirm(false)}
-          onConfirm={confirmAndSubmit}
-          // Yetkazishda 2-qadam: "Shu manzilga yetkazamizmi?"
-          address={isPickup ? null : selectedAddress}
+          onClose={() => setCheckout(null)}
+          onConfirm={() => setCheckout('pay')}
+          address={selectedAddress}
           addressBlock={addressBlock}
           onChooseAddress={() => setShowAddressSheet(true)}
           onEditAddress={() => setShowAddressEdit(true)}
@@ -1962,8 +1881,60 @@ export function CartPage() {
           restaurants={mapRestaurants}
         />
       )}
+
+      {/*
+        Yagona to'lov oynasi: Naqd / Karta (Click · Payme · Paynet). Buyurtma yaratilguncha va yaratilgandan keyin
+        BITTA komponent — tanlangan tizim yo'qolmaydi. Savat to'lov tasdiqlanmaguncha saqlanadi.
+      */}
+      {(checkout === 'pay' || payOrder) && (
+        <PaymentPickerSheet
+          orderId={payOrder?.orderId}
+          amount={payOrder?.amount}
+          available={providers.map((p) => p.name)}
+          openUrl={openPaymentUrl}
+          onChoose={(name) => payOrder && savePendingPayment(payOrder.orderId, name)}
+          onClose={() => { if (submitLock.current) return; setPayOrder(null); setCheckout(null); }}
+          choose={checkout === 'pay' ? {
+            method: paymentMethod === 'cash' ? 'cash' : 'card',
+            onMethod: (m) => (m === 'cash' ? setPaymentMethod('cash') : pickCardProvider()),
+            cashAllowed,
+            cashLocked: Boolean(cashBlock),
+            onCashLocked: () => { haptic(); setCheckout(null); setCashLockedOpen(true); },
+            cardEnabled: onlineAvailable,
+            cardNote: onlineAvailable ? ''
+              : !CARD_PAYMENT_ENABLED ? t('cardTemporarilyOff')
+                : providersFailed ? t('paymentConnectionFailed') : t('cardPaymentUnavailable'),
+            total,
+            groupCount: groups.length,
+            submitting: paying,
+            blocked: addressBlock?.kind || null,
+            onSubmit: confirmAndSubmit,
+            onBack: isPickup ? null : () => setCheckout('address'),
+          } : null}
+        />
+      )}
       {AuthGate}
       {SubscriptionGate}
+    </div>
+  );
+}
+
+// "Hisob" ichidagi buyurtma tarkibi: nechta · nima · qancha (restoran kesimida)
+function ReceiptItems({ group, hideName = false }) {
+  if (!group) return null;
+  return (
+    <div className="cs2-items" data-testid="receipt-items">
+      {!hideName && <div className="cs2-items__rest">{group.restaurant.name}</div>}
+      {group.items.map((item) => (
+        <div className="cs2-items__row" key={item.key}>
+          <span className="cs2-items__qty">{item.quantity}×</span>
+          <span className="cs2-items__name">
+            {item.dish.name}
+            {item.selectedOptions.length > 0 && <small>{item.selectedOptions.map((o) => o.name).join(', ')}</small>}
+          </span>
+          <span className="cs2-items__price">{formatSom(item.unitPrice * item.quantity)}</span>
+        </div>
+      ))}
     </div>
   );
 }

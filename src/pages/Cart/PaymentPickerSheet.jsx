@@ -5,13 +5,17 @@ import { api } from '@/api';
 import { haptic } from '@/lib/telegram';
 import { formatSom } from '@/lib/utils';
 import { useModalBackClose } from '@/hooks/useModalBackClose';
-import { PayLogo, PAY_LOGOS, CheckBadge } from './CheckoutParts';
+import { PayLogo, PAY_LOGOS, CheckBadge, PayMethodCard, CashArt, CardStackArt } from './CheckoutParts';
 import { PAY_METHODS, buildPayOptions, firstReady, nothingPayable, displayAmount, paynetOpenUrl } from './paymentPicker';
 
 /*
  * ═══ YAGONA TO'LOV OYNASI (Click · Payme · Paynet) ═══
  *
- * Buyurtma 'awaiting_payment' holatida yaratilgach (yoki "Davom ettirish" bosilganda) ochiladi.
+ * Ikki holat, bitta oyna:
+ *   • `orderId` yo'q (`choose` berilgan) — Naqd yoki Karta tanlanadi, karta bo'lsa tizim (Click/Payme/Paynet).
+ *     Buyurtma shundan keyin yaratiladi.
+ *   • `orderId` bor — buyurtma 'awaiting_payment' (yoki "Davom ettirish"): havola olinadi va to'lanadi.
+ *     Ikkinchi bosish ataylab: havola faqat bosish ichida ochiladi (iOS).
  * Mijoz shu yerda tizimni tanlaydi va to'laydi. Ilgari har tizimning alohida oynasi bor edi
  * (PaymentRedirectSheet, PaynetInstructionSheet) — endi bitta.
  *
@@ -21,7 +25,7 @@ import { PAY_METHODS, buildPayOptions, firstReady, nothingPayable, displayAmount
  *   • Click havolasi mijoz BOSISHI ICHIDA ochiladi (openUrl) — shuning uchun havolalar oldindan olinadi.
  *   • To'lov holatini CartPage avvalgidek o'zi kuzatadi (pendingPayment + polling).
  */
-export function PaymentPickerSheet({ orderId, amount, available, openUrl, onChoose, onClose }) {
+export function PaymentPickerSheet({ orderId = null, amount, available, openUrl, onChoose, onClose, choose = null }) {
   const t = useT();
   useModalBackClose(true, onClose);
 
@@ -34,6 +38,7 @@ export function PaymentPickerSheet({ orderId, amount, available, openUrl, onChoo
 
   // Havolalarni oldindan olish (serverda hech narsa yozilmaydi — faqat havola/ko'rsatma)
   useEffect(() => {
+    if (!orderId) return undefined;
     let alive = true;
     const names = PAY_METHODS.filter((n) => (available || []).includes(n));
     setLinks(Object.fromEntries(names.map((n) => [n, { state: 'loading' }])));
@@ -52,7 +57,8 @@ export function PaymentPickerSheet({ orderId, amount, available, openUrl, onChoo
   // Tanlov: mijoz tanlagani tayyor bo'lsa — o'sha, aks holda birinchi tayyori (Click)
   useEffect(() => {
     const cur = options.find((o) => o.name === selected);
-    if (cur?.status === 'ready') return;
+    // 'loading' ham saqlanadi — mijoz usul bosqichida tanlagan tizim havola kelguncha o'chib ketmasin
+    if (cur?.status === 'ready' || cur?.status === 'loading') return;
     const f = firstReady(options);
     if (f !== selected) setSelected(f);
   }, [options, selected]);
@@ -92,6 +98,116 @@ export function PaymentPickerSheet({ orderId, amount, available, openUrl, onChoo
     if (o.status === 'error') return t('pickPayError');
     return t(`pickPay_${o.name}_sub`);
   };
+
+  if (!orderId && choose) {
+    const { method, cashAllowed, cashLocked, cardEnabled, submitting, blocked } = choose;
+    const card = method === 'card' && cardEnabled;
+    const cash = method === 'cash' && cashAllowed && !cashLocked;
+    // Bir nechta restoran: Paynet guruh buyurtmani qo'llamaydi
+    const off = (name) => (!(available || []).includes(name) ? 'soon' : name === 'paynet' && choose.groupCount > 1 ? 'group' : null);
+    const provider = card ? (PAY_METHODS.find((n) => n === selected && !off(n)) || (available || []).find((n) => !off(n))) : null;
+    const ready = (cash || Boolean(provider)) && !blocked && !submitting;
+
+    return (
+      <div className="ocm-overlay" onClick={onClose}>
+        <div className="ocm-sheet pp-sheet" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" data-testid="pay-method">
+          <div className="ocm-handle" />
+          <div className="ocm-head">
+            {choose.onBack && (
+              <button type="button" onClick={choose.onBack} className="ocm-close" aria-label={t('back')} disabled={submitting}>
+                <Icon name="arrowLeft" size={18} color="var(--ink)" />
+              </button>
+            )}
+            <div className="ocm-head__title">{t('pickPayTitle')}</div>
+            <button type="button" onClick={onClose} className="ocm-close" aria-label={t('close')} disabled={submitting}>
+              <Icon name="x" size={16} color="var(--muted)" />
+            </button>
+          </div>
+
+          <div className="pp-total">
+            <span>{t('payTotal')}</span>
+            <b>{formatSom(choose.total)}</b>
+          </div>
+
+          <div className="co-paylist pp-methods">
+            {cashAllowed && (
+              <PayMethodCard
+                testId="co-pay-cash"
+                locked={cashLocked}
+                active={cash}
+                disabled={submitting}
+                onClick={cashLocked ? choose.onCashLocked : () => { haptic(); choose.onMethod('cash'); }}
+                media={<CashArt />}
+                title={t('payCashTitle')}
+                sub={cashLocked ? t('cashLockedSub') : t('payCashSub')}
+              />
+            )}
+            <PayMethodCard
+              testId="co-pay-card"
+              active={card}
+              disabled={!cardEnabled || submitting}
+              onClick={() => { haptic(); choose.onMethod('card'); }}
+              media={<CardStackArt />}
+              title={t('payCardTitle')}
+              sub={choose.cardNote || t('payCardSub')}
+            />
+          </div>
+
+          {card && (
+            <div className="pp-list pp-list--sub" role="radiogroup" aria-label={t('payLogosLabel')}>
+              {PAY_METHODS.map((name) => {
+                const why = off(name);
+                const active = !why && name === provider;
+                return (
+                  <button
+                    key={name}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    disabled={Boolean(why) || submitting}
+                    data-testid={`pay-picker-${name}`}
+                    onClick={() => { haptic(); setSelected(name); }}
+                    className={`pp-row ${active ? 'is-active' : ''} ${why ? 'is-off' : ''}`}
+                  >
+                    <PayLogo name={name} className="pp-row__logo" />
+                    <span className="pp-row__body">
+                      <span className="pp-row__title">{PAY_LOGOS[name].label}</span>
+                      <span className="pp-row__sub">{why === 'group' ? t('pickPayGroupOnly') : t(`pickPay_${name}_sub`)}</span>
+                    </span>
+                    <span className="pp-row__end" aria-hidden="true">
+                      {why === 'soon' ? <span className="pp-pill">{t('pickPaySoon')}</span>
+                        : active ? <CheckBadge /> : why ? null : <span className="co-pay__radio" />}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          <div className="ocm-actions pp-actions">
+            <button
+              type="button"
+              className="ocm-btn ocm-btn--primary"
+              disabled={!ready}
+              data-testid="pay-method-submit"
+              onClick={() => { haptic(); if (provider) setSelected(provider); choose.onSubmit(); }}
+            >
+              {submitting ? t('sendingLabel')
+                : blocked === 'calculating' ? t('addrPriceCalculating')
+                  : cash ? t('payOrderCash') : provider ? t('payContinue') : t('pickPayChoose')}
+            </button>
+          </div>
+
+          {card && (
+            <p className="pp-note">
+              <Icon name="lock" size={14} color="var(--muted)" />
+              <span>{t('pickPaySaved')}</span>
+            </p>
+          )}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="ocm-overlay" onClick={onClose}>

@@ -119,52 +119,6 @@ export function PayMethodCard({ active, disabled, locked = false, onClick, media
   );
 }
 
-/**
- * Karta ichidagi to'lov tizimlari — FAQAT MA'LUMOT (tugma EMAS): "mavjud tizimlar" yozuvi + oddiy logolar, plitka/soya yo'q.
- * Tanlov keyin, to'lov oynasida. Bosilmaydi (pointer-events: none), ekran o'qigichlarga ro'yxat matni beriladi.
- */
-export function PayLogosRow({ names, label }) {
-  return (
-    <span className="co-logos" aria-label={names.map((n) => PAY_LOGOS[n]?.label).filter(Boolean).join(', ')}>
-      {label ? <span className="co-logos__label">{label}</span> : null}
-      {names.map((n) => <PayLogo key={n} name={n} />)}
-    </span>
-  );
-}
-
-/** "Xavfsiz to'lov" — sarlavha yonida. */
-export function SecureBadge({ label }) {
-  return (
-    <span className="co-secure">
-      <Icon name="lock" size={15} color="var(--muted)" />
-      <span>{label}</span>
-    </span>
-  );
-}
-
-/** Pastki afzalliklar qatori: tez · xavfsiz · ma'lumotlar himoyalangan. */
-export function PayFeatures({ fast, safe, data }) {
-  return (
-    <div className="co-feats">
-      <span className="co-feat">
-        <Icon name="zap" size={19} color="#7C5CFF" strokeWidth={2.1} />
-        <span>{fast}</span>
-      </span>
-      <span className="co-feat">
-        <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--success)" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M12 2.8 4.5 5.6v5.9c0 4.6 3.1 8.3 7.5 9.7 4.4-1.4 7.5-5.1 7.5-9.7V5.6z" />
-          <path d="m8.6 12.1 2.4 2.4 4.4-4.6" />
-        </svg>
-        <span>{safe}</span>
-      </span>
-      <span className="co-feat">
-        <Icon name="lock" size={19} color="#2F6BFF" strokeWidth={2.1} />
-        <span>{data}</span>
-      </span>
-    </div>
-  );
-}
-
 /** Ikki plastik karta (orqada to'q sariq, oldinda ko'k) — dizayndagi "Karta orqali to'lov" rasmi. */
 export function CardStackArt() {
   return (
