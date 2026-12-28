@@ -463,3 +463,4 @@ button.co-pill:active { transform: scale(0.97); }
 .pp-methods .co-pay { flex: none; }
 .pp-list--sub { margin-top: 10px; padding-left: 14px; border-left: 2px solid var(--brand); }
 .pp-list--sub .pp-row__logo { width: 76px; height: 38px; }
+.pp-code--inline { margin: 10px 0 0; }

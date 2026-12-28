@@ -72,12 +72,20 @@ export function PaymentPickerSheet({ orderId = null, amount, available, openUrl,
   const failed = nothingPayable(options);
   const sum = displayAmount(options, amount);
 
+  // Tanlangan tizimga o'tkazish. Paynet: ilova havolasi bo'lsa to'g'ridan-to'g'ri ochiladi (raqam nusxalanadi),
+  // havola bo'lmasa — ko'rsatma ko'rsatiladi (ochadigan joy yo'q).
+  const go = (o) => {
+    onChoose?.(o.name);
+    if (o.name !== 'paynet') { openUrl(o.link.url); return; }
+    if (!o.link.url) { setStep('paynet'); return; }
+    navigator.clipboard?.writeText(String(o.link.orderId)).catch(() => {});
+    openUrl(paynetOpenUrl(o.link.url, o.link.orderId));
+  };
+
   const pay = () => {
     if (!sel) return;
     haptic();
-    onChoose?.(sel.name);
-    if (sel.name === 'paynet') { setStep('paynet'); return; }
-    openUrl(sel.link.url); // bosish ICHIDA — iOS bloklamaydi
+    go(sel); // bosish ICHIDA — iOS bloklamaydi
   };
 
   const paynet = options.find((o) => o.name === 'paynet' && o.status === 'ready')?.link || null;
@@ -91,21 +99,13 @@ export function PaymentPickerSheet({ orderId = null, amount, available, openUrl,
     } catch { /* ruxsat yo'q — raqam ekranda turadi */ }
   };
 
-  const openPaynet = async () => {
-    haptic();
-    try { await navigator.clipboard.writeText(String(paynet.orderId)); } catch { /* raqam ekranda */ }
-    openUrl(paynetOpenUrl(paynet.url, paynet.orderId));
-  };
-
   // Buyurtma yaratilgach havola kelishi bilan tanlangan tizim O'ZI ochiladi (bir marta)
   useEffect(() => {
     if (!orderId || !submitted || autoOpened.current) return;
     const o = options.find((x) => x.name === submitted);
     if (o?.status !== 'ready') return;
     autoOpened.current = true;
-    onChoose?.(submitted);
-    if (submitted === 'paynet') setStep('paynet');
-    else openUrl(o.link.url);
+    go(o);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [orderId, submitted, options]);
 
@@ -239,6 +239,19 @@ export function PaymentPickerSheet({ orderId = null, amount, available, openUrl,
               </div>
             )}
 
+            {locked && provider === 'paynet' && paynet?.url && (
+              <div className="pp-code pp-code--inline">
+                <div className="pp-code__row">
+                  <span className="pp-code__label">{t('paynetOrderNo')}</span>
+                  <button type="button" className="pp-code__copy" onClick={copyNumber} data-testid="pay-picker-copy">
+                    <Icon name={copied ? 'check' : 'copy'} size={15} color="var(--brand)" />
+                    <span>{copied ? t('paynetCopied') : t('paynetCopy')}</span>
+                  </button>
+                </div>
+                <div className="pp-code__value" data-testid="pay-picker-order">{paynet.orderId}</div>
+              </div>
+            )}
+
             {locked && failed && (
               <div className="pp-error">
                 <span>{t('paymentConnectionFailed')}</span>
@@ -292,13 +305,7 @@ export function PaymentPickerSheet({ orderId = null, amount, available, openUrl,
             </div>
 
             <div className="ocm-actions pp-actions">
-              {paynet?.url ? (
-                <button type="button" onClick={openPaynet} className="ocm-btn ocm-btn--primary" data-testid="pay-picker-open-paynet">
-                  {t('paynetOpen')}
-                </button>
-              ) : (
-                <button type="button" onClick={onClose} className="ocm-btn ocm-btn--primary">{t('paynetDone')}</button>
-              )}
+              <button type="button" onClick={onClose} className="ocm-btn ocm-btn--primary">{t('paynetDone')}</button>
             </div>
           </>
         )}
