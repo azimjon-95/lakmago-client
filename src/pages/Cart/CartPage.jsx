@@ -920,6 +920,55 @@ export function CartPage() {
    */
   const submitLock = useRef(false);
 
+  /*
+   * ═══ TO'LOV USULINI ALMASHTIRISH ═══
+   * Karta buyurtmasi yaratilgan, lekin to'lanmagan — mijoz naqd yoki boshqa tizimni tanladi. Avval eskisi serverda
+   * BEKOR qilinadi (restoran uni ko'rmagan; to'langan bo'lsa server rad etadi), keyin yangisi yaratiladi.
+   * Promokod/bonus va bir martalik manzil qaytariladi; yuborish React ularni qo'llagandan keyin bo'ladi.
+   */
+  const lastCheckoutRef = useRef(null);
+  const confirmRef = useRef(null);
+  const [resubmit, setResubmit] = useState(null);
+
+  async function switchMethod({ provider }) {
+    if (submitLock.current || !payOrder) return;
+    submitLock.current = true;
+    setPaying(true);
+    const prev = lastCheckoutRef.current;
+    const ids = prev?.ids?.length ? prev.ids : [payOrder.orderId];
+    try {
+      for (const id of ids) {
+        try {
+          await api.cancelOrder(id);
+        } catch (e) {
+          const current = await api.getOrder(id).catch(() => null);
+          if (current?.status !== 'cancelled') throw e; // to'langan yoki aloqa yo'q — yangi buyurtma YARATILMAYDI
+        }
+      }
+    } catch (e) {
+      submitLock.current = false;
+      setPaying(false);
+      alert(e?.message || t('paymentConnectionFailed'));
+      return;
+    }
+    clearPendingPayment(payOrder.orderId);
+    clearCheckoutKey();
+    if (prev) {
+      setReward(prev.reward);
+      if (prev.oneTime) setOneTime(prev.oneTime);
+    }
+    setPayOrder(null);
+    submitLock.current = false;
+    setResubmit({ provider });
+  }
+
+  useEffect(() => {
+    if (!resubmit || payOrder || addressBlock?.kind === 'calculating') return;
+    setResubmit(null);
+    setPaying(false);
+    confirmRef.current?.(resubmit);
+  }, [resubmit, payOrder, addressBlock?.kind]);
+
   if (items.length === 0) {
     return (
       <div className="app-shell cart-empty">
@@ -1027,6 +1076,7 @@ export function CartPage() {
     setCheckout(isPickup ? 'pay' : 'address');
   }
 
+  confirmRef.current = confirmAndSubmit;
   placeOrderRef.current = handlePlaceOrder; // kirishdan keyin eng so'nggi (yangi holatli) versiya chaqiriladi
 
   function confirmAndSubmit(opts) {
@@ -1148,6 +1198,12 @@ export function CartPage() {
          * order yaratish uchun avtoritet emas, TTL o'zi tozalaydi).
          */
         clearPendingIntent();
+        // Mijoz to'lov usulini almashtirsa: eski buyurtma(lar) id'si va tozalanadigan tanlovlar kerak bo'ladi
+        lastCheckoutRef.current = {
+          ids: (created?.subOrders || []).map((o) => o.backendId).filter(Boolean),
+          reward,
+          oneTime: oneTimeAddress,
+        };
         // Promokod/bonus shu buyurtmaga yozildi — keyingi urinishda qayta yuborilmasin
         setReward({ promo: null, bonus: 0 });
         // Bir martalik manzil faqat shu buyurtma uchun edi: keyingi buyurtmada avtomatik tanlanmasin (xato bo'lsa — qoladi, qayta urinish mumkin)
@@ -1902,7 +1958,7 @@ export function CartPage() {
           available={providers.map((p) => p.name)}
           openUrl={openPaymentUrl}
           onChoose={(name) => payOrder && savePendingPayment(payOrder.orderId, name)}
-          onClose={() => { if (submitLock.current) return; setPayOrder(null); setCheckout(null); }}
+          onClose={() => { if (submitLock.current || resubmit) return; setPayOrder(null); setCheckout(null); }}
           choose={checkout === 'pay' ? {
             method: paymentMethod === 'cash' ? 'cash' : 'card',
             onMethod: (m) => (m === 'cash' ? setPaymentMethod('cash') : pickCardProvider()),
@@ -1918,6 +1974,7 @@ export function CartPage() {
             submitting: paying,
             blocked: addressBlock?.kind || null,
             onSubmit: confirmAndSubmit,
+            onSwitch: switchMethod,
             onBack: isPickup ? null : () => setCheckout('address'),
           } : null}
         />

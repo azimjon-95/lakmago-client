@@ -15,6 +15,8 @@ import { PAY_METHODS, buildPayOptions, firstReady, nothingPayable, displayAmount
  *   • Naqd — «Naqd orqali to'lash»: buyurtma yaratiladi va yakunlanadi.
  *   • Karta — «Click orqali to'lash»: buyurtma tanlangan tizim bilan yaratiladi, havola olinadi va O'ZI ochiladi.
  *     Telefon avtomatik ochishni bloklasa (iOS), shu oynadagi shu tugma havolani qayta ochadi.
+ * Mijoz usulni istalgan payt almashtira oladi: boshqa usul tanlab bossa, `choose.onSwitch` eski to'lanmagan
+ * buyurtmani bekor qilib yangisini yaratadi (Click ↔ Paynet bitta buyurtmada, bekor qilinmaydi).
  * «Davom ettirish» (eski to'lanmagan buyurtma) — xuddi shu oyna, `choose` siz.
  *
  * O'zgarmagan qoidalar:
@@ -42,7 +44,7 @@ export function PaymentPickerSheet({ orderId = null, amount, available, openUrl,
 
   // Havolalarni oldindan olish (serverda hech narsa yozilmaydi — faqat havola/ko'rsatma)
   useEffect(() => {
-    if (!orderId) return undefined;
+    if (!orderId) { setLinks({}); return undefined; } // eski (bekor qilingan) havola qolib ketmasin
     let alive = true;
     const names = PAY_METHODS.filter((n) => (available || []).includes(n) && fits(n));
     setLinks(Object.fromEntries(names.map((n) => [n, { state: 'loading' }])));
@@ -82,12 +84,6 @@ export function PaymentPickerSheet({ orderId = null, amount, available, openUrl,
     openUrl(paynetOpenUrl(o.link.url, o.link.orderId));
   };
 
-  const pay = () => {
-    if (!sel) return;
-    haptic();
-    go(sel); // bosish ICHIDA — iOS bloklamaydi
-  };
-
   const paynet = options.find((o) => o.name === 'paynet' && o.status === 'ready')?.link || null;
 
   const copyNumber = async () => {
@@ -112,20 +108,25 @@ export function PaymentPickerSheet({ orderId = null, amount, available, openUrl,
   const method = choose?.method;
   const locked = Boolean(orderId);              // buyurtma yaratilgan — naqdga o'tib bo'lmaydi (ikkinchi buyurtma bo'lardi)
   const busy = Boolean(choose?.submitting);
-  const cash = !locked && method === 'cash' && choose.cashAllowed && !choose.cashLocked;
-  const card = !choose || locked || (method === 'card' && choose.cardEnabled);
+  const cash = method === 'cash' && choose.cashAllowed && !choose.cashLocked;
+  const card = !choose || (method === 'card' && choose.cardEnabled);
 
   // Qator nega o'chiq: null — tanlash mumkin
   const why = (name) => {
     if (!(available || []).includes(name)) return 'soon';
-    if (!locked) return name !== 'click' && choose?.groupCount > 1 ? 'group' : null;
-    if (!fits(name)) return 'other';
-    const st = options.find((o) => o.name === name)?.status;
-    return st === 'ready' || st === 'loading' ? null : st;
+    if (name !== 'click' && choose?.groupCount > 1) return 'group';
+    if (!locked) return null;
+    if (!fits(name)) return choose ? null : 'other'; // usul oynasida almashtirish mumkin
+    return options.find((o) => o.name === name)?.status === 'error' ? 'error' : null;
   };
   const provider = card ? (PAY_METHODS.find((n) => n === selected && !why(n)) || PAY_METHODS.find((n) => !why(n)) || null) : null;
-  const linkReady = locked && Boolean(sel) && sel.name === provider;
-  const ready = !busy && (locked ? linkReady : !choose?.blocked && (cash || Boolean(provider)));
+  // Yaratilgan buyurtmadan boshqa usul tanlangan: bosilganda eskisi bekor qilinib, yangisi yaratiladi
+  const stale = locked && Boolean(choose) && (cash || (Boolean(provider) && !fits(provider)));
+  const fresh = !locked || stale;
+  // Shu buyurtma ichida boshqa tizim tanlansa, havola tanlovga mos bo'lsin
+  const chosen = options.find((o) => o.name === provider && o.status === 'ready') || null;
+  const linkReady = !fresh && Boolean(chosen);
+  const ready = !busy && (fresh ? !choose?.blocked && (cash || Boolean(provider)) : linkReady);
 
   const subOf = (name) => {
     const w = why(name);
@@ -136,21 +137,23 @@ export function PaymentPickerSheet({ orderId = null, amount, available, openUrl,
   };
 
   const submit = () => {
-    if (locked) { pay(); return; }
     haptic();
-    if (provider) { setSelected(provider); setSubmitted(provider); }
+    if (!fresh) { if (chosen) go(chosen); return; } // bosish ICHIDA — iOS bloklamaydi
+    if (provider) setSelected(provider);
+    setSubmitted(provider);
     autoOpened.current = false;
-    choose.onSubmit({ provider });
+    if (stale) choose.onSwitch({ provider });
+    else choose.onSubmit({ provider });
   };
 
   const label = busy ? t('sendingLabel')
-    : !locked && choose?.blocked === 'calculating' ? t('addrPriceCalculating')
+    : fresh && choose?.blocked === 'calculating' ? t('addrPriceCalculating')
       : cash ? t('payOrderCash')
         : !provider ? t('pickPayChoose')
-          : locked && !linkReady && loadingAny ? t('payPreparing')
+          : !fresh && !linkReady && loadingAny ? t('payPreparing')
             : t('payVia').replace('{name}', PAY_LOGOS[provider].label);
 
-  const total = locked || !choose ? sum : choose.total;
+  const total = !choose ? sum : locked && !stale ? sum : choose.total;
 
   return (
     <div className="ocm-overlay" onClick={onClose}>
@@ -187,7 +190,7 @@ export function PaymentPickerSheet({ orderId = null, amount, available, openUrl,
                     testId="co-pay-cash"
                     locked={choose.cashLocked}
                     active={cash}
-                    disabled={busy || locked}
+                    disabled={busy}
                     onClick={choose.cashLocked ? choose.onCashLocked : () => { haptic(); choose.onMethod('cash'); }}
                     media={<CashArt />}
                     title={t('payCashTitle')}
@@ -197,8 +200,8 @@ export function PaymentPickerSheet({ orderId = null, amount, available, openUrl,
                 <PayMethodCard
                   testId="co-pay-card"
                   active={card}
-                  disabled={(!locked && !choose.cardEnabled) || busy}
-                  onClick={() => { haptic(); if (!locked) choose.onMethod('card'); }}
+                  disabled={!choose.cardEnabled || busy}
+                  onClick={() => { haptic(); choose.onMethod('card'); }}
                   media={<CardStackArt />}
                   title={t('payCardTitle')}
                   sub={choose.cardNote || t('payCardSub')}
@@ -211,7 +214,7 @@ export function PaymentPickerSheet({ orderId = null, amount, available, openUrl,
                 {PAY_METHODS.map((name) => {
                   const w = why(name);
                   const active = !w && name === provider;
-                  const loading = locked && !w && options.find((o) => o.name === name)?.status === 'loading';
+                  const loading = locked && !w && fits(name) && options.find((o) => o.name === name)?.status === 'loading';
                   return (
                     <button
                       key={name}
@@ -239,7 +242,7 @@ export function PaymentPickerSheet({ orderId = null, amount, available, openUrl,
               </div>
             )}
 
-            {locked && provider === 'paynet' && paynet?.url && (
+            {!fresh && provider === 'paynet' && paynet?.url && (
               <div className="pp-code pp-code--inline">
                 <div className="pp-code__row">
                   <span className="pp-code__label">{t('paynetOrderNo')}</span>
@@ -252,7 +255,7 @@ export function PaymentPickerSheet({ orderId = null, amount, available, openUrl,
               </div>
             )}
 
-            {locked && failed && (
+            {!fresh && failed && (
               <div className="pp-error">
                 <span>{t('paymentConnectionFailed')}</span>
                 <button type="button" className="pp-error__retry" onClick={() => { haptic(); setAttempt((a) => a + 1); }}>
@@ -266,7 +269,7 @@ export function PaymentPickerSheet({ orderId = null, amount, available, openUrl,
                 type="button"
                 onClick={submit}
                 disabled={!ready}
-                className={`ocm-btn ocm-btn--primary ${busy || (locked && loadingAny) ? 'is-wait' : ''}`}
+                className={`ocm-btn ocm-btn--primary ${busy || (!fresh && loadingAny) ? 'is-wait' : ''}`}
                 data-testid="pay-picker-pay"
               >
                 {label}

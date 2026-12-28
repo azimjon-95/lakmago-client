@@ -75,7 +75,7 @@ test('to\'lov usuli savatda emas, to\'lov oynasida: naqd / karta → Click, Paym
   for (const id of ['co-pay-cash', 'co-pay-card', 'pay-picker-pay']) assert.ok(sheet.includes(id), id);
   const cart = read('src/pages/Cart/CartPage.jsx');
   assert.ok(!cart.includes('co-pay-card'), 'savatda to\'lov bo\'limi yo\'q');
-  assert.ok(sheet.includes('if (!orderId) return undefined;'), 'buyurtma yaratilmaguncha havola so\'ralmaydi');
+  assert.ok(sheet.includes('if (!orderId) { setLinks({}); return undefined; }'), 'buyurtma yaratilmaguncha havola so\'ralmaydi');
   for (const n of ['click', 'payme', 'paynet']) assert.ok(existsSync(new URL(`../public/pay/${n}.png`, import.meta.url)), `${n}.png`);
 });
 
