@@ -145,7 +145,9 @@ export function applySectionTheme(section) {
  * natijada Yangi yil fonida soat/antenna/"Закрыть" qora bo'lib qolardi. Endi har qanday qayta qo'llashda override saqlanadi.
  */
 let headerOverride = null;
-const applyHeader = () => { try { getTelegram()?.setHeaderColor?.(headerOverride || surfaceColor); } catch { /* eski Telegram */ } };
+// Splash turganda (html.boot-on) Telegram ranglarini index.html boshqaradi; yopilishida initSectionTheme() sahifa rangini qo'yadi
+const splashOn = () => typeof document !== 'undefined' && Boolean(document.documentElement?.classList?.contains('boot-on'));
+const applyHeader = () => { if (splashOn()) return; try { getTelegram()?.setHeaderColor?.(headerOverride || surfaceColor); } catch { /* eski Telegram */ } };
 export function setTelegramHeaderTone(color) { headerOverride = color || null; applyHeader(); }
 export function restoreTelegramHeaderTone() { headerOverride = null; applyHeader(); }
 
@@ -154,7 +156,7 @@ export function setTelegramSurfaceColor(color) {
   try { document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color); } catch { /* DOM yo'q */ }
 
   const tg = getTelegram();
-  if (!tg) return;
+  if (!tg || splashOn()) return;
   try {
     tg.setHeaderColor?.(headerOverride || color);
     tg.setBackgroundColor?.(PAGE_BACKGROUND);   // orqa fon — sahifa rangi (yuqoridagi izohga qarang)

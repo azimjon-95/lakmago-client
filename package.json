@@ -48,6 +48,7 @@
     "test:fastloc": "node --test tests/fixCollector.test.mjs",
     "test:textscale": "node tests/textScale.test.mjs",
     "test:repaint": "node tests/repaintKick.test.mjs",
+    "test:splash": "node --test tests/splashGate.test.mjs",
     "test:help-privacy": "node tests/helpPrivacy.render.mjs",
     "test:closure": "node tests/restaurantClosure.test.mjs",
     "test:bonus-rewards": "node --test tests/bonusRewards.test.mjs",

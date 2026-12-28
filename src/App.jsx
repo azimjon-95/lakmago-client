@@ -38,7 +38,7 @@ import { I18nProvider } from '@/i18n';
 import { useActiveOrderSync } from '@/hooks/useActiveOrderSync';
 import { ActiveOrderBadge } from '@/components/ActiveOrderBadge/ActiveOrderBadge';
 import { SupportChat } from '@/components/SupportChat/SupportChat';
-import { Splash } from '@/components/Splash/Splash';
+import { Splash, PageMounted } from '@/components/Splash/Splash';
 import { PromoModals } from '@/components/PromoModals/PromoModals';
 import { AppUpdate } from '@/components/AppUpdate/AppUpdate';
 import { PromoPush } from '@/components/PromoPush/PromoPush';
@@ -273,6 +273,7 @@ function AppInner({ authMode = 'telegram' }) {
       <BrowserRouter future={{ v7_startTransition: true }}>
         <ErrorBoundary>
         <Suspense fallback={<div className="app-shell" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><span className="spinner" /></div>}>
+          <PageMounted />
           <StartParamHandler />
           <HomeMemory />
           <ScrollMemory />

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { api } from '@/api';
 import { useI18n } from '@/i18n';
-import { useDistrict, useDistrictMeta } from '@/store/district';
+import { useDistrict, useDistrictMeta, catalogMeta } from '@/store/district';
 import { useDeviceLocation } from '@/store/deviceLocation';
 import { DISTRICT_SELECTOR_ENABLED, DISTRICT_AUTO_DETECT_ENABLED } from '@/lib/districtFlags';
 import { activeCatalogDistrict, CATALOG_QUERY_PREFIXES } from '@/lib/catalogDistrict';
@@ -53,7 +53,8 @@ export function useDistrictEngine() {
   }, []);
 
   // 2) Katalog tumani o'zgarsa — katalog keshlari tozalanib qayta yuklanadi (Pop keshi Chust'ga chiqmaydi)
-  const effective = DISTRICT_SELECTOR_ENABLED && meta?.catalogFilterEnabled && activeId && meta.supported?.includes(activeId) ? activeId : null;
+  const catalog = useDistrictMeta(catalogMeta);   // javob kelguncha — oxirgi ma'lum sozlama (store/district.js)
+  const effective = DISTRICT_SELECTOR_ENABLED && catalog?.catalogFilterEnabled && activeId && catalog.supported?.includes(activeId) ? activeId : null;
   const prevEffective = useRef(effective);
   useEffect(() => {
     if (prevEffective.current === effective) return;

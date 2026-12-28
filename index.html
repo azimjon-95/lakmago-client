@@ -91,8 +91,10 @@
           try { tg.disableVerticalSwipes && tg.disableVerticalSwipes(); } catch (e) {}
 
           // Status bar foni oq -> Telegram ikonlarni to'q chizishi kerak
-          try { tg.setHeaderColor && tg.setHeaderColor(surf()); } catch (e) {}
-          try { tg.setBackgroundColor && tg.setBackgroundColor('#FFFFFF'); } catch (e) {}
+          // Splash turganda — splash ranglari (lib/telegram.js ham shunday)
+          var boot = document.documentElement.classList.contains('boot-on');
+          try { tg.setHeaderColor && tg.setHeaderColor(boot ? '#022935' : surf()); } catch (e) {}
+          try { tg.setBackgroundColor && tg.setBackgroundColor(boot ? '#073846' : '#FFFFFF'); } catch (e) {}
         };
 
         apply();
@@ -179,17 +181,7 @@
         try { tg.onEvent && tg.onEvent('activated', apply); } catch (e) {}
       })();
     </script>
-    <!--
-      SPLASH MEDIASI — HTML bilan BIRGA yuklanadi.
-
-      Avval media faqat React yuklanib, Splash komponenti render
-      bo'lgandan keyin so'ralardi. Ya'ni og'ir fayl navbatda
-      eng oxirida turardi va sekin internetda foydalanuvchi
-      animatsiyani umuman ko'rmasdi.
-
-      `preload` brauzerga uni DARHOL, eng yuqori ustuvorlik bilan
-      yuklashni aytadi — JS kutilmaydi.
-    -->
+    <!-- Splash kuryeri: eng yuqori ustuvorlik bilan darhol yuklanadi (pastdagi #boot ishlatadi) -->
     <link rel="preload" as="image" type="image/svg+xml" href="/splash-courier.svg" fetchpriority="high" />
 
     <!--
@@ -208,25 +200,42 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
     <!--
-      BOOT-SPLASH: native ishga tushirish ekrani (iOS LaunchScreen / Android splash) bilan AYNAN bir xil kadr —
-      faqat fon gradienti (logo YO'Q), FAQAT iOS/Android ilovada (veb-saytda yo'q). JS yuklanguncha shu turadi, so'ng React <Splash>
-      xuddi shu kadrni o'z qo'liga oladi (components/Splash). Shunda native → veb o'tishi ko'zga bilinmaydi,
-      oq "chaqnash" bo'lmaydi. Splash sessiyada bir marta ko'rsatiladi (lokmago_splash_seen), boot ham shunday.
+      SPLASH — BIRINCHI KADR. HTML bilan birga chiziladi, JS kutilmaydi: ilova ochilganda mijoz avval faqat shuni ko'radi.
+      <html class="boot-on"> turguncha sahifa butunlay yashirin (ostidan ko'rinib qolmaydi). Yopishni React hal qiladi —
+      sahifa ma'lumoti kelgach (components/Splash, lib/splashGate.js).
+      Qayerda: iOS/Android ilova, Telegram va ?app=1. Oddiy brauzerdagi landingda YO'Q (lib/surface.js bilan bir xil qoida).
+      Sessiyada bir marta (lokmago_splash_seen). Fon native ishga tushirish ekrani bilan bir xil — o'tish bilinmaydi.
     -->
     <style>
-      html.boot-on, html.boot-on body { background: #032a37; }
-      #boot { display: none; position: fixed; inset: 0; z-index: 9999; background: linear-gradient(180deg, #022935 0%, #04303d 50%, #073846 100%); }
-      html.boot-on #boot { display: block; }
+      html.boot-on, html.boot-on body { background: #032a37 !important; }
+      html.boot-on body > :not(#boot) { opacity: 0 !important; pointer-events: none !important; }
+      /* box-shadow: Telegram oynani cho'zayotganda #boot bir lahza eski balandlikda qoladi — pasti ham splash rangida */
+      #boot { display: none; position: fixed; inset: 0; z-index: 2147483000; background: linear-gradient(180deg, #022935 0%, #04303d 50%, #073846 100%); box-shadow: 0 60vh 0 #073846; transition: opacity 400ms ease; }
+      html.boot-on #boot, html.boot-leaving #boot { display: block; }
+      html.boot-leaving #boot { opacity: 0; pointer-events: none; }
+      #boot img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; -webkit-user-select: none; user-select: none; }
+      @media (prefers-reduced-motion: reduce) { #boot { transition-duration: 150ms; } }
     </style>
-    <script>try { var C = window.Capacitor; if (C && C.isNativePlatform && C.isNativePlatform() && !sessionStorage.getItem('lokmago_splash_seen')) {
-      /* Tez qaytish (lib/resumeState.js, RESUME_WINDOW_MS = 30 daqiqa): boot-kadr va splash yo'q — ilova darhol */
-      var R = null; try { R = JSON.parse(localStorage.getItem('lokma_resume_v1') || 'null'); } catch (e2) {}
-      var warm = R && typeof R.at === 'number' && Date.now() - R.at >= 0 && Date.now() - R.at <= 1800000 && location.pathname === '/';
-      if (!warm) document.documentElement.classList.add('boot-on');
-    } } catch (e) {}</script>
+    <script>try { (function () {
+      var C = window.Capacitor, native = !!(C && C.isNativePlatform && C.isNativePlatform());
+      var tg = window.Telegram && window.Telegram.WebApp;
+      var inTg = !!(tg && (tg.initData || (tg.platform && tg.platform !== 'unknown')));
+      var app = native || inTg || new URLSearchParams(location.search).get('app') === '1' || sessionStorage.getItem('lgo_app_surface') === '1';
+      if (!app || sessionStorage.getItem('lokmago_splash_seen')) return;
+      /* Tez qaytish (lib/resumeState.js, RESUME_WINDOW_MS = 30 daqiqa, faqat native): splash yo'q — ilova darhol */
+      if (native && location.pathname === '/') {
+        var R = null; try { R = JSON.parse(localStorage.getItem('lokma_resume_v1') || 'null'); } catch (e2) {}
+        if (R && typeof R.at === 'number' && Date.now() - R.at >= 0 && Date.now() - R.at <= 1800000) return;
+      }
+      var el = document.documentElement;
+      el.classList.add('boot-on');
+      if (inTg) { try { tg.setHeaderColor('#022935'); tg.setBackgroundColor('#073846'); } catch (e3) {} }
+      /* Zaxira: JS umuman ishga tushmasa ham splash abadiy qolmaydi */
+      setTimeout(function () { el.classList.remove('boot-on'); }, 15000);
+    })(); } catch (e) {}</script>
   </head>
   <body>
-    <div id="boot" aria-hidden="true"></div>
+    <div id="boot" aria-hidden="true"><img src="/splash-courier.svg" alt="" draggable="false" fetchpriority="high" /></div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

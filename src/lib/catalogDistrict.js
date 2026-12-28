@@ -1,5 +1,5 @@
 import { DISTRICT_SELECTOR_ENABLED } from './districtFlags';
-import { useDistrict, useDistrictMeta } from '@/store/district';
+import { useDistrict, useDistrictMeta, catalogMeta } from '@/store/district';
 
 /*
  * Katalog so'rovlariga `district` qo'shish — BITTA joyda (api/index.js → apiFetch), har chaqiruvchi alohida o'zgartirilmaydi.
@@ -13,7 +13,7 @@ const CATALOG_PATHS = /^\/(restaurants|market\/stores|market\/products|dishes\/(
 
 export function activeCatalogDistrict() {
   if (!DISTRICT_SELECTOR_ENABLED) return null;
-  const meta = useDistrictMeta.getState().meta;
+  const meta = catalogMeta(useDistrictMeta.getState());
   if (!meta?.catalogFilterEnabled) return null;
   const id = useDistrict.getState().activeDistrictId;
   return id && meta.supported?.includes(id) ? id : null;

@@ -62,11 +62,32 @@ export const useDistrict = create(persist(
 /*
  * Server metama'lumoti (/districts → boundaries): qaysi tumanlar qo'llab-quvvatlanadi, katalog filtri / avto-aniqlash yoqilganmi.
  * Persist QILINMAYDI — har ishga tushishda serverdan (server o'chirsa — mijoz darhol to'xtaydi).
+ *
+ * `hint` — yagona istisno: oxirgi javobdagi katalog filtri (faqat catalogFilterEnabled + supported; avto-aniqlash YO'Q). U faqat
+ * /districts javobi KELGUNCHA ishlatiladi: katalog birinchi so'rovdayoq to'g'ri tuman bilan ketadi. Avval hammasi tumansiz
+ * so'ralib, javob kelgach bekor qilinar va qayta yuklanardi (ochilish ikki barobar uzun). Server javobi hint'dan doim ustun.
  */
+const HINT_KEY = 'lokma_district_hint_v1';
+const readHint = () => {
+  try {
+    const h = JSON.parse(localStorage.getItem(HINT_KEY) || 'null');
+    return h?.catalogFilterEnabled === true && Array.isArray(h.supported) ? h : null;
+  } catch { return null; }
+};
+const saveHint = (meta) => {
+  try {
+    if (meta?.catalogFilterEnabled) localStorage.setItem(HINT_KEY, JSON.stringify({ catalogFilterEnabled: true, supported: meta.supported }));
+    else localStorage.removeItem(HINT_KEY);
+  } catch { /* storage yo'q — avvalgidek ishlaydi */ }
+};
+/** Katalog filtri uchun amaldagi metama'lumot: server javobi, u kelguncha — hint. */
+export const catalogMeta = (s) => (s.ready ? s.meta : s.meta ?? s.hint);
+
 export const useDistrictMeta = create((set) => ({
   meta: null,      // { version, supported[], noBoundary[], autoDetect{enabled,minAccuracyMeters,confirmationReadings}, catalogFilterEnabled }
   districts: [],   // /districts.districts (nomlar)
+  hint: readHint(),
   ready: false,    // /districts javobi keldi (yoki xato bilan tugadi) — hududli reklama shuni kutadi
-  setMeta: (meta, districts) => set({ meta, districts, ready: true }),
+  setMeta: (meta, districts) => { saveHint(meta); set({ meta, districts, ready: true }); },
   setReady: () => set({ ready: true }),
 }));
