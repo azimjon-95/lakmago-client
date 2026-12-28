@@ -84,7 +84,7 @@ export function restoreResume({ hasDeepLink = false } = {}) {
     pendingScroll = { path: r.path, y: r.y };
     // Splash va boot-kadr — kerak emas (index.html'dagi skript ham shu qoidani tekshiradi)
     try { sessionStorage.setItem(SPLASH_KEY, '1'); } catch { /* */ }
-    try { document.getElementById('boot')?.remove(); document.documentElement.classList.remove('boot-on'); } catch { /* */ }
+    try { window.__splash?.stop(); document.getElementById('boot')?.remove(); document.documentElement.classList.remove('boot-on'); } catch { /* */ }
     return true;
   } catch {
     return false;   // yordamchi: xato bo'lsa ilova odatdagidek ochiladi

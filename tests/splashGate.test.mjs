@@ -45,8 +45,32 @@ test('katalog tumani: /districts kelguncha oxirgi sozlama, keyin faqat server ja
 });
 test('index.html: splash HTML’da, u turguncha sahifa ko‘rinmaydi, zaxira taymer bor', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  assert.match(html, /<div id="boot"[^>]*><img src="\/splash-courier\.svg"/);
+  assert.match(html, /<div id="boot"[^>]*><div class="stage"><\/div><\/div>/);
+  assert.match(html, /new Worker\('\/splash\/worker\.js'\)/);          // asosiy oqim band bo'lsa ham qotmaydi
+  assert.match(html, /im\.src = '\/splash-courier\.svg'/);            // zaxira
+  assert.doesNotMatch(html, /rel="preload"[^>]*splash/);              // landing splash'ni yuklamaydi
   assert.match(html, /html\.boot-on body > :not\(#boot\) \{ opacity: 0 !important/);
   assert.match(html, /setTimeout\(function \(\) \{ el\.classList\.remove\('boot-on'\)/);
   assert.match(readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8'), /<Suspense[\s\S]*<PageMounted \/>[\s\S]*<\/Suspense>/);
+});
+
+test('kuryer o‘lchami uch joyda bir xil: veb, iOS LaunchScreen, Android SplashCover', () => {
+  const src = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
+  const html = src('index.html');
+  const ios = src('ios/App/App/Base.lproj/LaunchScreen.storyboard');
+  const android = src('android/app/src/main/java/uz/lokmago/app/SplashCover.java');
+  assert.match(html, /width: min\(100%, 134\.83vh, 560px\); aspect-ratio: 360 \/ 267/);
+  assert.ok(/multiplier="360:267"/.test(ios) && /relation="lessThanOrEqual" constant="560"/.test(ios) && /image="SplashCourier"/.test(ios));
+  assert.ok(/360f \/ 267f/.test(android) && /MAX_WIDTH_DP = 560/.test(android) && /0xFF022935, 0xFF04303D, 0xFF073846/.test(android));
+  assert.match(html, /#022935 0%, #04303d 50%, #073846 100%/);
+  assert.match(src('android/app/src/main/java/uz/lokmago/app/MainActivity.java'), /SplashCover\.attach/);
+  assert.match(src('ios/App/App/MainViewController.swift'), /UIStoryboard\(name: "LaunchScreen"/);
+});
+test('rig: har bir chizma bo‘lagi atlasda va har harakat jadvalda bor', () => {
+  const rig = JSON.parse(readFileSync(new URL('../public/splash/rig.json', import.meta.url), 'utf8'));
+  for (const [name, track] of rig.ops) {
+    if (name !== '@chain') assert.ok(rig.sprites[name], name);
+    if (track && track[0] !== '@') for (const t of track.split('>')) assert.equal(rig.tracks[t]?.length, rig.steps * 3, t);
+  }
+  assert.equal(rig.chain.length, rig.steps + 1);
 });

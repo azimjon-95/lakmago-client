@@ -19,8 +19,31 @@ import com.getcapacitor.annotation.CapacitorPlugin;
  */
 @CapacitorPlugin(name = "EdgeColors")
 public class EdgeColorsPlugin extends Plugin {
-    private Drawable original;
-    private boolean saved = false;
+    private static Drawable original;
+    private static boolean saved = false;
+
+    /* Splash turganda oyna foni splash rangida (SplashCover). Sahifa shu paytda rang so'rasa — splash tugagach qo'llanadi. */
+    private static boolean splash = false;
+    private static Drawable pending;
+
+    static void beginSplash(Window w, Drawable background) {
+        original = w.getDecorView().getBackground();
+        saved = false;
+        pending = null;
+        splash = true;
+        w.setBackgroundDrawable(background);
+    }
+
+    static boolean isSplash() { return splash; }
+
+    static void endSplash(Window w) {
+        if (!splash) return;
+        splash = false;
+        w.setBackgroundDrawable(pending != null ? pending : original);
+        saved = pending != null;
+        if (!saved) original = null;   // eski fonni (va uning View'ini) ushlab turmaymiz
+        pending = null;
+    }
 
     @PluginMethod
     public void set(PluginCall call) {
@@ -35,8 +58,9 @@ public class EdgeColorsPlugin extends Plugin {
         }
         getActivity().runOnUiThread(() -> {
             Window w = getActivity().getWindow();
-            if (!saved) { original = w.getDecorView().getBackground(); saved = true; }
             GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[] {top, top, bottom, bottom});
+            if (splash) { pending = g; call.resolve(); return; }
+            if (!saved) { original = w.getDecorView().getBackground(); saved = true; }
             w.setBackgroundDrawable(g);
             call.resolve();
         });
@@ -45,7 +69,8 @@ public class EdgeColorsPlugin extends Plugin {
     @PluginMethod
     public void reset(PluginCall call) {
         getActivity().runOnUiThread(() -> {
-            if (saved) {
+            pending = null;
+            if (saved && !splash) {
                 getActivity().getWindow().setBackgroundDrawable(original);
                 saved = false;
                 original = null;

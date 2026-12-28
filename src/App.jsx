@@ -38,6 +38,7 @@ import { I18nProvider } from '@/i18n';
 import { useActiveOrderSync } from '@/hooks/useActiveOrderSync';
 import { ActiveOrderBadge } from '@/components/ActiveOrderBadge/ActiveOrderBadge';
 import { SupportChat } from '@/components/SupportChat/SupportChat';
+import { splashStatusBar } from '@/lib/statusBar';
 import { Splash, PageMounted } from '@/components/Splash/Splash';
 import { PromoModals } from '@/components/PromoModals/PromoModals';
 import { AppUpdate } from '@/components/AppUpdate/AppUpdate';
@@ -162,6 +163,8 @@ function AppInner({ authMode = 'telegram' }) {
 
   // Joriy bo'lim (Lokma Go / Market) ranglari — sahifa yangilansa ham tiklanadi
   useEffect(() => { initSectionTheme(); }, [showSplash]);
+  // Splashsiz ochilish (30 daqiqa ichida qaytish): native oq ikonkalar bilan boshlanadi (capacitor.config) — sahifa holatiga qaytariladi
+  useEffect(() => { if (!showSplash) splashStatusBar(false); }, [showSplash]);
 
   useEffect(() => {
     const loadAddresses = useUser.getState().loadAddresses;

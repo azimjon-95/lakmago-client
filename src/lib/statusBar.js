@@ -22,11 +22,26 @@ async function setStyle(style) {
   try { await SystemBars.setStyle({ style, bar: SystemBarType.StatusBar }); return true; } catch { return false; }
 }
 
+/*
+ * Splash (to'q fon) turganda ikonkalar OQ — native tomon shunday boshlaydi (capacitor.config.ts → SystemBars.style 'DARK').
+ * Sahifa shu paytda o'z rangini so'rasa, eslab qolinadi va splash yopilganda qo'llanadi.
+ */
+let splash = true;
+let light = 0;       // hozir oq ikonka so'rab turgan sahifa qismlari soni
+const sync = () => { if (!splash) setStyle(light > 0 ? SystemBarsStyle.Dark : SystemBarsStyle.Default); };
+export function splashStatusBar(on) {
+  splash = on;
+  if (on || !isNative()) return;
+  // Pastki navigatsiya paneli ham (config ikkalasini oq qilgan)
+  try { SystemBars.setStyle({ style: SystemBarsStyle.Default, bar: SystemBarType.NavigationBar }).catch(() => {}); } catch { /* eski build */ }
+  sync();
+}
+
 /** Qorong'i fon ustida: ikonkalar OQ. Qaytaruvchi funksiya oldingi holatni (tizim rangi) tiklaydi. */
 export function lightStatusBarIcons() {
-  setStyle(SystemBarsStyle.Dark);          // iOS/Android ilova
+  light += 1; sync();                      // iOS/Android ilova
   tg('setTelegramHeaderTone');             // Telegram Mini App (boshqa kanalda hech narsa qilmaydi)
-  return () => { setStyle(SystemBarsStyle.Default); tg('restoreTelegramHeaderTone'); };
+  return () => { light -= 1; sync(); tg('restoreTelegramHeaderTone'); };
 }
 
 export const _setStyleForTest = setStyle;

@@ -12,11 +12,34 @@
         <scene sceneID="EHf-IW-A2E">
             <objects>
                 <viewController id="01J-lp-oVM" sceneMemberID="viewController">
-                    <imageView key="view" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Splash" id="snD-IY-ifK">
+                    <view key="view" contentMode="scaleToFill" id="snD-IY-ifK">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
-                        <autoresizingMask key="autoresizingMask"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleToFill" image="SplashGradient" translatesAutoresizingMaskIntoConstraints="NO" id="gRd-1a-Lkm">
+                                <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                            </imageView>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalCompressionResistancePriority="1" verticalCompressionResistancePriority="1" horizontalHuggingPriority="1" verticalHuggingPriority="1" image="SplashCourier" translatesAutoresizingMaskIntoConstraints="NO" id="cRr-2b-Lkm">
+                                <rect key="frame" x="0.0" y="194.5" width="375" height="278"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" secondItem="cRr-2b-Lkm" secondAttribute="height" multiplier="360:267" id="a01-Lk-Asp"/>
+                                    <constraint firstAttribute="width" relation="lessThanOrEqual" constant="560" id="a02-Lk-Max"/>
+                                </constraints>
+                            </imageView>
+                        </subviews>
                         <color key="backgroundColor" red="0.011764705882352941" green="0.16470588235294117" blue="0.21568627450980393" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                    </imageView>
+                        <constraints>
+                            <constraint firstItem="gRd-1a-Lkm" firstAttribute="top" secondItem="snD-IY-ifK" secondAttribute="top" id="b01-Lk-Top"/>
+                            <constraint firstItem="gRd-1a-Lkm" firstAttribute="leading" secondItem="snD-IY-ifK" secondAttribute="leading" id="b02-Lk-Led"/>
+                            <constraint firstAttribute="bottom" secondItem="gRd-1a-Lkm" secondAttribute="bottom" id="b03-Lk-Bot"/>
+                            <constraint firstAttribute="trailing" secondItem="gRd-1a-Lkm" secondAttribute="trailing" id="b04-Lk-Trl"/>
+                            <constraint firstItem="cRr-2b-Lkm" firstAttribute="centerX" secondItem="snD-IY-ifK" secondAttribute="centerX" id="b05-Lk-Cnx"/>
+                            <constraint firstItem="cRr-2b-Lkm" firstAttribute="centerY" secondItem="snD-IY-ifK" secondAttribute="centerY" id="b06-Lk-Cny"/>
+                            <constraint firstItem="cRr-2b-Lkm" firstAttribute="width" secondItem="snD-IY-ifK" secondAttribute="width" priority="750" id="b07-Lk-Wid"/>
+                            <constraint firstItem="cRr-2b-Lkm" firstAttribute="width" relation="lessThanOrEqual" secondItem="snD-IY-ifK" secondAttribute="width" id="b08-Lk-Wmx"/>
+                            <constraint firstItem="cRr-2b-Lkm" firstAttribute="height" relation="lessThanOrEqual" secondItem="snD-IY-ifK" secondAttribute="height" id="b09-Lk-Hmx"/>
+                        </constraints>
+                    </view>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="iYj-Kq-Ea1" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
@@ -24,7 +47,8 @@
         </scene>
     </scenes>
     <resources>
-        <image name="Splash" width="1366" height="1366"/>
+        <image name="SplashCourier" width="560" height="415.5"/>
+        <image name="SplashGradient" width="8" height="1024"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

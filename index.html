@@ -181,8 +181,6 @@
         try { tg.onEvent && tg.onEvent('activated', apply); } catch (e) {}
       })();
     </script>
-    <!-- Splash kuryeri: eng yuqori ustuvorlik bilan darhol yuklanadi (pastdagi #boot ishlatadi) -->
-    <link rel="preload" as="image" type="image/svg+xml" href="/splash-courier.svg" fetchpriority="high" />
 
     <!--
       Taom/mahsulot rasmlari Cloudinary'dan. Ulanish (DNS + TCP + TLS) HTML bilan birga
@@ -213,7 +211,10 @@
       #boot { display: none; position: fixed; inset: 0; z-index: 2147483000; background: linear-gradient(180deg, #022935 0%, #04303d 50%, #073846 100%); box-shadow: 0 60vh 0 #073846; transition: opacity 400ms ease; }
       html.boot-on #boot, html.boot-leaving #boot { display: block; }
       html.boot-leaving #boot { opacity: 0; pointer-events: none; }
-      #boot img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; -webkit-user-select: none; user-select: none; }
+      /* Kuryer kadri 360:267, ekran kengligicha; planshetda ko'pi bilan 560px. iOS LaunchScreen.storyboard va Android
+         SplashCover.java AYNAN shu o'lchamda chizadi — native ekrandan vebga o'tish bilinmaydi. Birini o'zgartirsangiz, uchalasini ham. */
+      #boot .stage { position: absolute; inset: 0; margin: auto; width: min(100%, 134.83vh, 560px); aspect-ratio: 360 / 267; }
+      #boot .stage > * { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; -webkit-user-select: none; user-select: none; }
       @media (prefers-reduced-motion: reduce) { #boot { transition-duration: 150ms; } }
     </style>
     <script>try { (function () {
@@ -231,11 +232,69 @@
       el.classList.add('boot-on');
       if (inTg) { try { tg.setHeaderColor('#022935'); tg.setBackgroundColor('#073846'); } catch (e3) {} }
       /* Zaxira: JS umuman ishga tushmasa ham splash abadiy qolmaydi */
-      setTimeout(function () { el.classList.remove('boot-on'); }, 15000);
+      setTimeout(function () { el.classList.remove('boot-on'); if (window.__splash) window.__splash.stop(); }, 15000);
     })(); } catch (e) {}</script>
   </head>
   <body>
-    <div id="boot" aria-hidden="true"><img src="/splash-courier.svg" alt="" draggable="false" fetchpriority="high" /></div>
+    <div id="boot" aria-hidden="true"><div class="stage"></div></div>
+    <!--
+      Splash kuryeri: avval poster (birinchi kadr, yengil), ustiga harakatdagi kuryer.
+      Asosiy yo'l — Web Worker (public/splash/worker.js): ilova kodi yuklanayotganda ham qotmaydi.
+      Zaxira — animatsiyali SVG (iOS < 16.4, eski WebView yoki worker 2.5 s ichida tayyor bo'lmasa).
+      Harakat poster yashirilgandan KEYIN boshlanadi ('go') — ostidan qo'zg'almas kuryer ko'rinib qolmaydi.
+      Landing'da hech biri yuklanmaydi.
+    -->
+    <script>
+      window.__splash = (function () {
+        var worker, timer, onResize, started = false;
+        var slow = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 3 : 1;
+        function stop() {
+          clearTimeout(timer);
+          if (onResize) { window.removeEventListener('resize', onResize); onResize = null; }
+          if (worker) { worker.terminate(); worker = null; }
+        }
+        function start() {
+          var stage = document.querySelector('#boot .stage');
+          if (started || !stage) return;
+          started = true;
+          var poster = new Image();
+          poster.alt = ''; poster.fetchPriority = 'high'; poster.src = '/splash/poster.webp';
+          stage.appendChild(poster);
+          function svg() {
+            stop();
+            var im = new Image();
+            im.alt = '';
+            im.onload = function () { while (stage.firstChild) stage.removeChild(stage.firstChild); stage.appendChild(im); };
+            im.src = '/splash-courier.svg';
+          }
+          function size() {
+            var k = Math.min(window.devicePixelRatio || 1, 3), r = stage.getBoundingClientRect();
+            return { w: Math.max(1, Math.round(r.width * k)), h: Math.max(1, Math.round(r.height * k)), slow: slow };
+          }
+          try {
+            var canvas = document.createElement('canvas');
+            if (!window.Worker || !canvas.transferControlToOffscreen) return svg();
+            var off = canvas.transferControlToOffscreen(), m = size();
+            worker = new Worker('/splash/worker.js');
+            worker.onerror = svg;
+            worker.onmessage = function () {
+              clearTimeout(timer); timer = 0;
+              poster.style.visibility = 'hidden';
+              worker.postMessage('go');
+            };
+            m.canvas = off;
+            worker.postMessage(m, [off]);
+            stage.appendChild(canvas);
+            onResize = function () { if (worker) worker.postMessage(size()); };
+            window.addEventListener('resize', onResize);
+            /* Ikkinchi setTimeout: asosiy oqim band bo'lib kechiksa, navbatdagi 'ready' avval o'qilsin */
+            timer = setTimeout(function () { timer = setTimeout(svg, 150); }, 2500);
+          } catch (e) { svg(); }
+        }
+        if (document.documentElement.classList.contains('boot-on')) start();
+        return { start: start, stop: stop };
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

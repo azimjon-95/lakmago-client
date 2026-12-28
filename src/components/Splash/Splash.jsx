@@ -6,6 +6,7 @@ import { useUser } from '@/store/user';
 import { useDistrictMeta } from '@/store/district';
 import { initSectionTheme } from '@/store/section';
 import { DISTRICT_SELECTOR_ENABLED } from '@/lib/districtFlags';
+import { splashStatusBar } from '@/lib/statusBar';
 import { isContentReady, isPageMounted, markPageMounted, shouldLeave } from '@/lib/splashGate';
 
 /*
@@ -18,7 +19,7 @@ import { isContentReady, isPageMounted, markPageMounted, shouldLeave } from '@/l
  * USTIGA qo'yilardi — Telegram oynani to'liq ekranga cho'zayotganda ostidagi sahifa ko'rinib qolardi.
  *
  * Bu komponent hech narsa chizmaydi: ma'lumotni oldindan so'raydi va sahifa tayyor bo'lgach (lib/splashGate.js)
- * #boot'ni yumshoq yopadi. #boot kuryeri — animatsiyali SVG: public/splash-courier.svg.
+ * #boot'ni yumshoq yopadi. Kuryerni index.html dagi window.__splash chizadi: public/splash/ (worker), zaxira — splash-courier.svg.
  */
 const FADE_MS = 400;   // index.html'dagi #boot transition bilan bir xil
 const TICK_MS = 80;
@@ -44,6 +45,7 @@ export function Splash({ onDone }) {
   useEffect(() => {
     const root = document.documentElement;
     root.classList.add('boot-on');   // odatda index.html skripti qo'ygan
+    window.__splash?.start();
     const startedAt = Date.now();
     let readySince = null;
     let fade = 0;
@@ -62,7 +64,9 @@ export function Splash({ onDone }) {
       clearInterval(tick);
       root.classList.replace('boot-on', 'boot-leaving');
       initSectionTheme();            // Telegram tepa qismi splash rangidan sahifa rangiga
+      splashStatusBar(false);        // soat/batareya: to'q splashdagi oq ikonkalardan sahifa holatiga
       fade = setTimeout(() => {
+        window.__splash?.stop();
         document.getElementById('boot')?.remove();
         root.classList.remove('boot-leaving');
         onDoneRef.current?.();

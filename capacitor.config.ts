@@ -7,6 +7,8 @@ const config: CapacitorConfig = {
   // Veb-ko'rinish foni = ishga tushirish ekrani foni: native ekran tugagach oq "chaqnash" bo'lmasin (index.html #boot bilan bir xil)
   backgroundColor: '#032A37',
   plugins: {
+    // Splash to'q rangda — soat/batareya ikonkalari birinchi kadrdan oq; splash yopilgach sahifa rangi (lib/statusBar.js)
+    SystemBars: { style: 'DARK' },
     // Taom takliflari: ilova ochiq turganda banner chiqmaydi (mijoz allaqachon ilovada); yopiq/fonda — tizim ko'rsatadi
     PushNotifications: {
       presentationOptions: ['badge'],
