@@ -20,7 +20,7 @@ import { isContentReady, isPageMounted, markPageMounted, shouldLeave, visibleSin
  * USTIGA qo'yilardi — Telegram oynani to'liq ekranga cho'zayotganda ostidagi sahifa ko'rinib qolardi.
  *
  * Bu komponent hech narsa chizmaydi: ma'lumotni oldindan so'raydi va sahifa tayyor bo'lgach (lib/splashGate.js)
- * #boot'ni yumshoq yopadi. Kuryerni index.html dagi window.__splash chizadi: public/splash/rider.js.
+ * #boot'ni yumshoq yopadi. Kuryerni index.html dagi window.__splash chizadi: public/splash/ (worker), zaxira — splash-courier.svg.
  */
 const FADE_MS = 400;   // index.html'dagi #boot transition bilan bir xil
 const TICK_MS = 80;

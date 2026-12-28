@@ -55,8 +55,8 @@ test('katalog tumani: /districts kelguncha oxirgi sozlama, keyin faqat server ja
 test('index.html: splash HTML’da, u turguncha sahifa ko‘rinmaydi, zaxira taymer bor', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   assert.match(html, /<div id="boot"[^>]*><div class="stage"><\/div><\/div>/);
-  assert.match(html, /s\.src = '\/splash\/rider\.js'/);
-  assert.match(html, /poster\.style\.visibility = 'hidden'/);         // native qoplama <img> orqali tayyorlikni biladi — o'chirilmaydi
+  assert.match(html, /new Worker\('\/splash\/worker\.js'\)/);          // asosiy oqim band bo'lsa ham qotmaydi
+  assert.match(html, /im\.src = '\/splash-courier\.svg'/);            // zaxira
   assert.doesNotMatch(html, /rel="preload"[^>]*splash/);              // landing splash'ni yuklamaydi
   assert.match(html, /html\.boot-on body > :not\(#boot\) \{ opacity: 0 !important/);
   assert.match(html, /setTimeout\(function \(\) \{ el\.classList\.remove\('boot-on'\)/);
@@ -75,18 +75,11 @@ test('kuryer o‘lchami uch joyda bir xil: veb, iOS LaunchScreen, Android Splash
   assert.match(src('android/app/src/main/java/uz/lokmago/app/MainActivity.java'), /SplashCover\.attach/);
   assert.match(src('ios/App/App/MainViewController.swift'), /UIStoryboard\(name: "LaunchScreen"/);
 });
-test('kuryer harakati faqat transform/compositor: asosiy oqim band bo‘lsa ham qotmaydi', () => {
-  const js = readFileSync(new URL('../public/splash/rider.js', import.meta.url), 'utf8');
-  const code = js.slice(js.indexOf('(function'));
-  assert.doesNotMatch(code, /Worker|OffscreenCanvas|getContext|setInterval|dashoffset/);
-  assert.match(code, /%\{transform:/);
-  assert.match(code, /will-change:transform/);
-  const D = JSON.parse(code.match(/var D = (\{.*\});/)[1]);
-  for (const l of D.l) {
-    if (l === 'chain') continue;
-    assert.ok(D.s[l[0]], l[0]);
-    if (typeof l[1] === 'number') assert.ok(D.t[l[1]], l[0]);
+test('rig: har bir chizma bo‘lagi atlasda va har harakat jadvalda bor', () => {
+  const rig = JSON.parse(readFileSync(new URL('../public/splash/rig.json', import.meta.url), 'utf8'));
+  for (const [name, track] of rig.ops) {
+    if (name !== '@chain') assert.ok(rig.sprites[name], name);
+    if (track && track[0] !== '@') for (const t of track.split('>')) assert.equal(rig.tracks[t]?.length, rig.steps * 3, t);
   }
-  // 1 soniyalik sikl uzilishsiz: oxirgi kadr = birinchi (shatun — to'liq aylanish)
-  for (const t of D.t) { const [a, b] = [t[0], t.at(-1)]; assert.ok(Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.05 && Math.abs((b[2] - a[2]) % 360) < 0.05); }
+  assert.equal(rig.chain.length, rig.steps + 1);
 });
