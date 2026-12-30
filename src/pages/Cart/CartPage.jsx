@@ -431,7 +431,7 @@ export function CartPage() {
   // Faqat BITTA provayder bo'lsa mijoz ortiqcha tanlov
   // ko'rmaydi — to'g'ridan-to'g'ri o'shanga o'tadi.
   const pickCardProvider = () => {
-    if (!CARD_PAYMENT_ENABLED) return;   // vaqtincha o'chirilgan (config/features.js)
+    if (!CARD_PAYMENT_ENABLED || !cardAllowed) return;   // vaqtincha o'chirilgan (config/features.js yoki admin)
     haptic();
     if (providers.length > 0) setPaymentMethod(providers[0].name);
   };
@@ -455,11 +455,17 @@ export function CartPage() {
    * u hali kelmagan bo'lsa nusxa ishlatiladi.
    */
   const [freshRest, setFreshRest] = useState({});
+  const [restReload, setRestReload] = useState(0);
 
   const cashAllowed = groups.every((g) => {
     const live = freshRest[g.restaurant.id];
     const value = live?.cashEnabled ?? g.restaurant?.cashEnabled;
     return value !== false;
+  });
+  // Admin «faqat naqd» qilgan restoran savatda bo'lsa — karta yopiq (server ham rad etadi: CARD_DISABLED)
+  const cardAllowed = groups.every((g) => {
+    const live = freshRest[g.restaurant.id];
+    return (live?.cardEnabled ?? g.restaurant?.cardEnabled) !== false;
   });
 
   /*
@@ -469,8 +475,12 @@ export function CartPage() {
   const cashBlock = user?.cashDisabled?.active ? user.cashDisabled : null;
   const [cashLockedOpen, setCashLockedOpen] = useState(false);
   useEffect(() => {
-    if (cashBlock && paymentMethod === 'cash' && providers.length) setPaymentMethod(providers[0].name);
-  }, [cashBlock, paymentMethod, providers]);
+    if (cashBlock && cardAllowed && paymentMethod === 'cash' && providers.length) setPaymentMethod(providers[0].name);
+  }, [cashBlock, cardAllowed, paymentMethod, providers]);
+
+  // Ikkala usul ham yopiq: restoranlar turlicha qabul qiladi yoki mijozga naqd o'chirilgan, restoran esa faqat naqd
+  const noPayment = !cardAllowed && (!cashAllowed || Boolean(cashBlock));
+  const noPaymentText = cashBlock ? t('payNoneForYou') : t('payConflict');
 
   // Naqdmi yoki karta orqalimi
   const isCard = providers.some((p) => p.name === paymentMethod);
@@ -521,15 +531,19 @@ export function CartPage() {
      * Restoran naqdni o'chirgan va mijoz naqdda turgan bo'lsa —
      * kartaga o'tkazamiz (savat oldin ochilgan bo'lishi mumkin).
      */
-    if (!cashAllowed && paymentMethod === 'cash' && providers.length) {
+    if (!cashAllowed && cardAllowed && paymentMethod === 'cash' && providers.length) {
       setPaymentMethod(providers[0].name);
+      return;
+    }
+    if (!cardAllowed && paymentMethod !== 'cash') {
+      setPaymentMethod('cash');
       return;
     }
 
     if (providersLoaded && !providers.length && paymentMethod !== 'cash') {
       setPaymentMethod('cash');
     }
-  }, [providersLoaded, providers.length, paymentMethod]);
+  }, [providersLoaded, providers.length, paymentMethod, cashAllowed, cardAllowed]);
 
   /*
    * ILGARI xato jimgina yutilardi (.catch(() => {})). Natijada
@@ -624,7 +638,7 @@ export function CartPage() {
     return () => { alive = false; };
     // Restoranlar to'plami o'zgargandagina qayta so'raymiz —
     // taom sonini o'zgartirish so'rov yubormasin
-  }, [groups.map((g) => g.restaurant.id).sort().join(',')]);
+  }, [groups.map((g) => g.restaurant.id).sort().join(','), restReload]);
 
   /*
    * Manzil tasdiqlash xaritasi uchun restoranlarning HAQIQIY koordinatalari (serverdan: freshRest, zaxira —
@@ -1113,6 +1127,9 @@ export function CartPage() {
      * Bu tekshiruvsiz serverga ulanmagan shlyuz nomi ketib,
      * mijoz "... hali ulanmagan" xatosini olardi.
      */
+    if (noPayment) { setCheckout(null); alert(noPaymentText); return; }
+    if (paymentMethod !== 'cash' && !cardAllowed) { setPaymentMethod('cash'); return; }
+    if (paymentMethod === 'cash' && !cashAllowed && providers.length) { setPaymentMethod(providers[0].name); return; }
     if (paymentMethod !== 'cash' && !providers.some((p) => p.name === paymentMethod)) {
       if (providers.length) {
         setPaymentMethod(providers[0].name);
@@ -1302,6 +1319,12 @@ export function CartPage() {
           updateUser({ cashDisabled: { active: true, reason: e.data?.reason || '', at: e.data?.at || null } });
           if (providers.length) setPaymentMethod(providers[0].name);
           setCashLockedOpen(true);
+          return;
+        }
+        // Admin to'lov usulini hozirgina o'zgartirgan: restoran sharti qayta yuklanadi, mijoz ochiq usulni tanlaydi
+        if (e?.code === 'CARD_DISABLED' || e?.code === 'CASH_DISABLED') {
+          setRestReload((n) => n + 1);
+          alert(e.message + '\n\n' + t('cartSavedRetry'));
           return;
         }
         // Yetkazish narxi ko'rganidan keyin o'zgargan (kuryer smenasi / restoran narxi): savat jonli yangilanadi, mijoz qayta tasdiqlaydi
@@ -1965,8 +1988,10 @@ export function CartPage() {
             cashAllowed,
             cashLocked: Boolean(cashBlock),
             onCashLocked: () => { haptic(); setCheckout(null); setCashLockedOpen(true); },
-            cardEnabled: onlineAvailable,
-            cardNote: onlineAvailable ? ''
+            cardEnabled: onlineAvailable && cardAllowed,
+            cardNote: noPayment ? noPaymentText
+              : !cardAllowed ? t('cardOffRestaurant')
+              : onlineAvailable ? ''
               : !CARD_PAYMENT_ENABLED ? t('cardTemporarilyOff')
                 : providersFailed ? t('paymentConnectionFailed') : t('cardPaymentUnavailable'),
             total,
