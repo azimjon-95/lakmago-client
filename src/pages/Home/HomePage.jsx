@@ -24,6 +24,7 @@ import { PromoInline } from '@/components/PromoModals/PromoInline';
 import { useSection } from '@/store/section';
 import { isDiscountedDish } from '@/lib/discount';
 import { PullToRefresh } from '@/components/PullToRefresh';
+import { isIOSDevice } from '@/components/BottomNav/liquidGlass';
 import { setTelegramHeaderTone, restoreTelegramHeaderTone } from '@/lib/telegram';
 import { useRecommendedStream } from '@/hooks/useRecommendedStream';
 import { API_BASE, api } from '@/api';
@@ -149,6 +150,7 @@ const SectionHeader = memo(function SectionHeader({ icon, title, action, onActio
 });
 
 const noop = () => {};   // iOS Safari :active uslublarini faqat touch tinglovchisi bo'lsa ko'rsatadi
+const IOS = isIOSDevice();
 const HEADER_TONE = '#FFE9DA';   // Home.css --hero bilan bir xil
 
 export function HomePage() {
@@ -392,7 +394,7 @@ export function HomePage() {
   if (inMarket) return null;
 
   return (
-    <div className={`app-shell home${native ? ' home--native' : ''}`} onTouchStart={noop}>
+    <div className={`app-shell home${native ? ' home--native' : ''}${IOS ? ' home--ios' : ''}`} onTouchStart={noop}>
     <PullToRefresh onRefresh={handlePullRefresh}>
       <header className="home-header">
         <button onClick={() => (user.addresses.length ? setShowAddressSheet(true) : setShowAddressFlow(true))} className="home-header__addr">

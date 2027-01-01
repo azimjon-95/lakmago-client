@@ -383,6 +383,18 @@
   .home .home-header::before { background: rgb(var(--hero)); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
+/* ── iPhone: «lupa» shisha — o'rtasi tiniq (orqadagi yozuv aralashib ko'rinadi), chetida rang kuchayib linza bo'lib turadi.
+   WebKit orqa fonni egolmaydi (backdrop-filter: url() yo'q) — bu taqlid; haqiqiysi faqat ilovadagi native shisha. ── */
+.home--ios .home-header::before { -webkit-backdrop-filter: blur(2.5px) saturate(2) brightness(1.08) contrast(1.05); backdrop-filter: blur(2.5px) saturate(2) brightness(1.08) contrast(1.05); }
+.home--ios .home-header::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: 0 0 28px 28px; padding: 0 7px 9px;
+  -webkit-backdrop-filter: blur(7px) saturate(2.4) brightness(1.14); backdrop-filter: blur(7px) saturate(2.4) brightness(1.14);
+  box-shadow: inset 0 -1.5px 0 rgba(255, 255, 255, 0.95);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+@media (prefers-reduced-transparency: reduce) { .home--ios .home-header::before { -webkit-backdrop-filter: none; backdrop-filter: none; } .home--ios .home-header::after { display: none; } }
+
 /* ── Bosilganda aniq javob (veb, Telegram va ilova) ── */
 :where(.home) :where(button, [role="button"], a[href]) { -webkit-tap-highlight-color: transparent; transition: transform 0.12s ease-out, filter 0.12s ease-out, background-color 0.12s ease-out; }
 :where(.home) :where(button, [role="button"], a[href]):active { transform: scale(0.96); filter: brightness(0.94); }
