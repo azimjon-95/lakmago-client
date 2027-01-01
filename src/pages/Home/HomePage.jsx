@@ -1,5 +1,6 @@
 import { useState, useMemo, useCallback, memo, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useQueryClient } from '@tanstack/react-query';
 import { Icon } from '@/components/Icon';
 import { BannerSlider } from '@/components/BannerSlider';
 import { RestaurantCard } from '@/components/RestaurantCard';
@@ -219,13 +220,18 @@ export function HomePage() {
    * Asosiy ro'yxatlar xatosi yuqoriga otiladi (overlay «Yangilab bo'lmadi» ko'rsatadi); banner/reklama xatosi — jim.
    * «Tavsiya qilamiz» davomi faqat MUVAFFAQIYATDAN keyin boshidan boshlanadi — kutish va xato paytida kontent qimirlamaydi.
    */
+  const queryClient = useQueryClient();
   const [recResetKey, setRecResetKey] = useState(0);
   const handlePullRefresh = useCallback(async () => {
     const strict = { throwOnError: true };
+    const since = Date.now();
     refetchBanners(); refetchAds(); refetchTrending();
     await Promise.all([refetchRest(strict), refetchDiscount(strict), refetchRegular(strict)]);
     setRecResetKey((n) => n + 1);
-  }, [refetchRest, refetchTrending, refetchDiscount, refetchRegular, refetchBanners, refetchAds]);
+    // Qolgan hamma kesh (restoran menyulari, do'konlar, narxlar) ham eskirgan deb belgilanadi: ekrandagilari hozir,
+    // boshqalari ochilganda serverdan qayta olinadi — yangilagandan keyin eski menyu/narx ko'rinmasin
+    queryClient.invalidateQueries({ predicate: (q) => (q.state.dataUpdatedAt || 0) < since && q.state.fetchStatus === 'idle' });
+  }, [queryClient, refetchRest, refetchTrending, refetchDiscount, refetchRegular, refetchBanners, refetchAds]);
 
   // Reklamalar (restoran/taom) oddiy bannerlar bilan BITTA
   // karuselda aralashadi — foydalanuvchi uchun farqi yo'q, faqat

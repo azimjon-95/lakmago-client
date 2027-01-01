@@ -5,13 +5,18 @@ import { tapHaptic } from '@/lib/tapHaptic';
 import { lightStatusBarIcons } from '@/lib/statusBar';
 import { isNativeApp } from '@/lib/clientInfo';
 import { GUARD_SLOP, START_SLOP, THRESHOLD, hapticStep, pullAxis, resist, runRefresh } from '@/lib/pullRefresh';
+import { clearUpdated, markUpdated, prepareAppUpdate, wasJustUpdated } from '@/lib/pullUpdate';
 import robot from './robot.webp';
 import './PullToRefresh.css';
 
 const SUCCESS_MS = 1100;
 const ERROR_MS = 6000;
 const CLOSE_MS = 380;
-const TEXT = { pulling: 'ptrPull', ready: 'ptrReady', refreshing: 'ptrLoading', success: 'ptrDone', error: 'ptrError' };
+const UPDATE_WAIT_MS = 4000;   // yangi versiya shu vaqtda tayyor bo'lmasa kutilmaydi (keyingi tortish/ochilishda)
+const VEIL_MS = 420;
+const BUSY = ['refreshing', 'success', 'error', 'updating', 'updated'];
+const TEXT = { pulling: 'ptrPull', ready: 'ptrReady', refreshing: 'ptrLoading', success: 'ptrDone', error: 'ptrError', updating: 'ptrUpdating', updated: 'ptrUpdated' };
+const sleep = (ms) => new Promise((r) => { setTimeout(r, ms); });
 
 /** Gorizontal karusel ichidan boshlangan harakat — bizniki emas */
 function insideHorizontalScroller(node, root) {
@@ -35,10 +40,11 @@ function insideHorizontalScroller(node, root) {
  */
 export function PullToRefresh({ onRefresh, children }) {
   const t = useT();
-  const [phase, setPhaseState] = useState('idle'); // idle|pulling|ready|refreshing|success|error
+  // idle|pulling|ready|refreshing|success|error|updating|updated (yangi versiya bilan hozirgina qayta ochildi)
+  const [phase, setPhaseState] = useState(() => (wasJustUpdated() ? 'updated' : 'idle'));
   const [closing, setClosing] = useState(false);
-  const phaseRef = useRef('idle');
-  const progress = useRef(0);
+  const phaseRef = useRef(phase);
+  const progress = useRef(phase === 'updated' ? 1 : 0);
   const wrap = useRef(null);
   const overlay = useRef(null);
   const timer = useRef(null);
@@ -55,13 +61,25 @@ export function PullToRefresh({ onRefresh, children }) {
   }, [setPhase]);
 
   const start = useCallback(async () => {
-    if (phaseRef.current === 'refreshing') return; // takroriy so'rov yo'q
+    if (phaseRef.current === 'refreshing' || phaseRef.current === 'updating') return; // takroriy so'rov yo'q
     clearTimeout(timer.current);
     setClosing(false);
     setPhase('refreshing');
     paint(1);
+    const update = Promise.race([prepareAppUpdate({ native: isNativeApp() }), sleep(UPDATE_WAIT_MS)]);
     const ok = await runRefresh(() => refreshFn.current?.());
+    const apply = ok ? await update : null;
     if (!alive.current) return;
+    // Yangi versiya: faqat mijoz tepada va hech qanday oyna ochmagan bo'lsa (ochgan bo'lsa — keyingi tortishda)
+    if (apply && window.scrollY < 40 && document.body.style.position !== 'fixed' && document.body.style.overflow !== 'hidden') {
+      setPhase('updating');
+      await sleep(VEIL_MS);
+      const top = overlay.current?.querySelector('.ptr__stage')?.offsetTop || 30;
+      markUpdated({ top, img: robot });
+      if (await apply()) return;      // sahifa qayta ochilmoqda
+      clearUpdated();
+      if (!alive.current) return;
+    }
     tapHaptic('soft', true);
     setPhase(ok ? 'success' : 'error');
     timer.current = setTimeout(close, ok ? SUCCESS_MS : ERROR_MS);
@@ -73,9 +91,14 @@ export function PullToRefresh({ onRefresh, children }) {
 
   useEffect(() => {
     alive.current = true;
+    if (phaseRef.current === 'updated') {
+      clearUpdated();
+      document.getElementById('upd-boot')?.remove();   // index.html pardasi o'rnini overlay pardasi oladi
+      timer.current = setTimeout(close, SUCCESS_MS + 500);
+    }
     const img = new Image(); img.src = robot; // robot birinchi tortishda darhol chiqsin
     return () => { alive.current = false; clearTimeout(timer.current); };
-  }, []);
+  }, [close]);
 
   // To'q fon status bar ostiga tushadi — ilovada soat/batareya oq bo'lsin
   useEffect(() => (visible && !closing && isNativeApp() ? lightStatusBarIcons() : undefined), [visible, closing]);
@@ -104,7 +127,7 @@ export function PullToRefresh({ onRefresh, children }) {
         if (!axis) return;
         if (axis === 'x') { from = null; return; }
         // Yangilanish/natija ko'rinib turganda yangi tortish boshlanmaydi
-        if (['refreshing', 'success', 'error'].includes(phaseRef.current)) return;
+        if (BUSY.includes(phaseRef.current)) return;
         clearTimeout(timer.current);
         setClosing(false);
         drive = true; step = 0;
@@ -140,6 +163,7 @@ export function PullToRefresh({ onRefresh, children }) {
       {children}
       {visible && createPortal(
         <div ref={overlay} className={`ptr ptr--${phase}${closing ? ' ptr--closing' : ''}`} data-phase={closing ? 'closing' : phase}>
+          {(phase === 'updating' || phase === 'updated') && <div className="ptr__veil" aria-hidden="true" />}
           <div className="ptr__sky" aria-hidden="true"><i /><i /><i /><i /></div>
           <div className="ptr__stage">
             <div className="ptr__bot" aria-hidden="true">
@@ -149,7 +173,7 @@ export function PullToRefresh({ onRefresh, children }) {
             </div>
             <div className="ptr__panel">
               <span className="ptr__text" role="status"><span key={phase}>{t(TEXT[phase])}</span></span>
-              {phase === 'success' ? (
+              {phase === 'success' || phase === 'updated' ? (
                 <svg className="ptr__check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" /><path d="M7 12.4l3.4 3.4L17 9" /></svg>
               ) : phase === 'error' ? (
                 <button type="button" className="ptr__retry" onClick={start}>{t('retry')}</button>

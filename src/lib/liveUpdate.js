@@ -129,3 +129,10 @@ export async function applyIfIdle({ backgroundMs, onHome }) {
   if (!ready || ready.version === CURRENT_VERSION) return false;
   try { return await applyReady((await updater()).U, ready); } catch { return false; }
 }
+
+/** Mijoz pastga tortganda (lib/pullUpdate.js): tayyor versiyani darhol qo'llaydi */
+export async function applyLiveNow() {
+  const ready = isNativeApp() ? read(READY_KEY) : null;
+  if (!ready || ready.version === CURRENT_VERSION) return false;
+  try { return await applyReady((await updater()).U, ready); } catch { return false; }
+}

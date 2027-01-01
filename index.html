@@ -236,6 +236,27 @@
     })(); } catch (e) {}</script>
   </head>
   <body>
+    <!-- Pastga tortib yangi versiya olinganda (lib/pullUpdate.js): qayta ochilishda oq ekran o'rniga o'sha parda va robot.
+         PullToRefresh chizilgach olib tashlanadi; har ehtimolga — 5 s dan keyin o'zi ham. -->
+    <script>
+      (function () {
+        try {
+          var m = JSON.parse(localStorage.getItem('lokma_just_updated_v1') || 'null');
+          if (!m || !(Date.now() - m.at >= 0 && Date.now() - m.at < 30000)) return;
+          var d = document.createElement('div');
+          d.id = 'upd-boot';
+          d.style.cssText = 'position:fixed;inset:0;z-index:10040;background:linear-gradient(to bottom,#04122e,#0a2c66 45%,#1c5fa8)';
+          if (/^\/assets\/[\w.-]+\.webp$/.test(m.img)) {
+            var i = new Image();
+            i.alt = ''; i.width = 78; i.src = m.img;
+            i.style.cssText = 'position:absolute;left:50%;margin-left:-39px;width:78px;top:' + (Number(m.top) || 30) + 'px';
+            d.appendChild(i);
+          }
+          document.body.appendChild(d);
+          setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 5000);
+        } catch (e) {}
+      })();
+    </script>
     <div id="boot" aria-hidden="true"><div class="stage"></div></div>
     <!--
       Splash kuryeri: avval poster (birinchi kadr, yengil), ustiga harakatdagi kuryer.
