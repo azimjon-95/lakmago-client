@@ -377,12 +377,12 @@
 }
 
 /* ── Bosilganda aniq javob (veb, Telegram va ilova) ── */
-.home :where(button, [role="button"], a[href]) { -webkit-tap-highlight-color: transparent; transition: transform 0.12s ease-out, filter 0.12s ease-out, background-color 0.12s ease-out; }
-.home :where(button, [role="button"], a[href]):active { transform: scale(0.96); filter: brightness(0.94); }
+:where(.home) :where(button, [role="button"], a[href]) { -webkit-tap-highlight-color: transparent; transition: transform 0.12s ease-out, filter 0.12s ease-out, background-color 0.12s ease-out; }
+:where(.home) :where(button, [role="button"], a[href]):active { transform: scale(0.96); filter: brightness(0.94); }
 .home .home-header__addr:active { background: rgba(255, 106, 0, 0.13); filter: none; }
 .home .home-header__capsule .dsel-chip:active,
 .home .home-header__capsule .lang-switch__trigger--icon:active { transform: scale(0.92); background: #ffd9bd; filter: none; }
-@media (prefers-reduced-motion: reduce) { .home :where(button, [role="button"], a[href]):active { transform: none; } }
+@media (prefers-reduced-motion: reduce) { :where(.home) :where(button, [role="button"], a[href]):active { transform: none; } }
 /* Tor ekran: tuman nomi kesilmasin */
 @media (max-width: 360px) {
   .home .home-header { padding-inline: 10px; gap: 6px; }
