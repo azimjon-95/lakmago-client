@@ -7,6 +7,11 @@
 
 export const translations = {
   uz: {
+    ptrPull: 'Yangilash uchun pastga torting',
+    ptrReady: 'Yangilash uchun qo‘yib yuboring',
+    ptrLoading: 'Ma’lumotlar yangilanmoqda…',
+    ptrDone: 'Ma’lumotlar yangilandi!',
+    ptrError: 'Yangilab bo‘lmadi',
     groupPayTitle: "Umumiy to'lov",
     groupPayPending: "To'lov kutilmoqda",
     groupPayPaid: "To'langan",
@@ -879,6 +884,11 @@ export const translations = {
   },
 
   uzc: {
+    ptrPull: 'Янгилаш учун пастга тортинг',
+    ptrReady: 'Янгилаш учун қўйиб юборинг',
+    ptrLoading: 'Маълумотлар янгиланмоқда…',
+    ptrDone: 'Маълумотлар янгиланди!',
+    ptrError: 'Янгилаб бўлмади',
     groupPayTitle: 'Умумий тўлов',
     groupPayPending: 'Тўлов кутилмоқда',
     groupPayPaid: 'Тўланган',
@@ -1722,6 +1732,11 @@ export const translations = {
   },
 
   ru: {
+    ptrPull: 'Потяните вниз, чтобы обновить',
+    ptrReady: 'Отпустите, чтобы обновить',
+    ptrLoading: 'Данные обновляются…',
+    ptrDone: 'Данные обновлены!',
+    ptrError: 'Не удалось обновить',
     groupPayTitle: 'Общий платёж',
     groupPayPending: 'Ожидает оплаты',
     groupPayPaid: 'Оплачено',

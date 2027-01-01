@@ -20,13 +20,14 @@ function nativeHaptics() {
 }
 
 let last = 0;
-export function tapHaptic(kind = 'tap') {
+/* kind: 'tap' | 'select' | 'soft' (eng yumshoq — pastga tortish). force — 120 ms cheklovisiz (muhim nuqta yo'qolmasin) */
+export function tapHaptic(kind = 'tap', force = false) {
   const now = Date.now();
-  if (now - last < 120) return; // linza surilganda va tab bosilganda qo'sh tebranmasin
+  if (!force && now - last < 120) return; // linza surilganda va tab bosilganda qo'sh tebranmasin
   last = now;
   const hf = getTelegram()?.HapticFeedback;
   if (hf) {
-    try { if (kind === 'select' && hf.selectionChanged) hf.selectionChanged(); else hf.impactOccurred('light'); } catch { /* */ }
+    try { if (kind === 'select' && hf.selectionChanged) hf.selectionChanged(); else hf.impactOccurred(kind === 'soft' ? 'soft' : 'light'); } catch { /* */ }
     return;
   }
   const n = nativeHaptics();
@@ -38,7 +39,7 @@ export function tapHaptic(kind = 'tap') {
     });
     return;
   }
-  try { navigator.vibrate?.(kind === 'select' ? 6 : 10); } catch { /* */ }
+  try { navigator.vibrate?.(kind === 'tap' ? 10 : 6); } catch { /* */ }
 }
 
 export function scrollToTopSmooth() {

@@ -214,16 +214,17 @@ export function HomePage() {
   const discountFeed = feedItems(discountFeedData);
   const regularFeed = feedItems(regularFeedData);
 
-  // Bosh sahifani pastga tortib yangilash — barcha ma'lumotlarni
-  // qayta so'raydi (sahifa qayta yuklanmaydi, faqat ma'lumot
-  // yangilanadi — zamonaviy ilovalar shunday ishlaydi)
-  // «Tavsiya qilamiz» davomi ham boshidan boshlanadi (useRecommendedStream)
+  /*
+   * Pastga tortib yangilash — faqat ma'lumot qayta so'raladi (sahifa qayta YUKLANMAYDI, joyi va scroll o'zgarmaydi).
+   * Asosiy ro'yxatlar xatosi yuqoriga otiladi (overlay «Yangilab bo'lmadi» ko'rsatadi); banner/reklama xatosi — jim.
+   * «Tavsiya qilamiz» davomi faqat MUVAFFAQIYATDAN keyin boshidan boshlanadi — kutish va xato paytida kontent qimirlamaydi.
+   */
   const [recResetKey, setRecResetKey] = useState(0);
-  const handlePullRefresh = useCallback(() => {
+  const handlePullRefresh = useCallback(async () => {
+    const strict = { throwOnError: true };
+    refetchBanners(); refetchAds(); refetchTrending();
+    await Promise.all([refetchRest(strict), refetchDiscount(strict), refetchRegular(strict)]);
     setRecResetKey((n) => n + 1);
-    return Promise.all([
-      refetchRest(), refetchTrending(), refetchDiscount(), refetchRegular(), refetchBanners(), refetchAds(),
-    ]);
   }, [refetchRest, refetchTrending, refetchDiscount, refetchRegular, refetchBanners, refetchAds]);
 
   // Reklamalar (restoran/taom) oddiy bannerlar bilan BITTA
@@ -529,7 +530,7 @@ export function HomePage() {
       <div className="home-restaurants">
         {restLoading ? (
           Array.from({ length: 4 }).map((_, i) => <RestaurantCardSkeleton key={i} />)
-        ) : restError ? (
+        ) : restError && !restaurants.length ? (
           <div className="home-error">
             <div className="home-error__icon">📡</div>
             <div className="home-error__title">{t('dataLoadFailed')}</div>
