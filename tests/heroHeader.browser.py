@@ -40,8 +40,8 @@ with sync_playwright() as p:
         page.screenshot(path=f'{OUT}/hero-{w}-{off}.png')
         page.evaluate('() => scrollTo(0, 420)'); page.wait_for_timeout(400)
         a2 = box('.home-header'); check('skrolda header qotib turadi', abs(a2['y']) < 1 and abs(a2['h'] - a['h']) < 1, a2)
-        css = page.evaluate("() => { const s = getComputedStyle(document.querySelector('.home-header'), '::before'); return [s.backdropFilter, s.backgroundImage, s.borderBottomLeftRadius]; }")
-        check('blur, yarim shaffof fon, yumaloq burchak', 'blur(14px)' in css[0] and '0.94' in css[1] and css[2] == '28px', css)
+        css = page.evaluate("() => { const s = getComputedStyle(document.querySelector('.home-header'), '::before'); return [s.backdropFilter, s.backgroundColor, s.borderBottomLeftRadius]; }")
+        check('blur, yarim shaffof fon, yumaloq burchak', css[0] == 'blur(6px) saturate(2) brightness(1.08) contrast(1.05)' and '0.34' in css[1] and css[2] == '28px', css)
         top = page.evaluate(f"() => !!document.elementFromPoint(12, {int(a['h']) - 12}).closest('.home-header')"); check('kontent header OSTIDAN o‘tadi', top)
         page.screenshot(path=f'{OUT}/hero-{w}-{off}-scroll.png')
         for sel in ('.home-header__addr', '.home-header .dsel-chip', '.home-header .lang-switch__trigger'):

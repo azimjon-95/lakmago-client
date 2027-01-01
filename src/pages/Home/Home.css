@@ -343,16 +343,20 @@
   padding: calc(var(--tg-top-offset) + 8px) 14px 14px;
   gap: 10px;
 }
-.home .home-header::before {
+.home .home-header::before {   /* shisha — pastki menyu (.fnav) bilan bir xil blur va shaffoflik, faqat rangi iliq */
   content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 0 0 28px 28px;
-  background: linear-gradient(to bottom, rgba(var(--hero), 0.94), rgba(255, 240, 229, 0.87));
-  -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5);
+  background:
+    linear-gradient(to bottom, rgba(var(--hero), 0.62) 0, rgba(var(--hero), 0) var(--tg-top-offset)),   /* soat va Telegram tugmalari ostida biroz zichroq */
+    linear-gradient(135deg, rgba(255, 255, 255, 0.50) 0%, rgba(255, 255, 255, 0.28) 40%, rgba(255, 255, 255, 0.22) 62%, rgba(255, 255, 255, 0.44) 100%),
+    rgba(var(--hero), 0.34);
+  -webkit-backdrop-filter: blur(6px) saturate(2) brightness(1.08) contrast(1.05);
+  backdrop-filter: blur(6px) saturate(2) brightness(1.08) contrast(1.05);
   border-bottom: 1.5px solid rgba(255, 122, 26, 0.42);
-  box-shadow: 0 8px 20px -6px rgba(196, 88, 20, 0.26), inset 0 -1px 0 rgba(255, 255, 255, 0.7);
+  box-shadow: 0 8px 20px -6px rgba(196, 88, 20, 0.26), inset 0 -1.5px 0 rgba(255, 255, 255, 0.6), inset 0 0 22px rgba(255, 255, 255, 0.30);
 }
 .home .home-header__addr { min-height: 40px; margin: -3px -4px -3px -6px; padding: 3px 4px 3px 6px; border-radius: 14px; }
-.home .home-header__addr-label { color: #6b5346; }
-.home .home-header__addr-value { font-weight: 600; text-shadow: none; }
+.home .home-header__addr-label { color: #5a4236; text-shadow: 0 0 6px rgba(255, 255, 255, 0.9); }
+.home .home-header__addr-value { font-weight: 600; text-shadow: 0 0 8px rgba(255, 255, 255, 0.95), 0 0 2px rgba(255, 255, 255, 0.9); }
 .home .home-header__capsule {
   position: relative; max-width: 48%; height: 36px; gap: 8px; padding: 0 0 0 11px;
   background: none; border: 0; box-shadow: none; border-radius: 0;
@@ -374,6 +378,9 @@
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .home .home-header::before { background: rgb(var(--hero)); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .home .home-header::before { background: rgb(var(--hero)); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
 /* ── Bosilganda aniq javob (veb, Telegram va ilova) ── */
