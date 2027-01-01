@@ -15,7 +15,7 @@ public class NativeChromePlugin: CAPPlugin, CAPBridgedPlugin, UITabBarDelegate {
         CAPPluginMethod(name: "update", returnType: CAPPluginReturnPromise)
     ]
 
-    private var tabBar: UITabBar?
+    private var menuBar: UITabBar?
     private var tabIds: [String] = []
     private var header: UIVisualEffectView?
     private var buttons: [String: UIButton] = [:]
@@ -48,8 +48,8 @@ public class NativeChromePlugin: CAPPlugin, CAPBridgedPlugin, UITabBarDelegate {
     // MARK: - Pastki menyu
 
     private func updateTabs(_ data: JSObject?, in root: UIView) {
-        guard let data = data, let items = data["items"] as? [JSObject] else { tabBar?.isHidden = true; return }
-        let bar = tabBar ?? makeTabBar(in: root)
+        guard let data = data, let items = data["items"] as? [JSObject] else { menuBar?.isHidden = true; return }
+        let bar = menuBar ?? makeTabBar(in: root)
         let ids = items.map { $0["id"] as? String ?? "" }
         if ids != tabIds {
             tabIds = ids
@@ -79,7 +79,7 @@ public class NativeChromePlugin: CAPPlugin, CAPBridgedPlugin, UITabBarDelegate {
             bar.trailingAnchor.constraint(equalTo: root.trailingAnchor),
             bar.bottomAnchor.constraint(equalTo: root.bottomAnchor)
         ])
-        tabBar = bar
+        menuBar = bar
         return bar
     }
 
