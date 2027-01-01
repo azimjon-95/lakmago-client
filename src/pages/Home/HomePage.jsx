@@ -24,6 +24,7 @@ import { PromoInline } from '@/components/PromoModals/PromoInline';
 import { useSection } from '@/store/section';
 import { isDiscountedDish } from '@/lib/discount';
 import { PullToRefresh } from '@/components/PullToRefresh';
+import { setTelegramHeaderTone, restoreTelegramHeaderTone } from '@/lib/telegram';
 import { useRecommendedStream } from '@/hooks/useRecommendedStream';
 import { API_BASE, api } from '@/api';
 import { AddressFlow } from '@/components/AddressFlow/AddressFlow';
@@ -146,6 +147,9 @@ const SectionHeader = memo(function SectionHeader({ icon, title, action, onActio
     </div>
   );
 });
+
+const noop = () => {};   // iOS Safari :active uslublarini faqat touch tinglovchisi bo'lsa ko'rsatadi
+const HEADER_TONE = '#FFE9DA';   // Home.css --hero bilan bir xil
 
 export function HomePage() {
   const navigate = useNavigate();
@@ -280,6 +284,8 @@ export function HomePage() {
 
   // iOS/Android ilova: manzil «shisha» kapsulada (Chust bilan bir xil o'lcham). Veb va Telegram — eski ko'rinish.
   const native = useMemo(() => isNativeApp(), []);
+  // Telegram tepa qatori ham header rangida (to'liq ekran bo'lmaganda oq chiziq qolmasin)
+  useEffect(() => { setTelegramHeaderTone(HEADER_TONE); return restoreTelegramHeaderTone; }, []);
 
   /*
    * Ikkala tasma birlashtirilib, chegirma YAGONA qoida bo'yicha
@@ -386,7 +392,7 @@ export function HomePage() {
   if (inMarket) return null;
 
   return (
-    <div className={`app-shell home${native ? ' home--native' : ''}`}>
+    <div className={`app-shell home${native ? ' home--native' : ''}`} onTouchStart={noop}>
     <PullToRefresh onRefresh={handlePullRefresh}>
       <header className="home-header">
         <button onClick={() => (user.addresses.length ? setShowAddressSheet(true) : setShowAddressFlow(true))} className="home-header__addr">

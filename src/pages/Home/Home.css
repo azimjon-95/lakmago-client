@@ -328,13 +328,64 @@
 /* Super Chegirmalar / Tavsiya qilamiz — yangi kartalar (HomeDishCard): soya kesilmasin, qator oralig'i */
 .home-dishes-row--cards { gap: 12px; padding-top: 4px; padding-bottom: 32px; margin-bottom: -14px; }  /* soya kesilmasin; keyingi sarlavha joyidan siljimaydi */
 
-
-/* ── iOS/Android ilova: manzil «shisha» kapsulada — Chust kapsulasi bilan bir xil balandlik, shakl va fon (orqasi xira ko'rinadi) ── */
+/* ── iOS/Android ilova: manzil bitta qatorda, yorlig'siz (ixcham) ── */
 .home--native .home-header__addr-label { display: none; }
-.home--native .home-header__addr {
-  flex: 0 1 auto; max-width: calc(100% - 118px); height: 34px; margin-right: auto;
-  display: flex; align-items: center; padding: 0 10px 0 9px; border-radius: 999px;
-  background: #fff7f2; border: 0.5px solid rgba(255, 106, 0, 0.22);
-}
-.app-shell.home--native .home-header__addr-value { margin-top: 0; font-size: 13px; font-weight: 600; letter-spacing: -0.1px; gap: 5px; max-width: 100%; text-shadow: none; }
 .home--native .home-header__addr-pin { display: flex; flex: none; }
+
+/* ── HERO HEADER (2027-01-02): iliq krem-shaftoli shisha, yopishib turadi, ostidan kontent xira ko'rinadi.
+   Blur ::before'da — headerning o'ziga backdrop-filter qo'yilsa ichidagi position:fixed bolalar qamalib qoladi.
+   z-index 90: kontentdan ustun, oynalardan (.sheet-overlay — 100) past. ── */
+.app-shell.home { --hero: 255, 233, 218; background: #fff8f3; }
+.app-shell.home::before { display: none; }   /* status bar ostini endi header yopadi */
+.home .home-header {
+  position: sticky; top: 0; z-index: 90;
+  margin: calc(-1 * var(--tg-top-offset)) 0 6px;
+  padding: calc(var(--tg-top-offset) + 8px) 14px 14px;
+  gap: 10px;
+}
+.home .home-header::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 0 0 28px 28px;
+  background: linear-gradient(to bottom, rgba(var(--hero), 0.94), rgba(255, 240, 229, 0.87));
+  -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5);
+  border-bottom: 1.5px solid rgba(255, 122, 26, 0.42);
+  box-shadow: 0 8px 20px -6px rgba(196, 88, 20, 0.26), inset 0 -1px 0 rgba(255, 255, 255, 0.7);
+}
+.home .home-header__addr { min-height: 40px; margin: -3px -4px -3px -6px; padding: 3px 4px 3px 6px; border-radius: 14px; }
+.home .home-header__addr-label { color: #6b5346; }
+.home .home-header__addr-value { font-weight: 600; text-shadow: none; }
+.home .home-header__capsule {
+  position: relative; max-width: 48%; height: 36px; gap: 8px; padding: 0 0 0 11px;
+  background: none; border: 0; box-shadow: none; border-radius: 0;
+}
+.home .home-header__capsule::before {   /* manzil va tugmalar orasidagi ingichka ajratgich */
+  content: ''; position: absolute; left: 0; top: 4px; bottom: 4px; width: 1px; background: rgba(150, 82, 40, 0.22);
+}
+.home .home-header__capsule .dsel-chip,
+.home .home-header__capsule .lang-switch__trigger--icon {
+  height: 36px; border-radius: 999px; background: rgba(255, 255, 255, 0.72); border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 2px 8px rgba(176, 84, 24, 0.16);
+}
+.home .home-header__capsule .dsel-chip { padding: 0 11px; }
+.home .home-header__capsule .dsel-chip > svg:last-child { display: block; }
+.home .home-header__capsule .dsel-chip + .lang-switch::before { display: none; }
+.home .home-header__capsule .lang-switch__trigger--icon { width: 36px; padding: 0; justify-content: center; }
+.home .home-header__capsule .lang-switch__trigger--icon > svg:first-child { width: 19px; height: 19px; }
+.home .home-header__capsule .lang-switch__trigger--icon > svg:last-child { display: none; }
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .home .home-header::before { background: rgb(var(--hero)); }
+}
+
+/* ── Bosilganda aniq javob (veb, Telegram va ilova) ── */
+.home :where(button, [role="button"], a[href]) { -webkit-tap-highlight-color: transparent; transition: transform 0.12s ease-out, filter 0.12s ease-out, background-color 0.12s ease-out; }
+.home :where(button, [role="button"], a[href]):active { transform: scale(0.96); filter: brightness(0.94); }
+.home .home-header__addr:active { background: rgba(255, 106, 0, 0.13); filter: none; }
+.home .home-header__capsule .dsel-chip:active,
+.home .home-header__capsule .lang-switch__trigger--icon:active { transform: scale(0.92); background: #ffd9bd; filter: none; }
+@media (prefers-reduced-motion: reduce) { .home :where(button, [role="button"], a[href]):active { transform: none; } }
+/* Tor ekran: tuman nomi kesilmasin */
+@media (max-width: 360px) {
+  .home .home-header { padding-inline: 10px; gap: 6px; }
+  .home .home-header__capsule { max-width: 56%; gap: 5px; padding-left: 7px; }
+  .home .home-header__capsule .dsel-chip { padding: 0 7px; gap: 3px; }
+}
