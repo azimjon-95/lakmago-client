@@ -92,9 +92,9 @@ with sync_playwright() as p:
     page.wait_for_selector('.ptr', state='detached', timeout=9000); check('xato o‘zi yopiladi', True); ctx.set_offline(False)
     page.set_viewport_size({'width': 320, 'height': 640}); page.wait_for_timeout(300); pull(190, x=160, release=False); page.wait_for_timeout(100)
     w = page.evaluate("() => { const r = document.querySelector('.ptr__panel').getBoundingClientRect(); return r.left >= 0 && r.right <= 320; }"); check('320px: panel sig‘adi', w); touch('touchEnd')
-    # iPhone (Dynamic Island 59px), mavsumdan tashqari oddiy fon
+    # iPhone (Dynamic Island 59px)
     page.wait_for_timeout(600); page.set_viewport_size({'width': 390, 'height': 844})
-    page.evaluate("() => { document.documentElement.style.setProperty('--tg-top-offset', '59px'); document.querySelector('.home').classList.remove('home--newyear'); }"); page.wait_for_timeout(300)
+    page.evaluate("() => { document.documentElement.style.setProperty('--tg-top-offset', '59px'); }"); page.wait_for_timeout(300)
     pull(190, release=False); page.wait_for_timeout(350)
     y = page.evaluate("() => document.querySelector('.ptr__bot img').getBoundingClientRect().y"); check('robot Dynamic Island ostida qolmaydi', y >= 50, y)
     page.screenshot(path=f'{OUT}/ptr-island.png'); touch('touchEnd'); page.wait_for_timeout(520)

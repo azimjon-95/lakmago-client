@@ -1,4 +1,4 @@
-/* Android: qishki fon tizim panellari ostigacha (oyna foni). node --test tests/edgeColors.test.mjs */
+/* Android EdgeColors native plagini (ilovada qoladi, hozir bosh sahifa ishlatmaydi). node --test tests/edgeColors.test.mjs */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -16,17 +16,7 @@ test('native plagin ro‘yxatdan o‘tgan, set/reset metodlari bor, UI oqimida i
   assert.ok(reg > 0 && reg < m.indexOf('super.onCreate(savedInstanceState)'), 'super.onCreate dan OLDIN');
 });
 
-test('JS: faqat Android, xato jim yutiladi, qish rasmi ranglari Home bilan mos', () => {
-  const e = src('src/lib/edgeColors.js');
-  assert.match(e, /getPlatform\(\) === 'android'/);
-  assert.match(e, /\.catch\(\(\) => \{\}\)/);
-  assert.match(e, /NY_EDGE_TOP = '#374E61'/);
-  assert.match(e, /NY_EDGE_BOTTOM = '#9FC9F9'/);
-  assert.match(src('src/pages/Home/Home.css'), /html\.ny-bg \{ background: #9fc9f9; \}/);
-});
-
-test('HomePage: fon chetlari qish faslida bo‘yaladi va sahifadan chiqilganda tiklanadi', () => {
-  const h = src('src/pages/Home/HomePage.jsx');
-  assert.match(h, /const unpaint = paintWindowEdges\(NY_EDGE_TOP, NY_EDGE_BOTTOM\);/);
-  assert.match(h, /classList\.remove\('ny-bg'\); unpaint\(\);/);
+test('bosh sahifada qishki fon yo‘q (egasi qarori, 2027-01-01) — oddiy fon', () => {
+  const all = src('src/pages/Home/HomePage.jsx') + src('src/pages/Home/Home.css');
+  assert.ok(!/newyear|ny-bg|nySeason|paintWindowEdges/.test(all));
 });

@@ -18,9 +18,6 @@ import { useT } from '@/i18n';
 import { useOpenPartition, useClosedAlert, isDishOffToday } from '@/hooks/useOpenStatus';
 import { ClosedAlert } from '@/components/ClosedAlert';
 import { useRestaurants, useTrendingDishes, useBannersQuery, useAllDishes, useBannerAds, useDishFeed, useFeatures } from '@/hooks/queries';
-import { isNewYearSeason } from '@/lib/newYear';
-import { lightStatusBarIcons } from '@/lib/statusBar';
-import { paintWindowEdges, NY_EDGE_TOP, NY_EDGE_BOTTOM } from '@/lib/edgeColors';
 import { isNativeApp } from '@/lib/clientInfo';
 import { HomeSections } from '@/components/HomeSections/HomeSections';
 import { PromoInline } from '@/components/PromoModals/PromoInline';
@@ -281,19 +278,8 @@ export function HomePage() {
 
   const { closedInfo, showClosed, hideClosed } = useClosedAlert();
 
-  // Yangi yil fonı (butun sahifa, qotirilgan): status bar ikonkalari OQ (fon tepasi to'q ko'k)
-  const nySeason = useMemo(() => isNewYearSeason(), []);
-  useEffect(() => (nySeason ? lightStatusBarIcons() : undefined), [nySeason]);
   // iOS/Android ilova: manzil «shisha» kapsulada (Chust bilan bir xil o'lcham). Veb va Telegram — eski ko'rinish.
   const native = useMemo(() => isNativeApp(), []);
-  // Qish fon ekranni to'liq qoplamasa ham (katta ekran, eski WebView) chekka rangi rasm bilan bir xil bo'lsin
-  useEffect(() => {
-    if (!(nySeason && native)) return undefined;
-    document.documentElement.classList.add('ny-bg');
-    // Android (eski WebView): panellar ostidagi chet oq qolmasin — oyna foni rasmning tepa/past rangi
-    const unpaint = paintWindowEdges(NY_EDGE_TOP, NY_EDGE_BOTTOM);
-    return () => { document.documentElement.classList.remove('ny-bg'); unpaint(); };
-  }, [nySeason, native]);
 
   /*
    * Ikkala tasma birlashtirilib, chegirma YAGONA qoida bo'yicha
@@ -400,7 +386,7 @@ export function HomePage() {
   if (inMarket) return null;
 
   return (
-    <div className={`app-shell home${nySeason ? ` home--newyear` : ''}${native ? ' home--native' : ''}`}>
+    <div className={`app-shell home${native ? ' home--native' : ''}`}>
     <PullToRefresh onRefresh={handlePullRefresh}>
       <header className="home-header">
         <button onClick={() => (user.addresses.length ? setShowAddressSheet(true) : setShowAddressFlow(true))} className="home-header__addr">
