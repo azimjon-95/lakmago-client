@@ -743,3 +743,13 @@ html.chrome-returning .active-order-badge { transition: opacity 200ms ease-out !
   html.chrome-returning .bottom-nav--host, html.chrome-returning .cart-bar-wrap, html.chrome-returning .sp-checkout, html.chrome-returning .support-fab,
   html.chrome-returning .aob, html.chrome-returning .active-order-badge { transition: none !important; }
 }
+
+/* iOS 26 ilova: menyu va header native chiziladi (lib/nativeChrome.js) — veb nusxasi joy egallab turadi, ko'rinmaydi */
+html.native-chrome .bottom-nav--host .fnav { opacity: 0; }
+html.native-chrome .home .home-header::before,
+html.native-chrome .home .home-header::after,
+html.native-chrome .home .home-header__addr,
+html.native-chrome .home .home-header__capsule::before,
+html.native-chrome .home .home-header__capsule .dsel-chip,
+html.native-chrome .home .home-header__capsule .lang-switch__trigger { opacity: 0; }
+html.native-chrome .home .home-header .lang-switch__menu { top: calc(100% + 22px); }   /* native header menyu tepasini yopmasin */

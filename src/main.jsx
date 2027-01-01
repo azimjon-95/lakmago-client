@@ -7,6 +7,7 @@ import { installNoCopy } from './lib/noCopy';
 import { startAppIconSync } from './lib/appIcon';
 import { liveUpdateBoot } from './lib/liveUpdate';
 import { pushBoot } from './lib/promoPush';
+import { initNativeChrome } from './lib/nativeChrome';
 import { restoreLastHome } from './lib/lastHome';
 import { restoreResume } from './lib/resumeState';
 import { getStartParam } from './lib/telegram';
@@ -24,6 +25,9 @@ liveUpdateBoot();
 // Native ilova: bildirishnoma bosilganini render'dan OLDIN tinglaymiz (sovuq ochilishda ham taom sahifasi ochilsin).
 // Rozilik bo'lmasa hech narsa so'ramaydi. Veb/Telegram'da hech narsa qilmaydi (lib/promoPush.js).
 pushBoot();
+
+// iOS 26 ilova: pastki menyu va header tizimning o'z Liquid Glass elementlari (lib/nativeChrome.js). Boshqa joyda hech narsa qilmaydi.
+initNativeChrome();
 
 // Ilova OS tomonidan fonda yopilib (yoki jim yangilanishdan keyin) tez qayta ochildi — mijoz o'sha sahifa
 // va o'sha joyga, splash'siz qaytadi (lib/resumeState.js; faqat iOS/Android). Aks holda — oxirgi bo'lim.

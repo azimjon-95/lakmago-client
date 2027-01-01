@@ -7,6 +7,7 @@ class MainViewController: CAPBridgeViewController {
 
     override open func capacitorDidLoad() {
         bridge?.registerPluginInstance(AppIconPlugin())
+        bridge?.registerPluginInstance(NativeChromePlugin())  // iOS 26 native tab bar va header (JS: lib/nativeChrome.js)
         bridge?.registerPluginInstance(AppleSignInPlugin())   // Sign in with Apple (faqat iOS; JS: registerPlugin('AppleSignIn'))
         bridge?.registerPluginInstance(LiveActivityPlugin())  // qulf ekranida kuryer bloki (JS: registerPlugin('LiveActivity'))
     }
